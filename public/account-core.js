@@ -1108,9 +1108,9 @@ async function changePassword() {
   const confirm = document.getElementById('confirmPwd').value;
   const alert = document.getElementById('pwdAlert');
   if (pwd !== confirm) { alert.innerHTML = ('<div class="alert error">' + _tvmbT('js.taikhoan.mat-khau-khong-khop', 'Mật khẩu không khớp.') + '</div>'); return; }
-  // Mốc 6 phải KHỚP Supabase Auth (Dashboard → Authentication → Passwords → Minimum length;
-  // 6 là mức thấp nhất Supabase cho đặt). Server đặt cao hơn là khách gõ xong mới ăn 422.
-  if (pwd.length < 6) { alert.innerHTML = ('<div class="alert error">' + _tvmbT('js.taikhoan.mat-khau-toi-thieu-6-ky', 'Mật khẩu tối thiểu 6 ký tự.') + '</div>'); return; }
+  // Mốc 10 phải KHỚP Supabase Auth (Dashboard → Authentication → Passwords → Minimum length).
+  // Client kiểm lỏng hơn server là khách gõ xong mới ăn 422.
+  if (pwd.length < 10) { alert.innerHTML = ('<div class="alert error">' + _tvmbT('js.taikhoan.mat-khau-toi-thieu-10-ky', 'Mật khẩu tối thiểu 10 ký tự.') + '</div>'); return; }
   try {
     const resp = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
       method: 'PUT',
@@ -1129,7 +1129,7 @@ async function changePassword() {
       const d = await resp.json().catch(() => ({}));
       const code = d.error_code || d.code || '';
       const why =
-        code === 'weak_password' ? _tvmbT('js.taikhoan.mat-khau-yeu', 'Mật khẩu quá yếu hoặc đã từng bị lộ — chọn mật khẩu khác.') :
+        code === 'weak_password' ? _tvmbT('js.taikhoan.mat-khau-yeu', 'Mật khẩu quá yếu hoặc đã từng bị lộ — chọn mật khẩu khác, tối thiểu 10 ký tự.') :
         code === 'same_password' ? _tvmbT('js.taikhoan.mat-khau-trung-cu', 'Mật khẩu mới phải khác mật khẩu hiện tại.') :
         (code === 'session_not_found' || code === 'reauthentication_needed' || resp.status === 401 || resp.status === 403)
           ? _tvmbT('js.taikhoan.phien-het-han-dang-nhap-lai', 'Phiên đăng nhập đã hết hạn — đăng xuất rồi đăng nhập lại để đổi mật khẩu.') :

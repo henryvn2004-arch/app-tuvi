@@ -4163,17 +4163,21 @@
   "t": "This code has expired or been used up.",
   "h": "608f19cd"
  },
- "js.auth.mat-khau-it-nhat-6-ky": {
-  "t": "Password must be at least 6 characters.",
-  "h": "5593257f"
+ "js.auth.mat-khau": {
+  "t": "Password",
+  "h": "888c9c47"
  },
- "js.auth.mat-khau-it-nhat-6-ky-p3y1": {
-  "t": "Password (at least 6 characters)",
-  "h": "8c43eb34"
+ "js.auth.mat-khau-it-nhat-10-ky": {
+  "t": "Password must be at least 10 characters.",
+  "h": "cffce362"
+ },
+ "js.auth.mat-khau-it-nhat-10-ky-ph": {
+  "t": "Password (at least 10 characters)",
+  "h": "26ddeb77"
  },
  "js.auth.mat-khau-qua-yeu": {
-  "t": "This password is too weak or has appeared in a data breach — please pick another one (at least 6 characters).",
-  "h": "56ae5167"
+  "t": "This password is too weak or has appeared in a data breach — please pick another one (at least 10 characters).",
+  "h": "db95c903"
  },
  "js.auth.nap": {
   "t": "+ Top up",
@@ -20371,17 +20375,17 @@
   "t": "Passwords don't match.",
   "h": "782aade8"
  },
- "js.taikhoan.mat-khau-toi-thieu-6-ky": {
-  "t": "Password must be at least 6 characters.",
-  "h": "56257bc3"
+ "js.taikhoan.mat-khau-toi-thieu-10-ky": {
+  "t": "Password must be at least 10 characters.",
+  "h": "a94c1496"
  },
  "js.taikhoan.mat-khau-trung-cu": {
   "t": "The new password must be different from your current one.",
   "h": "1c9eb1e6"
  },
  "js.taikhoan.mat-khau-yeu": {
-  "t": "This password is too weak or has appeared in a data breach — please pick another one.",
-  "h": "455849b2"
+  "t": "This password is too weak or has appeared in a data breach — pick another one, at least 10 characters.",
+  "h": "d6ad0226"
  },
  "js.taikhoan.moi-nguoi-dang-ky-thuong": {
   "t": "For everyone who signs up through your link: <strong>+{n} credits</strong> go into your wallet as soon as they create an account. ",
@@ -31255,9 +31259,9 @@
   "t": "Re-enter password",
   "h": "4ff37e70"
  },
- "taikhoan.nhap-mat-khau-moi": {
-  "t": "Enter a new password",
-  "h": "62b70346"
+ "taikhoan.nhap-mat-khau-moi-10": {
+  "t": "At least 10 characters",
+  "h": "7ed9ddfa"
  },
  "taikhoan.nhap-ten-cua-ban": {
   "t": "Enter your name",
