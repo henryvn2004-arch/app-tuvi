@@ -20331,6 +20331,10 @@
   "t": "네트워크 오류.",
   "h": "8fe8f313"
  },
+ "js.taikhoan.loi-mang-thu-lai": {
+  "t": "연결 오류입니다. 다시 시도해 주세요.",
+  "h": "abb3ad65"
+ },
  "js.taikhoan.loi-mang-thu-lai-sau-nhe": {
   "t": "네트워크 오류입니다. 잠시 후 다시 시도해 주세요.",
   "h": "e09e98e7"
@@ -20363,9 +20367,21 @@
   "t": "비밀번호가 일치하지 않습니다.",
   "h": "782aade8"
  },
+ "js.taikhoan.mat-khau-toi-thieu-10-ky": {
+  "t": "비밀번호는 10자 이상이어야 합니다.",
+  "h": "a94c1496"
+ },
  "js.taikhoan.mat-khau-toi-thieu-6-ky": {
   "t": "비밀번호는 6자 이상이어야 합니다.",
   "h": "56257bc3"
+ },
+ "js.taikhoan.mat-khau-trung-cu": {
+  "t": "새 비밀번호는 현재 비밀번호와 달라야 합니다.",
+  "h": "1c9eb1e6"
+ },
+ "js.taikhoan.mat-khau-yeu": {
+  "t": "비밀번호가 너무 약하거나 유출된 적이 있습니다. 10자 이상의 다른 비밀번호를 선택하세요.",
+  "h": "d6ad0226"
  },
  "js.taikhoan.moi-nguoi-dang-ky-thuong": {
   "t": "당신의 링크로 가입한 사람 1명당: 계정을 만드는 즉시 <strong>+{n}냥</strong>이 당신의 지갑에 들어옵니다. ",
@@ -20410,6 +20426,10 @@
  "js.taikhoan.noi-dung-gop-y-ve": {
   "t": "의견 주제",
   "h": "b744e759"
+ },
+ "js.taikhoan.phien-het-han-dang-nhap-lai": {
+  "t": "로그인 세션이 만료되었습니다. 로그아웃 후 다시 로그인하여 비밀번호를 변경하세요.",
+  "h": "ac7b905b"
  },
  "js.taikhoan.sao-chep": {
   "t": "복사",

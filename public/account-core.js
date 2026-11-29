@@ -1108,7 +1108,9 @@ async function changePassword() {
   const confirm = document.getElementById('confirmPwd').value;
   const alert = document.getElementById('pwdAlert');
   if (pwd !== confirm) { alert.innerHTML = ('<div class="alert error">' + _tvmbT('js.taikhoan.mat-khau-khong-khop', 'Mật khẩu không khớp.') + '</div>'); return; }
-  if (pwd.length < 6) { alert.innerHTML = ('<div class="alert error">' + _tvmbT('js.taikhoan.mat-khau-toi-thieu-6-ky', 'Mật khẩu tối thiểu 6 ký tự.') + '</div>'); return; }
+  // Trần này phải KHỚP Supabase Auth (Dashboard → Auth → Passwords: tối thiểu 10 ký tự +
+  // chặn mật khẩu đã lộ). Kiểm lỏng hơn server là để khách gõ xong mới ăn 422.
+  if (pwd.length < 10) { alert.innerHTML = ('<div class="alert error">' + _tvmbT('js.taikhoan.mat-khau-toi-thieu-10-ky', 'Mật khẩu tối thiểu 10 ký tự.') + '</div>'); return; }
   try {
     const resp = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
       method: 'PUT',
@@ -1121,9 +1123,25 @@ async function changePassword() {
       if (np) np.value = '';
       const cp = document.getElementById('confirmPwd');
       if (cp) cp.value = '';
-    } else throw new Error();
-  } catch {
-    alert.innerHTML = ('<div class="alert error">' + _tvmbT('js.taikhoan.doi-mat-khau-that-bai', '✗ Đổi mật khẩu thất bại.') + '</div>');
+    } else {
+      // Đọc LÝ DO từ GoTrue thay vì nuốt: trước đây mọi lỗi đều thành "thất bại", khách
+      // không biết phải làm gì (log thật: session_not_found 403 · weak_password 422).
+      const d = await resp.json().catch(() => ({}));
+      const code = d.error_code || d.code || '';
+      const why =
+        code === 'weak_password' ? _tvmbT('js.taikhoan.mat-khau-yeu', 'Mật khẩu quá yếu hoặc đã từng bị lộ — chọn mật khẩu khác, tối thiểu 10 ký tự.') :
+        code === 'same_password' ? _tvmbT('js.taikhoan.mat-khau-trung-cu', 'Mật khẩu mới phải khác mật khẩu hiện tại.') :
+        (code === 'session_not_found' || code === 'reauthentication_needed' || resp.status === 401 || resp.status === 403)
+          ? _tvmbT('js.taikhoan.phien-het-han-dang-nhap-lai', 'Phiên đăng nhập đã hết hạn — đăng xuất rồi đăng nhập lại để đổi mật khẩu.') :
+        (d.msg || d.message || ''); // mã lạ: vẫn cho khách thấy câu gốc của server thay vì im lặng
+      console.error('[changePassword]', resp.status, code, d.msg || d.message || '');
+      alert.innerHTML = ('<div class="alert error">' + _tvmbT('js.taikhoan.doi-mat-khau-that-bai', '✗ Đổi mật khẩu thất bại.') + (why ? ' ' + escHtml(why) : '') + '</div>');
+      return; // lỗi có lý do thì để yên cho khách đọc, không tự xoá sau 3 giây
+    }
+  } catch (e) {
+    console.error('[changePassword]', e);
+    alert.innerHTML = ('<div class="alert error">' + _tvmbT('js.taikhoan.doi-mat-khau-that-bai', '✗ Đổi mật khẩu thất bại.') + ' ' + escHtml(_tvmbT('js.taikhoan.loi-mang-thu-lai', 'Lỗi kết nối — thử lại.')) + '</div>');
+    return;
   }
   setTimeout(() => { alert.innerHTML = ''; }, 3000);
 }
