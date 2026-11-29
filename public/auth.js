@@ -295,6 +295,14 @@ window.Auth = {
   },
 };
 
+// GoTrue trả câu tiếng Anh cho mật khẩu bị từ chối (ngắn hơn mốc ở Dashboard hoặc đã lộ) —
+// đổi sang câu khách đọc được; mã khác giữ nguyên câu của server.
+function _weakPwdMsg(data) {
+  return data && data.error_code === 'weak_password'
+    ? _tvmbT('js.auth.mat-khau-qua-yeu', 'Mật khẩu quá yếu hoặc đã từng bị lộ — chọn mật khẩu khác (ít nhất 6 ký tự).')
+    : '';
+}
+
 // ── Sign In with Email/Password ──
 async function signInEmail(email, password) {
   const res = await fetch(`${SUPA_URL}/auth/v1/token?grant_type=password`, {
@@ -343,7 +351,7 @@ async function signUpEmail(email, password) {
     body: JSON.stringify(_currentLocale() ? { email, password, data: { locale: _currentLocale() } } : { email, password }),
   });
   const data = await res.json();
-  if (!res.ok) throw new Error(data.error_description || data.msg || _tvmbT('js.auth.dang-ky-that-bai', 'Đăng ký thất bại'));
+  if (!res.ok) throw new Error(_weakPwdMsg(data) || data.error_description || data.msg || _tvmbT('js.auth.dang-ky-that-bai', 'Đăng ký thất bại'));
   // Auto sign in after signup
   if (data.access_token) {
     saveSession(data);
@@ -405,7 +413,7 @@ async function claimAccount(email, password) {
     body: JSON.stringify(_currentLocale() ? { email: email, password: password, data: { locale: _currentLocale() } } : { email: email, password: password }),
   });
   var data = await res.json();
-  if (!res.ok) throw new Error(data.error_description || data.msg || _tvmbT('js.auth.khong-luu-duoc-tai-khoan', 'Không lưu được tài khoản.'));
+  if (!res.ok) throw new Error(_weakPwdMsg(data) || data.error_description || data.msg || _tvmbT('js.auth.khong-luu-duoc-tai-khoan', 'Không lưu được tài khoản.'));
   // Cập nhật `_user` tại chỗ (email mới) — session token KHÔNG đổi, chỉ user đổi.
   _user = data;
   try { localStorage.setItem(USER_KEY, JSON.stringify(_user)); } catch (e) { /* ignore */ }

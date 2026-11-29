@@ -4171,6 +4171,10 @@
   "t": "Password (at least 6 characters)",
   "h": "8c43eb34"
  },
+ "js.auth.mat-khau-qua-yeu": {
+  "t": "This password is too weak or has appeared in a data breach — please pick another one (at least 6 characters).",
+  "h": "56ae5167"
+ },
  "js.auth.nap": {
   "t": "+ Top up",
   "h": "e9ce1f06"
@@ -20367,10 +20371,6 @@
   "t": "Passwords don't match.",
   "h": "782aade8"
  },
- "js.taikhoan.mat-khau-toi-thieu-10-ky": {
-  "t": "Password must be at least 10 characters.",
-  "h": "a94c1496"
- },
  "js.taikhoan.mat-khau-toi-thieu-6-ky": {
   "t": "Password must be at least 6 characters.",
   "h": "56257bc3"
@@ -20380,8 +20380,8 @@
   "h": "1c9eb1e6"
  },
  "js.taikhoan.mat-khau-yeu": {
-  "t": "This password is too weak or has appeared in a data breach — pick another one, at least 10 characters.",
-  "h": "d6ad0226"
+  "t": "This password is too weak or has appeared in a data breach — please pick another one.",
+  "h": "455849b2"
  },
  "js.taikhoan.moi-nguoi-dang-ky-thuong": {
   "t": "For everyone who signs up through your link: <strong>+{n} credits</strong> go into your wallet as soon as they create an account. ",
