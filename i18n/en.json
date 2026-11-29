@@ -4163,13 +4163,21 @@
   "t": "This code has expired or been used up.",
   "h": "608f19cd"
  },
- "js.auth.mat-khau-it-nhat-6-ky": {
-  "t": "Password must be at least 6 characters.",
-  "h": "5593257f"
+ "js.auth.mat-khau": {
+  "t": "Password",
+  "h": "888c9c47"
  },
- "js.auth.mat-khau-it-nhat-6-ky-p3y1": {
-  "t": "Password (at least 6 characters)",
-  "h": "8c43eb34"
+ "js.auth.mat-khau-it-nhat-10-ky": {
+  "t": "Password must be at least 10 characters.",
+  "h": "cffce362"
+ },
+ "js.auth.mat-khau-it-nhat-10-ky-ph": {
+  "t": "Password (at least 10 characters)",
+  "h": "26ddeb77"
+ },
+ "js.auth.mat-khau-qua-yeu": {
+  "t": "This password is too weak or has appeared in a data breach — please pick another one (at least 10 characters).",
+  "h": "db95c903"
  },
  "js.auth.nap": {
   "t": "+ Top up",
@@ -20331,6 +20339,10 @@
   "t": "Network error.",
   "h": "8fe8f313"
  },
+ "js.taikhoan.loi-mang-thu-lai": {
+  "t": "Connection error — please try again.",
+  "h": "abb3ad65"
+ },
  "js.taikhoan.loi-mang-thu-lai-sau-nhe": {
   "t": "Network error — please try again later.",
   "h": "e09e98e7"
@@ -20363,9 +20375,17 @@
   "t": "Passwords don't match.",
   "h": "782aade8"
  },
- "js.taikhoan.mat-khau-toi-thieu-6-ky": {
-  "t": "Password must be at least 6 characters.",
-  "h": "56257bc3"
+ "js.taikhoan.mat-khau-toi-thieu-10-ky": {
+  "t": "Password must be at least 10 characters.",
+  "h": "a94c1496"
+ },
+ "js.taikhoan.mat-khau-trung-cu": {
+  "t": "The new password must be different from your current one.",
+  "h": "1c9eb1e6"
+ },
+ "js.taikhoan.mat-khau-yeu": {
+  "t": "This password is too weak or has appeared in a data breach — pick another one, at least 10 characters.",
+  "h": "d6ad0226"
  },
  "js.taikhoan.moi-nguoi-dang-ky-thuong": {
   "t": "For everyone who signs up through your link: <strong>+{n} credits</strong> go into your wallet as soon as they create an account. ",
@@ -20410,6 +20430,10 @@
  "js.taikhoan.noi-dung-gop-y-ve": {
   "t": "Your feedback is about",
   "h": "b744e759"
+ },
+ "js.taikhoan.phien-het-han-dang-nhap-lai": {
+  "t": "Your session has expired — sign out and sign back in to change your password.",
+  "h": "ac7b905b"
  },
  "js.taikhoan.sao-chep": {
   "t": "Copy",
@@ -31235,9 +31259,9 @@
   "t": "Re-enter password",
   "h": "4ff37e70"
  },
- "taikhoan.nhap-mat-khau-moi": {
-  "t": "Enter a new password",
-  "h": "62b70346"
+ "taikhoan.nhap-mat-khau-moi-10": {
+  "t": "At least 10 characters",
+  "h": "7ed9ddfa"
  },
  "taikhoan.nhap-ten-cua-ban": {
   "t": "Enter your name",

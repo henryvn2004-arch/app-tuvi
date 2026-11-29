@@ -4163,13 +4163,21 @@
   "t": "此代碼已過期或已達使用上限。",
   "h": "608f19cd"
  },
- "js.auth.mat-khau-it-nhat-6-ky": {
-  "t": "密碼至少需 6 個字元。",
-  "h": "5593257f"
+ "js.auth.mat-khau": {
+  "t": "密碼",
+  "h": "888c9c47"
  },
- "js.auth.mat-khau-it-nhat-6-ky-p3y1": {
-  "t": "密碼（至少 6 個字元）",
-  "h": "8c43eb34"
+ "js.auth.mat-khau-it-nhat-10-ky": {
+  "t": "密碼至少需要 10 個字元。",
+  "h": "cffce362"
+ },
+ "js.auth.mat-khau-it-nhat-10-ky-ph": {
+  "t": "密碼（至少 10 個字元）",
+  "h": "26ddeb77"
+ },
+ "js.auth.mat-khau-qua-yeu": {
+  "t": "此密碼太弱或曾經外洩——請改用其他密碼（至少 10 個字元）。",
+  "h": "db95c903"
  },
  "js.auth.nap": {
   "t": "+ 儲值",
@@ -20331,6 +20339,10 @@
   "t": "網路錯誤。",
   "h": "8fe8f313"
  },
+ "js.taikhoan.loi-mang-thu-lai": {
+  "t": "連線錯誤——請再試一次。",
+  "h": "abb3ad65"
+ },
  "js.taikhoan.loi-mang-thu-lai-sau-nhe": {
   "t": "網路錯誤，請稍後再試。",
   "h": "e09e98e7"
@@ -20363,9 +20375,17 @@
   "t": "密碼不一致。",
   "h": "782aade8"
  },
- "js.taikhoan.mat-khau-toi-thieu-6-ky": {
-  "t": "密碼至少需 6 個字元。",
-  "h": "56257bc3"
+ "js.taikhoan.mat-khau-toi-thieu-10-ky": {
+  "t": "密碼至少需要 10 個字元。",
+  "h": "a94c1496"
+ },
+ "js.taikhoan.mat-khau-trung-cu": {
+  "t": "新密碼必須與目前的密碼不同。",
+  "h": "1c9eb1e6"
+ },
+ "js.taikhoan.mat-khau-yeu": {
+  "t": "此密碼太弱或曾經外洩——請改用其他至少 10 個字元的密碼。",
+  "h": "d6ad0226"
  },
  "js.taikhoan.moi-nguoi-dang-ky-thuong": {
   "t": "每有一人透過您的連結註冊：對方建立帳號時，您的錢包立即獲得 <strong>+{n} 兩</strong>。",
@@ -20410,6 +20430,10 @@
  "js.taikhoan.noi-dung-gop-y-ve": {
   "t": "建議的主題",
   "h": "b744e759"
+ },
+ "js.taikhoan.phien-het-han-dang-nhap-lai": {
+  "t": "登入工作階段已過期——請先登出再重新登入，即可變更密碼。",
+  "h": "ac7b905b"
  },
  "js.taikhoan.sao-chep": {
   "t": "複製",
@@ -31235,9 +31259,9 @@
   "t": "再次輸入密碼",
   "h": "4ff37e70"
  },
- "taikhoan.nhap-mat-khau-moi": {
-  "t": "輸入新密碼",
-  "h": "62b70346"
+ "taikhoan.nhap-mat-khau-moi-10": {
+  "t": "至少 10 個字元",
+  "h": "7ed9ddfa"
  },
  "taikhoan.nhap-ten-cua-ban": {
   "t": "輸入您的名字",

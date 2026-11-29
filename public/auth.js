@@ -295,6 +295,14 @@ window.Auth = {
   },
 };
 
+// GoTrue trả câu tiếng Anh cho mật khẩu bị từ chối (ngắn hơn mốc ở Dashboard hoặc đã lộ) —
+// đổi sang câu khách đọc được; mã khác giữ nguyên câu của server.
+function _weakPwdMsg(data) {
+  return data && data.error_code === 'weak_password'
+    ? _tvmbT('js.auth.mat-khau-qua-yeu', 'Mật khẩu quá yếu hoặc đã từng bị lộ — chọn mật khẩu khác (ít nhất 10 ký tự).')
+    : '';
+}
+
 // ── Sign In with Email/Password ──
 async function signInEmail(email, password) {
   const res = await fetch(`${SUPA_URL}/auth/v1/token?grant_type=password`, {
@@ -343,7 +351,7 @@ async function signUpEmail(email, password) {
     body: JSON.stringify(_currentLocale() ? { email, password, data: { locale: _currentLocale() } } : { email, password }),
   });
   const data = await res.json();
-  if (!res.ok) throw new Error(data.error_description || data.msg || _tvmbT('js.auth.dang-ky-that-bai', 'Đăng ký thất bại'));
+  if (!res.ok) throw new Error(_weakPwdMsg(data) || data.error_description || data.msg || _tvmbT('js.auth.dang-ky-that-bai', 'Đăng ký thất bại'));
   // Auto sign in after signup
   if (data.access_token) {
     saveSession(data);
@@ -405,7 +413,7 @@ async function claimAccount(email, password) {
     body: JSON.stringify(_currentLocale() ? { email: email, password: password, data: { locale: _currentLocale() } } : { email: email, password: password }),
   });
   var data = await res.json();
-  if (!res.ok) throw new Error(data.error_description || data.msg || _tvmbT('js.auth.khong-luu-duoc-tai-khoan', 'Không lưu được tài khoản.'));
+  if (!res.ok) throw new Error(_weakPwdMsg(data) || data.error_description || data.msg || _tvmbT('js.auth.khong-luu-duoc-tai-khoan', 'Không lưu được tài khoản.'));
   // Cập nhật `_user` tại chỗ (email mới) — session token KHÔNG đổi, chỉ user đổi.
   _user = data;
   try { localStorage.setItem(USER_KEY, JSON.stringify(_user)); } catch (e) { /* ignore */ }
@@ -672,7 +680,7 @@ function showAuthModal(callback, tab) {
       <!-- Email form -->
       <div id="auth-form">
         <input id="auth-email" type="email" placeholder="Email" style="width:100%;padding:10px 14px;border:1.5px solid #ddd;border-radius:8px;font-size:14px;font-family:inherit;margin-bottom:10px;outline:none;transition:border-color 0.15s" onfocus="this.style.borderColor='#061A2E'" onblur="this.style.borderColor='#ddd'">
-        <input id="auth-password" type="password" placeholder="${_tvmbT('js.auth.mat-khau-it-nhat-6-ky-p3y1', 'Mật khẩu (ít nhất 6 ký tự)')}" style="width:100%;padding:10px 14px;border:1.5px solid #ddd;border-radius:8px;font-size:14px;font-family:inherit;margin-bottom:10px;outline:none;transition:border-color 0.15s" onfocus="this.style.borderColor='#061A2E'" onblur="this.style.borderColor='#ddd'" onkeydown="if(event.key==='Enter')submitAuth()">
+        <input id="auth-password" type="password" placeholder="${_currentTab === 'signup' ? _tvmbT('js.auth.mat-khau-it-nhat-10-ky-ph', 'Mật khẩu (ít nhất 10 ký tự)') : _tvmbT('js.auth.mat-khau', 'Mật khẩu')}" style="width:100%;padding:10px 14px;border:1.5px solid #ddd;border-radius:8px;font-size:14px;font-family:inherit;margin-bottom:10px;outline:none;transition:border-color 0.15s" onfocus="this.style.borderColor='#061A2E'" onblur="this.style.borderColor='#ddd'" onkeydown="if(event.key==='Enter')submitAuth()">
         <!-- Ô mã khuyến mãi: CHỈ hiện ở tab Đăng ký (switchTab bật/tắt).
              Ở tab Đăng nhập nó vô nghĩa và chỉ làm form dài thêm. -->
         <div id="auth-promo-wrap" style="display:none;margin-bottom:10px">
@@ -767,7 +775,7 @@ function showClaimModal(opts) {
       <div style="font-family:'Noto Serif',Georgia,serif;font-size:17px;font-weight:700;color:#061A2E;margin-bottom:6px">${_escHtml(title)}</div>
       <p style="font-size:12.5px;color:#7a705f;line-height:1.6;margin-bottom:18px">${_escHtml(desc)}</p>
       <input id="claim-email" type="email" placeholder="Email" style="width:100%;padding:10px 14px;border:1.5px solid #ddd;border-radius:8px;font-size:14px;font-family:inherit;margin-bottom:10px;outline:none" onfocus="this.style.borderColor='#061A2E'" onblur="this.style.borderColor='#ddd'">
-      <input id="claim-password" type="password" placeholder="${_tvmbT('js.auth.mat-khau-it-nhat-6-ky-p3y1', 'Mật khẩu (ít nhất 6 ký tự)')}" style="width:100%;padding:10px 14px;border:1.5px solid #ddd;border-radius:8px;font-size:14px;font-family:inherit;margin-bottom:10px;outline:none" onfocus="this.style.borderColor='#061A2E'" onblur="this.style.borderColor='#ddd'" onkeydown="if(event.key==='Enter')submitClaim()">
+      <input id="claim-password" type="password" placeholder="${_tvmbT('js.auth.mat-khau-it-nhat-10-ky-ph', 'Mật khẩu (ít nhất 10 ký tự)')}" style="width:100%;padding:10px 14px;border:1.5px solid #ddd;border-radius:8px;font-size:14px;font-family:inherit;margin-bottom:10px;outline:none" onfocus="this.style.borderColor='#061A2E'" onblur="this.style.borderColor='#ddd'" onkeydown="if(event.key==='Enter')submitClaim()">
       <div id="claim-error" style="color:#C0392B;font-size:12px;margin-bottom:8px;display:none"></div>
       <button id="claim-submit" onclick="submitClaim()" style="width:100%;padding:11px;background:#061A2E;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">${_escHtml(submitLabel)}</button>
     </div>`;
@@ -793,7 +801,7 @@ async function submitClaim() {
   const btn   = document.getElementById('claim-submit');
   const submitLabelBefore = btn.textContent;
   if (!email || !pass) { errEl.textContent = _tvmbT('js.auth.vui-long-dien-email-va-mat', 'Vui lòng điền email và mật khẩu.'); errEl.style.display = 'block'; return; }
-  if (pass.length < 6) { errEl.textContent = _tvmbT('js.auth.mat-khau-it-nhat-6-ky', 'Mật khẩu ít nhất 6 ký tự.'); errEl.style.display = 'block'; return; }
+  if (pass.length < 10) { errEl.textContent = _tvmbT('js.auth.mat-khau-it-nhat-10-ky', 'Mật khẩu ít nhất 10 ký tự.'); errEl.style.display = 'block'; return; }
   errEl.style.display = 'none';
   btn.textContent = '...'; btn.disabled = true;
   try {
@@ -837,6 +845,8 @@ function switchTab(tab) {
   }
   const pw = document.getElementById('auth-promo-wrap');
   if (pw) pw.style.display = tab === 'signup' ? 'block' : 'none';
+  const pi = document.getElementById('auth-password');
+  if (pi) pi.placeholder = tab === 'signup' ? _tvmbT('js.auth.mat-khau-it-nhat-10-ky-ph', 'Mật khẩu (ít nhất 10 ký tự)') : _tvmbT('js.auth.mat-khau', 'Mật khẩu');
   document.getElementById('auth-error').style.display = 'none';
 }
 
@@ -878,7 +888,9 @@ async function submitAuth() {
   const btn   = document.getElementById('auth-submit');
 
   if (!email || !pass) { showAuthError(_tvmbT('js.auth.vui-long-dien-email-va-mat', 'Vui lòng điền email và mật khẩu.')); return; }
-  if (pass.length < 6)  { showAuthError(_tvmbT('js.auth.mat-khau-it-nhat-6-ky', 'Mật khẩu ít nhất 6 ký tự.')); return; }
+  // Mốc 10 khớp Supabase Auth (Dashboard → Authentication → Passwords). CHỈ áp cho ĐĂNG KÝ:
+  // tài khoản cũ đặt mật khẩu 6–9 ký tự trước khi nâng mốc vẫn phải đăng nhập được.
+  if (_currentTab === 'signup' && pass.length < 10) { showAuthError(_tvmbT('js.auth.mat-khau-it-nhat-10-ky', 'Mật khẩu ít nhất 10 ký tự.')); return; }
 
   btn.textContent = '...'; btn.disabled = true;
   errEl.style.display = 'none';

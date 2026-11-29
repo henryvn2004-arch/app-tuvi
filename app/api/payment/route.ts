@@ -740,7 +740,7 @@ async function handleAdminCreateUser(request: NextRequest, body: Record<string, 
   const credits  = parseInt(String(body.credits || '0'));
 
   if (!email || !password) return err('Need email and password', 400);
-  if (password.length < 6)  return err('Password min 6 chars', 400);
+  if (password.length < 10) return err('Password min 10 chars (Supabase Auth)', 400);
 
   try {
     // Create user via Supabase Admin API
