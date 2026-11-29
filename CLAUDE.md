@@ -369,8 +369,6 @@ Mỗi luật dưới đây sinh ra từ một lần cắn thật. Cột cuối l
 - **Zalo Mini App** (ID `685441626982830157`, dưới Zalo App của OA): xác thực chủ sở hữu, xin quyền camera,
   `npm run login`+`deploy` trong `zalo-mini/` (QR Zalo). ⚠️ Zalo chặn đọc user từ IP ngoài VN (`-501`) ⇒ đăng nhập
   đi qua trạm VPS VN (`scripts/zalo-relay-setup.sh`, FastByte 59k/tháng — **gia hạn hằng tháng**, hết hạn là đăng nhập chết). Vỏ `zalo-mini/` + route đăng nhập đã có — việc tay ở `zalo-mini/README.md`. `docs/nhat-ky/2026-09.md` "Kênh chat thành app".
-- **Vercel báo "not collected data 7 days" ở project `app-tuvi`** (việc cho Claude in Chrome): vào vercel.com → `app-tuvi`
-  → tab **Analytics** và **Speed Insights** → **Disable** cả hai. Repo chưa từng gắn script của chúng; đo bằng GA4 + `track.js`.
 - **Telegram channel**: thêm bot làm admin + đặt `TELEGRAM_CHANNEL_ID` rồi mới
   thêm `"telegram"` vào `social.channels`.
 - **Messenger CHỈ trả lời người có vai trò trong app** — app `4355400224733286` đang Development, `pages_messaging`
