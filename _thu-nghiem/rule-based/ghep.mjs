@@ -9,7 +9,11 @@
 // Chạy (từ gốc repo):
 //   node _thu-nghiem/rule-based/ghep.mjs                       # lá số test mặc định
 //   node _thu-nghiem/rule-based/ghep.mjs 9 5 1984 1 45 nam     # ngày tháng năm giờ phút giới
-//   ... --out <file.md>   ghi ra file   · --log  in nhật ký bộ chọn ra stderr
+//   ... --out <file.md>   ghi ra file   · --log <file.json>  ghi nhật ký bộ chọn
+//
+// v2 (2026-12): thẻ chủ đề khử trùng trong một cung · khoảng tuổi cho khối vận
+// hạn · ô hỏi thời điểm trỏ sang đại vận thật · bỏ nhãn thô · không lặp nguyên
+// văn (biến thể chọn theo hash) · câu mở khối nền theo bậc xu hướng của cung.
 //
 // Mọi con số (cung, sao, độ sáng, tứ hoá, Tuần/Triệt, điểm đại vận, sao lưu,
 // nhãn "Luận sao") đều ĐỌC từ engine/formatter. Script chỉ: chọn khối, sắp
@@ -25,7 +29,6 @@ const ROOT = join(HERE, '..', '..');
 
 // ── Tham số ──────────────────────────────────────────────────
 const argv = process.argv.slice(2);
-const flag = (f) => argv.includes(f);
 const optVal = (f) => (argv.indexOf(f) >= 0 ? argv[argv.indexOf(f) + 1] : null);
 const pos = argv.filter(
   (a, i) => !a.startsWith('--') && !(i > 0 && ['--out', '--log'].includes(argv[i - 1]))
@@ -89,6 +92,7 @@ const ls = E.anSaoLaSo({
   namXem: NAM_XEM,
 });
 const lasoText = E.formatLaSoV2(ls);
+const LS_KEY = `${AL.year}-${AL.month}-${AL.day}-${gioIdx}-${birth.gender}`;
 const CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
 
 // ── Thư viện + dữ liệu cổ thư ────────────────────────────────
@@ -115,6 +119,52 @@ function fill(t, extra = {}) {
   if (!t) return '';
   const v = { ...VARS, ...extra };
   return t.replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? String(v[k]) : m));
+}
+
+// ── Biến thể: chọn theo hash, không lặp NGUYÊN VĂN trong một bản ──
+function hash(str) {
+  let h = 2166136261;
+  for (const ch of str) {
+    h ^= ch.codePointAt(0);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h;
+}
+const DA_DUNG = new Set();
+function chon(v, seed, extra = {}) {
+  const a = Array.isArray(v) ? v : [v];
+  const start = hash(LS_KEY + '|' + seed) % a.length;
+  for (let i = 0; i < a.length; i++) {
+    const t = fill(a[(start + i) % a.length], extra);
+    if (!DA_DUNG.has(t)) {
+      DA_DUNG.add(t);
+      return t;
+    }
+  }
+  log(`[hết biến thể, buộc lặp] ${seed}`);
+  return fill(a[start], extra);
+}
+
+// ── Giai đoạn tuổi (khối đại vận/vận hạn) ─────────────────────
+// Theo tuổi GIỮA đại vận: thiếu niên < 13 · thanh niên < 30 · trung niên < 60 · lão niên.
+const giaiDoan = (a, b) => {
+  const m = (a + b) / 2;
+  return m < 13 ? 'thieu_nien' : m < 30 ? 'thanh_nien' : m < 60 ? 'trung_nien' : 'lao_nien';
+};
+const LOC_TUOI = [];
+// v: chuỗi | mảng biến thể | { thieu_nien, thanh_nien, trung_nien, lao_nien, mac_dinh }.
+// hop: các giai đoạn mà bản mặc định (chuỗi/mảng/mac_dinh) còn đúng; thiếu = đúng mọi tuổi.
+function theoGD(v, gd, hop, ten) {
+  if (v == null) return null;
+  const ok = !hop || hop.includes(gd);
+  if (typeof v === 'string' || Array.isArray(v)) {
+    if (ok) return v;
+  } else {
+    if (v[gd]) return v[gd];
+    if (v.mac_dinh && ok) return v.mac_dinh;
+  }
+  LOC_TUOI.push(`${ten} — không có bản cho ${gd}, bỏ`);
+  return null;
 }
 
 // ── Dữ liệu từng cung, đọc từ engine ─────────────────────────
@@ -417,7 +467,13 @@ function latRules(cung, sel) {
       ly = { loai: 'sat_dong_cung', sao: satDong.map((s) => s.ten).join(', ') };
     else if (satTp.length >= 3) ly = { loai: 'sat_tam_phuong', sao: satTp.join(', ') };
     if (ly)
-      out.push({ luat: 'R1', key: `R1|${ly.loai}`, slots: { cach: tot.ten, sao_xau: ly.sao } });
+      out.push({
+        luat: 'R1',
+        key: `R1|${ly.loai}`,
+        slots: { cach: tot.ten, sao_xau: ly.sao },
+        chu_de: ly.sao.split(', ').map((t) => (ly.loai === 'ky_dong_cung' ? 'Hóa Kỵ' : t)),
+        cuc: 'xấu',
+      });
   }
   // R3: chính tinh miếu/vượng gặp Tuần/Triệt đồng cung
   const mv = x.chinh.filter((s) => ['Miếu', 'Vượng'].includes(s.sang));
@@ -430,6 +486,8 @@ function latRules(cung, sel) {
         do_sang: mv.map((s) => s.sang.toLowerCase()).join('/'),
         tt: x.triet ? 'Triệt' : 'Tuần',
       },
+      chu_de: [x.triet ? 'Triệt' : 'Tuần'],
+      cuc: 'xấu',
     });
   }
   // R4: top tốt và top xấu cùng vượt ngưỡng
@@ -439,10 +497,11 @@ function latRules(cung, sel) {
       key: `R4|${sel.lat.loai === 'tốt' ? 'tot' : 'xau'}`,
       slots: { cach: sel.lat.ten },
       cach: sel.lat,
+      chu_de: (TV.cach_cuc[sel.lat.khoa] || {}).chu_de || [sel.lat.ten],
+      cuc: sel.lat.loai,
     });
-  // Tối đa MỘT câu lật mỗi cung — ưu tiên R4 (đối trọng cách cục) > R1 (Kỵ/sát) > R3 (Tuần/Triệt)
-  const UT = { R4: 0, R1: 1, R3: 2 };
-  return out.sort((a, b) => UT[a.luat] - UT[b.luat]).slice(0, 1);
+  // v2: trả HẾT ứng viên; khử trùng chủ đề + trần 1 câu lật đứng riêng làm ở bước dựng cung.
+  return out;
 }
 
 // ── Hook cuối phần ──────────────────────────────────────────
@@ -485,7 +544,6 @@ const wc = (s) =>
     .replace(/[#*_>|`\[\]()]/g, ' ')
     .split(/\s+/)
     .filter(Boolean).length;
-const parity = (AL.month + AL.day) % 2;
 const fired = { lat: [], hook: [] };
 
 const napHanh = ls.napAmHanh;
@@ -526,11 +584,12 @@ out.push(
 );
 
 // ── Phần mở: tổng quan Mệnh–Thân ──
+const TONE_TQ = { 'Tốt rõ': 'tot', Khá: 'tot', 'Trung bình': 'trung', Yếu: 'yeu', 'Xấu rõ': 'yeu' };
 out.push(`\n## Tổng quan Mệnh – Thân`);
 {
   const nenM = blk('nen', nenKey('Mệnh'));
   const para = [];
-  if (nenM) para.push(fill(nenM.mo[parity]));
+  if (nenM) para.push(chon(nenM.mo[TONE_TQ[MENH.bac]], 'mo|Mệnh'));
   const tc = blk('tong_quan', `than_cu|${THAN.ten}`);
   if (tc) para.push(fill(tc.van));
   out.push(para.join(' '));
@@ -548,7 +607,7 @@ out.push(`\n## Tổng quan Mệnh – Thân`);
     const b = blk('lat', k);
     if (b) {
       out.push(
-        fill(b.van, {
+        chon(b.van, k, {
           bac_menh: MENH.bac.toLowerCase(),
           bac_than: THAN.bac.toLowerCase(),
           cung_than: THAN.ten,
@@ -592,75 +651,192 @@ const PV_TXT = {
   giap_cung: 'ở hai cung kẹp hai bên',
 };
 
+// ── Đại vận (engine) — dùng cho cả ô hỏi thời điểm lẫn mục đại vận ──
+const DV = (ls.daiVans || []).slice(0, 9);
+const dvInfo = (dv) => ({
+  tuoi: `${dv.tuoiStart}–${dv.tuoiEnd}`,
+  nam: `${AL.year + dv.tuoiStart - 1}–${AL.year + dv.tuoiEnd - 1}`,
+  cung: ls.palaces[dv.cungIdx].cungName,
+  diem: dv.scoring.tong,
+});
+// Đại vận "liên quan" một cung = đại vận đóng tại cung đó hoặc tam hợp với nó, trong khoảng
+// tuổi mà câu hỏi có nghĩa. 'dinh' → điểm CAO nhất; 'benh' → điểm THẤP nhất; 'dinh_day' → cả
+// hai, phía đáy mở rộng sang xung chiếu (tam phương tứ chính) để không trùng phía đỉnh.
+function dvThoiDiem(cung, td) {
+  const rel = new Set([cung, ...P[cung].tamHop]);
+  const rong = new Set([...rel, P[cung].xung]);
+  const ds = DV.filter((dv) => dv.tuoiStart >= td.tuoi_min && dv.tuoiEnd <= td.tuoi_max);
+  const by = (set) => ds.filter((dv) => set.has(ls.palaces[dv.cungIdx].cungName));
+  const max = (a) => a.slice().sort((p, q) => q.scoring.tong - p.scoring.tong)[0];
+  const min = (a) => a.slice().sort((p, q) => p.scoring.tong - q.scoring.tong)[0];
+  if (td.kieu === 'benh') {
+    const d = min(by(rel));
+    return d ? Object.fromEntries(Object.entries(dvInfo(d)).map(([k, v]) => ['dv_' + k, v])) : null;
+  }
+  const d = max(by(rel));
+  if (!d) return null;
+  const o = Object.fromEntries(Object.entries(dvInfo(d)).map(([k, v]) => ['dv_' + k, v]));
+  if (td.kieu === 'dinh_day') {
+    const day = min(by(rong).filter((x) => x !== d)) || min(ds.filter((x) => x !== d));
+    if (!day) return null;
+    Object.assign(
+      o,
+      Object.fromEntries(Object.entries(dvInfo(day)).map(([k, v]) => ['day_' + k, v]))
+    );
+  }
+  return o;
+}
+
 // ── 12 cung ──
 const CUNG_LOG = {};
 const DA_IN = {}; // khoá cách cục → cung đã in toàn văn
+const THOI_DIEM_LOG = [];
+const TOP_GIU = {};
+const TONE = { 'Tốt rõ': 'tot', Khá: 'tot', 'Trung bình': 'trung', Yếu: 'yeu', 'Xấu rõ': 'yeu' };
+const doiCuc = (a, b) => (a === 'tốt' && b === 'xấu') || (a === 'xấu' && b === 'tốt');
+const UT_LAT = { R4: 30, R1: 20, R3: 10 };
+const tenU = (u) => (u.kieu === 'cach' ? u.c.ten : u.kieu === 'lat' ? u.l.key : u.key);
+function latClause(u) {
+  if (u.kieu === 'cach') return u.b.lat ? fill(u.b.lat) : null;
+  if (u.kieu === 'lat') {
+    if (u.l.luat === 'R4') {
+      const cb = TV.cach_cuc[u.l.cach.khoa];
+      return cb && cb.lat ? fill(cb.lat) + ` *(${u.l.cach.ten})*` : null;
+    }
+    return u.b.lat_ngan ? fill(u.b.lat_ngan, u.l.slots) : null;
+  }
+  return u.b.lat_ngan ? fill(u.b.lat_ngan) : null;
+}
 for (const cung of THU_TU) {
   const x = P[cung];
   const sel = SEL[cung];
   const nen = blk('nen', nenKey(cung));
-  const top = sel.than[0];
-  const topB = top ? blk('cach_cuc', top.khoa) : null;
+  // ① dựng đơn vị: cách cục (ưu tiên 300+điểm) > câu lật (200+) > biến điệu (100−thứ tự)
+  const units = [];
+  for (const c of sel.than) {
+    const b = blk('cach_cuc', c.khoa);
+    if (b)
+      units.push({
+        kieu: 'cach',
+        prio: 300 + c.diem,
+        chu_de: b.chu_de || [c.ten],
+        cuc: c.loai,
+        b,
+        c,
+      });
+  }
+  for (const l of latRules(cung, sel)) {
+    const b = blk('lat', l.key);
+    if (b)
+      units.push({ kieu: 'lat', prio: 200 + UT_LAT[l.luat], chu_de: l.chu_de, cuc: l.cuc, b, l });
+  }
+  bienDieuKeys(cung).forEach((k, i) => {
+    const kk = TV.bien_dieu[`${k}|${x.chi}`] ? `${k}|${x.chi}` : k;
+    const b = blk('bien_dieu', kk);
+    if (b)
+      units.push({
+        kieu: 'bd',
+        prio: 100 - i,
+        chu_de: b.chu_de || [kk],
+        cuc: b.cuc || 'trung',
+        b,
+        key: kk,
+      });
+  });
+  units.sort((a, b) => b.prio - a.prio);
+  // ② khử trùng chủ đề: mỗi chủ đề nói MỘT lần trong cung
+  const giu = [];
+  const bo = [];
+  const deDaLat = new Set();
+  for (const u of units) {
+    const k = giu.find((g2) => g2.chu_de.some((t) => u.chu_de.includes(t)));
+    if (!k) {
+      // trần MỘT câu lật đứng riêng mỗi cung — xét NGAY khi khử trùng để khối cùng chủ đề
+      // xếp sau (vd biến điệu) không bị bỏ theo một câu lật rốt cuộc không được in
+      if (u.kieu === 'lat' && giu.some((g2) => g2.kieu === 'lat')) {
+        bo.push(`${tenU(u)} → bỏ, cung đã có một câu lật đứng riêng`);
+        continue;
+      }
+      giu.push(u);
+      if (u.kieu === 'lat') u.chu_de.forEach((t) => deDaLat.add(t));
+      continue;
+    }
+    const clause = latClause(u);
+    if (doiCuc(k.cuc, u.cuc) && !k.gan && !u.chu_de.some((t) => deDaLat.has(t)) && clause) {
+      k.gan = { u, clause };
+      u.chu_de.forEach((t) => deDaLat.add(t));
+      bo.push(`${tenU(u)} → thành câu lật gắn vào ${tenU(k)} (ngược cực)`);
+    } else bo.push(`${tenU(u)} → bỏ, trùng chủ đề [${u.chu_de.join(', ')}] với ${tenU(k)}`);
+  }
+  const cachGiu = giu.filter((u) => u.kieu === 'cach');
+  const topB = cachGiu[0] ? cachGiu[0].b : null;
+  TOP_GIU[cung] = cachGiu[0] ? cachGiu[0].c : null; // đại vận dùng cách cục ĐÃ QUA khử trùng
   const pq = blk('phan_quyet', `${cung}|${x.bac}`);
   out.push(
     `\n## Cung ${cung} — ${x.chi}${x.isThan ? ' · Thân cư' : ''}${x.isMenh ? ' · Mệnh' : ''}`
   );
   out.push(`*Chính tinh: ${chinhTxt(x)} · xu hướng: ${x.bac.toLowerCase()}*`);
-  const NHAN = {
-    'Tốt rõ': 'TỐT',
-    Khá: 'TỐT',
-    'Trung bình': 'TRUNG TÍNH',
-    Yếu: 'CẢNH BÁO',
-    'Xấu rõ': 'CẢNH BÁO',
-  };
   if (pq)
     out.push(
-      `[${NHAN[x.bac]}] **${fill(topB && topB.y_chinh ? pq.co_cach : pq.khong_cach, { y_chinh: topB ? topB.y_chinh : '' })}**`
+      `**${fill(topB && topB.y_chinh ? pq.co_cach : pq.khong_cach, { y_chinh: topB ? topB.y_chinh : '' })}**`
     );
   if (nen) {
+    const mo = nen.mo && nen.mo[TONE[x.bac]];
+    if (mo) out.push(chon(mo, `mo|${cung}`));
+    else log(`[thiếu câu mở giọng ${TONE[x.bac]}] ${nenKey(cung)}`);
     const qs = TV.cau_hoi[cung];
-    nen.o.forEach((p, i) => out.push(`**${qs[i].nhan}.** ${fill(p)}`));
+    nen.o.forEach((o, i) => {
+      let t = o;
+      if (typeof o !== 'string') {
+        const slots = qs[i].thoi_diem ? dvThoiDiem(cung, qs[i].thoi_diem) : null;
+        t = slots ? fill(o.co_dv, slots) : o.khong_dv;
+        THOI_DIEM_LOG.push({ cung, o: qs[i].nhan, slots });
+      }
+      out.push(`**${qs[i].nhan}.** ${fill(t)}`);
+    });
   }
+  const gan = (u) =>
+    u.gan ? ' ' + chon(TV.noi.gan_lat.van, `gan|${cung}|${tenU(u)}`, { clause: u.gan.clause }) : '';
   // cách cục
-  for (const c of sel.than) {
-    const b = blk('cach_cuc', c.khoa);
-    if (!b) continue;
-    if (DA_IN[c.khoa]) {
+  for (const u of cachGiu) {
+    if (DA_IN[u.c.khoa]) {
       const n = blk('noi', 'lap_lai_cach');
-      if (n) out.push(fill(n.van, { cung_truoc: DA_IN[c.khoa], y_chinh: b.y_chinh, cach: c.ten }));
+      if (n)
+        out.push(
+          fill(n.van, { cung_truoc: DA_IN[u.c.khoa], y_chinh: u.b.y_chinh, cach: u.c.ten }) + gan(u)
+        );
       continue;
     }
-    DA_IN[c.khoa] = cung;
-    out.push(fill(b.van, { pham_vi: PV_TXT[c.pv] }) + ` *(${c.ten})*`);
+    DA_IN[u.c.khoa] = cung;
+    out.push(fill(u.b.van, { pham_vi: PV_TXT[u.c.pv] }) + ` *(${u.c.ten})*` + gan(u));
   }
   // biến điệu
-  const bd = bienDieuKeys(cung)
-    .map((k) =>
-      TV.bien_dieu[`${k}|${x.chi}`] ? blk('bien_dieu', `${k}|${x.chi}`) : blk('bien_dieu', k)
-    )
-    .filter(Boolean)
-    .map((b) => fill(b.van));
+  const bd = giu.filter((u) => u.kieu === 'bd').map((u) => fill(u.b.van) + gan(u));
   if (bd.length) out.push(bd.join(' '));
-  // câu lật
-  const lats = latRules(cung, sel);
-  for (const l of lats) {
-    const b = blk('lat', l.key);
-    if (!b) continue;
-    let t = fill(b.van, l.slots);
-    if (l.luat === 'R4') {
-      const cb = blk('cach_cuc', l.cach.khoa);
-      if (cb) t = fill(b.van, { ...l.slots, lat: fill(cb.lat) });
+  // câu lật đứng riêng
+  for (const u of giu.filter((u2) => u2.kieu === 'lat')) {
+    let ex = u.l.slots;
+    if (u.l.luat === 'R4') {
+      const cb = blk('cach_cuc', u.l.cach.khoa);
+      ex = { ...u.l.slots, lat: cb ? fill(cb.lat) : '' };
     }
-    out.push(t);
-    fired.lat.push({ cung, luat: l.key, slots: l.slots });
+    out.push(chon(u.b.van, `lat|${cung}|${u.l.key}`, ex) + gan(u));
+    fired.lat.push({ cung, luat: u.l.key, dang: 'đứng riêng' });
   }
+  for (const u of giu.filter((u2) => u2.gan))
+    fired.lat.push({ cung, luat: tenU(u.gan.u), dang: `gắn vào ${tenU(u)}` });
   // hook
   const h = hookFor(cung);
   const hb = blk('hook', h.key);
   if (hb) {
-    out.push(`→ ${fill(hb.van, { cung_dich: h.c })}`);
+    out.push(`→ ${chon(hb.van, `hook|${cung}`, { cung_dich: h.c })}`);
     fired.hook.push({ cung, ...h });
   }
+  // số ĐƠN VỊ văn nói tới mỗi chủ đề (khối giữ + câu lật gắn vào nó tính chung một đơn vị)
+  const chuDeDem = {};
+  for (const u of giu)
+    for (const t of new Set([...u.chu_de, ...(u.gan ? u.gan.u.chu_de : [])]))
+      chuDeDem[t] = (chuDeDem[t] || 0) + 1;
   CUNG_LOG[cung] = {
     nen: nenKey(cung),
     bac: x.bac,
@@ -669,16 +845,18 @@ for (const cung of THU_TU) {
       (c) =>
         `${c.ten} [${c.loai}·${c.pv}·dm${c.doManh}·đt${c.dacThu}${c.loai_bo ? '·LOẠI:' + c.loai_bo : ''}] = ${c.diem}`
     ),
-    chon: sel.than.map((c) => c.ten),
-    lat: sel.lat ? sel.lat.ten : null,
-    bien_dieu: bienDieuKeys(cung),
+    don_vi_giu: giu.map(
+      (u) =>
+        `${u.kieu}:${tenU(u)} [${u.chu_de.join(', ')}]${u.gan ? ' + lật gắn: ' + tenU(u.gan.u) : ''}`
+    ),
+    don_vi_bo: bo,
+    chu_de_dem: chuDeDem,
     hook: `${h.qh} → ${h.c} (${P[h.c].bac})`,
   };
 }
 
 // ── Đại vận ──
 out.push(`\n## Các đại vận`);
-const DV = (ls.daiVans || []).slice(0, 9);
 const DV_LOG = [];
 const BO_DA_IN = new Set();
 const vhPick = (p) => {
@@ -706,28 +884,29 @@ DV.forEach((dv, i) => {
   const nam0 = AL.year + dv.tuoiStart - 1,
     nam1 = AL.year + dv.tuoiEnd - 1;
   const dangDi = ls.daiVanHienTai && ls.daiVanHienTai.cungIdx === dv.cungIdx;
+  const gd = giaiDoan(dv.tuoiStart, dv.tuoiEnd);
   const parts = [];
-  const bc = blk('dai_van', `cung|${p.ten}`);
-  if (bc) parts.push(fill(bc.van));
-  const bf = blk('dai_van', `flag|${sc.flag}`);
-  if (bf) parts.push(fill(bf.van[i % bf.van.length], { tong: sc.tong }));
+  const them = (b, ten, seed, extra, field = 'van', hopField = 'giai_doan') => {
+    if (!b) return;
+    const v = theoGD(b[field], gd, b[hopField], `${ten} @${dv.tuoiStart}-${dv.tuoiEnd}`);
+    if (v) parts.push(chon(v, seed, extra));
+  };
+  them(blk('dai_van', `cung|${p.ten}`), `cung|${p.ten}`, `dvc|${i}`);
+  them(blk('dai_van', `flag|${sc.flag}`), `flag|${sc.flag}`, `flag|${i}`, { tong: sc.tong });
   const boK = `bo|${sc.nhanHoa.boMenh}>${sc.nhanHoa.boVan}`;
   if (!BO_DA_IN.has(boK)) {
-    const bb = blk('dai_van', boK);
-    if (bb) parts.push(fill(bb.van));
+    them(blk('dai_van', boK), boK, `bo|${i}`);
     BO_DA_IN.add(boK);
   }
-  const topC = SEL[p.ten].than[0];
+  const topC = TOP_GIU[p.ten];
   const tcb = topC ? blk('cach_cuc', topC.khoa) : null;
-  if (tcb && tcb.y_dv) parts.push(fill(tcb.y_dv));
+  if (tcb && tcb.y_dv) them(tcb, `y_dv|${topC.ten}`, `ydv|${i}`, {}, 'y_dv', 'giai_doan_y_dv');
   const vh = vhPick(p).filter((v) => v.diem > 0);
   const tot = vh.filter((v) => v.loai === 'tốt').sort((a, b) => b.diem - a.diem)[0];
   const xau = vh.filter((v) => v.loai !== 'tốt').sort((a, b) => b.diem - a.diem)[0];
   const order = sc.flag === '🔴' ? [xau, tot] : [tot, xau];
-  for (const v of order.filter(Boolean)) {
-    const b = blk('dai_van', `vh|${v.ten}`);
-    if (b) parts.push(fill(b.van));
-  }
+  for (const v of order.filter(Boolean))
+    them(blk('dai_van', `vh|${v.ten}`), `vh|${v.ten}`, `vh|${i}|${v.ten}`);
   out.push(
     `\n**${dv.tuoiStart}–${dv.tuoiEnd} tuổi (${nam0}–${nam1}) · đại vận tại ${p.ten} (${p.chi}) · điểm ${sc.tong}/10${dangDi ? ' · đang đi' : ''}.** ${parts.join(' ')}`
   );
@@ -738,6 +917,7 @@ DV.forEach((dv, i) => {
     flag: sc.flag,
     bo: boK,
     vh_ung_vien: vhPick(p),
+    giai_doan: gd,
     vh_chon: order.filter(Boolean).map((v) => v.ten),
   });
 });
@@ -775,7 +955,7 @@ out.push(`\n## Năm ${NAM_XEM} (${SL.canNamXem} ${SL.chiNamXem}) — ${ls.tuoiXe
         // câu lật R5 THAY khối lưu Kỵ thường (cùng một ý, nói một lần)
         const l = blk('lat', 'R5|luu_ky_gap_loc_goc');
         if (l) {
-          parts.push(fill(l.van, { cung: c, sao: s.sao }));
+          parts.push(chon(l.van, 'R5', { cung: c, sao: s.sao }));
           fired.lat.push({ cung: `Năm ${NAM_XEM}`, luat: 'R5|luu_ky_gap_loc_goc' });
         }
       } else {
@@ -798,7 +978,22 @@ const outFile = optVal('--out');
 if (outFile) writeFileSync(outFile, md);
 else process.stdout.write(md);
 
+// Kiểm câu lặp NGUYÊN VĂN (bỏ dòng tiêu đề/chú thích dữ kiện)
+const cau = md
+  .split('\n')
+  .filter((l) => l && !l.startsWith('#') && !l.startsWith('>') && !/^\*Chính tinh:/.test(l))
+  .join(' ')
+  .replace(/\*\([^)]*\)\*/g, '')
+  .split(/(?<=[.!?])\s+/)
+  .map((c) => c.replace(/[*→]/g, '').trim())
+  .filter((c) => c.split(/\s+/).length >= 4);
+const demCau = {};
+for (const c of cau) demCau[c] = (demCau[c] || 0) + 1;
+const cauLap = Object.entries(demCau).filter(([, n]) => n > 1);
 const report = {
+  cau_lap_nguyen_van: cauLap,
+  loc_tuoi: LOC_TUOI,
+  o_thoi_diem: THOI_DIEM_LOG,
   so_chu: wc(md.replace(/^>.*$/m, '')),
   so_khoi_dung: USED.size,
   thieu: MISSING,
@@ -809,6 +1004,7 @@ const report = {
   ghi_chu: LOG,
 };
 if (optVal('--log')) writeFileSync(optVal('--log'), JSON.stringify(report, null, 1) + '\n');
+process.stderr.write(`câu lặp nguyên văn=${cauLap.length} · `);
 process.stderr.write(
   `chữ=${report.so_chu} · khối dùng=${report.so_khoi_dung} · thiếu=${MISSING.length}\n`
 );

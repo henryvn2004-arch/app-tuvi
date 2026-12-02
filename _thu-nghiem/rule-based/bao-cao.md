@@ -98,3 +98,41 @@ Tổng cộng khoảng **3.000–3.500 khối, chừng 650–750 nghìn chữ**,
 ## 8. Kết luận cho câu hỏi "có đầu tư không"
 
 Phương pháp **chứng minh được tầng nền**: văn theo ô câu hỏi, khoá cung × sao × chi, viết một lần, đọc đủ hay. Nó **chưa chứng minh được tầng ghép**. Khi 5–8 khối đứng cạnh nhau trong một cung, chúng lặp lại nhau và có lúc mâu thuẫn nhau. Khuôn lộ rõ sau vài cung. Các câu hỏi về thời điểm và độ tuổi không trả lời được nếu khối không biết đại vận. Muốn bản ra đạt mức của bản luận do mô hình viết thì phải có thêm một lớp **"biên tập" giữa các khối**: gộp những khối nói cùng một sao, chọn một giọng khi hai khối ngược chiều, và nối các ô thời điểm sang đại vận. Lớp này viết bằng luật thì phình rất nhanh. Hướng thực tế hơn là lai: dùng thư viện làm **nguồn đã duyệt** (nền + căn cứ), rồi cho mô hình chỉ làm bước ghép và biên tập một lượt ngắn trên chính các khối đó.
+
+## v2
+
+Chạy lại đúng lá số cũ, ra file `luan-giai-1984-05-09-suu-nam-v2.md`. Đây là nguyên văn script in ra; bản v1 giữ nguyên để so. Luật 1 vẫn giữ: mỗi khối chỉ biết khoá của nó. Mọi thay đổi nằm ở hai chỗ. (a) `ghep.mjs` có thêm luật ghép. (b) `thu-vien.json` có thêm trường meta và biến thể; không khối cũ nào bị viết lại cho riêng lá số này.
+
+**Quy mô.** Bản v2 dài **7.773 chữ** (v1: 7.537). Mỗi cung dài 374–655 chữ, mục đại vận 1.138 chữ. Thư viện có **113 khối, khoảng 9.650 chữ** kể cả biến thể. Script dùng 102 khối, không thiếu khối nào.
+
+Đã sửa gì và kiểm ra sao (số đếm lấy từ bản ra, v1 → v2):
+
+1. **Thẻ chủ đề khử trùng.** Khối nào cũng có thêm trường `chu_de`; biến điệu có thêm `cuc` (tốt/xấu/trung) và `lat_ngan`. Trong một cung, các khối xếp theo ưu tiên: cách cục (300 + điểm) > câu lật (200+) > biến điệu (100). Mỗi chủ đề chỉ giữ khối ưu tiên cao nhất. Khối bị bỏ mà ngược cực với khối được giữ, và chủ đề đó chưa có câu lật nào, thì được gắn vào khối giữ thành một mệnh đề lật.
+   - **Quan Lộc:** số đoạn nhắc Triệt 3 → **1**. Câu lật R3 gắn vào "Triệt Đáo Kim Cung"; khối biến điệu Triệt bị bỏ; biến điệu Hoá Lộc bị bỏ vì trùng cách cục "Hoá Lộc Tại Quan Lộc".
+   - **Nô Bộc:** số đoạn nhắc Triệt 4 → **1** (chữ "Triệt" xuất hiện 5 → 1 lần). Giữ "Tuần Triệt Nô Bộc"; bỏ "Triệt Đáo Kim Cung" và biến điệu Triệt.
+   - **Tài Bạch:** số đoạn nhắc Địa Kiếp 2 → **1**. Giữ câu lật R1, bỏ biến điệu.
+   - **Tật Ách:** số đoạn nhắc Tuần 2 → 1.
+   - **Tử Tức:** khối "Kỵ tại Sửu là mây năm sắc" (tốt) ngược cực với "Hoá Kỵ Tử Tức" (xấu), nên được gắn vào thành một mệnh đề lật.
+   - **Mệnh, Phúc Đức:** câu lật R4 gắn vào đúng cách cục cùng chủ đề, không còn đứng riêng.
+   - Mỗi cung vẫn chỉ có tối đa 1 câu lật đứng riêng. Trần này được xét ngay trong lúc khử trùng. Nếu xét sau thì ở Nô Bộc, Linh Tinh sẽ bị bỏ theo một câu lật R1 rốt cuộc không được in.
+2. **Khoảng tuổi.** Đại vận được xếp vào giai đoạn theo tuổi giữa: thiếu niên < 13 · thanh niên < 30 · trung niên < 60 · lão niên. Mỗi khối đại vận, vận hạn và `y_dv` có thêm trường `giai_doan`, cho biết bản mặc định đúng với những giai đoạn nào, cùng biến thể theo giai đoạn. Tôi viết thêm 12 biến thể theo tuổi. Kết quả trên bản ra:
+   - 3–12 tuổi: "được thầy cô để ý, hay được cử làm lớp trưởng", "nhà thường đủ điều kiện lo cho chuyện học", thay cho "có tiếng có tiền".
+   - 13–22 tuổi: "học phí, chuyển trường", thay cho "có tang".
+   - 63–72 tuổi: "vai cố vấn cho con cháu", thay cho "công danh hiển đạt".
+   - 73–82 và 83–92 tuổi: dùng bản lão niên.
+   - Không khối nào bị lọc bỏ vì thiếu bản cho đúng giai đoạn; nhật ký `loc_tuoi` rỗng.
+3. **Ô hỏi thời điểm trỏ sang đại vận thật.** Câu "cung này không tự nói năm" giảm từ 3 → **0** lần. Ba ô đó giờ có chỗ trống cho tuổi, năm, cung, điểm, do bộ ghép chọn trong các đại vận đóng tại cung đó hoặc tam hợp với nó, giới hạn trong khoảng tuổi mà câu hỏi có nghĩa.
+   - Quan Lộc "Lúc lên đỉnh": 43–52 tuổi (2026–2035), đại vận ở Quan Lộc, 8,7/10. Nếu không giới hạn tuổi 18–75 thì bộ ghép sẽ chọn đại vận 3–12 tuổi (8,9).
+   - Tài Bạch "Đỉnh và đáy": đỉnh 43–52 tuổi (8,7); đáy 23–32 tuổi, đại vận ở Phúc Đức, 4,9. Phía đáy được mở rộng sang cung xung chiếu, vì trong tam hợp chỉ có đúng một đại vận nằm trong khoảng tuổi.
+   - Tật Ách "Lúc dễ bệnh": lấy đại vận điểm **thấp** nhất chứ không phải cao nhất, ra 73–82 tuổi (2056–2065), 3,3/10.
+4. **Nhãn thô** `[TỐT]/[CẢNH BÁO]/[TRUNG TÍNH]`: 20 → **0**. Phán quyết chỉ còn câu in đậm. Câu lật mở bằng câu dẫn tự nhiên ("Có điều…", "Nhưng đừng vội mừng…", "Chỉ có một chỗ ngược…").
+5. **Câu lặp nguyên văn** (câu từ 4 chữ trở lên, bỏ tiêu đề và dòng dữ kiện): 3 → **0**. Hook, câu lật, câu mở, cờ điểm vận và câu nối đều có biến thể. Bộ ghép chọn theo hash của lá số, rồi bỏ qua bản nào đã in trong bài. Script tự đếm câu lặp và in ra mỗi lần chạy.
+6. **Câu mở theo bậc: đã làm, chi phí thấp.** Trường `mo` giờ chia theo giọng `tot/trung/yeu`. Tôi viết thêm 9 câu mở cho đúng giọng các cung này cần. Thiên Di (nhãn "Yếu") giờ mở bằng "Thế giới bên ngoài với lá này là chỗ phải trả học phí…"; Huynh Đệ cũng có câu mở giọng "yeu". Thiếu giọng nào thì script bỏ câu mở và ghi nhật ký, không lấy giọng khác thế vào.
+
+**Còn lỗi:**
+- **Câu mở mới chỉ chữa nửa lỗi số 6.** Ô "Đi hay ở" ngay sau câu mở của Thiên Di vẫn viết "cái làm lại ấy thường thành". Câu mở đã đổi giọng, nhưng các ô nền chưa có biến thể theo giọng. Làm cho mọi ô thì số đoạn nền nhân 2–3 lần, nên không còn rẻ.
+- **Gắn câu lật vẫn có thể ra mâu thuẫn.** Ở Quan Lộc, câu trước nói Triệt "đỡ cho cái tốt", câu lật ngay sau lại nói Triệt "ghìm luôn sao chủ". Hai ý nay nằm chung một đoạn và có câu dẫn, nên đọc ra như nhận định hai mặt chứ không còn như ba khối cãi nhau. Nhưng nội dung trái chiều vẫn còn nguyên.
+- **Khử trùng chỉ chạy trong một cung.** Giữa các cung, và giữa một cung với mục đại vận, vẫn trùng ý. Ví dụ: Hoá Lộc ở Quan Lộc xuất hiện ở cung, ở đại vận 43–52 và ở năm 2026, ba lần với ba câu khác nhau.
+- **Phán quyết theo khuôn (cung × bậc) vẫn có thể lệch tông với ý chính của cách cục.** Huynh Đệ: nhãn "Yếu" nhưng ý chính là "vòng anh em rộng".
+- **Khung cung vẫn đều tăm tắp:** phán quyết → câu mở → 5 ô → cách cục → biến điệu → lật → hook. Hết lặp nguyên văn, nhưng nhịp đọc vẫn lộ là ghép.
+- **Chi phí thư viện tăng.** Mỗi khoá nền nay cần 3 giọng câu mở. Khối đại vận và vận hạn cần tới 4 biến thể theo tuổi. Hook cần 2–3 biến thể. Ước lượng ở mục 7 tăng khoảng 20–30%, lên khoảng **3.600–4.500 khối**.
