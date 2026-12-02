@@ -7,6 +7,31 @@ Disallow: /auth-callback.html
 Disallow: /profile.html
 Disallow: /payment-success.html
 
+# ── Bot cào hàng loạt (02/12/2026: ShapBot = 75% request, ~29K/giờ, đa số vào /la-so/ đuôi dài) ──
+# ShapBot (Parallel, parallel.ai/parallel-web-systems-bots) ĐỌC đúng nhóm của nó, bỏ nhóm `*` nếu có nhóm riêng
+# ⇒ phải chép lại các Disallow chung. Tôn trọng Crawl-delay và 429/503 + Retry-After (docs.parallel.ai/resources/crawler).
+# /la-so/ là họ trang tính tại chỗ ~587K URL, đã noindex — không có gì để mất khi chặn riêng bot này.
+User-agent: ShapBot
+Disallow: /la-so/
+Disallow: /api/
+Disallow: /auth-callback.html
+Disallow: /profile.html
+Disallow: /payment-success.html
+Crawl-delay: 10
+
+# Crawl-delay: bot SEO/công cụ tôn trọng (Semrush, Ahrefs, PetalBot, MJ12, DotBot). Google KHÔNG đọc dòng này,
+# Bing có đọc nhưng cố ý không đặt để không làm chậm index. Amazonbot/meta-* không đọc Crawl-delay (chỉ chặn được ở Firewall).
+User-agent: SemrushBot
+User-agent: AhrefsBot
+User-agent: PetalBot
+User-agent: MJ12bot
+User-agent: DotBot
+Disallow: /api/
+Disallow: /auth-callback.html
+Disallow: /profile.html
+Disallow: /payment-success.html
+Crawl-delay: 10
+
 # AI crawlers — allow toàn bộ
 User-agent: GPTBot
 Allow: /
