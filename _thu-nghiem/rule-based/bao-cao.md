@@ -1,0 +1,100 @@
+# Báo cáo thử nghiệm: luận giải rule-based (thư viện khối văn + bộ chọn deterministic)
+
+Lá số test: Nam, 09/05/1984 dương lịch, 1h45 (giờ Sửu), Việt Nam. Bản luận do script ghép, **không sửa tay**: `luan-giai-1984-05-09-suu-nam.md`. Chạy lại: `node _thu-nghiem/rule-based/ghep.mjs --out <file.md> --log <file.json>` (từ gốc repo, Node 22, không cần `node_modules`).
+
+## 1. Dữ liệu engine trả (không tự tính gì)
+
+- Âm lịch **9/4 năm Giáp Tý**, giờ Sửu (`hourMinToGioIdx(1,45)` = 1). Bản mệnh **Kim**, **Mộc Tam Cục**. Năm xem `currentNamXem()` = **2026 (Bính Ngọ)**, tuổi xem 43.
+- **Mệnh tại Thìn**, **Thân cư Phúc Đức tại Ngọ**. Vòng Thái Tuế: Mệnh thuộc nhóm 1 (Quan Phù), Thân thuộc nhóm 3 (Tuế Phá).
+- Tứ hoá gốc (can Giáp): Liêm Trinh hoá Lộc (Quan Lộc) · Phá Quân hoá Quyền (Thiên Di) · Vũ Khúc hoá Khoa (Tài Bạch) · Thái Dương hoá Kỵ (Tử Tức). Tuần ở Tuất–Hợi, Triệt ở Thân–Dậu.
+- Tiểu hạn 2026 ở Mệnh (Thìn); đại vận đang đi: Quan Lộc (Thân), 43–52 tuổi, điểm 8,7.
+
+| Cung | Chi | Chính tinh (độ sáng, hoá) | Nhãn "Luận sao" (formatter) | Lục sát · Tuần/Triệt |
+|---|---|---|---|---|
+| Mệnh | Thìn | Tử Vi vượng, Thiên Tướng vượng | Tốt rõ (+14) | — |
+| Phụ Mẫu | Tỵ | Thiên Lương hãm | Trung bình (0) | — |
+| Phúc Đức (Thân) | Ngọ | Thất Sát miếu | Trung bình (+0,8) | — |
+| Điền Trạch | Mùi | vô chính diệu (mượn Nhật–Nguyệt @Sửu) | Khá (+2) | — |
+| Quan Lộc | Thân | Liêm Trinh vượng, hoá Lộc | Khá (+2,4) | Triệt |
+| Nô Bộc | Dậu | vô chính diệu (mượn Cơ–Cự @Mão) | Trung bình (+0,4) | Linh Tinh · Triệt |
+| Thiên Di | Tuất | Phá Quân đắc, hoá Quyền | Yếu (−0,2) | Địa Không · Tuần |
+| Tật Ách | Hợi | Thiên Đồng đắc | Trung bình (+1,8) | Tuần |
+| Tài Bạch | Tý | Vũ Khúc vượng hoá Khoa, Thiên Phủ miếu | Khá (+2) | Địa Kiếp |
+| Tử Tức | Sửu | Thái Dương đắc hoá Kỵ, Thái Âm đắc | Trung bình (0) | Đà La |
+| Phu Thê | Dần | Tham Lang đắc | Trung bình (+0,4) | — |
+| Huynh Đệ | Mão | Thiên Cơ miếu, Cự Môn miếu | Yếu (−0,2) | Kình Dương, Hỏa Tinh |
+
+## 2. Cách cục: bắn ở đâu, bao nhiêu điểm
+
+Điểm = doManh × hệ số phạm vi (đồng cung 1,0 · xung chiếu 0,8 · tam hợp/hội hợp 0,6 · giáp 0,5) × độ đặc thù. Ngưỡng R4 = 2,0. Nguồn ứng viên: (i) cách cục engine đặt tên (`ls.cachCuc`); (ii) mẫu `CACH_CUC_DATA` engine đã khớp (`cachCucTungCung`), nối sang `cach_cuc_all.json`; (iii) mẫu `hoi_hop`/`giap_cung` của `cach_cuc_all.json` mà engine bỏ, khớp trên vị trí sao engine đã an.
+
+| Cung | Chọn làm thân (điểm) | Câu lật R4 | Số ứng viên |
+|---|---|---|---|
+| Mệnh | Tử Vi miếu, vượng hay đắc địa (5,0) + Phúc Tinh Thủ Mệnh (4,0) | Tử Vi gặp nhiều sao mờ ám (3,0) | 25 (Khoa Quyền Lộc Củng 3,6 · Phủ Tướng Triều Viên 3,3 · Tài Ấm Giáp Ấn bị loại…) |
+| Phúc Đức | Khốc, Hư, Tý, Ngọ (3,3) + Thân Cư Phúc Đức (3,0) | Thiên Khốc, Thiên Hư (3,3) | 3 |
+| Điền Trạch | Nhật Nguyệt Chiếu Bích (3,52) | — | 1 |
+| Quan Lộc | Hoá Lộc Tại Quan Lộc (4,0) + Triệt Đáo Kim Cung (3,0) | — | 2 |
+| Nô Bộc | Triệt Đáo Kim Cung (3,0) + Tuần Triệt Nô Bộc (3,3) | Đào Hoa Nhập Nô Bộc (3,0) | 9 |
+| Tật Ách | Tuần Triệt Giải Tật Ách (4,4) | — | 1 |
+| Tài Bạch | Vũ Khúc Minh Tài Bạch (4,0) | — | 1 |
+| Tử Tức | Hoá Kỵ Tử Tức (4,0, xấu) | — | 1 |
+| Phu Thê | Thiên Mã Phu Thê (3,0) + Lộc Tồn (2,0) | — | 3 |
+| Huynh Đệ | Đế Vượng (3,0) | — | 1 |
+| **Phụ Mẫu** | **không có** | — | 0 |
+| **Thiên Di** | **không có** | — | 0 |
+
+**Phụ Mẫu và Thiên Di không khớp cách cục nào**, chỉ có tầng nền (Thiên Di có thêm 3 câu biến điệu). Phụ Mẫu là cung ngắn nhất (346 chữ, dưới mức 400).
+
+Đại vận dùng `matchVanHanData` của engine rồi chấm cùng công thức. 3 mẫu bị bộ lọc độ sáng loại đúng (Thiên Tướng mờ ám, Thiên Lương sáng sủa, Phá Quân mờ ám).
+
+## 3. Luật nối đã bắn
+
+- **Câu lật (8 lần):** R2 Mệnh hơn Thân ≥2 bậc (Tổng quan) · R4 ở Mệnh, Phúc Đức, Nô Bộc · R1 sát tinh trong tam phương ở Điền Trạch (Kình, Đà, Hỏa) · R1 sát tinh đồng cung ở Tài Bạch (Địa Kiếp) · R3 chính tinh vượng gặp Triệt ở Quan Lộc · R5 lưu Hoá Kỵ 2026 rơi vào cung có Hoá Lộc gốc (Quan Lộc). Mỗi cung tối đa 1 câu lật, thứ tự ưu tiên R4 > R1 > R3.
+- **Hook (12 lần, 11 khoá khác nhau):** mỗi cung trỏ sang cung tam hợp hoặc xung chiếu có tín hiệu mạnh nhất (|w| + ½ điểm cách top), ưu tiên cung chưa đọc. Điền Trạch và Huynh Đệ cùng ra khoá `tam_hop|Tật Ách|Trung bình`, nên **cùng một câu hook in hai lần**.
+
+## 4. Quy mô
+
+- **Thư viện: 112 khối, khoảng 8.190 chữ.** Gồm nền 12 (mỗi khối 2 câu mở + 5–6 ô = 85 đoạn) · cách cục 18 · biến điệu 15 · phán quyết 12 · lật 10 · nối 1 · hook 11 · tổng quan 4 · đại vận 24 · năm xem 5. Khối nào cũng có `khoa` và `can_cu`.
+- **Bản luận: khoảng 7.540 chữ** (đếm theo tiếng). Phần 12 cung dài 346–623 chữ mỗi cung. 9 đại vận tổng 1.044 chữ, năm 2026 có 224 chữ. Script dùng 105/112 khối, không thiếu khối nào.
+- Chạy thử 3 lá số ngẫu nhiên khác: mỗi lá chỉ dùng lại được 30–37 khối (đại vận theo cung, cờ điểm, một phần phán quyết/hook) và thiếu 60–83 khối. Thiếu cả 12 khối nền là chắc chắn.
+
+## 5. Chỗ phương pháp yếu và lộ giọng máy (thấy ngay trong bản ra)
+
+1. **Khối chồng lên nhau và cãi nhau.** Ở Quan Lộc, Triệt xuất hiện 3 lần với 3 giọng: cách cục "Triệt Đáo Kim Cung" bảo là đặc cách tốt, khối biến điệu Triệt bảo việc hay bị cắt ngang, câu lật R3 bảo sao chủ bị chặn. Ở Nô Bộc, Triệt lại xuất hiện 3 lần nữa. Ở Tài Bạch, Địa Kiếp được nói 2 lần (biến điệu rồi lật R1). Mỗi khối đúng với khoá của nó, nhưng đặt cạnh nhau thì không khối nào biết khối kia đã nói gì. Đây là lỗi gốc của luật 1, không phải lỗi viết.
+2. **Bộ khung lặp quá rõ.** Cung nào cũng theo đúng một thứ tự: phán quyết, 5 đoạn "**Nhãn.**", cách cục *(tên)*, biến điệu (Tên sao), câu lật, rồi "→ hook". Đọc tới cung thứ ba là người đọc nhận ra khuôn. Đoạn đại vận lặp khuôn 9 lần. Hook trùng nguyên văn ở 2 cung.
+3. **Ô câu hỏi về thời điểm không trả lời được.** Khối nền không biết đại vận, nên các ô "Lúc lên đỉnh", "Đỉnh và đáy", "Lúc dễ bệnh" đều phải mở bằng "Cung này không tự nói năm/tuổi". Câu này xuất hiện 3 lần.
+4. **Nhãn bậc và văn nền lệch tông.** Thiên Di có nhãn "Yếu" (phán quyết mở bằng [CẢNH BÁO]), nhưng khối nền Phá Quân đắc lại viết "cái làm lại ấy thường thành". Huynh Đệ có nhãn "Yếu" mà ý chính cách cục lại là "vòng anh em rộng". Lý do: nhãn của formatter tính theo từ khoá tốt/xấu trong câu cách cục, còn văn nền viết theo độ sáng chính tinh. Hai nguồn này lệch nhau, mà khuôn phán quyết (cung × bậc) không tự hoà được.
+5. **Văn vận hạn không biết tuổi.** Đại vận 3–12 tuổi nhận câu "có tiếng có tiền, lộc ngoài dự tính". Đại vận 13–22 tuổi nhận "có tang". Khối vận hạn (`vh|…`) khoá theo mẫu cổ thư, không theo độ tuổi.
+6. **Khoá quá thô thì mất sắc thái cổ thư.** Theo khoá chuẩn (hoá × sao × cung), Thái Dương hoá Kỵ ở Tử Tức là xấu. Nhưng Tân Biên (#132, #111, #78) nói Kỵ ở Sửu/Mùi đi cùng Nhật Nguyệt thì thành "mây năm sắc", tức tốt. Tôi phải **thêm một tầng khoá có địa chi** (`…|Sửu`, script tra khoá cụ thể trước rồi mới lùi về khoá chung). Không thêm tầng này thì bản luận nói sai so với chính nguồn. Nếu làm thật cho toàn bộ, số khối biến điệu nhân lên gần 10 lần.
+7. **Dữ liệu cách cục nhiễu, bộ chọn phải đoán.** Matcher của engine không kiểm điều kiện nằm trong câu (kiểu "gặp nhiều sao mờ ám"), nên tôi phải viết thêm 3 bộ lọc dựa trên câu chữ: trái độ sáng, "nhiều sao mờ ám" cần ít nhất 3 sao hãm, "gặp sát tinh" cần ít nhất 2 sát. Bộ lọc độ sáng **loại oan "Tài Ấm Giáp Ấn"** (nó đọc độ sáng của Thiên Lương ở cung giáp thay cho Thiên Tướng ở Mệnh). Cách cục do engine đặt tên không có doManh/phạm vi trong `cach_cuc_all.json`, nên tôi gán tay một bảng meta 15 dòng (`ENGINE_META` trong `ghep.mjs`). Ngoài ra nhiều mục trong `cach_cuc_all` có tóm tắt trùng nhau ("Bị trách oán." của 2 mẫu khác sao). Lỗi này đã làm tôi nối nhầm sang "Liêm Tham Phượng" một lần, đã sửa bằng cách so thêm bộ sao.
+8. **Cổ văn thô phải viết mềm lại ngay trong thư viện**, ví dụ "Tả Hữu: đi lừa người khác", "Song Hao: đau ốm nặng, có tang". Mức nặng nhẹ khi viết mềm là quyết định của người viết thư viện, áp cho mọi lá số có khoá đó, không xét lá số cụ thể nặng hay nhẹ.
+9. **Năm xem là 2026**, theo đúng `currentNamXem()`. Nhưng hôm nay đã 02/12/2026, nên phần "năm nay" gần như đã hết hạn dùng.
+
+Ngoài các luật đã nêu, tôi thêm 3 luật ghép để giảm lặp (đây là sửa script, không sửa bản ra): cách cục đã in ở cung trước thì chỉ in câu nhắc ngắn (`noi|lap_lai_cach`); khối "bộ sao vận" chỉ in lần đầu mỗi loại; câu lật R5 thay hẳn khối lưu Kỵ thường thay vì in cả hai.
+
+## 6. Chỗ ra tốt
+
+- **Văn nền theo ô câu hỏi đọc tự nhiên.** Nó trả lời đúng bộ câu hỏi `CUNG_DESC` và giữ được giọng nói chuyện như `arcDoc`. Chỉ đọc riêng một cung thì khó nhận ra là ghép.
+- **Một số câu lật cho ra nhận định thật**, không phải văn đệm: R2 Mệnh–Thân lệch bậc, đặt cạnh nhóm Thái Tuế 1 ở Mệnh và nhóm 3 ở Thân; R5 lưu Kỵ 2026 gặp Hoá Lộc gốc ngay cung của đại vận đang đi; Khốc–Hư "ngoài 30 mới khá" khớp đúng đại vận 23–32 tuổi điểm 4,9.
+- **Không tốn lượt gọi mô hình nào cho mỗi lá số.** Kết quả lặp lại y hệt mỗi lần chạy, câu nào cũng truy được về khoá và căn cứ, và không thể bịa sao vì mọi tên sao đều do engine điền.
+
+## 7. Ước lượng cho toàn bộ 518.400 lá số
+
+Tôi đo bằng cách quét 3.000 lá số ngẫu nhiên qua engine (16 giây) và đếm số khoá khác nhau mà các lá số chạm tới:
+
+| Tầng | Khoá đo được | Ghi chú |
+|---|---|---|
+| Nền (cung × chính tinh × chi) | **1.728** (= 12 × 144, bão hoà ở lá thứ 1.000) | khoảng 7 đoạn/khối, cỡ **530 nghìn chữ**. Đây là phần nặng nhất |
+| Cách cục | 103 tên do engine đặt + khoảng 345 mẫu `cach_cuc_all` (chưa bão hoà; trần là 965) + hội hợp/giáp | khoảng 450–1.100 khối |
+| Biến điệu hoá × sao × cung | 468 | thêm chi thì **khoảng 4.800+** và chưa bão hoà |
+| Sát × cung / Tuần–Triệt × cung | 72 / 24 | thêm chi thì 864 |
+| Phán quyết (cung × bậc) | 44 gặp thật / trần 60 | |
+| Hook (quan hệ × cung × bậc) | 88 / trần 120 | cần 2–3 biến thể mỗi khoá để khỏi trùng |
+| Đại vận: mẫu vận hạn / bộ sao | 63 / 14 | cần nhân theo khoảng 5 nhóm tuổi thì mới hết lỗi số 5 |
+| Tổng quan, năm xem | khoảng 20 + khoảng 100 | |
+
+Tổng cộng khoảng **3.000–3.500 khối, chừng 650–750 nghìn chữ**, gấp khoảng 80–90 lần thư viện thử nghiệm này. Nếu cần tầng khoá có địa chi cho biến điệu thì cộng thêm khoảng 5.000 khối ngắn. Viết số chữ đó một lần là làm được. Phần đắt là **soát lại**: mỗi khối phải đúng cho mọi tổ hợp nó sẽ đứng cạnh, mà cũng chính các tổ hợp ấy sinh ra lỗi số 1 và số 4 ở trên.
+
+## 8. Kết luận cho câu hỏi "có đầu tư không"
+
+Phương pháp **chứng minh được tầng nền**: văn theo ô câu hỏi, khoá cung × sao × chi, viết một lần, đọc đủ hay. Nó **chưa chứng minh được tầng ghép**. Khi 5–8 khối đứng cạnh nhau trong một cung, chúng lặp lại nhau và có lúc mâu thuẫn nhau. Khuôn lộ rõ sau vài cung. Các câu hỏi về thời điểm và độ tuổi không trả lời được nếu khối không biết đại vận. Muốn bản ra đạt mức của bản luận do mô hình viết thì phải có thêm một lớp **"biên tập" giữa các khối**: gộp những khối nói cùng một sao, chọn một giọng khi hai khối ngược chiều, và nối các ô thời điểm sang đại vận. Lớp này viết bằng luật thì phình rất nhanh. Hướng thực tế hơn là lai: dùng thư viện làm **nguồn đã duyệt** (nền + căn cứ), rồi cho mô hình chỉ làm bước ghép và biên tập một lượt ngắn trên chính các khối đó.
