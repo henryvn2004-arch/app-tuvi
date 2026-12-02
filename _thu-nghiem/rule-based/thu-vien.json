@@ -752,9 +752,7 @@
     },
     "sat|Hỏa Tinh|Huynh Đệ": {
       "khoa": "sát tinh Hỏa Tinh × cung Huynh Đệ",
-      "can_cu": [
-        "chunks_all#122 [Hỏa Tinh]: gây tai họa; trong nhà thiếu hòa khí"
-      ],
+      "can_cu": ["chunks_all#122 [Hỏa Tinh]: gây tai họa; trong nhà thiếu hòa khí"],
       "van": "Thêm sao lửa: va chạm giữa anh em bùng nhanh, dễ nói ra lời khó rút lại. Chuyện tiền trong nhà nên bàn lúc bình tĩnh, đừng bàn lúc đang giận (Hỏa Tinh)."
     },
     "tt|Triệt|Quan Lộc": {
@@ -766,9 +764,7 @@
     },
     "tt|Triệt|Nô Bộc": {
       "khoa": "Triệt × cung Nô Bộc",
-      "can_cu": [
-        "chunks_all#17 [Tuần, Triệt — Nô Bộc]: trước khó sau dễ, không lâu bền"
-      ],
+      "can_cu": ["chunks_all#17 [Tuần, Triệt — Nô Bộc]: trước khó sau dễ, không lâu bền"],
       "van": "Ở cung bạn bè, vạch chặn ấy khiến các mối quan hệ hay đứt đột ngột, chẳng cần lý do lớn (Triệt)."
     },
     "tt|Tuần|Thiên Di": {
@@ -790,97 +786,73 @@
   "phan_quyet": {
     "Mệnh|Tốt rõ": {
       "khoa": "phán quyết · Mệnh × Tốt rõ",
-      "can_cu": [
-        "nhãn Luận sao (tuvi-laso-format.js _xuHuong)"
-      ],
+      "can_cu": ["nhãn Luận sao (tuvi-laso-format.js _xuHuong)"],
       "co_cach": "Lá Mệnh này thuộc hàng vững: {y_chinh}.",
       "khong_cach": "Lá Mệnh này thuộc hàng vững, cái tốt nằm ở chính các sao trong cung chứ không dựa vào cách cục nào."
     },
     "Phụ Mẫu|Trung bình": {
       "khoa": "phán quyết · Phụ Mẫu × Trung bình",
-      "can_cu": [
-        "nhãn Luận sao"
-      ],
+      "can_cu": ["nhãn Luận sao"],
       "co_cach": "Chuyện cha mẹ ở mức vừa — điểm nổi nhất: {y_chinh}.",
       "khong_cach": "Chuyện cha mẹ ở mức vừa: không có cách cục nào nổi lên, nên đọc chủ yếu từ sao chủ của cung."
     },
     "Phúc Đức|Trung bình": {
       "khoa": "phán quyết · Phúc Đức × Trung bình",
-      "can_cu": [
-        "nhãn Luận sao"
-      ],
+      "can_cu": ["nhãn Luận sao"],
       "co_cach": "Phúc phần ở mức trung bình và đi theo một đường cong: {y_chinh}.",
       "khong_cach": "Phúc phần ở mức trung bình, không có cách cục nào kéo lên hay đè xuống."
     },
     "Điền Trạch|Khá": {
       "khoa": "phán quyết · Điền Trạch × Khá",
-      "can_cu": [
-        "nhãn Luận sao"
-      ],
+      "can_cu": ["nhãn Luận sao"],
       "co_cach": "Nhà đất là chỗ mạnh hơn mức trung bình: {y_chinh}.",
       "khong_cach": "Nhà đất là chỗ mạnh hơn mức trung bình, dù không có cách cục nào đặc biệt."
     },
     "Quan Lộc|Khá": {
       "khoa": "phán quyết · Quan Lộc × Khá",
-      "can_cu": [
-        "nhãn Luận sao"
-      ],
+      "can_cu": ["nhãn Luận sao"],
       "co_cach": "Sự nghiệp khá, có lực đẩy thật: {y_chinh}.",
       "khong_cach": "Sự nghiệp khá, lực đẩy đến từ chính sao chủ cung."
     },
     "Nô Bộc|Trung bình": {
       "khoa": "phán quyết · Nô Bộc × Trung bình",
-      "can_cu": [
-        "nhãn Luận sao"
-      ],
+      "can_cu": ["nhãn Luận sao"],
       "co_cach": "Bạn bè, cộng sự ở mức vừa — điểm nổi nhất: {y_chinh}.",
       "khong_cach": "Bạn bè, cộng sự ở mức vừa, không có cách cục nào nổi lên."
     },
     "Thiên Di|Yếu": {
       "khoa": "phán quyết · Thiên Di × Yếu",
-      "can_cu": [
-        "nhãn Luận sao"
-      ],
+      "can_cu": ["nhãn Luận sao"],
       "co_cach": "Ra ngoài là chỗ yếu của lá số này: {y_chinh}.",
       "khong_cach": "Ra ngoài là chỗ yếu của lá số này — không có cách cục nào đỡ, nên chuyện đi xa, giao thiệp phải tính kỹ hơn người."
     },
     "Tật Ách|Trung bình": {
       "khoa": "phán quyết · Tật Ách × Trung bình",
-      "can_cu": [
-        "nhãn Luận sao"
-      ],
+      "can_cu": ["nhãn Luận sao"],
       "co_cach": "Sức khỏe ở mức trung bình, có một điểm đáng kể: {y_chinh}.",
       "khong_cach": "Sức khỏe ở mức trung bình, không có cách cục nào đặc biệt."
     },
     "Tài Bạch|Khá": {
       "khoa": "phán quyết · Tài Bạch × Khá",
-      "can_cu": [
-        "nhãn Luận sao"
-      ],
+      "can_cu": ["nhãn Luận sao"],
       "co_cach": "Tiền bạc là điểm mạnh: {y_chinh}.",
       "khong_cach": "Tiền bạc là điểm mạnh, dù không dựa vào cách cục nào."
     },
     "Tử Tức|Trung bình": {
       "khoa": "phán quyết · Tử Tức × Trung bình",
-      "can_cu": [
-        "nhãn Luận sao"
-      ],
+      "can_cu": ["nhãn Luận sao"],
       "co_cach": "Con cái ở mức vừa — điểm đáng chú ý nhất: {y_chinh}.",
       "khong_cach": "Con cái ở mức vừa, không có cách cục nào nổi lên."
     },
     "Phu Thê|Trung bình": {
       "khoa": "phán quyết · Phu Thê × Trung bình",
-      "can_cu": [
-        "nhãn Luận sao"
-      ],
+      "can_cu": ["nhãn Luận sao"],
       "co_cach": "Hôn nhân ở mức vừa — điểm nổi nhất: {y_chinh}.",
       "khong_cach": "Hôn nhân ở mức vừa, không có cách cục nào nổi lên."
     },
     "Huynh Đệ|Yếu": {
       "khoa": "phán quyết · Huynh Đệ × Yếu",
-      "can_cu": [
-        "nhãn Luận sao"
-      ],
+      "can_cu": ["nhãn Luận sao"],
       "co_cach": "Chuyện anh em là chỗ yếu tương đối của lá số — điểm đáng chú ý: {y_chinh}.",
       "khong_cach": "Chuyện anh em là chỗ yếu tương đối của lá số, không có cách cục nào đỡ."
     }
@@ -888,23 +860,17 @@
   "lat": {
     "R1|sat_dong_cung": {
       "khoa": "câu lật R1 · cách tốt mạnh + sát tinh đồng cung",
-      "can_cu": [
-        "chunks_all#105 [1.11 Lục Sát]"
-      ],
+      "can_cu": ["chunks_all#105 [1.11 Lục Sát]"],
       "van": "[CẢNH BÁO] **Nhưng cái tốt ấy có điều kiện.** Ngay trong cung còn có sát tinh ({sao_xau}) — nên cách cục kia ({cach}) chỉ trọn khi {xung} chặn được chỗ rò; buông lỏng là mất phần lớn cái lợi."
     },
     "R1|ky_dong_cung": {
       "khoa": "câu lật R1 · cách tốt mạnh + Hóa Kỵ đồng cung",
-      "can_cu": [
-        "chunks_all#132 [Hóa Kỵ]"
-      ],
+      "can_cu": ["chunks_all#132 [Hóa Kỵ]"],
       "van": "[CẢNH BÁO] **Cái tốt ấy đi kèm một vết.** Sao kỵ nằm chung cung ({sao_xau} hóa Kỵ), nên thứ có được ở đây thường đi cùng hiểu lầm, thị phi hoặc một khoản phải trả sau."
     },
     "R1|sat_tam_phuong": {
       "khoa": "câu lật R1 · cách tốt mạnh + ≥3 sát tinh trong tam phương tứ chính",
-      "can_cu": [
-        "chunks_all#105 [1.11 Lục Sát]"
-      ],
+      "can_cu": ["chunks_all#105 [1.11 Lục Sát]"],
       "van": "[CẢNH BÁO] **Ánh sáng ấy không chiếu vào chỗ yên.** Thế tam phương của cung còn ba sát tinh trở lên ({sao_xau}) — thứ có được ở đây thường phải giành, phải giữ, và có lúc phải trả giá bằng một lần va chạm."
     },
     "R3|Triệt": {
@@ -917,141 +883,103 @@
     },
     "R3|Tuần": {
       "khoa": "câu lật R3 · chính tinh miếu/vượng gặp Tuần đồng cung",
-      "can_cu": [
-        "chunks_all#111/#114/#117"
-      ],
+      "can_cu": ["chunks_all#111/#114/#117"],
       "van": "[CẢNH BÁO] **Sao chủ đứng chỗ đẹp mà bị che.** Sao chủ cung ({sao}, {do_sang}) gặp Tuần án ngữ: cái mạnh vẫn còn nhưng chỉ lộ ra một nửa, phải đi đường vòng mới tới."
     },
     "R4|xau": {
       "khoa": "câu lật R4 · top cách tốt và top cách xấu cùng vượt ngưỡng, cách xấu làm câu lật",
-      "can_cu": [
-        "bộ chọn: điểm = doManh × hệ số phạm vi × độ đặc thù, ngưỡng 2,0"
-      ],
+      "can_cu": ["bộ chọn: điểm = doManh × hệ số phạm vi × độ đặc thù, ngưỡng 2,0"],
       "van": "[CẢNH BÁO] **Mặt kia của cùng cung.** Có điều {lat} *({cach})*."
     },
     "R4|tot": {
       "khoa": "câu lật R4 · top cách xấu mạnh hơn, cách tốt làm câu lật",
-      "can_cu": [
-        "bộ chọn"
-      ],
+      "can_cu": ["bộ chọn"],
       "van": "[TỐT] **Nhưng không phải chỉ có thế.** {lat} *({cach})*."
     },
     "R2|menh_hon_than": {
       "khoa": "câu lật R2 · Mệnh hơn Thân ≥ 2 bậc xu hướng",
-      "can_cu": [
-        "chunks_all#105 [1.7 Cung Mệnh – Cung Thân]: cân nhắc cung nào tốt cung nào xấu"
-      ],
+      "can_cu": ["chunks_all#105 [1.7 Cung Mệnh – Cung Thân]: cân nhắc cung nào tốt cung nào xấu"],
       "van": "[CẢNH BÁO] **Mệnh mạnh hơn Thân nhiều bậc.** Cung Mệnh xếp mức {bac_menh}, còn cung an Thân ({cung_than}) chỉ {bac_than}: khí chất trời cho lớn hơn hoàn cảnh mình đang đứng. Người kiểu này hay thấy mình đáng lẽ phải được hơn thế — và đúng là vậy, nhưng phần thiếu phải bù bằng việc chọn môi trường, không phải bằng than."
     },
     "R2|than_hon_menh": {
       "khoa": "câu lật R2 · Thân hơn Mệnh ≥ 2 bậc",
-      "can_cu": [
-        "chunks_all#105 [1.7]"
-      ],
+      "can_cu": ["chunks_all#105 [1.7]"],
       "van": "[TỐT] **Thân gánh đỡ cho Mệnh.** Cung Mệnh chỉ {bac_menh}, nhưng cung an Thân ({cung_than}) lên tới {bac_than}: khởi điểm không đẹp, nhưng những gì {xung} tự làm ra về sau sẽ bù được."
     },
     "R5|luu_ky_gap_loc_goc": {
       "khoa": "câu lật R5 · Lưu Hóa Kỵ năm xem rơi vào cung có Hóa Lộc gốc",
-      "can_cu": [
-        "chunks_all#129/#132: Lộc tăng tài, Kỵ gây thị phi kiện cáo"
-      ],
+      "can_cu": ["chunks_all#129/#132: Lộc tăng tài, Kỵ gây thị phi kiện cáo"],
       "van": "[CẢNH BÁO] **Năm nay lộc gốc gặp kỵ lưu.** Cung {cung} vốn có sao lộc cố định, năm nay lại nhận sao kỵ lưu bay vào ({sao}): đúng chỗ kiếm ra tiền lại là chỗ dễ vướng — giấy tờ, hợp đồng, một khoản phải trả bất ngờ. Không phải mất lộc, mà là lộc kèm phiền."
     }
   },
   "noi": {
     "lap_lai_cach": {
       "khoa": "câu nối · cách cục đã luận ở cung trước, gặp lại ở cung này",
-      "can_cu": [
-        "luật ghép: không in lại toàn văn một khối trong cùng bản luận"
-      ],
+      "can_cu": ["luật ghép: không in lại toàn văn một khối trong cùng bản luận"],
       "van": "Cách này đã nói ở cung {cung_truoc} — ở đây nó cũng có hiệu lực: {y_chinh} *({cach})*."
     }
   },
   "hook": {
     "tam_hop|Quan Lộc|Khá": {
       "khoa": "hook · tam hợp → Quan Lộc × Khá",
-      "can_cu": [
-        "quan hệ tam hợp do engine trả (tamHopCungs)"
-      ],
+      "can_cu": ["quan hệ tam hợp do engine trả (tamHopCungs)"],
       "van": "Cái cốt cách vừa nói không đứng một mình — nó nối thẳng sang cung sự nghiệp trong thế tam hợp, nơi lá số này có lực đẩy khá rõ."
     },
     "xung_chieu|Tật Ách|Trung bình": {
       "khoa": "hook · xung chiếu → Tật Ách × Trung bình",
-      "can_cu": [
-        "xungChieuCung do engine trả"
-      ],
+      "can_cu": ["xungChieuCung do engine trả"],
       "van": "Cung đối diện là cung sức khỏe, ở mức giữa — chuyện của cung này và chuyện thân thể soi vào nhau nhiều hơn người ta nghĩ."
     },
     "xung_chieu|Tài Bạch|Khá": {
       "khoa": "hook · xung chiếu → Tài Bạch × Khá",
-      "can_cu": [
-        "xungChieuCung"
-      ],
+      "can_cu": ["xungChieuCung"],
       "van": "Đối diện cung này là cung tiền, xếp mức khá — phần lớn cái được cái mất ở đây rốt cuộc sẽ hiện ra bằng tiền."
     },
     "tam_hop|Tật Ách|Trung bình": {
       "khoa": "hook · tam hợp → Tật Ách × Trung bình",
-      "can_cu": [
-        "tamHopCungs"
-      ],
+      "can_cu": ["tamHopCungs"],
       "van": "Mạch này có một nhánh chạy sang cung sức khỏe trong thế tam hợp, nơi mọi thứ ở mức giữa — và chính chỗ giữa ấy mới cần đọc kỹ."
     },
     "tam_hop|Tài Bạch|Khá": {
       "khoa": "hook · tam hợp → Tài Bạch × Khá",
-      "can_cu": [
-        "tamHopCungs"
-      ],
+      "can_cu": ["tamHopCungs"],
       "van": "Lực của cung này chảy sang cung tiền theo thế tam hợp — và cung tiền ở lá này đỡ được nó."
     },
     "tam_hop|Tử Tức|Trung bình": {
       "khoa": "hook · tam hợp → Tử Tức × Trung bình",
-      "can_cu": [
-        "tamHopCungs"
-      ],
+      "can_cu": ["tamHopCungs"],
       "van": "Chuyện người ngoài ở đây đi chung một thế tam hợp với chuyện con cái — cung con, ở mức vừa, có một nút riêng đáng đọc."
     },
     "tam_hop|Phu Thê|Trung bình": {
       "khoa": "hook · tam hợp → Phu Thê × Trung bình",
-      "can_cu": [
-        "tamHopCungs"
-      ],
+      "can_cu": ["tamHopCungs"],
       "van": "Cái tính ra ngoài là thay đổi ấy đi cùng thế tam hợp với cung vợ chồng — ở mức vừa, và chịu ảnh hưởng của nó trực tiếp."
     },
     "tam_hop|Huynh Đệ|Yếu": {
       "khoa": "hook · tam hợp → Huynh Đệ × Yếu",
-      "can_cu": [
-        "tamHopCungs"
-      ],
+      "can_cu": ["tamHopCungs"],
       "van": "Trong cùng thế tam hợp có cung anh em, là chỗ yếu tương đối — những gì làm hao sức ở đây đôi khi bắt đầu từ chuyện trong nhà."
     },
     "tam_hop|Mệnh|Tốt rõ": {
       "khoa": "hook · tam hợp → Mệnh × Tốt rõ",
-      "can_cu": [
-        "tamHopCungs"
-      ],
+      "can_cu": ["tamHopCungs"],
       "van": "Cung này đứng trong thế tam hợp với chính cung Mệnh, mà Mệnh ở lá này xếp hàng tốt rõ — nên cái mạnh về tiền có gốc từ chính con người."
     },
     "xung_chieu|Điền Trạch|Khá": {
       "khoa": "hook · xung chiếu → Điền Trạch × Khá",
-      "can_cu": [
-        "xungChieuCung"
-      ],
+      "can_cu": ["xungChieuCung"],
       "van": "Cung đối diện là cung nhà đất, xếp mức khá — hai chuyện con cái và nhà cửa ở lá này soi thẳng vào nhau."
     },
     "xung_chieu|Quan Lộc|Khá": {
       "khoa": "hook · xung chiếu → Quan Lộc × Khá",
-      "can_cu": [
-        "xungChieuCung"
-      ],
+      "can_cu": ["xungChieuCung"],
       "van": "Ngay đối diện là cung sự nghiệp, mức khá: hôn nhân và công việc ở lá này kéo nhau qua lại — việc nặng lên thì nhà cũng phải nhường."
     }
   },
   "tong_quan": {
     "than_cu|Phúc Đức": {
       "khoa": "tổng quan · Thân cư Phúc Đức",
-      "can_cu": [
-        "chunks_all#105 [1.7 Cung Mệnh – Cung Thân; 1.8 Cung Phúc Đức]"
-      ],
+      "can_cu": ["chunks_all#105 [1.7 Cung Mệnh – Cung Thân; 1.8 Cung Phúc Đức]"],
       "van": "Thân lại an ở cung Phúc Đức — nghĩa là nửa sau cuộc đời, thứ quyết định {xung} đi tới đâu không chỉ là tài mà là phúc: cách mình đối xử với người trong họ, với người yếu thế, quay lại đỡ mình hay không."
     },
     "menh_cuc|menh_khac_cuc": {
@@ -1079,72 +1007,52 @@
   "dai_van": {
     "cung|Mệnh": {
       "khoa": "đại vận đứng tại cung Mệnh",
-      "can_cu": [
-        "chunks_all#105 [1.12 Vận hạn]"
-      ],
+      "can_cu": ["chunks_all#105 [1.12 Vận hạn]"],
       "van": "Đại vận đứng ngay trên cung Mệnh: mười năm bản tính bộc lộ trọn nhất, tốt xấu đều do chính mình."
     },
     "cung|Phụ Mẫu": {
       "khoa": "đại vận đứng tại cung Phụ Mẫu",
-      "can_cu": [
-        "CUNG_DESC Phụ Mẫu"
-      ],
+      "can_cu": ["CUNG_DESC Phụ Mẫu"],
       "van": "Đại vận về cung cha mẹ: học hành, giấy tờ, và ảnh hưởng của bậc trên là trục của mười năm."
     },
     "cung|Phúc Đức": {
       "khoa": "đại vận đứng tại cung Phúc Đức",
-      "can_cu": [
-        "CUNG_DESC Phúc Đức"
-      ],
+      "can_cu": ["CUNG_DESC Phúc Đức"],
       "van": "Đại vận về cung phúc: mười năm của những lựa chọn lối sống, tinh thần và chuyện họ hàng; thành bại đo bằng độ yên trong lòng hơn là tiền."
     },
     "cung|Điền Trạch": {
       "khoa": "đại vận đứng tại cung Điền Trạch",
-      "can_cu": [
-        "CUNG_DESC Điền Trạch"
-      ],
+      "can_cu": ["CUNG_DESC Điền Trạch"],
       "van": "Đại vận về cung nhà đất: mười năm xoay quanh chuyện an cư — mua, bán, xây, sửa, dọn — và không khí trong nhà."
     },
     "cung|Quan Lộc": {
       "khoa": "đại vận đứng tại cung Quan Lộc",
-      "can_cu": [
-        "CUNG_DESC Quan Lộc"
-      ],
+      "can_cu": ["CUNG_DESC Quan Lộc"],
       "van": "Đại vận về cung sự nghiệp: mười năm công việc chiếm trọn khung hình."
     },
     "cung|Nô Bộc": {
       "khoa": "đại vận đứng tại cung Nô Bộc",
-      "can_cu": [
-        "CUNG_DESC Nô Bộc"
-      ],
+      "can_cu": ["CUNG_DESC Nô Bộc"],
       "van": "Đại vận về cung bạn bè – cộng sự: mười năm mà ai đứng cạnh mình quyết định nhiều hơn những gì mình tự làm."
     },
     "cung|Thiên Di": {
       "khoa": "đại vận đứng tại cung Thiên Di",
-      "can_cu": [
-        "CUNG_DESC Thiên Di"
-      ],
+      "can_cu": ["CUNG_DESC Thiên Di"],
       "van": "Đại vận về cung xuất hành: mười năm của đi lại, đổi chỗ, giao thiệp bên ngoài."
     },
     "cung|Tật Ách": {
       "khoa": "đại vận đứng tại cung Tật Ách",
-      "can_cu": [
-        "CUNG_DESC Tật Ách"
-      ],
+      "can_cu": ["CUNG_DESC Tật Ách"],
       "van": "Đại vận về cung sức khỏe: mười năm phải coi cơ thể là việc chính, không phải việc phụ."
     },
     "cung|Tài Bạch": {
       "khoa": "đại vận đứng tại cung Tài Bạch",
-      "can_cu": [
-        "CUNG_DESC Tài Bạch"
-      ],
+      "can_cu": ["CUNG_DESC Tài Bạch"],
       "van": "Đại vận về cung tiền: mười năm thu hoạch hoặc mất mát rõ nhất về tài chính."
     },
     "flag|🟢": {
       "khoa": "điểm đại vận engine · cờ xanh",
-      "can_cu": [
-        "engine daiVans[].scoring.flag"
-      ],
+      "can_cu": ["engine daiVans[].scoring.flag"],
       "van": [
         "Điểm vận cao ({tong}/10): thời thuận, việc đẩy thì đi.",
         "Vận được chấm cao ({tong}/10) — quãng nên chủ động, đừng chờ.",
@@ -1153,9 +1061,7 @@
     },
     "flag|🟡": {
       "khoa": "điểm đại vận engine · cờ vàng",
-      "can_cu": [
-        "engine daiVans[].scoring.flag"
-      ],
+      "can_cu": ["engine daiVans[].scoring.flag"],
       "van": [
         "Điểm vận ở mức giữa ({tong}/10): được mặt này thì phải giữ mặt kia.",
         "Vận trung bình ({tong}/10) — không có cú hích lớn, giữ nhịp là thắng.",
@@ -1164,9 +1070,7 @@
     },
     "flag|🔴": {
       "khoa": "điểm đại vận engine · cờ đỏ",
-      "can_cu": [
-        "engine daiVans[].scoring.flag"
-      ],
+      "can_cu": ["engine daiVans[].scoring.flag"],
       "van": [
         "Điểm vận thấp ({tong}/10): quãng nên phòng thủ — giữ tiền, giữ sức, tránh cam kết dài.",
         "Vận xuống ({tong}/10) — làm ít mà chắc, đừng mở rộng.",
@@ -1182,9 +1086,7 @@
     },
     "bo|TPVT>CNDL": {
       "khoa": "bộ sao Mệnh Tử-Phủ-Vũ-Tướng → bộ sao vận Cơ-Nguyệt-Đồng-Lương",
-      "can_cu": [
-        "luận đoán engine: Mệnh TPVT — Hạn CNDL: hiển hách xứng ý toại lòng"
-      ],
+      "can_cu": ["luận đoán engine: Mệnh TPVT — Hạn CNDL: hiển hách xứng ý toại lòng"],
       "van": "Bộ sao của vận (Cơ – Nguyệt – Đồng – Lương) mềm hơn bộ sao Mệnh (Tử – Phủ – Vũ – Tướng): sách vẫn cho là xứng ý, với điều kiện {xung} chịu làm theo lối mềm, đi đường vòng thay vì đi thẳng."
     },
     "vh|Thiên Tướng sáng sủa": {
@@ -1196,9 +1098,7 @@
     },
     "vh|Hạn gặp Song Hao": {
       "khoa": "vận hạn · gặp Song Hao",
-      "can_cu": [
-        "cach_cuc_all:Hạn gặp Song Hao|Vận Hạn — Đau ốm nặng, có tang (doManh 3)"
-      ],
+      "can_cu": ["cach_cuc_all:Hạn gặp Song Hao|Vận Hạn — Đau ốm nặng, có tang (doManh 3)"],
       "van": "Sách ghi hạn gặp song hao là đau ốm nặng, có tang; đọc theo mức thực tế thì quãng này trong nhà dễ có người ốm phải chăm lâu, hoặc phải tiễn một người lớn tuổi — giữ sức mình, đừng vắt kiệt."
     },
     "vh|Thiên Khốc": {
@@ -1217,9 +1117,7 @@
     },
     "vh|Tả Hữu": {
       "khoa": "vận hạn · Tả Hữu (xấu)",
-      "can_cu": [
-        "cach_cuc_all:Tả Hữu|Vận Hạn — Đi lừa người khác (doManh 3)"
-      ],
+      "can_cu": ["cach_cuc_all:Tả Hữu|Vận Hạn — Đi lừa người khác (doManh 3)"],
       "van": "Sách có một câu khó nghe cho hai sao phụ tá khi vào hạn: đi lừa người khác. Hiểu cho đúng là quãng dễ dính vào phi vụ mập mờ — mình nói quá, hứa quá, hoặc đứng ra bảo đảm cho thứ mình không nắm chắc."
     },
     "vh|Tả Hữu sáng sủa": {
@@ -1263,9 +1161,7 @@
   "nam_xem": {
     "tieu_han|Mệnh": {
       "khoa": "năm xem · tiểu hạn rơi vào cung Mệnh",
-      "can_cu": [
-        "engine ls.tieuHanIdx"
-      ],
+      "can_cu": ["engine ls.tieuHanIdx"],
       "van": "Năm {nam} tiểu hạn đi vào chính cung Mệnh, trong khi đại vận đang đứng ở cung {cung_dh}: đây là năm của mình — chuyện xảy ra phần lớn do chính quyết định của mình, khó đổ cho hoàn cảnh."
     },
     "luu|Lưu Kình Dương gặp Thất Sát|xau_nang": {
@@ -1292,9 +1188,7 @@
     },
     "luu_hoa|Kỵ|Quan Lộc": {
       "khoa": "năm xem · Lưu Hóa Kỵ rơi vào cung Quan Lộc",
-      "can_cu": [
-        "chunks_all#78 [Hóa Kỵ ở Quan Lộc]: hay gặp sự phiền lòng, công danh trắc trở"
-      ],
+      "can_cu": ["chunks_all#78 [Hóa Kỵ ở Quan Lộc]: hay gặp sự phiền lòng, công danh trắc trở"],
       "van": "Sao kỵ của năm bay vào cung sự nghiệp ({sao}): giấy tờ, hợp đồng, quan hệ với cấp trên là chỗ dễ vướng nhất năm."
     }
   }
