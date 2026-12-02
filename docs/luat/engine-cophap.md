@@ -37,6 +37,21 @@ Nghi sai thì GHI LẠI, không sửa. Đang treo:
   (lấy) ⇒ "thủ truyền" = cách LẤY ba truyền (sách Hoa gọi 九宗門 / 取傳法), không phải truyền thứ nhất.
   ⇒ Chữ gốc ĐÚNG nghĩa; cái sai là bản dịch nếu đổi nó thành 初伝/초전/"first transmission". Glossary ghi
   `lucnham|Thủ truyền = 取傳` (W15b). Còn treo: chọn từ hiển thị cho khách ngoài VN (取傳法 hay 九宗門) — người duyệt.
+- **`getBoSao` xếp "bộ chính tinh" lệch đặc tả ⇒ lệch điểm Nhân Hoà của ĐIỂM ĐẠI VẬN** (soát 2026-12-02, KHÔNG
+  sửa). `tinhNhanHoa` (`tuvi-ansao-engine.js` ~dòng 2008) lấy `tuChinhStars` = Mệnh + tam hợp **+ xung chiếu**, rồi
+  `getBoSao` trả nhóm ĐẦU TIÊN theo thứ tự khai báo `BO_CHINH_TINH` (TPVT trước) có **một** sao xuất hiện. Đặc tả gốc
+  (RAG `tuvi_docs` nguồn "SYSTEM INSTRUCTIONS"): *"So BỘ CHÍNH TINH của (Mệnh + tam hợp) với … (Đại vận + tam hợp) —
+  phân loại bộ sao (không tách lẻ)"*; Tân Biên cũng nói theo "hội hợp" ("Sát, Phá, Liêm, Tham hội hợp"). Vì Thất Sát
+  luôn xung Thiên Phủ, Phá Quân luôn xung Thiên Tướng, nhóm Sát–Phá–Tham gần như KHÔNG BAO GIỜ được xếp: ca thật Nữ
+  27/12/1962 giờ Tỵ, Mệnh Phá Quân → ra TPVT. Cùng file, `phanTichDaiVanRules` (~dòng 4434) lại xếp theo chính tinh
+  ĐẦU tại cung ⇒ một engine hai cách. **Số đo** (mẫu đều 25.920 lá / 233.280 đại vận, khoá âm lịch, script tái tạo
+  đúng 100% `scoring.tong` hiện tại trước khi đo — `_thu-nghiem/do-bosao.mjs`):
+  · phân bố bộ Mệnh hiện tại TPVT 48,5% · CNDL 48,6% · SPT **1,5%** · CN **1,4%**; theo đặc tả (Mệnh + tam hợp, nhóm
+  đông sao nhất) TPVT 25% · CNDL 37,6% · SPT 25% · CN 12,4%; **34,4% lá đổi bộ Mệnh**;
+  · nếu chấm theo đặc tả: **42% đại vận đổi điểm**, chênh TB 1,36/10, lớn nhất 3,8; **18,9% đại vận đổi màu**
+  xanh/vàng/đỏ; **100% lá có ít nhất một đại vận đổi điểm**. (Theo chính tinh đầu tại cung: 56,5% đổi, 28,8% đổi màu.)
+  CHƯA sửa: đổi là đổi điểm đại vận của mọi lá số đang hiện (kể cả bản luận đã bán, `portrait_cache`), cần chủ sản phẩm
+  quyết; khi quyết còn phải chốt luật hoà (Mệnh + tam hợp hoà số sao giữa hai nhóm) và có bump `SHAPE` hay không.
 
 ## Một nguồn số
 
