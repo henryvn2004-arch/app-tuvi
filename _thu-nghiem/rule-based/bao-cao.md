@@ -136,3 +136,58 @@ Chạy lại đúng lá số cũ, ra file `luan-giai-1984-05-09-suu-nam-v2.md`. 
 - **Phán quyết theo khuôn (cung × bậc) vẫn có thể lệch tông với ý chính của cách cục.** Huynh Đệ: nhãn "Yếu" nhưng ý chính là "vòng anh em rộng".
 - **Khung cung vẫn đều tăm tắp:** phán quyết → câu mở → 5 ô → cách cục → biến điệu → lật → hook. Hết lặp nguyên văn, nhưng nhịp đọc vẫn lộ là ghép.
 - **Chi phí thư viện tăng.** Mỗi khoá nền nay cần 3 giọng câu mở. Khối đại vận và vận hạn cần tới 4 biến thể theo tuổi. Hook cần 2–3 biến thể. Ước lượng ở mục 7 tăng khoảng 20–30%, lên khoảng **3.600–4.500 khối**.
+
+## v3 — lá khó
+
+**Cách chọn lá số.** Tôi quét bằng engine theo thứ tự ngày dương từ 01/01/1960 tới 31/12/2005. Mỗi ngày thử 12 giờ, mỗi giờ lấy lúc giờ:30 (Tý = 0:30, Sửu = 1:30, …). Lá được chọn là lá đầu tiên đạt bậc điều kiện cao nhất, nên kết quả tất định.
+- **Lá A — Nữ, 27/12/1962 dương lịch, 9:30 (giờ Tỵ)**, file `luan-giai-1962-12-27-ty-nu.md`. Âm lịch 1/12 Nhâm Dần. Điều kiện (bậc cao nhất, gặp ở lá thứ 13.098 của lượt quét): Mệnh có nhãn **Xấu rõ** (w = −2,6), Mệnh và tam phương có ít nhất 4 sát tinh (Hỏa, Linh, Địa Kiếp, Đà La), có Hoá Kỵ trong tam phương (Vũ Khúc hoá Kỵ ở Thiên Di). Mệnh tại Thân là Phá Quân hãm; engine bắt cách "Nhất Sinh Cô Bần".
+- **Lá B — Nam, 04/01/1960 dương lịch, 9:30 (giờ Tỵ)**, file `luan-giai-1960-01-04-ty-nam.md`. Âm lịch 6/12 Kỷ Hợi. Điều kiện (bậc cao nhất, lá thứ 42): Mệnh **vô chính diệu** tại Thân, có **Triệt** ở Mệnh, và Thân cư Phu Thê **cũng vô chính diệu**. Trường hợp Thân đồng cung Mệnh không được tính là "Thân cũng vô chính diệu".
+
+**Số đo tái dùng (bước 2: chạy bộ ghép v2 nguyên trạng, trước khi viết gì thêm).**
+
+| | Lá A: cần / có sẵn / thiếu | Lá B: cần / có sẵn / thiếu |
+|---|---|---|
+| Nền | 12 / 0 / 12 (0%) | 12 / 0 / 12 (0%) |
+| Cách cục | 9 / 1 / 8 (11%) | 14 / 2 / 12 (14%) |
+| Biến điệu | 14 / 1 / 13 (7%) | 14 / 1 / 13 (7%) |
+| Nối (phán quyết, hook, lật, tổng quan) | 31 / 14 / 17 (45%) | 28 / 16 / 12 (57%) |
+| Vận hạn (đại vận, năm xem) | 30 / 16 / 14 (53%) | 34 / 12 / 22 (35%) |
+| **Tổng** | **96 / 32 / 64 (33%)** | **102 / 31 / 71 (30%)** |
+
+Bảng trên tính cả **13 cách cục do engine đặt tên mà bảng meta không có**: A thiếu 4, B thiếu 9. Bộ ghép v2 **bỏ qua những cách này mà không báo lỗi**. Nếu không tính chúng, lần chạy đầu chỉ ra 92/32/60 (A) và 96/31/65 (B).
+
+Tầng nền và tầng biến điệu gần như không dùng lại được gì từ lá 1984. Các khối nối và vận hạn chung chung thì dùng lại được một nửa.
+
+**Đã viết thêm:**
+- **121 khối mới:** nền 24, cách cục 19, biến điệu 23, phán quyết 9, hook 9 (mỗi khối 2 biến thể), tổng quan 7, đại vận/vận hạn 23, năm xem 7.
+- **13 dòng meta** cho cách cục engine. Bảng meta được dời từ `ghep.mjs` sang `thu-vien.json`, mục `meta_cach_engine`.
+- **5 biến thể/trường** thêm vào khối cũ: `flag|🔴` bản thiếu niên, `cung|Quan Lộc` bản lão niên, `lat` của Triệt Đáo Kim Cung, `van_dau` của Lộc Tồn và của Phúc Tinh Thủ Mệnh.
+
+Thư viện nay có **234 khối, khoảng 20.300 chữ**.
+
+**Sửa bộ ghép** (cả 4 mục đều không làm đổi bản 1984):
+- (a) Năm xem trước đây lấy cung "lưu đại hạn" mà gọi là "đại vận đang đứng". Ở lá 1984 hai cung này trùng nhau nên v1/v2 không lộ; ở lá B chúng khác nhau, câu sẽ sai. Đã sửa.
+- (b) Engine đặt cách "Phủ Ấn Củng Thân" vào cung tên "Thân" (tức cung an Thân). Bộ ghép cũ không khớp được tên này với cung nào. Đã sửa.
+- (c) Ô thời điểm có thêm biến thể theo điểm đại vận: `co_dv_thap` khi điểm < 5, `co_dv_cao` khi điểm ≥ 6, `co_dv_mot` khi chỉ có phía đỉnh. Phía "đáy" chỉ được dùng khi điểm thấp hơn phía đỉnh. Lá A có "đỉnh" sự nghiệp chỉ 3,1/10; không có biến thể thì câu sẽ là "đỉnh cao nhất… 3,1".
+- (d) Độ sáng không còn bị lặp ("vượng/vượng" → "vượng").
+
+**Xưng hô theo giới.** Biến `{xung}`/`{Xung}` đổi tên thành `{ban}`/`{Ban}`, **38 chỗ** trong thư viện. Khối mới viết thẳng bằng biến này. Thư viện vốn không có chữ "anh" viết cứng nào dùng để gọi người đọc: các khối đã dùng biến từ v1, nên đây chỉ là đổi tên, không phải sửa nghĩa. Lá A ra "chị" và "chồng", không câu nào gọi nhầm. **Bản 1984 chạy lại giống hệt v2, so từng byte**, kể cả sau khi chạy Prettier.
+
+**Kết quả kiểm cả hai lá:** câu lặp nguyên văn = 0, nhãn thô = 0, thiếu khối = 0, "không tự nói năm" = 0. Không khối nào bị lọc bỏ vì thiếu bản đúng tuổi. Lá A dài **6.142 chữ**, lá B **5.972 chữ**. ESLint không có error.
+
+**Nhận xét trung thực:**
+1. **Lá xấu nói thẳng mà không doạ được, nhưng nhờ người viết khối chứ không nhờ luật ghép.** Cách "Nhất Sinh Cô Bần" được viết là "không phải số nghèo định sẵn, mà là kiểu đời không có đệm", kèm hai việc làm cụ thể. Lần ghép đầu, lời khuyên của khối cách cục trùng ý với ô nền ("một nghề có tay nghề thật", "khoản để dành không đụng tới"), tôi phải viết lại khối cách cục. Hai khối cùng cung vẫn có thể khuyên giống nhau; khử trùng theo chủ đề không bắt được trùng **lời khuyên**. Cụm "giữ giấy tờ" xuất hiện 7 lần ở lá A.
+2. **Vô chính diệu ổn ở tầng nền, đuối ở tầng biến điệu.** Mọi khối nền vô chính diệu đều nói rõ là mượn sao cung đối diện (xung chiếu) để luận. Nhưng ở Mệnh lá B, khối biến điệu `tt|Triệt|Mệnh` viết Triệt là xấu ("tiềm năng bị kìm"), trong khi engine và cổ thư nói Triệt ở Mệnh vô chính diệu là **cứu giải**. Khoá biến điệu không biết cung có vô chính diệu hay không, nên cần thêm một chiều khoá nữa. Còn cách cục "Mệnh Vô Chính Diệu" (trung, 3 điểm) của engine thì không được bộ chọn lấy, vì luật chọn khối thứ hai ưu tiên khối cùng chiều với khối đầu.
+3. **Dữ liệu engine lọt thẳng ra bản luận.** Engine xếp bộ sao Mệnh của lá A là "Tử – Phủ – Vũ – Tướng" dù Mệnh là Phá Quân, nên câu đại vận "cùng nhóm với bộ sao Mệnh (Tử – Phủ – Vũ – Tướng)" đọc như sai. Bộ ghép không có lớp nào để nghi ngờ số của engine; đúng luật, nhưng người đọc sẽ thấy vô lý.
+4. **Khối chung vẫn mang giả định ngầm về khối đứng cạnh.** Khối "Lộc Tồn" (Phu Thê) mở bằng "Thêm sao giữ của…", vì ở lá 1984 nó đứng sau một cách cục khác. Ở lá B nó đứng đầu cung, nên chữ "Thêm" thành vô nghĩa. Tôi phải thêm biến thể `van_dau`. Loại lỗi này chỉ lộ ra khi đổi lá số, và chưa có bộ dò nào bắt được.
+5. **Câu chữ khuôn vẫn lộ:** "Ở đây Thân gánh đỡ cho Mệnh: cung Mệnh chỉ xấu rõ, nhưng cung an Thân lên tới trung bình" đọc rất máy. Lá A có 21 lần chữ "sách", lá B có 28 lần, và "thế tam hợp" xuất hiện 7–8 lần mỗi bài.
+
+**Ước lượng quy mô, chỉnh theo tỉ lệ tái dùng đo được.**
+- Sau khi viết đủ cho 3 lá (234 khối), tôi chạy 5 lá ngẫu nhiên. Tỉ lệ dùng lại ở lần chạy đầu là **46–54%**. Theo tầng: nền **0%** (0/60), cách cục 23%, biến điệu 17%, nối 68%, vận hạn 81%.
+- Như vậy tầng nối và vận hạn bão hoà nhanh: khoảng 250 khối nối và khoảng 300–450 khối vận hạn (tính cả bản theo tuổi) là đủ.
+- Phần đắt nằm ở ba tầng không dùng lại được:
+  - **nền: 1.728 khoá, bắt buộc viết hết**, khoảng 600 nghìn chữ nếu mỗi khoá có 3 giọng câu mở;
+  - **cách cục: 450–1.100 khối**, chưa bão hoà;
+  - **biến điệu: khoảng 470 khối** nếu khoá không có địa chi. Nếu thêm chiều "cung vô chính diệu" và các ngoại lệ theo địa chi thì vào khoảng 1.000–5.000.
+- **Tổng ước lượng: khoảng 3.300–4.500 khối, 750–900 nghìn chữ.** Số khối giữ nguyên như ước lượng v2; số chữ tăng lên vì mỗi khoá nền cần nhiều giọng câu mở và mỗi khối vận hạn cần nhiều bản theo tuổi.
+- Chi phí thực đo ở vòng này: mỗi lá số mới chạm vào khoảng 60–70 khối chưa có, tức khoảng 5.000 chữ phải viết và soát. Con số này chỉ giảm mạnh khi tầng nền đã viết gần đủ 1.728 khoá.

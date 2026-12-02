@@ -113,8 +113,8 @@ function blk(group, key) {
 // ── Biến điền chỗ trống (KHÔNG phải nội dung luận) ───────────
 const VARS =
   birth.gender === 'nam'
-    ? { xung: 'anh', Xung: 'Anh', ban_doi: 'vợ', Ban_doi: 'Vợ' }
-    : { xung: 'chị', Xung: 'Chị', ban_doi: 'chồng', Ban_doi: 'Chồng' };
+    ? { ban: 'anh', Ban: 'Anh', ban_doi: 'vợ', Ban_doi: 'Vợ' }
+    : { ban: 'chị', Ban: 'Chị', ban_doi: 'chồng', Ban_doi: 'Chồng' };
 function fill(t, extra = {}) {
   if (!t) return '';
   const v = { ...VARS, ...extra };
@@ -225,48 +225,9 @@ const PV_HS = { dong_cung: 1.0, xung_chieu: 0.8, tam_hop: 0.6, hoi_hop: 0.6, gia
 // Cách cục do ENGINE đặt tên (ls.cachCuc) KHÔNG có trong cach_cuc_all.json ⇒ không
 // có doManh/phamVi. Bảng dưới gán meta cho từng tên (đọc từ mô tả của chính engine).
 // doManh suy từ nhóm engine: quy_cuc 5 · phu_cuc 4 · ban_tien/hung 4–5 · than_cu/menh_co_ban 3 · tap 2.
-const ENGINE_META = {
-  'Tài Ấm Giáp Ấn': {
-    doManh: 4,
-    pv: 'giap_cung',
-    loai: 'tốt',
-    sao: ['Thiên Tướng', 'Thiên Lương'],
-  },
-  'Phủ Tướng Triều Viên': {
-    doManh: 5,
-    pv: 'hoi_hop',
-    loai: 'tốt',
-    sao: ['Thiên Phủ', 'Thiên Tướng'],
-  },
-  'Khoa Quyền Lộc Củng': {
-    doManh: 5,
-    pv: 'hoi_hop',
-    loai: 'tốt',
-    sao: ['Hóa Khoa', 'Hóa Quyền', 'Hóa Lộc'],
-  },
-  'Phúc Tinh Thủ Mệnh': { doManh: 4, pv: 'dong_cung', loai: 'tốt', sao: ['Thiên Tướng'] },
-  'Thuận Lý — Dương cư Dương vị / Âm cư Âm vị': {
-    doManh: 3,
-    pv: 'dong_cung',
-    loai: 'tốt',
-    sao: [],
-  },
-  'Vũ Khúc Minh Tài Bạch': { doManh: 4, pv: 'dong_cung', loai: 'tốt', sao: ['Vũ Khúc'] },
-  'Hóa Kỵ Tử Tức': { doManh: 4, pv: 'dong_cung', loai: 'xấu', sao: ['Hóa Kỵ'] },
-  'Thiên Mã Phu Thê': { doManh: 3, pv: 'dong_cung', loai: 'trung', sao: ['Thiên Mã'] },
-  'Thân Cư Phúc Đức — Phúc Thọ': { doManh: 3, pv: 'dong_cung', loai: 'tốt', sao: [] },
-  'Nhật Nguyệt Chiếu Bích': {
-    doManh: 4,
-    pv: 'xung_chieu',
-    loai: 'tốt',
-    sao: ['Thái Dương', 'Thái Âm'],
-  },
-  'Triệt Đáo Kim Cung': { doManh: 3, pv: 'dong_cung', loai: 'tốt', sao: ['Triệt'] },
-  'Hóa Lộc Tại Quan Lộc': { doManh: 4, pv: 'dong_cung', loai: 'tốt', sao: ['Hóa Lộc'] },
-  'Tuần Triệt Nô Bộc': { doManh: 3, pv: 'dong_cung', loai: 'trung', sao: ['Tuần', 'Triệt'] },
-  'Đào Hoa Nhập Nô Bộc': { doManh: 3, pv: 'dong_cung', loai: 'xấu', sao: ['Đào Hoa'] },
-  'Tuần Triệt Giải Tật Ách': { doManh: 4, pv: 'dong_cung', loai: 'tốt', sao: ['Tuần', 'Triệt'] },
-};
+// Meta chấm điểm cho cách cục ENGINE đặt tên (không có trong cach_cuc_all.json) — v3: nằm trong
+// thư viện (`meta_cach_engine`), vì đây là dữ liệu của khối chứ không phải luật ghép.
+const ENGINE_META = TV.meta_cach_engine;
 const STAR_NAMES = Object.keys(E.STAR_DATA);
 // Dòng engine dạng "[Sao A, Sao B] tóm tắt" → tìm ĐÚNG mục cach_cuc_all: cùng tóm tắt VÀ cùng bộ sao
 // (nhiều mục trùng tóm tắt, vd "Bị trách oán." của cả "Hạn gặp Phượng Các" lẫn "Liêm Tham Phượng").
@@ -339,12 +300,11 @@ function ungVien(cung) {
   const out = [];
   // (i) cách cục engine đặt tên
   for (const c of ls.cachCuc || []) {
-    if (
-      !String(c.cung || '')
-        .split('/')
-        .includes(cung)
-    )
-      continue;
+    // "Thân" ở đây là cung AN Thân (vd Phủ Ấn Củng Thân), không phải tên một cung
+    const cs = String(c.cung || '')
+      .split('/')
+      .map((k) => (k === 'Thân' ? THAN.ten : k));
+    if (!cs.includes(cung)) continue;
     const m = ENGINE_META[c.ten];
     if (!m) {
       log(`[thiếu meta engine] ${c.ten}`);
@@ -483,7 +443,7 @@ function latRules(cung, sel) {
       key: `R3|${x.triet ? 'Triệt' : 'Tuần'}`,
       slots: {
         sao: mv.map((s) => s.ten).join(', '),
-        do_sang: mv.map((s) => s.sang.toLowerCase()).join('/'),
+        do_sang: [...new Set(mv.map((s) => s.sang.toLowerCase()))].join('/'),
         tt: x.triet ? 'Triệt' : 'Tuần',
       },
       chu_de: [x.triet ? 'Triệt' : 'Tuần'],
@@ -678,7 +638,8 @@ function dvThoiDiem(cung, td) {
   const o = Object.fromEntries(Object.entries(dvInfo(d)).map(([k, v]) => ['dv_' + k, v]));
   if (td.kieu === 'dinh_day') {
     const day = min(by(rong).filter((x) => x !== d)) || min(ds.filter((x) => x !== d));
-    if (!day) return null;
+    // v3: "đáy" phải THẤP hơn "đỉnh" — không thì chỉ còn phía đỉnh (khối dùng biến thể co_dv_mot)
+    if (!day || day.scoring.tong >= d.scoring.tong) return o;
     Object.assign(
       o,
       Object.fromEntries(Object.entries(dvInfo(day)).map(([k, v]) => ['day_' + k, v]))
@@ -789,7 +750,12 @@ for (const cung of THU_TU) {
       let t = o;
       if (typeof o !== 'string') {
         const slots = qs[i].thoi_diem ? dvThoiDiem(cung, qs[i].thoi_diem) : null;
-        t = slots ? fill(o.co_dv, slots) : o.khong_dv;
+        // v3: biến thể theo điểm đại vận do engine chấm — thấp (<5) / cao (≥6) / chỉ có phía đỉnh
+        let v = o.co_dv;
+        if (slots && o.co_dv_thap && slots.dv_diem < 5) v = o.co_dv_thap;
+        else if (slots && o.co_dv_cao && slots.dv_diem >= 6) v = o.co_dv_cao;
+        else if (slots && o.co_dv_mot && slots.day_tuoi == null) v = o.co_dv_mot;
+        t = slots ? fill(v, slots) : o.khong_dv;
         THOI_DIEM_LOG.push({ cung, o: qs[i].nhan, slots });
       }
       out.push(`**${qs[i].nhan}.** ${fill(t)}`);
@@ -808,7 +774,9 @@ for (const cung of THU_TU) {
       continue;
     }
     DA_IN[u.c.khoa] = cung;
-    out.push(fill(u.b.van, { pham_vi: PV_TXT[u.c.pv] }) + ` *(${u.c.ten})*` + gan(u));
+    // v3: khối viết để đứng SAU một cách cục khác ("Thêm…") có bản `van_dau` khi phải đứng đầu cung
+    const vanC = u === cachGiu[0] && u.b.van_dau ? u.b.van_dau : u.b.van;
+    out.push(fill(vanC, { pham_vi: PV_TXT[u.c.pv] }) + ` *(${u.c.ten})*` + gan(u));
   }
   // biến điệu
   const bd = giu.filter((u) => u.kieu === 'bd').map((u) => fill(u.b.van) + gan(u));
@@ -927,7 +895,10 @@ const SL = E.danhGiaSaoLuu(ls.palaces, NAM_XEM);
 out.push(`\n## Năm ${NAM_XEM} (${SL.canNamXem} ${SL.chiNamXem}) — ${ls.tuoiXem} tuổi`);
 {
   const th = ls.palaces[ls.tieuHanIdx].cungName;
-  const dh = ls.palaces[ls.luuNienDaiHanIdx].cungName;
+  // v3: cung của ĐẠI VẬN đang đi (không phải "lưu đại hạn" — hai thứ trùng nhau ở lá 1984 nên v1/v2 không lộ)
+  const dh = ls.daiVanHienTai
+    ? ls.palaces[ls.daiVanHienTai.cungIdx].cungName
+    : ls.palaces[ls.luuNienDaiHanIdx].cungName;
   const parts = [];
   const bt = blk('nam_xem', `tieu_han|${th}`);
   if (bt) parts.push(fill(bt.van, { nam: NAM_XEM, cung_dh: dh }));
@@ -996,6 +967,7 @@ const report = {
   o_thoi_diem: THOI_DIEM_LOG,
   so_chu: wc(md.replace(/^>.*$/m, '')),
   so_khoi_dung: USED.size,
+  khoi_dung: [...USED],
   thieu: MISSING,
   cung: CUNG_LOG,
   dai_van: DV_LOG,

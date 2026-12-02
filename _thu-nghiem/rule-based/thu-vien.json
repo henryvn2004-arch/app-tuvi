@@ -1,7 +1,7 @@
 {
   "_meta": {
     "mo_ta": "Thư viện khối văn THU NHỎ cho thử nghiệm luận giải rule-based. Mỗi khối viết CHUNG cho khoá của nó — đúng cho mọi lá số có cùng khoá, không biết phần còn lại của lá số. Chỉ viết những khoá mà lá số test (Nam, 09/05/1984 DL, giờ Sửu) chạm tới.",
-    "bien_dien": "{xung}/{Xung} = anh|chị theo giới; {ban_doi}/{Ban_doi} = vợ|chồng theo giới; các {slot} khác do ghep.mjs điền từ engine (tên sao, cung, điểm, năm).",
+    "bien_dien": "{ban}/{Ban} = xưng hô với người đọc (anh|chị theo giới; chỗ thay 'you' khi dịch); {ban_doi}/{Ban_doi} = vợ|chồng theo giới; các {slot} khác do ghep.mjs điền từ engine (tên sao, cung, điểm, năm).",
     "can_cu_quy_uoc": "chunks_all#N = phần tử thứ N (0-based) của chunks_all.json; cach_cuc_all:<tên>|<cung> = mục trong public/cach_cuc_all.json; engine:<tên> = cách cục do engine đặt tên (ls.cachCuc); CUNG_DESC = lib/agent/luan-giai-doc.ts.",
     "v2": "v2: thêm trường chu_de (khử trùng trong một cung), cuc (tốt/xấu/trung) cho biến điệu, lat_ngan (mệnh đề lật khi khối bị gộp vào khối cùng chủ đề ngược cực), mo theo giọng tot/trung/yeu, ô nền có slot đại vận (co_dv/khong_dv), van/y_dv theo giai đoạn tuổi (thieu_nien <13 · thanh_nien <30 · trung_nien <60 · lao_nien) với giai_doan = các giai đoạn bản mặc định còn đúng; mảng = biến thể chọn theo hash."
   },
@@ -290,6 +290,177 @@
       }
     ]
   },
+  "meta_cach_engine": {
+    "_mo_ta": "Meta chấm điểm cho cách cục do ENGINE đặt tên (ls.cachCuc) — không có trong cach_cuc_all.json. doManh suy từ nhóm engine: quy_cuc 5 · phu_cuc 4 · ban_tien/hung 4–5 · than_cu/menh_co_ban 3 · tap 2. v3: dời từ ghep.mjs vào thư viện, thêm 13 tên.",
+    "Tài Ấm Giáp Ấn": {
+      "doManh": 4,
+      "pv": "giap_cung",
+      "loai": "tốt",
+      "sao": ["Thiên Tướng", "Thiên Lương"]
+    },
+    "Phủ Tướng Triều Viên": {
+      "doManh": 5,
+      "pv": "hoi_hop",
+      "loai": "tốt",
+      "sao": ["Thiên Phủ", "Thiên Tướng"]
+    },
+    "Khoa Quyền Lộc Củng": {
+      "doManh": 5,
+      "pv": "hoi_hop",
+      "loai": "tốt",
+      "sao": ["Hóa Khoa", "Hóa Quyền", "Hóa Lộc"]
+    },
+    "Phúc Tinh Thủ Mệnh": {
+      "doManh": 4,
+      "pv": "dong_cung",
+      "loai": "tốt",
+      "sao": ["Thiên Tướng"]
+    },
+    "Thuận Lý — Dương cư Dương vị / Âm cư Âm vị": {
+      "doManh": 3,
+      "pv": "dong_cung",
+      "loai": "tốt",
+      "sao": []
+    },
+    "Vũ Khúc Minh Tài Bạch": {
+      "doManh": 4,
+      "pv": "dong_cung",
+      "loai": "tốt",
+      "sao": ["Vũ Khúc"]
+    },
+    "Hóa Kỵ Tử Tức": {
+      "doManh": 4,
+      "pv": "dong_cung",
+      "loai": "xấu",
+      "sao": ["Hóa Kỵ"]
+    },
+    "Thiên Mã Phu Thê": {
+      "doManh": 3,
+      "pv": "dong_cung",
+      "loai": "trung",
+      "sao": ["Thiên Mã"]
+    },
+    "Thân Cư Phúc Đức — Phúc Thọ": {
+      "doManh": 3,
+      "pv": "dong_cung",
+      "loai": "tốt",
+      "sao": []
+    },
+    "Nhật Nguyệt Chiếu Bích": {
+      "doManh": 4,
+      "pv": "xung_chieu",
+      "loai": "tốt",
+      "sao": ["Thái Dương", "Thái Âm"]
+    },
+    "Triệt Đáo Kim Cung": {
+      "doManh": 3,
+      "pv": "dong_cung",
+      "loai": "tốt",
+      "sao": ["Triệt"]
+    },
+    "Hóa Lộc Tại Quan Lộc": {
+      "doManh": 4,
+      "pv": "dong_cung",
+      "loai": "tốt",
+      "sao": ["Hóa Lộc"]
+    },
+    "Tuần Triệt Nô Bộc": {
+      "doManh": 3,
+      "pv": "dong_cung",
+      "loai": "trung",
+      "sao": ["Tuần", "Triệt"]
+    },
+    "Đào Hoa Nhập Nô Bộc": {
+      "doManh": 3,
+      "pv": "dong_cung",
+      "loai": "xấu",
+      "sao": ["Đào Hoa"]
+    },
+    "Tuần Triệt Giải Tật Ách": {
+      "doManh": 4,
+      "pv": "dong_cung",
+      "loai": "tốt",
+      "sao": ["Tuần", "Triệt"]
+    },
+    "Nhất Sinh Cô Bần": {
+      "doManh": 5,
+      "pv": "dong_cung",
+      "loai": "xấu",
+      "sao": ["Phá Quân"]
+    },
+    "Thái Âm Minh Điền Trạch": {
+      "doManh": 4,
+      "pv": "dong_cung",
+      "loai": "tốt",
+      "sao": ["Thái Âm"]
+    },
+    "Hóa Kỵ Thiên Di": {
+      "doManh": 4,
+      "pv": "dong_cung",
+      "loai": "xấu",
+      "sao": ["Hóa Kỵ"]
+    },
+    "Tuần Lâm Hỏa Địa": {
+      "doManh": 3,
+      "pv": "dong_cung",
+      "loai": "tốt",
+      "sao": ["Tuần"]
+    },
+    "Phủ Ấn Củng Thân": {
+      "doManh": 4,
+      "pv": "hoi_hop",
+      "loai": "tốt",
+      "sao": ["Thiên Phủ", "Thiên Tướng"]
+    },
+    "Nghịch Lý — Dương cư Âm vị / Âm cư Dương vị": {
+      "doManh": 3,
+      "pv": "dong_cung",
+      "loai": "xấu",
+      "sao": []
+    },
+    "Tuyệt Địa": {
+      "doManh": 4,
+      "pv": "dong_cung",
+      "loai": "xấu",
+      "sao": []
+    },
+    "Mệnh Vô Chính Diệu": {
+      "doManh": 3,
+      "pv": "dong_cung",
+      "loai": "trung",
+      "sao": []
+    },
+    "Triệt Án Cung Mệnh": {
+      "doManh": 3,
+      "pv": "dong_cung",
+      "loai": "xấu",
+      "sao": ["Triệt"]
+    },
+    "Tuần Triệt Phụ Mẫu": {
+      "doManh": 4,
+      "pv": "dong_cung",
+      "loai": "xấu",
+      "sao": ["Tuần", "Triệt"]
+    },
+    "Hóa Kỵ Phụ Mẫu": {
+      "doManh": 4,
+      "pv": "dong_cung",
+      "loai": "xấu",
+      "sao": ["Hóa Kỵ"]
+    },
+    "Thiên Phủ Minh Điền Trạch": {
+      "doManh": 4,
+      "pv": "dong_cung",
+      "loai": "tốt",
+      "sao": ["Thiên Phủ"]
+    },
+    "Nguyệt Sinh Thương Hải": {
+      "doManh": 5,
+      "pv": "dong_cung",
+      "loai": "tốt",
+      "sao": ["Thái Âm"]
+    }
+  },
   "nen": {
     "Mệnh|Thiên Tướng+Tử Vi|Thìn": {
       "khoa": "Cung Mệnh · Tử Vi + Thiên Tướng · tại Thìn",
@@ -306,10 +477,10 @@
         ]
       },
       "o": [
-        "Căn tính của {xung} là người giữ trật tự. Chỗ nào lộn xộn là {xung} thấy ngứa tay, muốn đứng ra sắp xếp — và người xung quanh cũng mặc nhiên để {xung} làm. Sứ mệnh vì thế không nằm ở chuyện tỏa sáng một mình mà ở chỗ cầm trịch: làm cho một nhóm, một nhà, một bộ phận chạy được.",
+        "Căn tính của {ban} là người giữ trật tự. Chỗ nào lộn xộn là {ban} thấy ngứa tay, muốn đứng ra sắp xếp — và người xung quanh cũng mặc nhiên để {ban} làm. Sứ mệnh vì thế không nằm ở chuyện tỏa sáng một mình mà ở chỗ cầm trịch: làm cho một nhóm, một nhà, một bộ phận chạy được.",
         "Cốt cách nghiêng về sang hơn hèn: thường có chỗ đứng, có người nể. Nhưng đừng đọc thành thanh nhàn nhé. Thìn là đất La Võng — sao đế ở đây giống người có tài mà bị khung cảnh bó lại, phải tự gỡ mới bung ra được. Nửa đầu đời hay phải chứng minh nhiều hơn người khác, và sự trọng vọng đến muộn hơn mình mong.",
-        "Bên trong là người tự trọng, tính xa; bên ngoài lại dễ bị nhìn là cứng, đôi khi lạnh. Khoảng cách ấy không phải bất nhất — {xung} nghĩ trước rồi mới làm — nhưng người thân hay chỉ thấy cái quyết định mà không thấy cái lo đằng sau. Nói ra lý do một câu trước khi chốt là đỡ được nửa số va chạm đấy.",
-        "Điểm yếu cốt lõi là sĩ diện. Sao đi kèm ở thế vượng còn mang tính ưa thanh sắc, dễ đam mê; cộng với cái tôi của sao chủ thì {xung} dễ ôm một việc chỉ vì đã lỡ nhận, giữ một mối quan hệ chỉ vì không muốn mất mặt. Cơ hội trượt qua thường không vì thiếu tài mà vì ngại hỏi, ngại nhờ.",
+        "Bên trong là người tự trọng, tính xa; bên ngoài lại dễ bị nhìn là cứng, đôi khi lạnh. Khoảng cách ấy không phải bất nhất — {ban} nghĩ trước rồi mới làm — nhưng người thân hay chỉ thấy cái quyết định mà không thấy cái lo đằng sau. Nói ra lý do một câu trước khi chốt là đỡ được nửa số va chạm đấy.",
+        "Điểm yếu cốt lõi là sĩ diện. Sao đi kèm ở thế vượng còn mang tính ưa thanh sắc, dễ đam mê; cộng với cái tôi của sao chủ thì {ban} dễ ôm một việc chỉ vì đã lỡ nhận, giữ một mối quan hệ chỉ vì không muốn mất mặt. Cơ hội trượt qua thường không vì thiếu tài mà vì ngại hỏi, ngại nhờ.",
         "Lá Mệnh này không bị an bài cứng. Sách tả sao đế cần bề tôi giỏi đứng cạnh mới hiển hách; tự mình gánh hết thì chỉ dừng ở mức khá. Thứ cải được vận nhiều nhất là chọn đúng người để giao việc, và chịu nghe người dám cãi mình."
       ],
       "chu_de": ["Thiên Tướng", "Tử Vi"]
@@ -322,13 +493,13 @@
       ],
       "mo": {
         "trung": [
-          "Cha mẹ trong lá này là người tử tế, sống có đức, nhưng sự che chở họ dành cho {xung} đến theo kiểu lúc có lúc không (Thiên Lương hãm tại Tỵ).",
+          "Cha mẹ trong lá này là người tử tế, sống có đức, nhưng sự che chở họ dành cho {ban} đến theo kiểu lúc có lúc không (Thiên Lương hãm tại Tỵ).",
           "Cung cha mẹ có đúng sao chủ của bậc bề trên, của sự che chở — nhưng sao ấy đứng ở thế yếu (Thiên Lương hãm địa tại Tỵ)."
         ]
       },
       "o": [
-        "Duyên với cha mẹ là phúc, không phải nợ — sách xếp sao này ở Tỵ vào hàng cha mẹ nhân đức, sống lâu. Có điều sao đứng thế hãm nên nhịp hai bên dễ lệch: cha mẹ hay đổi ý, hay lo xa, còn {xung} thì muốn rõ ràng. Không đến mức khắc khẩu, nhưng nói chuyện lâu dễ thành giảng giải một chiều.",
-        "Chỗ dựa từ cha mẹ có, nhưng là dựa về tinh thần và lời khuyên nhiều hơn tiền bạc hay quan hệ. Những lúc cần một khoản lớn hay một cái gật đầu quyết định, thường {xung} phải tự xoay. Tính sớm chuyện tự lập thì đỡ hụt hẫng.",
+        "Duyên với cha mẹ là phúc, không phải nợ — sách xếp sao này ở Tỵ vào hàng cha mẹ nhân đức, sống lâu. Có điều sao đứng thế hãm nên nhịp hai bên dễ lệch: cha mẹ hay đổi ý, hay lo xa, còn {ban} thì muốn rõ ràng. Không đến mức khắc khẩu, nhưng nói chuyện lâu dễ thành giảng giải một chiều.",
+        "Chỗ dựa từ cha mẹ có, nhưng là dựa về tinh thần và lời khuyên nhiều hơn tiền bạc hay quan hệ. Những lúc cần một khoản lớn hay một cái gật đầu quyết định, thường {ban} phải tự xoay. Tính sớm chuyện tự lập thì đỡ hụt hẫng.",
         "Đường học không thẳng một mạch. Sao hãm mang tính canh cải, thất thường — dễ đổi ngành, đổi trường, hoặc học xong làm trái nghề. Bằng cấp vẫn có, nhưng tấm bằng thật sự dùng được thường là tấm học thêm về sau, khi đã biết mình cần gì.",
         "Phụng dưỡng thì làm được, có điều cha mẹ kiểu này hay ngại nhận, sợ phiền con. Cách báo hiếu hợp là đều đặn và cụ thể — lo khám bệnh, sửa nhà, đưa đi chơi — hơn là đưa một cục tiền rồi để họ tự lo.",
         "Sao chủ cung là sao thọ nên cha mẹ thường sống thọ; thế hãm báo hiệu bệnh kéo dài kiểu lặt vặt hơn là đột ngột. Để ý những bệnh hay bị bỏ qua vì già ai chả thế — huyết áp, xương khớp, giấc ngủ — và đưa đi kiểm tra định kỳ."
@@ -352,10 +523,10 @@
         ]
       },
       "o": [
-        "Tổ tiên có phù hộ, nhưng theo kiểu cho cái gan chứ không cho cái ghế. Dòng họ thường có người từng lập nghiệp bằng sức mình, từng đi xa, từng làm việc nặng hay việc có quyền. Cái {xung} thừa hưởng là khí chất dám nhận việc khó, không phải của để dành.",
-        "Về già không cô độc nếu biết buông bớt. Sao này giữ tính cương đến cuối đời — người già mà vẫn muốn quyết mọi việc trong nhà thì con cháu dễ tránh mặt. Hậu vận sung túc hay không phụ thuộc vào việc {xung} chịu chuyển quyền đúng lúc.",
-        "Gặp biến cố lớn, phúc này đỡ bằng cách cho {xung} sức chịu và phản xạ nhanh, ít khi bằng một người cứu bất ngờ. Nói thẳng nhé: lúc hoạn nạn đừng ngồi chờ ai gỡ, tự ra tay sớm thì qua.",
-        "Họ hàng dễ phân tán, mỗi người một nơi, nên giỗ chạp, mồ mả hay bị bỏ lửng hoặc thành chuyện cãi nhau ai lo. Không có gì đáng sợ về tâm linh ở đây; cái thiếu là một người đứng ra giữ nếp — và nhiều khả năng người đó là {xung}.",
+        "Tổ tiên có phù hộ, nhưng theo kiểu cho cái gan chứ không cho cái ghế. Dòng họ thường có người từng lập nghiệp bằng sức mình, từng đi xa, từng làm việc nặng hay việc có quyền. Cái {ban} thừa hưởng là khí chất dám nhận việc khó, không phải của để dành.",
+        "Về già không cô độc nếu biết buông bớt. Sao này giữ tính cương đến cuối đời — người già mà vẫn muốn quyết mọi việc trong nhà thì con cháu dễ tránh mặt. Hậu vận sung túc hay không phụ thuộc vào việc {ban} chịu chuyển quyền đúng lúc.",
+        "Gặp biến cố lớn, phúc này đỡ bằng cách cho {ban} sức chịu và phản xạ nhanh, ít khi bằng một người cứu bất ngờ. Nói thẳng nhé: lúc hoạn nạn đừng ngồi chờ ai gỡ, tự ra tay sớm thì qua.",
+        "Họ hàng dễ phân tán, mỗi người một nơi, nên giỗ chạp, mồ mả hay bị bỏ lửng hoặc thành chuyện cãi nhau ai lo. Không có gì đáng sợ về tâm linh ở đây; cái thiếu là một người đứng ra giữ nếp — và nhiều khả năng người đó là {ban}.",
         "Cách tích phúc hợp nhất với cung này là che chở người yếu hơn mình bằng việc cụ thể: đứng ra bênh, đứng ra gánh, kéo người trong họ có việc làm. Phúc kiểu võ thì tích bằng hành động, không tích bằng lời."
       ],
       "chu_de": ["Thất Sát"]
@@ -401,7 +572,7 @@
         "Có uy, được nể — sách nói kiêm nhiếp cả việc chính trị. Người dưới sợ nhiều hơn thương; biết mềm ở chỗ không phải nguyên tắc thì uy này thành uy tín. Chỗ cần canh: sao này dính giấy tờ, chữ ký là dễ thành kiện cáo — ký gì cũng đọc kỹ.",
         {
           "co_dv": "Quãng đỉnh của đường nghề là {dv_tuoi} tuổi ({dv_nam}): đại vận đi qua cung {dv_cung}, được chấm {dv_diem}/10 — cao nhất trong các vận chạm tới cung sự nghiệp. Đỉnh ở đây có hình dạng cụ thể: được giao một hệ thống cần người siết lại, một bộ phận đang lỏng, một dự án đang trễ. Còn ở chỗ chỉ làm theo người khác thì chưa phải đỉnh đâu.",
-          "khong_dv": "Không có đại vận nào trong tuổi đi làm chạm thẳng vào cung này, nên đỉnh đến theo điều kiện hơn theo năm: khi {xung} được giao một hệ thống cần người siết lại — một bộ phận đang lỏng, một dự án đang trễ."
+          "khong_dv": "Không có đại vận nào trong tuổi đi làm chạm thẳng vào cung này, nên đỉnh đến theo điều kiện hơn theo năm: khi {ban} được giao một hệ thống cần người siết lại — một bộ phận đang lỏng, một dự án đang trễ."
         }
       ],
       "chu_de": ["Liêm Trinh"]
@@ -416,7 +587,7 @@
       ],
       "mo": {
         "trung": [
-          "Cung bạn bè – cộng sự để trống, mượn bộ sao của lời nói và mưu tính ở cung đối diện — người quanh {xung} đa phần là người khéo miệng, nhanh trí (vô chính diệu, mượn Thiên Cơ – Cự Môn tại Mão).",
+          "Cung bạn bè – cộng sự để trống, mượn bộ sao của lời nói và mưu tính ở cung đối diện — người quanh {ban} đa phần là người khéo miệng, nhanh trí (vô chính diệu, mượn Thiên Cơ – Cự Môn tại Mão).",
           "Vòng quan hệ ở lá này không có trụ cố định; nó soi theo hai sao của trí và của lời nói chiếu sang (Nô Bộc vô chính diệu, chiếu Cơ – Cự)."
         ]
       },
@@ -436,11 +607,11 @@
       ],
       "mo": {
         "trung": [
-          "Ra khỏi nhà là {xung} thành người khác: dám hơn, liều hơn, và cũng dễ hao hơn (Phá Quân đắc địa tại Tuất).",
-          "Cung xuất hành – giao thiệp mang sao của sự đạp đổ để làm lại — thế giới bên ngoài với {xung} là chỗ thay đổi, không phải chỗ yên (Phá Quân đắc địa tại Tuất)."
+          "Ra khỏi nhà là {ban} thành người khác: dám hơn, liều hơn, và cũng dễ hao hơn (Phá Quân đắc địa tại Tuất).",
+          "Cung xuất hành – giao thiệp mang sao của sự đạp đổ để làm lại — thế giới bên ngoài với {ban} là chỗ thay đổi, không phải chỗ yên (Phá Quân đắc địa tại Tuất)."
         ],
         "yeu": [
-          "Ra khỏi nhà là {xung} dễ hao hơn người: dám, liều, và trả giá cho cái liều ấy nhiều hơn mình tính (Phá Quân tại Tuất).",
+          "Ra khỏi nhà là {ban} dễ hao hơn người: dám, liều, và trả giá cho cái liều ấy nhiều hơn mình tính (Phá Quân tại Tuất).",
           "Thế giới bên ngoài với lá này là chỗ phải trả học phí: đi đâu cũng phải phá cái cũ rồi mới dựng được cái mới, và cái phá thường đến trước (Phá Quân tại Tuất)."
         ]
       },
@@ -448,7 +619,7 @@
         "Đi xa thì có cơ hội làm lại từ đầu, và sao đứng thế đắc nên cái làm lại ấy thường thành. Nhưng đi kiểu đổi chỗ liên tục thì hao. Hợp nhất là đi một lần cho dứt, chọn một nơi rồi bám, hơn là năm nào cũng tính chuyện chuyển.",
         "Ra ngoài gặp người mạnh tính nhiều hơn người hiền. Có người giúp, nhưng giúp kèm điều kiện; có người chống, nhưng chống ra mặt. Ít gặp kiểu đâm sau lưng, gặp nhiều kiểu va chạm thẳng — chịu được va chạm thì quý nhân lộ ra sau đó.",
         "Rủi ro khi đi lại chủ yếu là hao tiền và đổ kế hoạch: lỡ chuyến, mất đồ, việc đi bàn hỏng giữa chừng. Đi đường xa nên có phương án dự phòng, và đừng mang theo tài sản lớn khi không cần.",
-        "Người ngoài nhìn {xung} là người dám làm, có khí thế, đôi khi bị cho là bốc đồng. Uy tín đến từ việc dám đứng ra làm cái người khác ngại; mất uy tín là khi bỏ dở. Cái tiếng làm đến nơi đáng giữ hơn mọi thứ ở cung này.",
+        "Người ngoài nhìn {ban} là người dám làm, có khí thế, đôi khi bị cho là bốc đồng. Uy tín đến từ việc dám đứng ra làm cái người khác ngại; mất uy tín là khi bỏ dở. Cái tiếng làm đến nơi đáng giữ hơn mọi thứ ở cung này.",
         "Lập nghiệp xa có thể đổi đời, nhưng giai đoạn đầu gần như chắc phải phá — phá cái cũ, mất một số thứ, làm lại từ thấp. Ai chịu được hai ba năm đầu chật vật thì về sau đứng vững; ai cần ổn định ngay thì nên ở lại."
       ],
       "chu_de": ["Phá Quân"]
@@ -495,12 +666,12 @@
         ]
       },
       "o": [
-        "Không dừng ở mức đủ ăn đủ mặc. Sách xếp bộ sao này vào hàng rất giàu, giữ của bền. Mức cuối cùng tùy vào việc {xung} dám cầm những khoản lớn đến đâu — tiền ở đây lớn theo cỡ trách nhiệm mình chịu nhận.",
+        "Không dừng ở mức đủ ăn đủ mặc. Sách xếp bộ sao này vào hàng rất giàu, giữ của bền. Mức cuối cùng tùy vào việc {ban} dám cầm những khoản lớn đến đâu — tiền ở đây lớn theo cỡ trách nhiệm mình chịu nhận.",
         "Nguồn tiền chính là công việc có trách nhiệm về tiền: quản lý ngân sách, kinh doanh có vốn, tài chính, kho vận. Lộc trời cho ít; tiền đến từ tính toán và kỷ luật, đều đặn chứ không giật cục.",
-        "Giữ được — đây là điểm mạnh nhất của cung. Sao kho đứng cạnh khiến {xung} có phản xạ để dành, có quỹ dự phòng, khó tiêu hết. Cái cần tránh không phải tiêu hoang mà là để tiền nằm im quá lâu không sinh lời.",
+        "Giữ được — đây là điểm mạnh nhất của cung. Sao kho đứng cạnh khiến {ban} có phản xạ để dành, có quỹ dự phòng, khó tiêu hết. Cái cần tránh không phải tiêu hoang mà là để tiền nằm im quá lâu không sinh lời.",
         {
           "co_dv": "Quãng tiền vào mạnh nhất là {dv_tuoi} tuổi ({dv_nam}), khi đại vận ở cung {dv_cung} được chấm {dv_diem}/10 — lúc ấy mà được giao giữ quỹ, giữ sổ cho một mối làm ăn lớn hơn mình thì nhận. Quãng phải thủ nhất là {day_tuoi} tuổi ({day_nam}), vận ở cung {day_cung} chỉ {day_diem}/10: đáy tiền thường đến từ một lần bảo lãnh hay cho vay vì nể, nên quãng ấy đừng ký đứng tên cho ai.",
-          "khong_dv": "Không có đại vận nào trong tuổi đi làm chạm thẳng vào cung này; theo điều kiện thì đỉnh đến khi {xung} được giao giữ quỹ cho một mối làm ăn lớn hơn mình, còn đáy thường đến từ một lần bảo lãnh hay cho vay vì nể."
+          "khong_dv": "Không có đại vận nào trong tuổi đi làm chạm thẳng vào cung này; theo điều kiện thì đỉnh đến khi {ban} được giao giữ quỹ cho một mối làm ăn lớn hơn mình, còn đáy thường đến từ một lần bảo lãnh hay cho vay vì nể."
         },
         "Tiền không nhàn nhưng sạch: đổi bằng trí và kỷ luật hơn bằng sức. Áp lực lớn nhất là trách nhiệm — giữ tiền người khác, ra quyết định chi. Giữ sổ sách minh bạch thì gần như không có rủi ro pháp lý."
       ],
@@ -543,7 +714,7 @@
         ]
       },
       "o": [
-        "Thường có vài mối trước khi cưới, và cưới muộn thì bền hơn cưới sớm. Mối sớm hay đến vì hấp dẫn nhất thời; mối muộn đến khi {xung} đã biết mình cần người đi đường dài.",
+        "Thường có vài mối trước khi cưới, và cưới muộn thì bền hơn cưới sớm. Mối sớm hay đến vì hấp dẫn nhất thời; mối muộn đến khi {ban} đã biết mình cần người đi đường dài.",
         "Hay gặp ở chỗ vui: tiệc tùng, du lịch, hoạt động đông người, hoặc qua công việc giao tế. Ít khi là mối mai mối hay quen từ nhỏ.",
         "{Ban_doi} thường là người có duyên, giỏi giao tiếp, có tham vọng riêng, chăm chút bề ngoài. Không phải kiểu hiền lặng ở nhà — là người có thế giới riêng và cần được công nhận.",
         "Không êm kiểu nước lặng, nhưng không vì thế mà đứt. Va chạm chủ yếu quanh tiền tiêu cho hưởng thụ và thời gian dành cho bên ngoài. Hai người có chung một dự án — nhà, con, việc làm ăn — thì giữ được nhau lâu.",
@@ -576,6 +747,511 @@
         "Dòng tiền mặt lưu thông khá, xoay nhanh nhờ khéo tính. Lỗ hổng là tiền đi theo những câu hứa miệng — cho mượn không giấy, hẹn trả mà không có ngày."
       ],
       "chu_de": ["Cự Môn", "Thiên Cơ"]
+    },
+    "Mệnh|Phá Quân|Thân": {
+      "khoa": "Cung Mệnh · Phá Quân · tại Thân (hãm)",
+      "can_cu": [
+        "chunks_all#120 [3.14 Phá Quân]: hãm địa Dần, Thân → hung bạo, liều lĩnh, thường gây ra sự phá tán, bại hoại",
+        "chunks_all#104 [1.6 Chính tinh cung Mệnh]"
+      ],
+      "mo": {
+        "yeu": [
+          "Lá Mệnh này mang sao của sự đạp đổ đứng ở thế yếu: dám làm, dám bỏ, nhưng cái phá thường đến trước cái dựng (Phá Quân hãm tại Thân).",
+          "Đây là kiểu Mệnh không chịu đứng yên: đổi nghề, đổi chỗ, đổi người nhiều hơn người khác — và lần đổi nào cũng phải trả giá (Phá Quân hãm địa tại Thân)."
+        ]
+      },
+      "o": [
+        "Căn tính của {ban} là người phá khung: thấy chỗ nào cũ, chật, bất công là muốn đập ra làm lại. Sứ mệnh nằm ở những chỗ cần người dám bắt đầu lại — mở một việc mới, gánh một nhà đang đổ. Cái khó là phá xong rồi phải có sức ngồi lại xây.",
+        "Nói thẳng: lá này nghiêng về vất vả hơn thanh nhàn. Sao hao phá đứng thế hãm thì của đến rồi đi, ít khi đọng lại thành nền. Không phải nghèo cố định — có những quãng khá — nhưng hiếm quãng nào được ngồi yên hưởng. Phần giữ được là phần {ban} tự khóa lại từ sớm.",
+        "Bên trong thường là người nghĩ nhiều, tự ái cao; bên ngoài lại dễ bị thấy là bốc, nói thẳng tới mức làm người khác đau. Hai mặt ấy không mâu thuẫn — chỉ là phản ứng nhanh hơn suy nghĩ. Để qua một đêm rồi mới trả lời chuyện lớn là sửa được phần lớn.",
+        "Điểm yếu cốt lõi là bỏ ngang. Sao này ở thế hãm mang tính liều, chóng chán: việc đang tới đoạn cần kiên nhẫn là thấy chán và muốn đổi. Phần lớn cơ hội mất đi không vì thiếu tài mà vì rời bàn quá sớm.",
+        "Cải được, và lá này thuộc loại cần cải nhất. Hai việc có tác dụng thật: một nghề có tay nghề thật để không phải trông vào may rủi, và một khoản để dành không bao giờ đụng tới. Có hai thứ ấy thì cái tính dám làm thành vốn chứ không thành họa."
+      ],
+      "chu_de": ["Phá Quân"]
+    },
+    "Phụ Mẫu|VCD(Thiên Lương+Thái Dương @Mão)|Dậu": {
+      "khoa": "Cung Phụ Mẫu · vô chính diệu · tại Dậu · mượn Thái Dương + Thiên Lương từ Mão",
+      "can_cu": [
+        "chunks_all#57 [Vô Chính diệu]: coi Chính diệu xung chiếu như Chính diệu tọa thủ",
+        "chunks_all#38 [Thiên Lương — Phụ Mẫu]: Nhật đồng cung tại Mão: hai thân giàu có, quý hiển và sống lâu"
+      ],
+      "mo": {
+        "trung": [
+          "Cung cha mẹ để trống, phải mượn bộ sao ở cung đối diện mà luận — một mặt trời và một sao che chở, đều sáng, nhưng chiếu từ xa sang (vô chính diệu, mượn Thái Dương – Thiên Lương tại Mão)."
+        ]
+      },
+      "o": [
+        "Duyên với cha mẹ là phúc, nhưng không gần. Cung trống thì cha mẹ hiện diện theo kiểu ở xa, bận, hoặc mỗi người một nơi; cái họ cho là nguyên tắc sống và tiếng tốt, ít khi là thời gian ngồi cùng. Hai bên ít khắc khẩu vì ít va chạm.",
+        "Chỗ dựa có, nhưng phải tự đi xin, không tự đến. Bộ sao mượn sang là bộ của người có danh, có đức — cha mẹ có tiếng nói, có quen biết, nhưng ít khi đưa sẵn tiền. Muốn được đỡ thì phải nói rõ mình cần gì.",
+        "Học hành được đỡ bởi nếp nhà coi trọng chữ nghĩa. Đường học có thể không liền mạch vì cung trống — đổi trường, học xa nhà — nhưng tấm bằng vẫn đến, và thường đến từ một môi trường tốt hơn chỗ mình xuất phát.",
+        "Báo hiếu được, nhưng khoảng cách là trở ngại chính: ở xa, bận, mỗi người một nhịp. Đặt lịch cố định — một cuộc gọi mỗi tuần, một chuyến về mỗi mùa — làm được nhiều hơn những lần về bất chợt.",
+        "Bộ sao mượn sang là bộ của thọ và giải bệnh, nên cha mẹ thường có tuổi. Nhưng cung trống thì tin tức hay đến muộn — chuyện ốm đau của cha mẹ nhiều khi {ban} biết sau người khác. Hỏi thẳng, hỏi đều."
+      ],
+      "chu_de": ["Thái Dương", "Thiên Lương"]
+    },
+    "Phúc Đức|Liêm Trinh+Thiên Phủ|Tuất": {
+      "khoa": "Cung Phúc Đức · Liêm Trinh + Thiên Phủ · tại Tuất",
+      "can_cu": [
+        "chunks_all#108 [3.2 Liêm Trinh]: miếu địa Thìn, Tuất → liêm khiết, thẳng thắn",
+        "chunks_all#113 [3.7 Thiên Phủ]: tài tinh, vượng địa Thìn, Tuất → gia tăng quyền lộc"
+      ],
+      "mo": {
+        "trung": [
+          "Gốc phúc ở lá này vừa có kho vừa có kỷ cương: dòng họ giữ được của và giữ được nếp, nhưng nếp ấy khá nghiêm (Liêm Trinh, Thiên Phủ tại Tuất)."
+        ]
+      },
+      "o": [
+        "Tổ tiên có để lại — có thể là của, có thể là nếp nhà. Dòng họ thường có người làm việc công, giữ chức, hoặc giữ của chung. Phúc này đến dưới dạng một cái tên có uy tín hơn là một khoản tiền.",
+        "Hậu vận nghiêng về đủ đầy: sao kho ở cung phúc thường cho tuổi già có chỗ dựa vật chất. Cái cần giữ là quan hệ — người già nghiêm quá thì con cháu kính mà ngại gần.",
+        "Lúc gặp biến, phúc này đỡ bằng người có quyền, có luật: một người quen đúng chỗ, một thủ tục được xử lý đúng. Giữ giấy tờ, giữ chữ tín với cơ quan, tổ chức là cách để cái phúc ấy còn dùng được.",
+        "Họ hàng có nề nếp, giỗ chạp đầy đủ, nhưng hay có chuyện ai đứng đầu, ai giữ của chung. Không có gì đáng lo về tâm linh; việc nên làm là ghi rõ phần đất, phần của chung của họ để đời sau khỏi tranh.",
+        "Tích phúc hợp nhất là giữ chữ tín và giữ của chung cho minh bạch — đứng ra lo quỹ họ, quỹ hội mà không lấn một đồng. Với cung này, sự sòng phẳng chính là phúc để lại."
+      ],
+      "chu_de": ["Liêm Trinh", "Thiên Phủ"]
+    },
+    "Điền Trạch|Thái Âm|Hợi": {
+      "khoa": "Cung Điền Trạch · Thái Âm · tại Hợi (miếu)",
+      "can_cu": [
+        "chunks_all#114 [3.8 Thái Âm]: chủ điền trạch; miếu địa Dậu, Tuất, Hợi → phú túc, nhiều nhà đất"
+      ],
+      "mo": {
+        "tot": [
+          "Cung nhà đất có đúng sao chủ nhà đất đứng ở chỗ sáng nhất — chuyện an cư là điểm tựa của lá số này (Thái Âm miếu địa tại Hợi)."
+        ]
+      },
+      "o": [
+        "Có nhà riêng, và khả năng cao là có hơn một nơi để về. Sao chủ điền trạch đứng sáng thì chuyện nhà cửa đến khá tự nhiên — mua được, giữ được — nhất là khi {ban} đã có thu nhập ổn định.",
+        "Có lộc nhà đất kiểu tích lũy êm: mua chỗ yên, gần nước, gần khu dân cư lâu năm thì giữ giá. Không hợp lướt sóng; hợp mua để ở rồi để dành.",
+        "Giữ được bền. Rủi ro chính không phải mất mà là để tài sản đứng tên lẫn lộn trong gia đình — nên tách bạch phần của từng người từ đầu.",
+        "Nhà có không khí ấm, người trong nhà dễ quây quần. Sao này thiên về phía nữ trong nhà — người giữ lửa thường là một người mẹ, người vợ, người chị.",
+        "Có duyên được hưởng phần nhà đất từ gia đình, thường từ phía mẹ. Phần này nên được ghi rõ trên giấy sớm để khỏi thành chuyện về sau."
+      ],
+      "chu_de": ["Thái Âm"]
+    },
+    "Quan Lộc|Tham Lang|Tý": {
+      "khoa": "Cung Quan Lộc · Tham Lang · tại Tý (hãm)",
+      "can_cu": [
+        "chunks_all#67 [8.9 Tham Lang — Quan Lộc]: đơn thủ tại Tý, Ngọ: chức vị nhỏ thấp, thăng giáng thất thường",
+        "chunks_all#115 [3.9 Tham Lang]: hãm địa → tham, hay nhầm lẫn"
+      ],
+      "mo": {
+        "trung": [
+          "Đường nghề ở lá này đi theo lối của người giỏi giao tế, nhiều ham muốn, nhưng sao chủ đứng thế yếu — lên nhanh, xuống cũng nhanh (Tham Lang hãm tại Tý)."
+        ]
+      },
+      "o": [
+        "Hợp những việc cần giao tế, thuyết phục, chạy việc: kinh doanh, bán hàng, dịch vụ, ăn uống – giải trí, chăm sóc khách hàng. Không hợp những ghế phải ngồi yên giữ sổ trong thời gian dài.",
+        "Buôn bán, làm dịch vụ riêng hợp hơn leo ghế trong tổ chức — sách nói ở đất này chức vị thường nhỏ và thăng giáng thất thường. Nếu đi làm thuê thì chọn chỗ trả theo kết quả, đừng chọn chỗ trả theo thâm niên.",
+        "Gập ghềnh. Thăng nhanh rồi rớt nhanh là nhịp quen của sao này ở thế hãm; cú rớt thường đến từ một món lợi trước mắt hoặc một mối quan hệ không nên dính. Biết dừng lúc đang lên là kỹ năng cần nhất.",
+        "Có ảnh hưởng nhờ quan hệ hơn nhờ chức danh. Chỗ cần canh thật: sách cổ cảnh báo thẳng chuyện tham — ở nơi có tiền chung, quỹ chung, đừng để một khoản nhỏ thành vết lớn.",
+        {
+          "co_dv": "Quãng nghề lên cao nhất là {dv_tuoi} tuổi ({dv_nam}): đại vận ở cung {dv_cung} được chấm {dv_diem}/10, cao nhất trong các vận chạm tới cung sự nghiệp. Với sao này, đỉnh thường đến từ một mối làm ăn hay một mạng quan hệ mở ra — nắm được thì chốt lời đúng lúc, đừng đợi thêm.",
+          "co_dv_thap": "Các vận chạm tới cung nghề đều không cao; quãng khá nhất cũng chỉ là {dv_tuoi} tuổi ({dv_nam}), đại vận ở cung {dv_cung}, {dv_diem}/10. Nghĩa là không có một cú đỉnh rõ ràng — đường nghề của lá này đi bằng tích lũy nhỏ và chốt lời từng phần, đừng ngồi chờ một thời vận lớn.",
+          "khong_dv": "Không có đại vận nào trong tuổi đi làm chạm thẳng vào cung này; đỉnh thường đến từ một mối làm ăn hay một mạng quan hệ mở ra — nắm được thì chốt lời đúng lúc."
+        }
+      ],
+      "chu_de": ["Tham Lang"]
+    },
+    "Nô Bộc|Cự Môn+Thiên Đồng|Sửu": {
+      "khoa": "Cung Nô Bộc · Thiên Đồng + Cự Môn · tại Sửu (hãm)",
+      "can_cu": [
+        "chunks_all#116 [3.10 Cự Môn]: hãm địa Sửu → gây thị phi",
+        "chunks_all#109 [3.3 Thiên Đồng]: hãm địa Sửu → canh cải, thất thường"
+      ],
+      "mo": {
+        "trung": [
+          "Cung bạn bè có sao của lời nói và sao của sự đổi thay, cả hai đứng thế yếu — vòng quan hệ đông nhưng lỏng, nhiều lời mà ít người ở lại (Thiên Đồng, Cự Môn hãm tại Sửu)."
+        ]
+      },
+      "o": [
+        "Bạn bè dễ mến lúc đầu, dễ đổi lúc sau. Nhiều người đến vì vui, ít người ở lại lúc khó. Chuyện nói qua nói lại trong nhóm là thứ hay làm sứt mẻ quan hệ nhất.",
+        "Quý nhân từ vòng bạn bè ít; người giúp được lúc kẹt thường là người quen qua công việc hơn là bạn thân. Đừng đặt kỳ vọng vào lời hứa lúc vui.",
+        "Không nên hùn vốn với bạn thân nếu không có giấy tờ. Cái hỏng ở đây không phải lừa trắng trợn mà là đổi ý: người hôm nay đồng ý, tháng sau rút. Hợp đồng ghi rõ điều kiện rút vốn là bắt buộc.",
+        "Người làm cùng hay đổi, hay than; giữ người bằng tình cảm thì khó. Chế độ rõ ràng, nói một lần cho hết, và đừng để tin đồn trong nhóm tự lớn.",
+        "Thị phi là chuyện dễ gặp nhất: lời mình nói bị kể lại sai, hoặc mình bị kéo vào chuyện người khác. Không bình luận chuyện riêng của ai trong nhóm là cách tự bảo vệ đơn giản nhất."
+      ],
+      "chu_de": ["Thiên Đồng", "Cự Môn"]
+    },
+    "Thiên Di|Thiên Tướng+Vũ Khúc|Dần": {
+      "khoa": "Cung Thiên Di · Vũ Khúc + Thiên Tướng · tại Dần",
+      "can_cu": [
+        "chunks_all#110 [3.4 Vũ Khúc]: vượng địa Dần → tăng tài tiến lộc",
+        "chunks_all#117 [3.11 Thiên Tướng]: miếu địa Dần → chủ uy dũng, công danh, tài lộc"
+      ],
+      "mo": {
+        "trung": [
+          "Ra khỏi nhà là {ban} được việc: một sao tiền bạc và một sao uy tín cùng đứng sáng ở cung ngoài — có điều đi xa thì việc nhiều, nhàn ít (Vũ Khúc, Thiên Tướng tại Dần)."
+        ]
+      },
+      "o": [
+        "Đi xa có lợi, nhất là đi vì làm ăn: bộ sao này ra ngoài có tiền, có người tin. Ở yên một chỗ thì cơ hội hẹp hơn hẳn.",
+        "Ra ngoài gặp người làm ăn nghiêm túc, người có chức có quyền; được tin vì giữ lời. Tiểu nhân có nhưng ít, và thường lộ mặt sớm.",
+        "Bản thân bộ sao không mang dấu tai nạn nặng; rủi ro chủ yếu là mệt vì đi nhiều và hao tiền vì chi phí đi lại. Đi xa nên có ngân sách riêng.",
+        "Ngoài xã hội {ban} được nhìn là người đứng đắn, làm được việc, tiền bạc sòng phẳng. Cái tiếng ấy là vốn — giữ bằng cách đừng hứa quá sức.",
+        "Định cư xa có thể đổi đời theo hướng tốt về tiền bạc. Cái phải đổi lại là thời gian cho gia đình; tính trước chuyện ai chăm người nhà ở quê."
+      ],
+      "chu_de": ["Vũ Khúc", "Thiên Tướng"]
+    },
+    "Tật Ách|Thiên Lương+Thái Dương|Mão": {
+      "khoa": "Cung Tật Ách · Thái Dương + Thiên Lương · tại Mão",
+      "can_cu": [
+        "chunks_all#118 [3.12 Thiên Lương]: vượng địa Mão → giải trừ bệnh tật, tai họa",
+        "chunks_all#111 [3.5 Thái Dương]: dương Hỏa, vượng địa Mão"
+      ],
+      "mo": {
+        "tot": [
+          "Cung sức khỏe có sao giải bệnh và mặt trời cùng đứng sáng — thân thể có sức hồi phục tốt, ốm thì chóng khỏi (Thái Dương, Thiên Lương vượng tại Mão)."
+        ]
+      },
+      "o": [
+        "Bệnh dễ mắc thuộc về nhiệt và tuần hoàn: huyết áp, tim mạch, mắt, đau đầu do làm quá sức. Phần lớn là bệnh do dùng sức nhiều chứ không do cơ địa yếu.",
+        "Không mang dấu tai nạn nặng; sao giải ở đây có tính che chắn. Rủi ro đáng để ý là say nắng, mất nước khi làm việc ngoài trời, và tai nạn do mệt mà vẫn lái xe.",
+        {
+          "co_dv": "Quãng cần giữ sức nhất là {dv_tuoi} tuổi ({dv_nam}): đại vận ở cung {dv_cung} chỉ được chấm {dv_diem}/10, thấp nhất trong các vận chạm tới cung sức khỏe. Với bộ sao này, bệnh thường đến sau một quãng làm quá sức — nghỉ trước khi cơ thể bắt nghỉ.",
+          "co_dv_cao": "Không có quãng đại vận nào chạm cung sức khỏe bị chấm thấp; thấp nhất cũng còn {dv_diem}/10 ({dv_tuoi} tuổi, {dv_nam}). Nghĩa là không có một hạn bệnh lớn rõ rệt — bệnh nếu có thường đến sau một quãng làm quá sức.",
+          "khong_dv": "Bệnh thường đến sau một quãng làm quá sức — nghỉ trước khi cơ thể bắt nghỉ."
+        },
+        "Ít duyên dao kéo. Tâm lý thường vững, nhưng đây là kiểu người hay gánh việc cho người khác nên dễ kiệt sức mà không nói ra.",
+        "Bệnh chủ yếu do làm quá sức và nóng trong người, không phải tai bay vạ gió. Ngủ đủ và khám tim mạch, huyết áp định kỳ từ tuổi bốn mươi là gần đủ."
+      ],
+      "chu_de": ["Thái Dương", "Thiên Lương"]
+    },
+    "Tài Bạch|Thất Sát|Thìn": {
+      "khoa": "Cung Tài Bạch · Thất Sát · tại Thìn (hãm)",
+      "can_cu": ["chunks_all#119 [3.13 Thất Sát]: hãm địa Thìn, Tuất → liều lĩnh, hay gây tai họa"],
+      "mo": {
+        "trung": [
+          "Tiền ở lá này đến bằng sức và bằng gan — được những đợt lớn, nhưng sao chủ đứng thế yếu nên mất cũng thành đợt (Thất Sát hãm tại Thìn)."
+        ]
+      },
+      "o": [
+        "Không phải kiểu đều đều đủ ăn — có quãng khá, có quãng hụt. Mức giàu cuối cùng không do lúc kiếm được nhiều nhất quyết định, mà do lúc hụt có còn vốn hay không.",
+        "Tiền đến từ việc nặng, việc khó, việc người khác ngại: kỹ thuật, công trình, làm ăn có rủi ro. Tiền nhàn, tiền lương đều thì ít.",
+        "Khó giữ nếu không có kỷ luật. Sao này ở thế hãm mang tính liều: thấy cơ hội là dồn hết. Tách một phần cố định ra trước mỗi lần có tiền là cách giữ duy nhất thật sự hiệu quả.",
+        {
+          "co_dv": "Quãng tiền vào mạnh nhất là {dv_tuoi} tuổi ({dv_nam}), đại vận ở cung {dv_cung}, {dv_diem}/10 — quãng ấy dám nhận việc khó thì có tiền. Quãng phải thủ nhất là {day_tuoi} tuổi ({day_nam}), vận ở cung {day_cung} chỉ {day_diem}/10: đừng dồn hết vốn vào một chỗ.",
+          "co_dv_mot": "Quãng tiền vào mạnh nhất là {dv_tuoi} tuổi ({dv_nam}), đại vận ở cung {dv_cung}, {dv_diem}/10 — dám nhận việc khó thì có tiền, nhưng đừng dồn hết vốn vào một chỗ.",
+          "co_dv_thap": "Không có quãng tiền nào thật sự rực: các vận chạm tới cung tiền đều thấp, khá nhất cũng chỉ {dv_tuoi} tuổi ({dv_nam}), đại vận ở cung {dv_cung}, {dv_diem}/10. Với lá này, đỉnh và đáy không nằm ở thời vận mà nằm ở thói quen: tháng nào cũng tách tiền ra trước thì đáy không sâu.",
+          "khong_dv": "Không có đại vận nào trong tuổi đi làm chạm thẳng vào cung này; đỉnh và đáy tiền bạc phụ thuộc thói quen giữ tiền nhiều hơn thời vận."
+        },
+        "Tiền khó, đổi bằng mồ hôi và rủi ro. Có những khoản phải đánh đổi bằng sức khỏe hoặc bằng một lần liều — cân nhắc kỹ trước khi đặt cược lần thứ hai."
+      ],
+      "chu_de": ["Thất Sát"]
+    },
+    "Tử Tức|Thiên Cơ|Tỵ": {
+      "khoa": "Cung Tử Tức · Thiên Cơ · tại Tỵ (vượng)",
+      "can_cu": [
+        "chunks_all#91 [13.2.6 Thiên Cơ — Tử Tức]: đơn thủ tại Tỵ, Ngọ, Mùi: hai con",
+        "chunks_all#112 [Thiên Cơ: sáng suốt, khéo léo]"
+      ],
+      "mo": {
+        "trung": [
+          "Cung con cái có sao của trí khéo đứng thế khá — con không đông nhưng sáng dạ (Thiên Cơ vượng tại Tỵ)."
+        ]
+      },
+      "o": [
+        "Sách nói sao này đơn thủ ở Tỵ thì hai con. Thời nay hiểu là con không đông nhưng đủ, và chuyện sinh nở không phải điều đáng lo lớn.",
+        "Con thông minh, nhanh, hay hỏi, hay cãi lý. Hợp với cha mẹ biết giải thích; khắc với cha mẹ chỉ biết ra lệnh.",
+        "Con có khả năng thành đạt bằng chuyên môn, kỹ thuật, nghề cần đầu óc. Cho con học sâu một thứ quan trọng hơn học rộng nhiều thứ.",
+        "Nhờ con được về lời khuyên, cách giải quyết việc. Con có thể ở xa vì công việc; nhờ được bao nhiêu tùy quan hệ được giữ từ lúc con còn nhỏ.",
+        "Bản thân sao chủ này không tự báo chuyện con khác dòng; câu ấy phụ thuộc các sao đi kèm."
+      ],
+      "chu_de": ["Thiên Cơ"]
+    },
+    "Phu Thê|Tử Vi|Ngọ": {
+      "khoa": "Cung Phu Thê · Tử Vi · tại Ngọ (miếu)",
+      "can_cu": [
+        "chunks_all#107 [3.1 Tử Vi]: miếu địa Ngọ → thông minh, trung hậu, nghiêm cẩn, uy nghi"
+      ],
+      "mo": {
+        "trung": [
+          "Cung vợ chồng có sao đế đứng ở chỗ sáng nhất — người bạn đời có cốt cách, nhưng hai cái tôi trong một nhà thì phải nhường nhau mới yên (Tử Vi miếu tại Ngọ)."
+        ]
+      },
+      "o": [
+        "Không vội được: cưới khi đã đứng vững thì bền hơn. Mối sớm hay vướng chuyện gia đình hai bên hoặc chuyện ai hơn ai.",
+        "Hay gặp qua công việc, qua người giới thiệu có uy tín, hoặc trong môi trường mà người kia đang ở vị trí đáng nể.",
+        "{Ban_doi} là người đàng hoàng, tự trọng cao, có chỗ đứng hoặc có tham vọng chỗ đứng; gia cảnh thường không kém. Không phải người dễ chiều.",
+        "Êm nếu phân rõ ai lo việc gì. Đổ vỡ, nếu có, thường không vì người thứ ba mà vì hai người cùng muốn quyết, cùng không chịu nhận sai.",
+        "{Ban_doi} nâng được vị thế của {ban} — qua quan hệ, qua sự đứng đắn. Về tiền thì giúp được, nhưng thích tự quản phần của mình.",
+        "Bản thân sao chủ không nghiêng về chuyện ngoài luồng; rủi ro lớn hơn là sự lạnh nhạt khi một bên thấy mình không được tôn trọng. Lời ghi nhận đúng lúc giữ nhà tốt hơn lời giải thích."
+      ],
+      "chu_de": ["Tử Vi"]
+    },
+    "Huynh Đệ|VCD(Cự Môn+Thiên Đồng @Sửu)|Mùi": {
+      "khoa": "Cung Huynh Đệ · vô chính diệu · tại Mùi · mượn Thiên Đồng + Cự Môn từ Sửu",
+      "can_cu": [
+        "chunks_all#57 [Vô Chính diệu]: coi Chính diệu xung chiếu như Chính diệu tọa thủ",
+        "chunks_all#116 [Cự Môn hãm: thị phi]"
+      ],
+      "mo": {
+        "trung": [
+          "Cung anh em để trống, mượn bộ sao ở cung đối diện mà luận — sao lời nói và sao đổi thay, đều yếu, chiếu từ xa sang: anh em có nhưng không thân như mình muốn (vô chính diệu, mượn Thiên Đồng – Cự Môn tại Sửu)."
+        ]
+      },
+      "o": [
+        "Không thù nhưng không gần. Anh chị em mỗi người một hướng, gặp nhau dễ có chuyện để nói lại sau lưng. Bất hòa thường đến từ lời nói qua người thứ ba.",
+        "Anh chị em có người khá có người chật vật, đời ai cũng hay thay đổi. Ít ai đủ dư để kéo cả nhà.",
+        "Nhờ được ít. Khi khó, nhờ người ngoài làm theo thỏa thuận thường gọn hơn nhờ anh em rồi mang ơn.",
+        "Hợp tác với anh em, bạn đồng lứa dễ hỏng vì đổi ý giữa chừng. Nếu làm chung, phải có giấy và có điều khoản rút.",
+        "Tiền mặt ra vào thất thường, hay hụt vào lúc không ngờ. Giữ một quỹ dự phòng tiền mặt riêng là cần thiết."
+      ],
+      "chu_de": ["Thiên Đồng", "Cự Môn"]
+    },
+    "Mệnh|VCD(Cự Môn+Thái Dương @Dần)|Thân": {
+      "khoa": "Cung Mệnh · vô chính diệu · tại Thân · mượn Thái Dương + Cự Môn từ Dần",
+      "can_cu": [
+        "chunks_all#57 [Vô Chính diệu]: coi Chính diệu xung chiếu như Chính diệu tọa thủ",
+        "chunks_all#104 [1.6]: Mệnh vô Chính diệu cần xem Chính diệu xung chiếu và trung tinh bàng tinh tọa thủ, hội hợp",
+        "chunks_all#111 [Thái Dương vượng Dần]",
+        "chunks_all#116 [Cự Môn vượng Dần: ăn nói đanh thép]"
+      ],
+      "mo": {
+        "trung": [
+          "Cung Mệnh không có chính tinh, nên phải mượn bộ sao ở cung đối diện mà luận: một mặt trời và một sao của lời nói, cùng sáng, chiếu sang từ Dần — con người này được định hình bởi môi trường bên ngoài nhiều hơn bởi một cái lõi cố định (vô chính diệu, mượn Thái Dương – Cự Môn).",
+          "Đây là lá Mệnh trống — không có sao chủ ngồi giữ, phải nhìn sang cung đối diện mới thấy cốt cách: mặt trời và sao ăn nói đứng sáng ở đó, tức cái mạnh của {ban} nằm ở chỗ đi ra, nói ra (Mệnh vô chính diệu, xung chiếu Thái Dương – Cự Môn)."
+        ]
+      },
+      "o": [
+        "Căn tính của {ban} là linh hoạt, thích nghi nhanh, nhập vai giỏi. Không có sao chủ giữ cung nên con người này đổi theo hoàn cảnh nhiều hơn người khác — đó vừa là tài vừa là chỗ phải giữ.",
+        "Không định sẵn sang hay hèn; phụ thuộc nhiều vào môi trường. Bộ sao mượn sang đều sáng nên hướng chung là lên được, nhất là khi sống bằng tiếng nói, chuyên môn, uy tín.",
+        "Bên trong hay dao động, bên ngoài lại tỏ ra chắc chắn, ăn nói rõ ràng. Khoảng cách này dễ làm {ban} mệt vì lúc nào cũng phải giữ hình ảnh.",
+        "Điểm yếu là thiếu một trục cố định: dễ bị kéo theo người mạnh hơn, dễ đổi hướng mỗi khi có lời khuyên mới. Chọn một hai nguyên tắc không đổi rồi bám vào là cách tự dựng cái lõi mà cung không có sẵn.",
+        "Lá Mệnh trống là lá dễ cải nhất — vì không có gì cố định để chống lại. Môi trường tốt, thầy tốt, bạn tốt kéo lên rất nhanh; môi trường xấu cũng kéo xuống nhanh như thế."
+      ],
+      "chu_de": ["Thái Dương", "Cự Môn"]
+    },
+    "Phụ Mẫu|Liêm Trinh+Phá Quân|Dậu": {
+      "khoa": "Cung Phụ Mẫu · Liêm Trinh + Phá Quân · tại Dậu (hãm)",
+      "can_cu": [
+        "chunks_all#40 [5.2.14 Phá Quân — Phụ Mẫu]: sớm khắc một trong hai thân, nếu không thì xa cách; trong nhà thiếu hòa khí",
+        "chunks_all#28 [5.2.2 Liêm Trinh — Phụ Mẫu]"
+      ],
+      "mo": {
+        "trung": [
+          "Cung cha mẹ có hai sao cứng cùng đứng thế yếu — một sao kỷ cương, một sao đạp đổ: nhà có nhiều va chạm, và đường của {ban} sớm tách khỏi cha mẹ (Liêm Trinh, Phá Quân hãm tại Dậu)."
+        ]
+      },
+      "o": [
+        "Duyên với cha mẹ nhiều va chạm hơn ấm êm. Sách xếp hai sao này vào nhóm trong nhà thiếu hòa khí, con không hợp tính. Thường là sớm ra ở riêng, hoặc mỗi người một nơi từ trẻ.",
+        "Chỗ dựa kinh tế từ cha mẹ mỏng; phải tự lực sớm. Cái nhận được là tính tự lập và sức chịu, không phải vốn liếng.",
+        "Đường học dễ gián đoạn vì chuyện gia đình — chuyển nhà, kinh tế khó, hoặc phải đi làm sớm. Bằng cấp thường phải học lại về sau bằng sức mình.",
+        "Báo hiếu được nhưng phải biết giữ khoảng cách: giúp bằng việc cụ thể, tránh ở chung lâu dễ sinh va chạm.",
+        "Cha mẹ hay vất vả, dễ gặp tai nạn hoặc bệnh do làm nặng. Lo bảo hiểm, khám định kỳ cho cha mẹ là việc nên làm sớm."
+      ],
+      "chu_de": ["Liêm Trinh", "Phá Quân"]
+    },
+    "Phúc Đức|VCD(Thiên Cơ+Thiên Lương @Thìn)|Tuất": {
+      "khoa": "Cung Phúc Đức · vô chính diệu · tại Tuất · mượn Thiên Cơ + Thiên Lương từ Thìn",
+      "can_cu": [
+        "chunks_all#57 [Vô Chính diệu]: coi Chính diệu xung chiếu như Chính diệu tọa thủ",
+        "chunks_all#118 [Thiên Lương: thọ tinh, giải trừ tai họa]",
+        "chunks_all#112 [Thiên Cơ: thiện tinh]"
+      ],
+      "mo": {
+        "trung": [
+          "Cung phúc để trống, mượn bộ sao ở cung đối diện mà luận — sao mưu trí và sao che chở, cùng sáng: phúc có, nhưng là phúc của người biết tính, không phải phúc ngồi chờ (vô chính diệu, mượn Thiên Cơ – Thiên Lương tại Thìn)."
+        ]
+      },
+      "o": [
+        "Tổ tiên phù hộ theo kiểu cho cái đầu: dòng họ có người học hành, làm nghề cần chữ, nghề chữa người hay dạy người. Của để lại ít, nếp nghĩ để lại nhiều.",
+        "Hậu vận an ổn nếu sống điều độ; sao che chở chiếu sang là sao của thọ. Về già hay sống thiên về tinh thần — sách vở, chùa chiền, việc thiện.",
+        "Gặp nạn thường có người hiểu chuyện chỉ đường — một bác sĩ giỏi, một người thầy, một người đi trước. Phúc ở đây là lời khuyên đúng lúc; nghe hay không là chuyện của mình.",
+        "Cung trống thì họ hàng thưa, ít gắn kết, việc họ thường không có người đứng đầu rõ. Không có gì đáng lo về tâm linh.",
+        "Tích phúc hợp nhất là chia sẻ hiểu biết: chỉ việc, dạy nghề, giúp người khác nhìn ra con đường của họ."
+      ],
+      "chu_de": ["Thiên Cơ", "Thiên Lương"]
+    },
+    "Điền Trạch|Thiên Phủ|Hợi": {
+      "khoa": "Cung Điền Trạch · Thiên Phủ · tại Hợi (đắc)",
+      "can_cu": ["chunks_all#113 [3.7 Thiên Phủ]: tài tinh; đắc địa Tỵ, Hợi → gia tăng quyền lộc"],
+      "mo": {
+        "tot": [
+          "Cung nhà đất có sao kho đứng thế được — tài sản có chỗ cất, nhà cửa vững dần theo năm tháng (Thiên Phủ đắc địa tại Hợi)."
+        ]
+      },
+      "o": [
+        "Có nhà riêng, thường mua bằng tích lũy đều chứ không bằng một cú may. Căn nhà ổn định hay đến sau một quãng làm ăn bền.",
+        "Có lộc bất động sản kiểu giữ giá: mua chắc, ở lâu, cho thuê đều. Không hợp mua bán lướt.",
+        "Giữ rất tốt; sao kho ở cung nhà đất là dấu hiệu của tài sản bền. Điều cần tránh là để tài sản đứng tên hộ người khác.",
+        "Nhà có nếp, đầy đủ, người trong nhà biết giữ của. Đôi khi chặt chẽ chuyện chi tiêu tới mức người khác thấy khó thở.",
+        "Có khả năng được hưởng phần của gia đình, nhưng phần mình tự gây dựng mới là phần chính."
+      ],
+      "chu_de": ["Thiên Phủ"]
+    },
+    "Quan Lộc|Thiên Đồng+Thái Âm|Tý": {
+      "khoa": "Cung Quan Lộc · Thiên Đồng + Thái Âm · tại Tý",
+      "can_cu": [
+        "chunks_all#61 [8.3 Thiên Đồng — Quan Lộc]: Nguyệt đồng cung tại Tý: công danh hiển hách, có tài can gián người trên",
+        "chunks_all#66 [8.8 Thái Âm — Quan Lộc]: Đồng đồng cung tại Tý: công danh hiển hách"
+      ],
+      "mo": {
+        "tot": [
+          "Đường nghề ở lá này có hai sao hiền cùng đứng sáng ở Tý — sách xếp vào hàng công danh hiển hách, giỏi nói thẳng với người trên (Thiên Đồng, Thái Âm vượng tại Tý)."
+        ]
+      },
+      "o": [
+        "Hợp những nghề cần sự tinh tế và chăm sóc: giáo dục, y tế, văn hóa, tài chính – ngân hàng, hành chính, dịch vụ khách hàng cấp cao. Môi trường ổn định hợp hơn môi trường cạnh tranh gắt.",
+        "Hợp làm trong tổ chức, đi lên vị trí cố vấn, tham mưu hơn là tự làm chủ buôn bán. Nếu tự làm, nên là dịch vụ chuyên môn.",
+        "Khá phẳng. Sao này có tính hay đổi, nên đôi lúc tự muốn chuyển việc khi đang ổn — cân nhắc kỹ trước khi rời một chỗ tốt.",
+        "Có vị thế nhờ uy tín và nhờ dám can gián người trên — sách nói đúng chữ ấy. Người trên tin vì {ban} nói thật nhưng nói khéo.",
+        {
+          "co_dv": "Quãng nghề lên cao nhất là {dv_tuoi} tuổi ({dv_nam}): đại vận ở cung {dv_cung} được chấm {dv_diem}/10, cao nhất trong các vận chạm tới cung sự nghiệp. Với bộ sao này, đỉnh thường là một vị trí tham mưu, cố vấn được tin cậy, hơn là cái ghế cao nhất.",
+          "co_dv_thap": "Các vận chạm tới cung nghề đều không cao; khá nhất cũng chỉ là {dv_tuoi} tuổi ({dv_nam}), đại vận ở cung {dv_cung}, {dv_diem}/10. Đường nghề của lá này đi lên bằng uy tín tích dần, không bằng một thời vận.",
+          "khong_dv": "Không có đại vận nào trong tuổi đi làm chạm thẳng vào cung này; đỉnh thường là một vị trí tham mưu, cố vấn được tin cậy, đến khi uy tín đã đủ dày."
+        }
+      ],
+      "chu_de": ["Thiên Đồng", "Thái Âm"]
+    },
+    "Nô Bộc|Tham Lang+Vũ Khúc|Sửu": {
+      "khoa": "Cung Nô Bộc · Vũ Khúc + Tham Lang · tại Sửu (miếu)",
+      "can_cu": [
+        "chunks_all#110 [Vũ Khúc: tài tinh]",
+        "chunks_all#115 [Tham Lang miếu Sửu Mùi: chủ uy quyền, tài lộc]",
+        "chunks_all#0 [Đại cương Nô Bộc]"
+      ],
+      "mo": {
+        "yeu": [
+          "Cung bạn bè có hai sao mạnh về tiền và về ham muốn cùng đứng sáng — người quanh {ban} giỏi làm ăn, nhưng quan hệ ấy xoay quanh lợi nhiều hơn tình (Vũ Khúc, Tham Lang miếu tại Sửu)."
+        ]
+      },
+      "o": [
+        "Bạn bè, đối tác thường là người giỏi kiếm tiền, thực tế, có tham vọng. Quan hệ bền khi hai bên cùng có lợi; khi lợi hết, quan hệ cũng nhạt.",
+        "Quý nhân có, nhưng giúp theo kiểu làm ăn: cho vay có lãi, cho cơ hội có điều kiện. Đừng nhầm đó là tình bạn vô điều kiện.",
+        "Hùn vốn có thể có lời, vì người cùng làm giỏi. Nhưng phải rõ phần, rõ quyền quyết, vì người mạnh hơn sẽ lấn phần.",
+        "Người dưới giỏi nhưng khó giữ, hay nhảy sang chỗ trả cao hơn. Giữ người bằng chia lợi rõ ràng.",
+        "Sao ham muốn ở cung này làm quan hệ xã giao dễ trượt sang tiệc tùng, ăn chơi. Giữ khoảng cách ở các cuộc vui là tránh được phần lớn rắc rối."
+      ],
+      "chu_de": ["Vũ Khúc", "Tham Lang"]
+    },
+    "Thiên Di|Cự Môn+Thái Dương|Dần": {
+      "khoa": "Cung Thiên Di · Thái Dương + Cự Môn · tại Dần (vượng)",
+      "can_cu": [
+        "chunks_all#116 [Cự Môn vượng Dần: ăn nói đanh thép; chủ ngôn ngữ, thị phi]",
+        "chunks_all#111 [Thái Dương vượng Dần]"
+      ],
+      "mo": {
+        "trung": [
+          "Ra ngoài là {ban} có tiếng nói: mặt trời và sao ăn nói cùng sáng ở cung ngoài — dễ nổi danh, cũng dễ vướng thị phi vì chính tiếng nói ấy (Thái Dương, Cự Môn vượng tại Dần)."
+        ]
+      },
+      "o": [
+        "Đi xa có lợi, nhất là tới những nơi cần người biết nói, biết dạy, biết thuyết phục. Ở yên thì tài ăn nói không có chỗ dùng.",
+        "Gặp nhiều người, cả người nâng đỡ lẫn người đố kỵ. Người nâng đỡ thường là người có chức, có danh; người đố kỵ thường là người ngang hàng.",
+        "Rủi ro đường xa chủ yếu là thị phi, hiểu lầm, giấy tờ, chứ không phải tai nạn. Ở chỗ lạ thì nói ít đi một chút.",
+        "Được biết đến như người nói có trọng lượng. Giữ uy tín bằng cách chỉ nói điều mình chắc.",
+        "Định cư xa có thể thành nếu sống bằng chuyên môn, ngôn ngữ, giảng dạy. Học thật kỹ ngôn ngữ nơi mới là chìa khóa."
+      ],
+      "chu_de": ["Thái Dương", "Cự Môn"]
+    },
+    "Tật Ách|Thiên Tướng|Mão": {
+      "khoa": "Cung Tật Ách · Thiên Tướng · tại Mão (hãm)",
+      "can_cu": ["chunks_all#117 [3.11 Thiên Tướng]: hãm địa Mão, Dậu"],
+      "mo": {
+        "yeu": [
+          "Cung sức khỏe có sao che chở đứng ở thế yếu — sức chống đỡ không bền như vẻ ngoài, bệnh nhỏ dễ kéo dài (Thiên Tướng hãm tại Mão)."
+        ]
+      },
+      "o": [
+        "Dễ mắc các bệnh ngoài da, dị ứng, tiết niệu, và bệnh do khí huyết lưu thông kém. Phần lớn không hiểm nhưng dai.",
+        "Sao này ở thế hãm có dấu va chạm, té ngã, thương tích tay chân, nhất là khi làm việc tay chân hoặc chơi thể thao mạnh. Đồ bảo hộ đầy đủ là giảm được phần lớn.",
+        {
+          "co_dv": "Quãng cần giữ sức nhất là {dv_tuoi} tuổi ({dv_nam}): đại vận ở cung {dv_cung} chỉ được chấm {dv_diem}/10, thấp nhất trong các vận chạm tới cung sức khỏe. Quãng ấy đừng để bệnh nhỏ thành bệnh dai: khám sớm, chữa dứt.",
+          "co_dv_cao": "Các vận chạm tới cung sức khỏe không có quãng nào chấm thấp; thấp nhất cũng còn {dv_diem}/10 ({dv_tuoi} tuổi, {dv_nam}). Cái cần giữ là thói quen chữa dứt điểm bệnh nhỏ, vì với lá này bệnh nhỏ mới là thứ hay kéo dài.",
+          "khong_dv": "Cái cần giữ là thói quen chữa dứt điểm bệnh nhỏ, vì với lá này bệnh nhỏ mới là thứ hay kéo dài."
+        },
+        "Có thể phải tiểu phẫu, khâu vết thương nhỏ. Tâm lý hay lo về sức khỏe nhiều hơn mức thực tế.",
+        "Bệnh chủ yếu từ cơ địa và môi trường làm việc. Đổi thói quen — ngồi lâu, chỗ ẩm thấp, thiếu vận động — gỡ được nhiều."
+      ],
+      "chu_de": ["Thiên Tướng"]
+    },
+    "Tài Bạch|Thiên Cơ+Thiên Lương|Thìn": {
+      "khoa": "Cung Tài Bạch · Thiên Cơ + Thiên Lương · tại Thìn (miếu)",
+      "can_cu": [
+        "chunks_all#112 [Thiên Cơ miếu Thìn: khéo léo, có mưu cơ]",
+        "chunks_all#118 [Thiên Lương miếu Thìn]"
+      ],
+      "mo": {
+        "trung": [
+          "Tiền ở lá này đến bằng cái đầu: sao mưu trí và sao che chở cùng đứng sáng ở cung tiền — kiếm bằng tư vấn, chuyên môn, ít khi bằng buôn bán liều (Thiên Cơ, Thiên Lương miếu tại Thìn)."
+        ]
+      },
+      "o": [
+        "Khá giả, ổn định, hiếm khi đại phú. Tiền tăng theo độ tin cậy của chuyên môn hơn là theo cơ hội lớn.",
+        "Tiền từ chuyên môn: tư vấn, giảng dạy, y, luật, kế hoạch, quản lý. Lộc từ người khác nhờ vả cũng có.",
+        "Giữ được vì tính toán kỹ. Rủi ro là tính kỹ quá mà lỡ thời điểm.",
+        {
+          "co_dv": "Quãng tiền vào tốt nhất là {dv_tuoi} tuổi ({dv_nam}), đại vận ở cung {dv_cung}, {dv_diem}/10 — quãng ấy chuyên môn được trả giá cao nhất, nên nhận thêm việc. Quãng phải thủ là {day_tuoi} tuổi ({day_nam}), vận ở cung {day_cung} chỉ {day_diem}/10: đừng tin lời mời đầu tư ngoài nghề.",
+          "co_dv_mot": "Quãng tiền vào tốt nhất là {dv_tuoi} tuổi ({dv_nam}), đại vận ở cung {dv_cung}, {dv_diem}/10 — quãng ấy chuyên môn được trả giá cao nhất, nên nhận thêm việc.",
+          "co_dv_thap": "Các vận chạm tới cung tiền đều thấp; khá nhất cũng chỉ {dv_tuoi} tuổi ({dv_nam}), đại vận ở cung {dv_cung}, {dv_diem}/10. Tiền ở lá này đi lên theo uy tín chuyên môn, không theo thời vận.",
+          "khong_dv": "Không có đại vận nào trong tuổi đi làm chạm thẳng vào cung này; tiền đi lên theo uy tín chuyên môn, không theo thời vận."
+        },
+        "Tiền tương đối nhàn về sức, nặng về trí: đổi bằng thời gian học và trách nhiệm tư vấn cho người khác."
+      ],
+      "chu_de": ["Thiên Cơ", "Thiên Lương"]
+    },
+    "Tử Tức|Thất Sát+Tử Vi|Tỵ": {
+      "khoa": "Cung Tử Tức · Tử Vi + Thất Sát · tại Tỵ",
+      "can_cu": [
+        "chunks_all#86 [13.2.1 Tử Vi — Tử Tức]: Sát đồng cung: nhiều nhất là ba con, rất khó nuôi, về sau thường ở xa cha mẹ",
+        "chunks_all#98 [Thất Sát — Tử Tức]: Tử đồng cung"
+      ],
+      "mo": {
+        "trung": [
+          "Cung con cái có sao đế cầm sao sát — con có cốt cách mạnh, nhưng đường con cái không dễ (Tử Vi, Thất Sát tại Tỵ)."
+        ]
+      },
+      "o": [
+        "Sách nói bộ này nhiều nhất ba con và khó nuôi lúc nhỏ. Thời nay hiểu là con không đông, giai đoạn nhỏ cần chăm kỹ sức khỏe.",
+        "Con cá tính mạnh, tự quyết, không thích bị áp đặt. Cha mẹ cứng thì va chạm, cha mẹ biết lùi thì con tự đi xa.",
+        "Có con thành đạt, có quyền, có vị trí — bộ sao này là bộ của người cầm quân.",
+        "Con thường ở xa cha mẹ về sau; nhờ được về tiền và vị thế, khó nhờ về chăm sóc hằng ngày.",
+        "Bộ sao chủ này không tự báo chuyện con khác dòng; câu ấy tùy các sao nhỏ đi kèm."
+      ],
+      "chu_de": ["Tử Vi", "Thất Sát"]
+    },
+    "Phu Thê|VCD(Thiên Đồng+Thái Âm @Tý)|Ngọ": {
+      "khoa": "Cung Phu Thê · vô chính diệu · tại Ngọ · mượn Thiên Đồng + Thái Âm từ Tý",
+      "can_cu": [
+        "chunks_all#57 [Vô Chính diệu]: coi Chính diệu xung chiếu như Chính diệu tọa thủ",
+        "chunks_all#109 [Thiên Đồng: phúc tinh]",
+        "chunks_all#114 [Thái Âm: biểu tượng của vợ]"
+      ],
+      "mo": {
+        "trung": [
+          "Cung vợ chồng để trống, phải mượn bộ sao ở cung đối diện mà luận — hai sao hiền, sáng, chiếu sang: hôn nhân có êm, nhưng hình dạng của nó tùy người mình chọn nhiều hơn tùy số (vô chính diệu, mượn Thiên Đồng – Thái Âm tại Tý)."
+        ]
+      },
+      "o": [
+        "Thường không cưới quá sớm; hay qua một hai mối chưa thành. Cung trống thì chuyện duyên phụ thuộc thời điểm và hoàn cảnh nhiều.",
+        "Hay gặp ở chỗ làm, qua người quen, ở môi trường yên tĩnh — lớp học, cơ quan, sinh hoạt cộng đồng.",
+        "{Ban_doi} hiền, tinh tế, có phần mơ mộng, coi trọng gia đình. Không phải người tranh giành, nhưng dễ tủi thân.",
+        "Êm là chính; trục trặc thường do một người thấy mình không được để ý. Đứt gánh ít, nhưng có thể có những giai đoạn sống xa nhau.",
+        "{Ban_doi} giúp bằng vun vén, giữ nhà, giữ tiền hơn là mở ra cơ hội lớn.",
+        "Bộ sao mượn sang không nghiêng về ngoại tình; rủi ro là khoảng trống tình cảm khi một người quá bận. Đừng để khoảng trống ấy kéo dài."
+      ],
+      "chu_de": ["Thiên Đồng", "Thái Âm"]
+    },
+    "Huynh Đệ|VCD(Tham Lang+Vũ Khúc @Sửu)|Mùi": {
+      "khoa": "Cung Huynh Đệ · vô chính diệu · tại Mùi · mượn Vũ Khúc + Tham Lang từ Sửu",
+      "can_cu": [
+        "chunks_all#57 [Vô Chính diệu]: coi Chính diệu xung chiếu như Chính diệu tọa thủ",
+        "chunks_all#110 [Vũ Khúc: tài tinh]",
+        "chunks_all#115 [Tham Lang: đa dục]"
+      ],
+      "mo": {
+        "yeu": [
+          "Cung anh em để trống, mượn bộ sao tiền bạc và ham muốn ở cung đối diện — anh em giỏi làm ăn, nhưng chuyện tiền dễ chen vào tình anh em (vô chính diệu, mượn Vũ Khúc – Tham Lang tại Sửu)."
+        ]
+      },
+      "o": [
+        "Hòa khi không dính tiền, căng khi có tiền chung. Phần lớn va chạm anh em ở lá này xoay quanh của chung, nhà chung.",
+        "Anh chị em có người làm ăn khá, có tham vọng. Ai lo phận nấy.",
+        "Nhờ được, nhưng như một khoản vay — có điều kiện và được nhớ lâu.",
+        "Hợp tác làm ăn với anh em có thể có lời, nhưng phải rõ phần như với người ngoài.",
+        "Dòng tiền lưu động ổn, có những khoản vào nhanh. Rủi ro là chi theo cảm hứng."
+      ],
+      "chu_de": ["Vũ Khúc", "Tham Lang"]
     }
   },
   "cach_cuc": {
@@ -586,7 +1262,7 @@
         "chunks_all#107"
       ],
       "y_chinh": "sao đế đứng chỗ sáng ngay tại Mệnh, nền phú quý và thọ là có thật",
-      "van": "Sao chủ của cả lá số đứng ở thế sáng ngay cung Mệnh — cổ thư xếp vào hàng được hưởng phú quý và sống lâu, với điều kiện có sao tốt đi kèm. Ngoài đời, nó hiện ra thành một thứ trọng lượng khi {xung} bước vào phòng: người ta chờ {xung} nói. Cơ hội lớn nhất là những vị trí đứng đầu một nhóm; cái giá là cô đơn khi phải quyết thay người khác.",
+      "van": "Sao chủ của cả lá số đứng ở thế sáng ngay cung Mệnh — cổ thư xếp vào hàng được hưởng phú quý và sống lâu, với điều kiện có sao tốt đi kèm. Ngoài đời, nó hiện ra thành một thứ trọng lượng khi {ban} bước vào phòng: người ta chờ {ban} nói. Cơ hội lớn nhất là những vị trí đứng đầu một nhóm; cái giá là cô đơn khi phải quyết thay người khác.",
       "y_dv": {
         "thieu_nien": "Sao đế sáng cầm vận ngay trên Mệnh: được thầy cô để ý, hay được cử làm lớp trưởng sớm hơn bạn cùng lứa.",
         "mac_dinh": "Đại vận đứng ngay trên Mệnh có sao đế sáng, nên cốt cách chi phối mạnh nhất: được chú ý, được giao việc sớm hơn bạn cùng lứa."
@@ -614,7 +1290,8 @@
       "y_chinh": "sao phúc sáng thủ Mệnh không bị sát tinh chen, đời có đệm",
       "van": "Thêm một lớp đệm: sao phúc đứng sáng ở Mệnh mà không bị sát tinh chen vào — sách gọi là phúc tinh thủ Mệnh, đời có xu hướng ổn định và đủ đầy. Ngoài đời đây là kiểu người ít khi rơi vào cảnh trắng tay; có ngã thì ngã trên đệm. Đừng vì thế mà chủ quan: chính sự ổn định này dễ thành lý do để không dám đổi khi cần đổi.",
       "y_dv": "Mệnh có sao phúc đứng sáng nên quãng này có đệm: ngã cũng không đau.",
-      "chu_de": ["Thiên Tướng", "phúc tinh thủ Mệnh"]
+      "chu_de": ["Thiên Tướng", "phúc tinh thủ Mệnh"],
+      "van_dau": "Sao phúc đứng sáng ở Mệnh mà không bị sát tinh chen vào — sách gọi là phúc tinh thủ Mệnh, đời có xu hướng ổn định và đủ đầy. Ngoài đời đây là kiểu người ít khi rơi vào cảnh trắng tay; có ngã thì ngã trên đệm. Đừng vì thế mà chủ quan: chính sự ổn định này dễ thành lý do để không dám đổi khi cần đổi."
     },
     "Khốc, Hư, Tý, Ngọ|Mệnh, Thân": {
       "khoa": "cách cục · Khốc, Hư, Tý, Ngọ (Mệnh hoặc Thân)",
@@ -668,7 +1345,7 @@
         "chunks_all#105 [1.10]: Tứ Hóa đúng chỗ là được việc"
       ],
       "y_chinh": "sao lộc đi thẳng vào cung nghề, tiền đến từ chính công việc",
-      "van": "Sao lộc đóng ngay cung sự nghiệp: tiền và cơ hội đến qua nghề, không qua may rủi hay quan hệ ngoài lề. Cổ thư nói lộc ở cung Quan thì tài lộc thêm dồi dào, danh chức thêm lớn. Ngoài đời: việc {xung} làm giỏi thường được trả xứng, và những lần thu nhập nhảy bậc đều đi kèm một lần nhận thêm trách nhiệm.",
+      "van": "Sao lộc đóng ngay cung sự nghiệp: tiền và cơ hội đến qua nghề, không qua may rủi hay quan hệ ngoài lề. Cổ thư nói lộc ở cung Quan thì tài lộc thêm dồi dào, danh chức thêm lớn. Ngoài đời: việc {ban} làm giỏi thường được trả xứng, và những lần thu nhập nhảy bậc đều đi kèm một lần nhận thêm trách nhiệm.",
       "y_dv": "Đại vận đứng đúng cung nghề có sao lộc — công việc là nguồn tiền và nguồn vị thế chính của mười năm.",
       "chu_de": ["Hóa Lộc"]
     },
@@ -680,7 +1357,8 @@
       "y_chinh": "vạch chặn ở đất Kim thành lá chắn, nhưng lá chắn ấy dày nhất thời trẻ (Triệt)",
       "van": "Ở đất Kim (Thân, Dậu), vạch chặn này lại thành đặc cách: nó cắt bớt cái xấu của sát tinh trong cung, đỡ cho cái tốt. Có một điều khoản đi kèm: tác dụng mạnh nhất trước ba mươi tuổi. Nghĩa là những va vấp lúc trẻ ở lĩnh vực cung này thường được chặn kịp; về sau sự che chắn mỏng dần, phải tự đứng.",
       "y_dv": "Ở đất Kim, vạch chặn che cho cung này — nhưng qua ba mươi thì lá chắn ấy đã mỏng.",
-      "chu_de": ["Triệt"]
+      "chu_de": ["Triệt"],
+      "lat": "ở đất Kim (Thân, Dậu), vạch chặn lại được coi là đặc cách: nó bớt cái xấu của sát tinh trong cung, đỡ cho cái tốt — mạnh nhất trước ba mươi tuổi"
     },
     "Tuần Triệt Nô Bộc": {
       "khoa": "cách cục (engine) · Tuần Triệt Nô Bộc",
@@ -689,7 +1367,7 @@
         "chunks_all#17 [9.2.11 Tuần, Triệt án ngữ — Nô Bộc]: thuê mượn người giúp việc trước khó sau dễ, chẳng được lâu bền; nhiều sao tốt → nhận định xấu, nhiều sao xấu → nhận định tốt"
       ],
       "y_chinh": "cung bạn bè bị chặn, phải đọc ngược: người tưởng tốt hay rời, người tưởng khó lại ở",
-      "van": "Cung bạn bè – người giúp việc bị chặn ngang, sách bảo phải đọc ngược: sao tốt hóa xấu, sao xấu hóa tốt; tìm người giúp trước khó sau dễ nhưng không bền. Thực tế là đội ngũ quanh {xung} thay người khá thường xuyên; người tưởng đáng tin lại rời đi, người tưởng khó chịu lại trụ lâu.",
+      "van": "Cung bạn bè – người giúp việc bị chặn ngang, sách bảo phải đọc ngược: sao tốt hóa xấu, sao xấu hóa tốt; tìm người giúp trước khó sau dễ nhưng không bền. Thực tế là đội ngũ quanh {ban} thay người khá thường xuyên; người tưởng đáng tin lại rời đi, người tưởng khó chịu lại trụ lâu.",
       "y_dv": "Cung bạn bè bị chặn nên người đến người đi nhiều; đừng đặt cược cả giai đoạn vào một cộng sự.",
       "chu_de": ["Tuần", "Triệt"]
     },
@@ -756,7 +1434,8 @@
       ],
       "y_chinh": "sao giữ của ở cung hôn nhân, nên chậm cưới",
       "van": "Thêm sao giữ của ngồi cùng cung — sách khuyên chậm cưới để tránh bất hòa hay chia ly về sau. Hiểu thực tế: cưới khi chuyện tiền của hai bên đã rõ thì bền; cưới vội rồi mới tính tiền thì sao này thành cái khóa hầu bao, mỗi người giữ phần mình.",
-      "chu_de": ["Lộc Tồn"]
+      "chu_de": ["Lộc Tồn"],
+      "van_dau": "Sao giữ của ngồi ở cung vợ chồng — sách khuyên chậm cưới để tránh bất hòa hay chia ly về sau. Hiểu thực tế: cưới khi chuyện tiền của hai bên đã rõ thì bền; cưới vội rồi mới tính tiền thì sao này thành cái khóa hầu bao, mỗi người giữ phần mình."
     },
     "Đế Vượng|Huynh Đệ": {
       "khoa": "cách cục · Đế Vượng (cung Huynh Đệ)",
@@ -775,6 +1454,232 @@
       ],
       "van": "Nền Mệnh sáng lại đang gặp đại vận lên — sách gọi là gấm thêu hoa: cái nền sẵn có được thêm một lớp thời. Quãng thế này là quãng nên đẩy những việc lớn đã chuẩn bị, không phải quãng ngồi chờ.",
       "chu_de": ["Cẩm Thượng Thiêm Hoa"]
+    },
+    "Nhất Sinh Cô Bần": {
+      "khoa": "cách cục (engine) · Nhất Sinh Cô Bần",
+      "chu_de": [
+        "Phá Quân",
+        "Kình Dương",
+        "Đà La",
+        "Hỏa Tinh",
+        "Linh Tinh",
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "can_cu": [
+        "engine:Nhất Sinh Cô Bần — Phá Quân thủ Mệnh tại Dần/Thân gặp nhiều sát tinh mờ ám → suốt đời cô độc nghèo khổ",
+        "chunks_all#120 [Phá Quân hãm Dần Thân: phá tán, bại hoại]"
+      ],
+      "y_chinh": "sao phá hãm ở Mệnh gặp nhiều sát tinh — sách gọi là cách cô bần, đời phải tự gánh nhiều hơn người",
+      "van": "Đây là cách nặng nhất của lá số, nói thẳng: sao hao phá đứng hãm ngay Mệnh, lại có nhiều sát tinh vây — sách cổ gọi là nhất sinh cô bần, cả đời cô độc, nghèo khó. Đọc cho đúng thời nay: không phải số nghèo định sẵn, mà là kiểu đời không có đệm — tiền dễ đi theo những quyết định bốc đồng, quan hệ dễ đứt vì tính cương, lúc khó thường phải tự gỡ. Cách giữ cụ thể: có một người đủ tin để hỏi trước mỗi quyết định tiền lớn, và tuyệt đối không đứng tên, không bảo lãnh cho ai.",
+      "lat": "sao phá hãm ở Mệnh gặp nhiều sát tinh — sách gọi là cách cô bần: cái tốt nào ở đây cũng phải tự giữ, không có đệm",
+      "y_dv": {
+        "thieu_nien": "Đại vận đầu đời đứng ngay trên cung Mệnh nặng sát tinh: tuổi nhỏ dễ vất vả hơn bạn bè — nhà khó khăn, hoặc đứa trẻ bướng, hay va chạm, hay ốm vặt. Cần người lớn kiên nhẫn hơn là nghiêm hơn.",
+        "mac_dinh": "Đại vận đứng đúng cung Mệnh mang cách cô bần: mười năm này cái thiếu đệm của lá số lộ rõ nhất — giữ tiền, giữ sức, đừng đặt cược lớn."
+      }
+    },
+    "Thuận Lý — Dương cư Dương vị / Âm cư Âm vị": {
+      "khoa": "cách cục (engine) · Thuận Lý",
+      "chu_de": ["âm dương thuận nghịch"],
+      "can_cu": [
+        "engine:Thuận Lý — năm sinh và cung Mệnh cùng âm dương → thuận lý, độ số gia tăng",
+        "chunks_all#104 [1.5 Năm sinh – Cung Mệnh]"
+      ],
+      "y_chinh": "năm sinh và cung Mệnh thuận âm dương, công sức ít khi mất trắng",
+      "van": "Năm sinh và cung Mệnh cùng một chiều âm dương — sách gọi là thuận lý, độ số được cộng thêm. Nghĩa đời thường: những gì {ban} bỏ công ra ít khi đổ sông đổ biển; đường có khó nhưng không ngược.",
+      "lat": "năm sinh và cung Mệnh cùng chiều âm dương — sách gọi là thuận lý, độ số được cộng thêm: lá số nặng đến đâu thì công sức bỏ ra cũng ít khi mất trắng"
+    },
+    "Nghịch Lý — Dương cư Âm vị / Âm cư Dương vị": {
+      "khoa": "cách cục (engine) · Nghịch Lý",
+      "chu_de": ["âm dương thuận nghịch"],
+      "can_cu": [
+        "engine:Nghịch Lý — năm sinh và cung Mệnh trái âm dương → nghịch lý, độ số giảm thiểu",
+        "chunks_all#104 [1.5]"
+      ],
+      "y_chinh": "năm sinh và cung Mệnh trái chiều âm dương, công sức hay bị hao một phần",
+      "van": "Năm sinh và cung Mệnh trái chiều âm dương — sách gọi là nghịch lý, độ số bị giảm một phần. Nghĩa đời thường: cùng một việc, {ban} thường phải bỏ công nhiều hơn người khác mới ra cùng kết quả; biết trước thì đừng tự trách, chỉ cần tính dư thời gian và công sức.",
+      "lat": "năm sinh và cung Mệnh trái chiều âm dương — sách gọi là nghịch lý: cùng một việc thường phải bỏ công nhiều hơn người khác"
+    },
+    "Thái Âm Minh Điền Trạch": {
+      "khoa": "cách cục (engine) · Thái Âm Minh Điền Trạch",
+      "chu_de": ["Thái Âm"],
+      "can_cu": [
+        "engine:Thái Âm Minh Điền Trạch — bất động sản vượng phát, dễ có nhiều nhà đất",
+        "chunks_all#114"
+      ],
+      "y_chinh": "sao chủ nhà đất đứng sáng ngay cung Điền, nhà cửa vượng",
+      "van": "Sao chủ nhà đất đứng sáng ngay cung Điền — sách nói bất động sản vượng phát, dễ có nhiều nhà đất, nhà cửa sung túc và ổn định. Cơ hội lớn nhất ở cung này là một lần mua đúng chỗ rồi giữ lâu; cái bẫy là mua thêm khi chưa trả xong căn trước.",
+      "y_dv": "Cung đại vận có sao chủ nhà đất đứng sáng — mười năm nhà cửa là chỗ dựa, có thể mua thêm hoặc sửa lớn."
+    },
+    "Hóa Kỵ Thiên Di": {
+      "khoa": "cách cục (engine) · Hóa Kỵ Thiên Di",
+      "chu_de": ["Hóa Kỵ"],
+      "can_cu": [
+        "engine:Hóa Kỵ Thiên Di — di chuyển hay gặp trở ngại tai vạ, xuất ngoại mang lại rủi ro",
+        "chunks_all#132 [Hóa Kỵ]"
+      ],
+      "y_chinh": "sao kỵ ở cung xuất hành, đi xa hay gặp trở ngại",
+      "van": "Sao kỵ đóng ở cung xuất hành — sách nói di chuyển hay gặp trở ngại, tai vạ, đi xa hay định cư nước ngoài mang rủi ro. Đời thường là: giấy tờ đi lại hay vướng, giao dịch ở nơi xa dễ bị hiểu lầm hoặc bị giữ tiền. Đi đâu cũng mang đủ giấy tờ, bản sao, và có người liên lạc ở nhà.",
+      "y_dv": {
+        "lao_nien": "Đại vận đứng ở cung có sao kỵ của xuất hành khi đã ngoài sáu mươi: đi xa phải có người đi cùng, giấy tờ, thuốc men chuẩn bị kỹ; chuyện đổi chỗ ở nên làm chậm.",
+        "mac_dinh": "Đại vận đứng ở cung có sao kỵ của xuất hành: mười năm đi lại nhiều nhưng hay vướng — tính dư thời gian, giữ giấy tờ cẩn thận."
+      }
+    },
+    "Tuần Lâm Hỏa Địa": {
+      "khoa": "cách cục (engine) · Tuần Lâm Hỏa Địa",
+      "chu_de": ["Tuần"],
+      "can_cu": [
+        "engine:Tuần Lâm Hỏa Địa — Tuần tại Tỵ (Hỏa địa): giảm tính xấu sát tinh, hóa giải hung khí; mạnh sau 30 tuổi"
+      ],
+      "y_chinh": "lớp che đóng ở đất Hỏa thành lá chắn, càng về sau càng dày",
+      "van": "Ở đất Hỏa (Tỵ), lớp che lại thành đặc cách: nó giảm cái xấu của sát tinh trong cung, hóa bớt hung khí — và khác với nhiều cách khác, tác dụng mạnh lên sau ba mươi tuổi. Nghĩa là chuyện ở cung này lúc trẻ có thể lận đận, nhưng càng về sau càng được che chắn.",
+      "lat": "ở đất Hỏa (Tỵ), lớp che lại thành đặc cách: nó hóa bớt hung khí trong cung, và tác dụng mạnh lên sau ba mươi tuổi — cái khó ở đây nặng lúc đầu, nhẹ dần về sau",
+      "y_dv": "Ở đất Hỏa, lớp che của cung đại vận đang ở thời mạnh nhất — chuyện khó có lá chắn."
+    },
+    "Phục Binh|Nô Bộc": {
+      "khoa": "cách cục · Phục Binh (cung Nô Bộc)",
+      "chu_de": ["Phục Binh"],
+      "can_cu": [
+        "cach_cuc_all:Phục Binh|Nô Bộc — người giúp việc đắc lực và đông đảo (doManh 3)",
+        "chunks_all#15 [9.2.9 Phục Binh]: nhiều sao sáng → người giúp đắc lực; nhiều sao mờ → hay lừa đảo làm hại"
+      ],
+      "y_chinh": "sao phục binh ở cung bạn bè, người giúp đông nhưng phải chọn",
+      "van": "Sao phục binh ngồi ở cung bạn bè – người giúp việc: sách nói gặp sao sáng thì người giúp đắc lực, đông đảo, ra ngoài gặp nhiều người phụ giúp; gặp sao mờ thì ngược lại — người quanh mình hay ngầm làm hại. Hai mặt ấy nằm trong cùng một sao, nên đừng giao hết việc tiền nong cho một người.",
+      "y_dv": {
+        "lao_nien": "Quãng này người chăm sóc, người lui tới đông — chọn một người tin cẩn để giao việc tiền nong, giấy tờ.",
+        "mac_dinh": "Cung đại vận có sao phục binh: mười năm có nhiều người giúp, nhưng phải chọn người."
+      }
+    },
+    "Thiên Khôi đơn thủ|Tật Ách": {
+      "khoa": "cách cục · Thiên Khôi đơn thủ (cung Tật Ách)",
+      "chu_de": ["Thiên Khôi"],
+      "can_cu": [
+        "cach_cuc_all:Thiên Khôi đơn thủ|Tật Ách — Da mặt vàng, có bệnh thuộc về khí huyết hay bệnh ngoài da (dk: đơn thủ tại Mão, Dậu; doManh 3)"
+      ],
+      "y_chinh": "sao khôi đứng một mình ở cung bệnh, bệnh khí huyết hay ngoài da",
+      "van": "Sao khôi đứng một mình ở cung bệnh — sách ghi da mặt vàng, bệnh thuộc khí huyết hay ngoài da. Nhẹ nhưng dai: khám da liễu và xét nghiệm máu định kỳ là đủ bắt sớm.",
+      "lat": "sao khôi đứng một mình ở cung bệnh, sách ghi dễ có bệnh khí huyết hay ngoài da — nhẹ nhưng dai, nên xét nghiệm máu và khám da định kỳ"
+    },
+    "Tử đồng cung|Phu Thê": {
+      "khoa": "cách cục · Tử đồng cung (cung Phu Thê)",
+      "chu_de": ["Tử Vi"],
+      "can_cu": [
+        "cach_cuc_all:Tử đồng cung|Phu Thê — Tiên trở hậu thành mới tránh được hình khắc, chia ly (Tân Biên, doManh 3)"
+      ],
+      "y_chinh": "sao đế ở cung hôn nhân, trước trắc trở sau mới thành",
+      "van": "Sao đế ở cung vợ chồng — sách nói phải trước trở sau thành mới tránh được hình khắc, chia ly. Hiểu đời thường: mối nào đi quá thuận lúc đầu lại hay vỡ; mối nào qua được một lần thử thách thật (xa cách, gia đình phản đối, khó khăn tiền bạc) thì bền.",
+      "y_dv": {
+        "thanh_nien": "Đại vận về cung vợ chồng có sao đế: chuyện lập gia đình là trục của mười năm, và thường phải qua một lần trắc trở mới thành.",
+        "mac_dinh": "Đại vận về cung vợ chồng có sao đế: hôn nhân là trục của mười năm — qua được thử thách thì bền."
+      }
+    },
+    "Tuyệt Địa": {
+      "khoa": "cách cục (engine) · Tuyệt Địa (cung Mệnh)",
+      "chu_de": ["Tuyệt địa"],
+      "can_cu": [
+        "engine:Tuyệt Địa — Cung Mệnh là Tuyệt địa → rất đáng lo ngại. Cần chính tinh sáng sủa hoặc Hóa Khoa/Quyền/Lộc cứu giải"
+      ],
+      "y_chinh": "Mệnh đóng ở đất tuyệt của bản mệnh — gốc yếu, phải có người, có việc đỡ",
+      "van": "Cung Mệnh rơi vào đất tuyệt của chính bản mệnh — sách xếp vào loại đáng lo, cần sao sáng hoặc khoa, quyền, lộc tới cứu. Nói đời thường: sức bền của bản thân không phải điểm mạnh — dễ hụt hơi giữa chừng, dễ nản khi một mình. Cách giữ là đừng đi một mình: chọn tổ chức, chọn người đỡ, và chọn việc có nhịp đều thay vì việc dồn sức một lần.",
+      "lat": "Mệnh lại đóng ở đất tuyệt của bản mệnh — sức bền không phải điểm mạnh, đi một mình thì dễ hụt hơi",
+      "y_dv": {
+        "thieu_nien": "Đại vận đầu đời đứng trên cung Mệnh ở đất tuyệt: đứa trẻ dễ ốm vặt, sức không bền — ăn ngủ điều độ quan trọng hơn học thêm.",
+        "mac_dinh": "Đại vận đứng trên cung Mệnh ở đất tuyệt: mười năm dễ hụt sức — làm theo nhịp đều, có người đỡ."
+      }
+    },
+    "Cự Môn, Nhật đồng cung tại Dần xung chiếu Thân|Mệnh": {
+      "khoa": "cách cục · Cự Môn, Nhật đồng cung tại Dần xung chiếu Thân (cung Mệnh)",
+      "chu_de": ["Cự Môn", "Thái Dương"],
+      "can_cu": [
+        "cach_cuc_all:Cự Môn, Nhật đồng cung tại Dần xung chiếu Thân|Mệnh — Quý hiển trước, rồi về sau mới phú túc (dk: Mệnh an tại Thân; doManh 4)"
+      ],
+      "y_chinh": "mặt trời và sao cự môn từ Dần chiếu sang Mệnh, danh đến trước tiền đến sau",
+      "van": "Từ cung đối diện, mặt trời cùng sao cự môn đứng sáng chiếu sang cung Mệnh — sách nói quý hiển trước rồi về sau mới phú túc. Đời thường: cái tên, chức danh, uy tín đến trước; tiền đến chậm hơn. Đừng vì tiền chưa tới mà bỏ con đường đang được trọng.",
+      "lat": "từ cung đối diện, mặt trời cùng sao cự môn đứng sáng chiếu sang cung Mệnh — sách nói quý hiển trước, phú túc sau: danh có trước, tiền đến sau"
+    },
+    "Tuần Triệt Phụ Mẫu": {
+      "khoa": "cách cục (engine) · Tuần Triệt Phụ Mẫu",
+      "chu_de": ["Tuần", "Triệt"],
+      "can_cu": [
+        "engine:Tuần Triệt Phụ Mẫu — tiềm ẩn nguy cơ sớm khắc một trong hai thân",
+        "chunks_all#56 [5.2.30 Tuần, Triệt — Phụ Mẫu]: sớm khắc một trong hai thân; nếu không thì sớm xa cách"
+      ],
+      "y_chinh": "cung cha mẹ bị chặn, duyên với cha mẹ mỏng hoặc đứt quãng",
+      "van": "Cung cha mẹ có Tuần hoặc Triệt chặn ngang — sách nói dù cung tốt hay xấu cũng dễ sớm xa một trong hai người: vì đi xa, vì gia đình chia tách, hoặc vì một người mất sớm. Không nói để doạ: biết trước thì trân trọng thời gian còn ở gần, và lo sớm giấy tờ, sức khỏe cho cha mẹ."
+    },
+    "Hóa Kỵ Phụ Mẫu": {
+      "khoa": "cách cục (engine) · Hóa Kỵ Phụ Mẫu",
+      "chu_de": ["Hóa Kỵ"],
+      "can_cu": [
+        "engine:Hóa Kỵ Phụ Mẫu — cha mẹ hay bất hòa với nhau, hoặc cha mẹ và con không hợp tính",
+        "chunks_all#51 [5.2.25 Hóa Kỵ — Phụ Mẫu]"
+      ],
+      "y_chinh": "sao kỵ ở cung cha mẹ, trong nhà hay bất hòa",
+      "van": "Sao kỵ đóng ở cung cha mẹ — sách nói cha mẹ hay bất hòa với nhau, hoặc cha mẹ và con không hợp tính. Đời thường là những cuộc nói chuyện hay lệch ý; cách giữ là bớt tranh luận đúng sai, nói chuyện bằng việc làm."
+    },
+    "Thiên Phủ Minh Điền Trạch": {
+      "khoa": "cách cục (engine) · Thiên Phủ Minh Điền Trạch",
+      "chu_de": ["Thiên Phủ"],
+      "can_cu": [
+        "engine:Thiên Phủ Minh Điền Trạch — tài lộc súc tích, nhiều bất động sản, nhà cửa sung túc và bền vững"
+      ],
+      "y_chinh": "sao kho đứng sáng ở cung nhà đất, tài sản súc tích và bền",
+      "van": "Sao kho đứng sáng ở cung nhà đất — sách nói tài lộc súc tích, nhiều bất động sản, nhà cửa bền. Cơ hội là tích dần từng phần, mỗi lần một tài sản chắc; cái bẫy là giữ chặt quá đến mức không dám bán khi cần xoay vốn."
+    },
+    "Nguyệt Sinh Thương Hải": {
+      "khoa": "cách cục (engine) · Nguyệt Sinh Thương Hải",
+      "chu_de": ["Thái Âm"],
+      "can_cu": [
+        "engine:Nguyệt Sinh Thương Hải — Thái Âm tọa thủ tại Tý → như trăng sinh trên biển, quyền quý hiển đạt"
+      ],
+      "y_chinh": "trăng mọc trên biển ở cung nghề, quyền quý hiển đạt",
+      "van": "Mặt trăng đứng ở Tý — sách gọi là nguyệt sinh thương hải, trăng mọc trên biển, chủ quyền quý hiển đạt. Ở cung nghề, đó là con đường thăng tiến êm, dựa vào sự tin cậy và tinh tế hơn là tranh giành.",
+      "y_dv": {
+        "lao_nien": "Cung đại vận có trăng mọc trên biển: tuổi già vẫn được trọng, được mời làm người cố vấn, người giữ nếp.",
+        "mac_dinh": "Cung đại vận có trăng mọc trên biển: mười năm thăng tiến êm, được người trên tin dùng."
+      }
+    },
+    "Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương, Khoa, Tả, Hữu, Quang, Quý, Quan, Phúc|Quan Lộc": {
+      "khoa": "cách cục · Cơ Nguyệt Đồng Lương gặp Khoa, Tả Hữu, Quang Quý, Quan Phúc (cung Quan Lộc)",
+      "chu_de": ["Cơ Nguyệt Đồng Lương"],
+      "can_cu": [
+        "cach_cuc_all:…|Quan Lộc — Vinh hiển trong nghề làm thuốc, được nhiều người kính trọng (tam_hop, doManh 5)"
+      ],
+      "y_chinh": "bộ Cơ Nguyệt Đồng Lương ở cung nghề, hợp nghề chữa người",
+      "van": "Bộ Cơ – Nguyệt – Đồng – Lương hội ở cung nghề — sách nói vinh hiển trong nghề làm thuốc, được nhiều người kính trọng. Thời nay hiểu rộng là các nghề chăm sóc, chữa trị, tư vấn: y, dược, tâm lý, giáo dục đặc biệt. Đi theo hướng ấy thì tiếng tốt đến tự nhiên."
+    },
+    "Tham Lang đồng cung Vũ Khúc|Nô Bộc": {
+      "khoa": "cách cục · Tham Lang đồng cung Vũ Khúc (cung Nô Bộc)",
+      "chu_de": ["Tham Lang", "Vũ Khúc"],
+      "can_cu": [
+        "cach_cuc_all:Tham Lang đồng cung Vũ Khúc|Nô Bộc — Buôn bán phát tài, trước khó sau dễ, hay gặp sự cạnh tranh ráo riết (doManh 3)"
+      ],
+      "y_chinh": "bộ tham – vũ ở cung bạn bè, làm ăn với người ngoài có lời nhưng cạnh tranh gắt",
+      "van": "Bộ tham – vũ ở cung bạn bè, đối tác — sách nói buôn bán phát tài, trước khó sau dễ, hay gặp cạnh tranh ráo riết. Nghĩa là làm ăn với người ngoài có lời, nhưng đối tác cũng là đối thủ: hợp đồng chặt, phần chia rõ.",
+      "y_dv": {
+        "lao_nien": "Cung đại vận có bộ tham – vũ: tuổi già có người tìm đến bàn chuyện làm ăn, chuyện chia của — giữ tiền dưỡng già riêng, đừng góp vào cuộc chơi của người khác.",
+        "mac_dinh": "Cung đại vận có bộ tham – vũ: mười năm làm ăn với người ngoài có lời, nhưng cạnh tranh gắt."
+      }
+    },
+    "Kình Dương, Đà La|Nô Bộc": {
+      "khoa": "cách cục · Kình Dương, Đà La (cung Nô Bộc, tam hợp)",
+      "chu_de": ["Kình Dương", "Đà La"],
+      "can_cu": [
+        "cach_cuc_all:Kình Dương, Đà La|Nô Bộc — Hay mắc tai nạn. Sau này chết ở xa nhà (tam_hop, doManh 3)"
+      ],
+      "y_chinh": "kình – đà chiếu vào cung bạn bè, dễ va chạm khi đi cùng người ngoài",
+      "van": "Kình và đà chiếu vào cung bạn bè — sách ghi hay mắc tai nạn, và nói tới cả chuyện về sau ở xa nhà. Đọc cho đúng mức: những chuyến đi cùng bạn bè, những cuộc vui đông người là chỗ dễ có va chạm; về già nhiều khả năng sống xa quê. Đi đâu đông người thì giữ mình tỉnh."
+    },
+    "Tử (vòng Tràng Sinh) tại Tử Tức|Tử Tức": {
+      "khoa": "cách cục · sao Tử (vòng Tràng Sinh) tại cung Tử Tức",
+      "chu_de": ["sao Tử (Tràng Sinh)"],
+      "can_cu": [
+        "cach_cuc_all:Tử (vòng Tràng Sinh) tại Tử Tức — Rất khó nuôi con, nếu có con, con lớn lên cũng khắc với cha mẹ (doManh 4)",
+        "chunks_all#187 [3.81 Tử: thâm trầm, chiết giảm]"
+      ],
+      "y_chinh": "sao Tử của vòng Tràng Sinh ở cung con, con khó nuôi lúc nhỏ",
+      "van": "Ở cung con có sao Tử của vòng Tràng Sinh — sách nói rất khó nuôi con, con lớn lên dễ khắc với cha mẹ. Thời nay đọc là: giai đoạn con nhỏ cần theo dõi sức khỏe sát hơn bình thường, và khi con lớn thì cha mẹ nên lùi lại, để con tự quyết nhiều hơn.",
+      "y_dv": "Cung đại vận có sao Tử của vòng Tràng Sinh: mười năm con cái chiếm nhiều tâm sức — sức khỏe con, chuyện học của con."
     }
   },
   "bien_dieu": {
@@ -784,7 +1689,7 @@
         "chunks_all#129 [3.23 Hóa Lộc]: tăng tài tiến lộc, giữ gìn chức vị uy quyền",
         "chunks_all#108 [Liêm Trinh chủ quan lộc]"
       ],
-      "van": "Sao kỷ cương ở cung nghề còn hóa lộc: cái nghiêm của {xung} trong việc không làm người ta xa lánh mà thành lý do người ta tin giao tiền, giao việc (Liêm Trinh hóa Lộc).",
+      "van": "Sao kỷ cương ở cung nghề còn hóa lộc: cái nghiêm của {ban} trong việc không làm người ta xa lánh mà thành lý do người ta tin giao tiền, giao việc (Liêm Trinh hóa Lộc).",
       "chu_de": ["Hóa Lộc"],
       "cuc": "tốt"
     },
@@ -793,7 +1698,7 @@
       "can_cu": [
         "chunks_all#130 [3.24 Hóa Quyền]: gặp nhiều sao tốt làm tốt thêm, gặp nhiều sao xấu làm xấu thêm"
       ],
-      "van": "Sao phá cách ở cung ngoài còn hóa quyền: ra ngoài {xung} có tiếng nói, dễ thành người cầm trịch ở chỗ lạ. Nhưng sách nói hóa quyền gặp xấu thì làm xấu thêm — thắng một cuộc tranh cãi ở ngoài chưa chắc đã nên thắng (Phá Quân hóa Quyền).",
+      "van": "Sao phá cách ở cung ngoài còn hóa quyền: ra ngoài {ban} có tiếng nói, dễ thành người cầm trịch ở chỗ lạ. Nhưng sách nói hóa quyền gặp xấu thì làm xấu thêm — thắng một cuộc tranh cãi ở ngoài chưa chắc đã nên thắng (Phá Quân hóa Quyền).",
       "chu_de": ["Hóa Quyền"],
       "cuc": "trung"
     },
@@ -802,7 +1707,7 @@
       "can_cu": [
         "chunks_all#131 [3.25 Hóa Khoa]: thông minh, uyên bác; giải trừ tai họa; gặp sát tinh vô hại"
       ],
-      "van": "Sao tài còn hóa khoa — tiếng về tiền bạc sạch: người ta biết {xung} sòng phẳng, và cái tiếng ấy tự kéo mối làm ăn tới (Vũ Khúc hóa Khoa).",
+      "van": "Sao tài còn hóa khoa — tiếng về tiền bạc sạch: người ta biết {ban} sòng phẳng, và cái tiếng ấy tự kéo mối làm ăn tới (Vũ Khúc hóa Khoa).",
       "chu_de": ["Hóa Khoa"],
       "cuc": "tốt"
     },
@@ -875,7 +1780,7 @@
         "engine cachCucTungCung: Sát tinh tại Huynh Đệ: giảm số anh chị em, bất hòa",
         "chunks_all#121 [Kình Dương]"
       ],
-      "van": "Ở cung anh em có sát tinh đóng: sách nói thế ấy thì giảm số anh chị em, bất hòa. Thường là có một người anh em tính rất cứng, hay va với {xung} (Kình Dương).",
+      "van": "Ở cung anh em có sát tinh đóng: sách nói thế ấy thì giảm số anh chị em, bất hòa. Thường là có một người anh em tính rất cứng, hay va với {ban} (Kình Dương).",
       "chu_de": ["Kình Dương"],
       "cuc": "xấu"
     },
@@ -921,6 +1826,168 @@
       "van": "Lớp che ở cung bệnh làm nhẹ cả cái xấu lẫn cái tốt — bệnh khó bùng to, nhưng cũng hay lơ mơ, khó chẩn cho dứt (Tuần).",
       "chu_de": ["Tuần"],
       "cuc": "trung"
+    },
+    "sat|Hỏa Tinh|Mệnh": {
+      "khoa": "sát tinh Hỏa Tinh × cung Mệnh",
+      "chu_de": ["Hỏa Tinh"],
+      "cuc": "xấu",
+      "can_cu": ["chunks_all#122 [3.16 Hỏa, Linh]"],
+      "van": "Ở Mệnh có sao lửa: tính nóng, phản ứng nhanh, giận bùng rồi tắt — dễ nói lời làm mất người (Hỏa Tinh)."
+    },
+    "sat|Linh Tinh|Mệnh": {
+      "khoa": "sát tinh Linh Tinh × cung Mệnh",
+      "chu_de": ["Linh Tinh"],
+      "cuc": "xấu",
+      "can_cu": ["chunks_all#122"],
+      "van": "Thêm sao lửa ngầm: cái nóng không nổ ra ngay mà ủ lại, để bụng lâu (Linh Tinh)."
+    },
+    "sat|Kình Dương|Phúc Đức": {
+      "khoa": "sát tinh Kình Dương × cung Phúc Đức",
+      "chu_de": ["Kình Dương"],
+      "cuc": "xấu",
+      "can_cu": ["chunks_all#121"],
+      "van": "Ở cung phúc có sao kình: họ hàng có người tính cứng, hay tranh chấp; phúc phải giữ bằng nhường nhịn (Kình Dương)."
+    },
+    "sat|Đà La|Quan Lộc": {
+      "khoa": "sát tinh Đà La × cung Quan Lộc",
+      "chu_de": ["Đà La"],
+      "cuc": "xấu",
+      "can_cu": ["chunks_all#121", "chunks_all#73 [8.14b Sát tinh — Quan Lộc]"],
+      "van": "Cung nghề có sao đà: việc hay chậm, dây dưa, giấy tờ lâu xong; đường lên không gãy nhưng vướng (Đà La)."
+    },
+    "hoa|Kỵ|Vũ Khúc|Thiên Di": {
+      "khoa": "Hóa Kỵ × Vũ Khúc × cung Thiên Di",
+      "chu_de": ["Hóa Kỵ"],
+      "cuc": "xấu",
+      "can_cu": ["chunks_all#132"],
+      "van": "Sao tiền ở cung ngoài mang hóa kỵ: ra ngoài dễ vướng chuyện tiền — nợ, khoản chi bất ngờ, giao dịch bị kẹt (Vũ Khúc hóa Kỵ)."
+    },
+    "tt|Triệt|Thiên Di": {
+      "khoa": "Triệt × cung Thiên Di",
+      "chu_de": ["Triệt"],
+      "cuc": "xấu",
+      "can_cu": ["engine: Tuần/Triệt tại Thiên Di: phiền lòng"],
+      "van": "Cung ngoài có vạch chặn: đi đâu cũng hay bị cắt ngang kế hoạch — hoãn chuyến, đổi lịch, việc đi bàn dừng giữa chừng (Triệt)."
+    },
+    "tt|Triệt|Tật Ách": {
+      "khoa": "Triệt × cung Tật Ách",
+      "chu_de": ["Triệt"],
+      "cuc": "trung",
+      "can_cu": ["engine: Tuần/Triệt tại Tật Ách: ít bệnh tật"],
+      "van": "Vạch chặn ở cung bệnh cắt bớt cả cái xấu lẫn cái tốt — bệnh khó thành nặng (Triệt)."
+    },
+    "hoa|Lộc|Thiên Lương|Tật Ách": {
+      "khoa": "Hóa Lộc × Thiên Lương × cung Tật Ách",
+      "chu_de": ["Hóa Lộc"],
+      "cuc": "tốt",
+      "can_cu": ["chunks_all#129 [Hóa Lộc: giải trừ bệnh tật]"],
+      "van": "Sao che chở ở cung bệnh còn hóa lộc: có lộc về thuốc men, gặp thầy gặp thuốc đúng lúc (Thiên Lương hóa Lộc)."
+    },
+    "hoa|Khoa|Tả Phụ|Tật Ách": {
+      "khoa": "Hóa Khoa × Tả Phụ × cung Tật Ách",
+      "chu_de": ["Hóa Khoa"],
+      "cuc": "tốt",
+      "can_cu": ["chunks_all#131 [Hóa Khoa: giải trừ bệnh tật]"],
+      "van": "Sao phụ tá hóa khoa ở cung bệnh: khi đau ốm có người giỏi đứng ra lo (Tả Phụ hóa Khoa)."
+    },
+    "tt|Tuần|Tài Bạch": {
+      "khoa": "Tuần × cung Tài Bạch",
+      "chu_de": ["Tuần"],
+      "cuc": "trung",
+      "can_cu": ["engine: Tuần giảm 50% tính chất các sao trong cung"],
+      "van": "Cung tiền có lớp che: tiền vào chậm một nhịp, những khoản lớn hay bị trễ hạn (Tuần)."
+    },
+    "tt|Tuần|Tử Tức": {
+      "khoa": "Tuần × cung Tử Tức",
+      "chu_de": ["Tuần"],
+      "cuc": "xấu",
+      "can_cu": ["engine: Tuần giảm 50% tính chất các sao trong cung"],
+      "van": "Cung con có lớp che: chuyện con cái chậm một nhịp — có con muộn, hoặc con trưởng thành muộn (Tuần).",
+      "lat_ngan": "lớp che ấy cũng làm chuyện con cái chậm một nhịp — có con muộn, hoặc con trưởng thành muộn"
+    },
+    "sat|Địa Không|Phu Thê": {
+      "khoa": "sát tinh Địa Không × cung Phu Thê",
+      "chu_de": ["Địa Không"],
+      "cuc": "xấu",
+      "can_cu": ["chunks_all#127"],
+      "van": "Ở cung vợ chồng có sao không: có giai đoạn hụt hẫng, kỳ vọng vào nhau rồi thấy trống — hoặc mất mát tiền chung (Địa Không)."
+    },
+    "hoa|Quyền|Tử Vi|Phu Thê": {
+      "khoa": "Hóa Quyền × Tử Vi × cung Phu Thê",
+      "chu_de": ["Hóa Quyền"],
+      "cuc": "trung",
+      "can_cu": ["chunks_all#130"],
+      "van": "Sao đế ở cung vợ chồng còn hóa quyền: người bạn đời có tiếng nói lớn trong nhà, có lúc lấn át (Tử Vi hóa Quyền)."
+    },
+    "tt|Triệt|Mệnh": {
+      "khoa": "Triệt × cung Mệnh",
+      "chu_de": ["Triệt"],
+      "cuc": "xấu",
+      "can_cu": ["engine: Triệt Án Cung Mệnh — tiềm năng bị kìm hãm ở giai đoạn trẻ"],
+      "van": "Ở Mệnh có vạch chặn: thời trẻ tiềm năng bị kìm, việc gì cũng phải gắng hơn người; qua ba mươi vạch chặn mỏng dần (Triệt)."
+    },
+    "hoa|Kỵ|Văn Khúc|Phụ Mẫu": {
+      "khoa": "Hóa Kỵ × Văn Khúc × cung Phụ Mẫu",
+      "chu_de": ["Hóa Kỵ"],
+      "cuc": "xấu",
+      "can_cu": ["chunks_all#132", "chunks_all#51"],
+      "van": "Sao văn chương ở cung cha mẹ mang hóa kỵ: chuyện học hành, giấy tờ liên quan đến cha mẹ hay vướng (Văn Khúc hóa Kỵ)."
+    },
+    "tt|Triệt|Phụ Mẫu": {
+      "khoa": "Triệt × cung Phụ Mẫu",
+      "chu_de": ["Triệt"],
+      "cuc": "xấu",
+      "can_cu": ["chunks_all#56"],
+      "van": "Cung cha mẹ có vạch chặn: duyên với cha mẹ dễ đứt quãng — xa cách, ít gặp (Triệt)."
+    },
+    "hoa|Lộc|Vũ Khúc|Nô Bộc": {
+      "khoa": "Hóa Lộc × Vũ Khúc × cung Nô Bộc",
+      "chu_de": ["Hóa Lộc"],
+      "cuc": "tốt",
+      "can_cu": ["chunks_all#10 [Khoa, Quyền, Lộc — Nô Bộc]"],
+      "van": "Sao tiền ở cung bạn bè hóa lộc: có lộc từ người làm cùng, đối tác — làm ăn với người ngoài có lời (Vũ Khúc hóa Lộc)."
+    },
+    "hoa|Quyền|Tham Lang|Nô Bộc": {
+      "khoa": "Hóa Quyền × Tham Lang × cung Nô Bộc",
+      "chu_de": ["Hóa Quyền"],
+      "cuc": "trung",
+      "can_cu": ["chunks_all#10: người giúp việc khá giả nhưng hay lấn át người trên"],
+      "van": "Sao tham ở cung bạn bè hóa quyền: người quanh mình có thế lực, và dễ muốn lấn quyền (Tham Lang hóa Quyền)."
+    },
+    "sat|Linh Tinh|Tật Ách": {
+      "khoa": "sát tinh Linh Tinh × cung Tật Ách",
+      "chu_de": ["Linh Tinh"],
+      "cuc": "xấu",
+      "can_cu": ["chunks_all#122"],
+      "van": "Ở cung bệnh có sao lửa ngầm: bệnh hay âm ỉ, dính tới nóng trong, thần kinh, mất ngủ (Linh Tinh)."
+    },
+    "sat|Hỏa Tinh|Tài Bạch": {
+      "khoa": "sát tinh Hỏa Tinh × cung Tài Bạch",
+      "chu_de": ["Hỏa Tinh"],
+      "cuc": "xấu",
+      "can_cu": ["chunks_all#122"],
+      "van": "Ở cung tiền có sao lửa: tiền nóng — vào nhanh, ra nhanh, dễ chi theo cơn bốc (Hỏa Tinh)."
+    },
+    "hoa|Khoa|Thiên Lương|Tài Bạch": {
+      "khoa": "Hóa Khoa × Thiên Lương × cung Tài Bạch",
+      "chu_de": ["Hóa Khoa"],
+      "cuc": "tốt",
+      "can_cu": ["chunks_all#131"],
+      "van": "Sao che chở ở cung tiền hóa khoa: tiền đi kèm tiếng tốt, người ta tin giao tiền (Thiên Lương hóa Khoa)."
+    },
+    "sat|Kình Dương|Tử Tức": {
+      "khoa": "sát tinh Kình Dương × cung Tử Tức",
+      "chu_de": ["Kình Dương"],
+      "cuc": "xấu",
+      "can_cu": ["chunks_all#100"],
+      "van": "Ở cung con có sao kình: sách xếp vào nhóm khó nuôi, con không hợp tính cha mẹ — con cứng đầu, va chạm sớm (Kình Dương)."
+    },
+    "sat|Đà La|Huynh Đệ": {
+      "khoa": "sát tinh Đà La × cung Huynh Đệ",
+      "chu_de": ["Đà La"],
+      "cuc": "xấu",
+      "can_cu": ["chunks_all#121"],
+      "van": "Ở cung anh em có sao đà: chuyện giữa anh em hay dây dưa, giận lâu khó dứt (Đà La)."
     }
   },
   "phan_quyet": {
@@ -1007,6 +2074,69 @@
       "co_cach": "Chuyện anh em là chỗ yếu tương đối của lá số — điểm đáng chú ý: {y_chinh}.",
       "khong_cach": "Chuyện anh em là chỗ yếu tương đối của lá số, không có cách cục nào đỡ.",
       "chu_de": ["phán quyết Huynh Đệ"]
+    },
+    "Mệnh|Xấu rõ": {
+      "khoa": "phán quyết · Mệnh × Xấu rõ",
+      "can_cu": ["nhãn Luận sao"],
+      "chu_de": ["phán quyết Mệnh"],
+      "co_cach": "Đây là lá Mệnh nặng, nói thẳng để biết đường giữ: {y_chinh}.",
+      "khong_cach": "Đây là lá Mệnh nặng, nói thẳng để biết đường giữ — không có cách cục nào đỡ, nên phải đỡ bằng thói quen."
+    },
+    "Mệnh|Trung bình": {
+      "khoa": "phán quyết · Mệnh × Trung bình",
+      "can_cu": ["nhãn Luận sao"],
+      "chu_de": ["phán quyết Mệnh"],
+      "co_cach": "Lá Mệnh ở mức giữa, nhiều điều kiện hơn là định sẵn: {y_chinh}.",
+      "khong_cach": "Lá Mệnh ở mức giữa, nhiều điều kiện hơn là định sẵn."
+    },
+    "Quan Lộc|Trung bình": {
+      "khoa": "phán quyết · Quan Lộc × Trung bình",
+      "can_cu": ["nhãn Luận sao"],
+      "chu_de": ["phán quyết Quan Lộc"],
+      "co_cach": "Sự nghiệp ở mức giữa — điểm nổi nhất: {y_chinh}.",
+      "khong_cach": "Sự nghiệp ở mức giữa, không có cách cục nào nổi lên, nên đọc từ sao chủ cung."
+    },
+    "Thiên Di|Trung bình": {
+      "khoa": "phán quyết · Thiên Di × Trung bình",
+      "can_cu": ["nhãn Luận sao"],
+      "chu_de": ["phán quyết Thiên Di"],
+      "co_cach": "Chuyện ra ngoài ở mức vừa — điểm nổi nhất: {y_chinh}.",
+      "khong_cach": "Chuyện ra ngoài ở mức vừa, không có cách cục nào nổi lên."
+    },
+    "Tật Ách|Khá": {
+      "khoa": "phán quyết · Tật Ách × Khá",
+      "can_cu": ["nhãn Luận sao"],
+      "chu_de": ["phán quyết Tật Ách"],
+      "co_cach": "Sức khỏe là chỗ khá của lá số: {y_chinh}.",
+      "khong_cach": "Sức khỏe là chỗ khá của lá số, dù không dựa vào cách cục nào."
+    },
+    "Tài Bạch|Trung bình": {
+      "khoa": "phán quyết · Tài Bạch × Trung bình",
+      "can_cu": ["nhãn Luận sao"],
+      "chu_de": ["phán quyết Tài Bạch"],
+      "co_cach": "Tiền bạc ở mức vừa — điểm nổi nhất: {y_chinh}.",
+      "khong_cach": "Tiền bạc ở mức vừa, không có cách cục nào nổi lên, nên đọc từ sao chủ cung."
+    },
+    "Huynh Đệ|Trung bình": {
+      "khoa": "phán quyết · Huynh Đệ × Trung bình",
+      "can_cu": ["nhãn Luận sao"],
+      "chu_de": ["phán quyết Huynh Đệ"],
+      "co_cach": "Chuyện anh em ở mức vừa — điểm nổi nhất: {y_chinh}.",
+      "khong_cach": "Chuyện anh em ở mức vừa, không có cách cục nào nổi lên."
+    },
+    "Nô Bộc|Yếu": {
+      "khoa": "phán quyết · Nô Bộc × Yếu",
+      "can_cu": ["nhãn Luận sao"],
+      "chu_de": ["phán quyết Nô Bộc"],
+      "co_cach": "Bạn bè, cộng sự là chỗ yếu tương đối — điểm đáng chú ý: {y_chinh}.",
+      "khong_cach": "Bạn bè, cộng sự là chỗ yếu tương đối, không có cách cục nào đỡ."
+    },
+    "Tật Ách|Yếu": {
+      "khoa": "phán quyết · Tật Ách × Yếu",
+      "can_cu": ["nhãn Luận sao"],
+      "chu_de": ["phán quyết Tật Ách"],
+      "co_cach": "Sức khỏe là chỗ yếu tương đối của lá số — điểm đáng chú ý: {y_chinh}.",
+      "khong_cach": "Sức khỏe là chỗ yếu tương đối của lá số — không có cách cục nào đỡ, nên phải giữ bằng thói quen."
     }
   },
   "lat": {
@@ -1014,7 +2144,7 @@
       "khoa": "câu lật R1 · cách tốt mạnh + sát tinh đồng cung",
       "can_cu": ["chunks_all#105 [1.11 Lục Sát]"],
       "van": [
-        "Có điều, cái tốt ấy có điều kiện: ngay trong cung còn sát tinh ({sao_xau}), nên cách cục kia ({cach}) chỉ trọn khi {xung} chặn được chỗ rò — buông lỏng là mất phần lớn cái lợi.",
+        "Có điều, cái tốt ấy có điều kiện: ngay trong cung còn sát tinh ({sao_xau}), nên cách cục kia ({cach}) chỉ trọn khi {ban} chặn được chỗ rò — buông lỏng là mất phần lớn cái lợi.",
         "Nhưng đừng vội mừng: cùng cung còn sát tinh ({sao_xau}). Cái lợi của cách cục ({cach}) có thật, chỉ là nó rò ra theo những khoản hụt bất ngờ nếu không ai canh."
       ],
       "chu_de": ["{sao_xau}"]
@@ -1085,7 +2215,7 @@
       "khoa": "câu lật R2 · Thân hơn Mệnh ≥ 2 bậc",
       "can_cu": ["chunks_all#105 [1.7]"],
       "van": [
-        "Ở đây Thân gánh đỡ cho Mệnh: cung Mệnh chỉ {bac_menh}, nhưng cung an Thân ({cung_than}) lên tới {bac_than} — khởi điểm không đẹp, nhưng những gì {xung} tự làm ra về sau sẽ bù được."
+        "Ở đây Thân gánh đỡ cho Mệnh: cung Mệnh chỉ {bac_menh}, nhưng cung an Thân ({cung_than}) lên tới {bac_than} — khởi điểm không đẹp, nhưng những gì {ban} tự làm ra về sau sẽ bù được."
       ],
       "chu_de": ["Mệnh – Thân"]
     },
@@ -1217,13 +2347,94 @@
         "Cung sự nghiệp ở ngay đối diện, mức khá: việc nặng lên thì nhà phải nhường, và ngược lại."
       ],
       "chu_de": ["hook → Quan Lộc"]
+    },
+    "xung_chieu|Thiên Di|Trung bình": {
+      "khoa": "hook · xung_chieu → Thiên Di × Trung bình",
+      "can_cu": ["quan hệ tam hợp/xung chiếu do engine trả"],
+      "chu_de": ["hook → Thiên Di"],
+      "van": [
+        "Ngay đối diện là cung xuất hành, ở mức giữa — cái gì ở đây cũng soi sang chuyện đi ra ngoài.",
+        "Đối diện cung này là cung ra ngoài, mức vừa: hai chuyện kéo nhau qua lại."
+      ]
+    },
+    "xung_chieu|Tật Ách|Khá": {
+      "khoa": "hook · xung_chieu → Tật Ách × Khá",
+      "can_cu": ["quan hệ tam hợp/xung chiếu do engine trả"],
+      "chu_de": ["hook → Tật Ách"],
+      "van": [
+        "Đối diện là cung sức khỏe, xếp mức khá — thân thể là chỗ đỡ cho cung này.",
+        "Cung sức khỏe ngay đối diện ở mức khá: còn sức thì những chuyện ở đây còn gỡ được."
+      ]
+    },
+    "tam_hop|Thiên Di|Trung bình": {
+      "khoa": "hook · tam_hop → Thiên Di × Trung bình",
+      "can_cu": ["quan hệ tam hợp/xung chiếu do engine trả"],
+      "chu_de": ["hook → Thiên Di"],
+      "van": [
+        "Cùng thế tam hợp là cung xuất hành, mức vừa — mạch này chạy ra bên ngoài.",
+        "Theo thế tam hợp, chuyện ở đây nối sang chuyện đi xa, giao thiệp — mức vừa."
+      ]
+    },
+    "tam_hop|Tật Ách|Khá": {
+      "khoa": "hook · tam_hop → Tật Ách × Khá",
+      "can_cu": ["quan hệ tam hợp/xung chiếu do engine trả"],
+      "chu_de": ["hook → Tật Ách"],
+      "van": [
+        "Cùng thế tam hợp là cung sức khỏe, mức khá — có sức để chịu.",
+        "Theo thế tam hợp, mạch này nối sang cung sức khỏe, xếp mức khá: thân thể đỡ được phần nào."
+      ]
+    },
+    "xung_chieu|Phu Thê|Trung bình": {
+      "khoa": "hook · xung_chieu → Phu Thê × Trung bình",
+      "can_cu": ["quan hệ tam hợp/xung chiếu do engine trả"],
+      "chu_de": ["hook → Phu Thê"],
+      "van": [
+        "Ngay đối diện là cung vợ chồng, mức vừa — việc nặng lên thì nhà phải chia sẻ.",
+        "Đối diện là cung vợ chồng, ở mức giữa: hai chuyện này luôn kéo nhau."
+      ]
+    },
+    "tam_hop|Huynh Đệ|Trung bình": {
+      "khoa": "hook · tam_hop → Huynh Đệ × Trung bình",
+      "can_cu": ["quan hệ tam hợp/xung chiếu do engine trả"],
+      "chu_de": ["hook → Huynh Đệ"],
+      "van": [
+        "Cùng thế tam hợp là cung anh em, mức vừa — chuyện ở đây có phần dính tới người cùng trang lứa.",
+        "Theo thế tam hợp, chuyện ở đây có dính tới anh em, bạn đồng lứa — mức vừa."
+      ]
+    },
+    "tam_hop|Mệnh|Xấu rõ": {
+      "khoa": "hook · tam_hop → Mệnh × Xấu rõ",
+      "can_cu": ["quan hệ tam hợp/xung chiếu do engine trả"],
+      "chu_de": ["hook → Mệnh"],
+      "van": [
+        "Cung này đứng cùng thế tam hợp với chính Mệnh, mà Mệnh là chỗ nặng nhất của lá số — cái hụt ở đây có gốc từ chính tính mình, nên cũng sửa được từ chính mình.",
+        "Theo thế tam hợp, cung này nối thẳng về Mệnh — chỗ nặng nhất của lá số: sửa từ gốc thì ngọn cũng đỡ."
+      ]
+    },
+    "xung_chieu|Tử Tức|Trung bình": {
+      "khoa": "hook · xung_chieu → Tử Tức × Trung bình",
+      "can_cu": ["quan hệ tam hợp/xung chiếu do engine trả"],
+      "chu_de": ["hook → Tử Tức"],
+      "van": [
+        "Đối diện là cung con cái, mức vừa — nhà cửa và con cái soi vào nhau.",
+        "Ngay đối diện là cung con, ở mức giữa: chuyện ở đây hay quy về con cái."
+      ]
+    },
+    "tam_hop|Điền Trạch|Khá": {
+      "khoa": "hook · tam_hop → Điền Trạch × Khá",
+      "can_cu": ["quan hệ tam hợp/xung chiếu do engine trả"],
+      "chu_de": ["hook → Điền Trạch"],
+      "van": [
+        "Cùng thế tam hợp là cung nhà đất, xếp mức khá — có chỗ dựa vật chất.",
+        "Theo thế tam hợp, mạch này nối sang cung nhà đất, mức khá: nhà cửa là chỗ đỡ."
+      ]
     }
   },
   "tong_quan": {
     "than_cu|Phúc Đức": {
       "khoa": "tổng quan · Thân cư Phúc Đức",
       "can_cu": ["chunks_all#105 [1.7 Cung Mệnh – Cung Thân; 1.8 Cung Phúc Đức]"],
-      "van": "Thân lại an ở cung Phúc Đức — nghĩa là nửa sau cuộc đời, thứ quyết định {xung} đi tới đâu không chỉ là tài mà là phúc: cách mình đối xử với người trong họ, với người yếu thế, quay lại đỡ mình hay không.",
+      "van": "Thân lại an ở cung Phúc Đức — nghĩa là nửa sau cuộc đời, thứ quyết định {ban} đi tới đâu không chỉ là tài mà là phúc: cách mình đối xử với người trong họ, với người yếu thế, quay lại đỡ mình hay không.",
       "chu_de": ["than_cu"]
     },
     "menh_cuc|menh_khac_cuc": {
@@ -1231,7 +2442,7 @@
       "can_cu": [
         "chunks_all#104 [1.4 Bản Mệnh – Cục]: Bản Mệnh khắc Cục: rất xấu, dù toàn thể lá số có tốt chăng nữa, độ số cũng bị chiết giảm một phần"
       ],
-      "van": "Một chi tiết nền ít ai để ý: bản mệnh ({menh}) khắc cục ({cuc}). Sách xếp đây là thế bất lợi — lá số tốt đến mấy cũng bị chiết giảm một phần. Hiểu đời thường: {xung} hay tự làm khó mình, cái gì cũng muốn làm trội hơn mức cần, và hao sức vào những trận không đáng.",
+      "van": "Một chi tiết nền ít ai để ý: bản mệnh ({menh}) khắc cục ({cuc}). Sách xếp đây là thế bất lợi — lá số tốt đến mấy cũng bị chiết giảm một phần. Hiểu đời thường: {ban} hay tự làm khó mình, cái gì cũng muốn làm trội hơn mức cần, và hao sức vào những trận không đáng.",
       "chu_de": ["menh_cuc"]
     },
     "thai_tue|Mệnh|nhom1": {
@@ -1247,8 +2458,50 @@
       "can_cu": [
         "engine: Vòng Thái Tuế nhóm 3 → đối kháng Thái Tuế, khó đạt chí nguyện, làm việc không đúng sở nguyện; bù lại thông minh, tháo vát, hoạt bát"
       ],
-      "van": "Riêng cung an Thân lại rơi vào nhóm đối kháng (Tang Môn · Tuế Phá · Điếu Khách): sách nói khó đạt đúng chí nguyện, hay phải làm việc không đúng sở nguyện; bù lại thông minh, tháo vát, hoạt bát. Nói gọn: nghĩ một đằng, đời đẩy một nẻo, và {xung} vẫn xoay xở được ở cái nẻo ấy.",
+      "van": "Riêng cung an Thân lại rơi vào nhóm đối kháng (Tang Môn · Tuế Phá · Điếu Khách): sách nói khó đạt đúng chí nguyện, hay phải làm việc không đúng sở nguyện; bù lại thông minh, tháo vát, hoạt bát. Nói gọn: nghĩ một đằng, đời đẩy một nẻo, và {ban} vẫn xoay xở được ở cái nẻo ấy.",
       "chu_de": ["thai_tue"]
+    },
+    "than_cu|Phu Thê": {
+      "khoa": "tổng quan · Thân cư Phu Thê",
+      "can_cu": ["chunks_all#105 [1.7 Cung Mệnh – Cung Thân]"],
+      "chu_de": ["than_cu"],
+      "van": "Thân lại an ở cung vợ chồng — nửa sau cuộc đời xoay quanh người bạn đời nhiều hơn người ta nghĩ: chọn đúng người thì đời thuận, chọn sai thì mọi chuyện khác đều bị kéo theo."
+    },
+    "menh_cuc|cuc_sinh_menh": {
+      "khoa": "tổng quan · cục sinh bản mệnh",
+      "can_cu": ["chunks_all#104 [1.4 Bản Mệnh – Cục]: tương sinh là tốt"],
+      "chu_de": ["menh_cuc"],
+      "van": "Một chi tiết nền thuận: cục ({cuc}) sinh bản mệnh ({menh}). Sách coi tương sinh giữa bản mệnh và cục là tốt — hoàn cảnh quanh mình có xu hướng nuôi mình, dù lá số có nặng ở chỗ khác."
+    },
+    "menh_cuc|cuc_khac_menh": {
+      "khoa": "tổng quan · cục khắc bản mệnh",
+      "can_cu": ["chunks_all#104 [1.4 Bản Mệnh – Cục]"],
+      "chu_de": ["menh_cuc"],
+      "van": "Một chi tiết nền bất lợi: cục ({cuc}) khắc bản mệnh ({menh}). Sách xếp tương khắc giữa bản mệnh và cục vào thế bị đè — hoàn cảnh hay ép mình phải gồng; cái cần là chọn môi trường ít va chạm, đừng tự chọn những trận đối đầu."
+    },
+    "thai_tue|Mệnh|nhom3": {
+      "khoa": "tổng quan · vòng Thái Tuế tại Mệnh thuộc nhóm 3",
+      "can_cu": ["engine THAI_TUE_NHOM_Y_NGHIA[3]"],
+      "chu_de": ["thai_tue"],
+      "van": "Vòng Thái Tuế đặt Mệnh vào nhóm đối kháng (Tang Môn · Tuế Phá · Điếu Khách): sách nói khó đạt đúng chí nguyện, hay phải làm việc không đúng sở nguyện; bù lại thông minh, tháo vát, hoạt bát."
+    },
+    "thai_tue|Thân|nhom1": {
+      "khoa": "tổng quan · vòng Thái Tuế tại cung an Thân thuộc nhóm 1",
+      "can_cu": ["engine THAI_TUE_NHOM_Y_NGHIA[1]"],
+      "chu_de": ["thai_tue"],
+      "van": "Riêng cung an Thân lại rơi vào nhóm chính danh (Thái Tuế · Quan Phù · Bạch Hổ): những gì {ban} tự làm ra về sau thì ngay thẳng, có tư cách, và được người quanh mến trọng."
+    },
+    "thai_tue|Mệnh|nhom2": {
+      "khoa": "tổng quan · vòng Thái Tuế tại Mệnh thuộc nhóm 2",
+      "can_cu": ["engine THAI_TUE_NHOM_Y_NGHIA[2]"],
+      "chu_de": ["thai_tue"],
+      "van": "Vòng Thái Tuế đặt Mệnh vào nhóm Thiếu Dương · Tử Phù · Phúc Đức: sáng suốt nhưng hay muốn hơn người; sách dặn nếu thắng bằng thủ đoạn thì thành rồi cũng hỏng, còn sống theo lẽ lành thì vận yên."
+    },
+    "thai_tue|Thân|nhom4": {
+      "khoa": "tổng quan · vòng Thái Tuế tại cung an Thân thuộc nhóm 4",
+      "can_cu": ["engine THAI_TUE_NHOM_Y_NGHIA[4]"],
+      "chu_de": ["thai_tue"],
+      "van": "Riêng cung an Thân rơi vào nhóm Thiếu Âm · Long Đức · Trực Phù: thế của người làm cho người khác — làm thành việc mà không được hưởng xứng, dễ bị bạc đãi; bù lại được hưởng phúc, an lành. Biết vậy thì ghi rõ phần mình ngay từ đầu."
     }
   },
   "dai_van": {
@@ -1283,7 +2536,10 @@
     "cung|Quan Lộc": {
       "khoa": "đại vận đứng tại cung Quan Lộc",
       "can_cu": ["CUNG_DESC Quan Lộc"],
-      "van": "Đại vận về cung sự nghiệp: mười năm công việc chiếm trọn khung hình.",
+      "van": {
+        "lao_nien": "Đại vận về cung sự nghiệp khi đã cao tuổi: không còn là chuyện ghế, mà là vai trò — người được hỏi ý, người giữ nếp, người truyền nghề.",
+        "mac_dinh": "Đại vận về cung sự nghiệp: mười năm công việc chiếm trọn khung hình."
+      },
       "chu_de": ["Quan Lộc"],
       "giai_doan": ["thanh_nien", "trung_nien"]
     },
@@ -1349,12 +2605,18 @@
     "flag|🔴": {
       "khoa": "điểm đại vận engine · cờ đỏ",
       "can_cu": ["engine daiVans[].scoring.flag"],
-      "van": [
-        "Điểm vận thấp ({tong}/10): quãng nên phòng thủ — giữ tiền, giữ sức, tránh cam kết dài.",
-        "Vận xuống ({tong}/10) — làm ít mà chắc, đừng mở rộng.",
-        "{tong}/10 là quãng trũng: việc gì cũng nên có đường lui."
-      ],
-      "chu_de": ["🔴"]
+      "van": {
+        "thieu_nien": [
+          "Điểm vận thấp ({tong}/10) ngay từ tuổi nhỏ: nhà có thể khó khăn, đứa trẻ dễ ốm hoặc chịu thiệt — cần người lớn che chắn nhiều hơn."
+        ],
+        "mac_dinh": [
+          "Điểm vận thấp ({tong}/10): quãng nên phòng thủ — giữ tiền, giữ sức, tránh cam kết dài.",
+          "Vận xuống ({tong}/10) — làm ít mà chắc, đừng mở rộng.",
+          "{tong}/10 là quãng trũng: việc gì cũng nên có đường lui."
+        ]
+      },
+      "chu_de": ["🔴"],
+      "giai_doan": ["thanh_nien", "trung_nien", "lao_nien"]
     },
     "bo|TPVT>TPVT": {
       "khoa": "bộ sao Mệnh Tử-Phủ-Vũ-Tướng → bộ sao vận Tử-Phủ-Vũ-Tướng",
@@ -1371,7 +2633,7 @@
     "bo|TPVT>CNDL": {
       "khoa": "bộ sao Mệnh Tử-Phủ-Vũ-Tướng → bộ sao vận Cơ-Nguyệt-Đồng-Lương",
       "can_cu": ["luận đoán engine: Mệnh TPVT — Hạn CNDL: hiển hách xứng ý toại lòng"],
-      "van": "Bộ sao của vận (Cơ – Nguyệt – Đồng – Lương) mềm hơn bộ sao Mệnh (Tử – Phủ – Vũ – Tướng): sách vẫn cho là xứng ý, với điều kiện {xung} chịu làm theo lối mềm, đi đường vòng thay vì đi thẳng.",
+      "van": "Bộ sao của vận (Cơ – Nguyệt – Đồng – Lương) mềm hơn bộ sao Mệnh (Tử – Phủ – Vũ – Tướng): sách vẫn cho là xứng ý, với điều kiện {ban} chịu làm theo lối mềm, đi đường vòng thay vì đi thẳng.",
       "chu_de": ["TPVT>CNDL"]
     },
     "vh|Thiên Tướng sáng sủa": {
@@ -1472,6 +2734,217 @@
       ],
       "van": "Có sao Phượng trong cung vận, sách ghi bị trách oán: làm tốt mà vẫn bị nói, vì thay đổi thường làm phật lòng ai đó. Nói trước, giải thích trước thì đỡ.",
       "chu_de": ["Hạn gặp Phượng Các"]
+    },
+    "cung|Huynh Đệ": {
+      "khoa": "đại vận đứng tại cung Huynh Đệ",
+      "can_cu": ["CUNG_DESC Huynh Đệ"],
+      "chu_de": ["Huynh Đệ"],
+      "van": {
+        "thanh_nien": "Đại vận về cung anh em: mười năm bạn đồng lứa, anh chị em, người cùng trang lứa quyết định nhiều chuyện — chọn bạn quan trọng hơn chọn trường.",
+        "mac_dinh": "Đại vận về cung anh em: mười năm mà quan hệ ngang hàng — anh em, bạn bè, đồng nghiệp — là trục chính, kể cả chuyện tiền chung."
+      }
+    },
+    "cung|Phu Thê": {
+      "khoa": "đại vận đứng tại cung Phu Thê",
+      "can_cu": ["CUNG_DESC Phu Thê"],
+      "chu_de": ["Phu Thê"],
+      "van": "Đại vận về cung vợ chồng: mười năm chuyện lập gia đình, giữ gia đình là trục chính."
+    },
+    "cung|Tử Tức": {
+      "khoa": "đại vận đứng tại cung Tử Tức",
+      "can_cu": ["CUNG_DESC Tử Tức"],
+      "chu_de": ["Tử Tức"],
+      "van": "Đại vận về cung con cái: mười năm con cái, học trò, người mình nuôi dạy chiếm nhiều tâm sức nhất."
+    },
+    "bo|CNDL>CNDL": {
+      "khoa": "bộ sao Mệnh Cơ-Nguyệt-Đồng-Lương → vận Cơ-Nguyệt-Đồng-Lương",
+      "can_cu": ["engine scoring.nhanHoa: CNDL:CNDL = 2"],
+      "chu_de": ["CNDL>CNDL"],
+      "van": "Bộ sao của vận cùng nhóm với bộ sao Mệnh (Cơ – Nguyệt – Đồng – Lương): vận hợp người, đi theo lối mềm là thuận."
+    },
+    "bo|CNDL>TPVT": {
+      "khoa": "bộ sao Mệnh Cơ-Nguyệt-Đồng-Lương → vận Tử-Phủ-Vũ-Tướng",
+      "can_cu": ["engine scoring.nhanHoa: CNDL:TPVT = 1,5"],
+      "chu_de": ["CNDL>TPVT"],
+      "van": "Bộ sao của vận (Tử – Phủ – Vũ – Tướng) cứng hơn bộ sao Mệnh (Cơ – Nguyệt – Đồng – Lương): vận đòi {ban} đứng ra gánh, cầm quyết — chịu được thì lên."
+    },
+    "bo|CNDL>CN": {
+      "khoa": "bộ sao Mệnh Cơ-Nguyệt-Đồng-Lương → vận Cự-Nhật",
+      "can_cu": ["engine scoring.nhanHoa: CNDL:CN = 0,5"],
+      "chu_de": ["CNDL>CN"],
+      "van": "Bộ sao của vận (Cự – Nhật) lệch hẳn bộ sao Mệnh (Cơ – Nguyệt – Đồng – Lương): engine chấm thấp sự tương hợp này — vận nhiều lời ra tiếng vào, dễ mệt vì phải giải thích."
+    },
+    "vh|Phá Quân mờ ám": {
+      "khoa": "vận hạn · Phá Quân mờ ám",
+      "can_cu": [
+        "cach_cuc_all:Phá Quân mờ ám|Vận Hạn — Đau ốm nặng, thường mắc tội tù, có tang, nếu có quan chức tất bị bãi truất (doManh 4)"
+      ],
+      "chu_de": ["Phá Quân mờ ám"],
+      "van": {
+        "thieu_nien": "Sao phá đứng tối cầm vận lúc nhỏ: sách ghi đau ốm, tang, chuyện pháp lý — với một đứa trẻ, đọc là quãng nhà có biến (ốm đau, mất người thân, kinh tế sa sút) và bản thân dễ ốm, dễ ngã. Người lớn cần giữ nhịp sinh hoạt của trẻ ổn định.",
+        "mac_dinh": "Sao phá đứng tối trong cung vận: sách ghi đau ốm nặng, vướng pháp lý, có tang, mất chức. Đọc cho đúng mức: quãng này đừng ký thứ mình không nắm chắc, giữ sức khỏe, và chuẩn bị cho những thay đổi không muốn."
+      },
+      "giai_doan": ["thanh_nien", "trung_nien", "lao_nien"]
+    },
+    "vh|Song Hao hoạnh phát danh tài": {
+      "khoa": "vận hạn · Song Hao hoạnh phát danh tài",
+      "can_cu": [
+        "cach_cuc_all:Song Hao hoạnh phát danh tài|Vận Hạn — Dễ kiếm tiền, danh tài phát triển (dk: sáng sủa; doManh 4)"
+      ],
+      "chu_de": ["Song Hao hoạnh phát danh tài"],
+      "van": {
+        "thieu_nien": "Mặt sáng của quãng này: tiền trong nhà có lúc vào nhanh — với tuổi nhỏ, cái hưởng được chủ yếu là được cho đi đây đi đó, được học thêm thứ mới.",
+        "mac_dinh": "Sao hao ở thế sáng lại thành hoạnh phát: dễ kiếm tiền, danh tiếng lên — tiền đến nhanh thì cũng đi nhanh, nên chốt phần giữ ngay khi có."
+      },
+      "giai_doan": ["thanh_nien", "trung_nien", "lao_nien"]
+    },
+    "vh|Thiên Việt": {
+      "khoa": "vận hạn · Thiên Việt (tốt)",
+      "can_cu": [
+        "cach_cuc_all:Thiên Việt|Vận Hạn — Hoạnh phát danh tài, có tiếng tăm lừng lẫy (doManh 4)"
+      ],
+      "chu_de": ["Thiên Việt"],
+      "van": {
+        "thieu_nien": "Sao quý nhân cầm vận lúc nhỏ: được thầy cô, người lớn để ý nâng đỡ; học hành có người dẫn.",
+        "mac_dinh": "Sao quý nhân trong cung vận: sách nói hoạnh phát danh tài, có tiếng — quãng có người nâng, có cơ hội được biết đến."
+      },
+      "giai_doan": ["thanh_nien", "trung_nien", "lao_nien"]
+    },
+    "vh|Hạn gặp Thiên Việt": {
+      "khoa": "vận hạn · Hạn gặp Thiên Việt (xấu)",
+      "can_cu": ["cach_cuc_all:Hạn gặp Thiên Việt|Vận Hạn — Sét đánh (doManh 2)"],
+      "chu_de": ["Hạn gặp Thiên Việt"],
+      "van": "Sách có một chữ rất nặng cho sao này khi vào hạn: sét đánh. Đọc thực tế là cẩn thận với điện, thời tiết xấu, những tai nạn đến bất ngờ — kiểm tra điện trong nhà, tránh ra ngoài lúc giông."
+    },
+    "vh|Thất Sát mờ ám": {
+      "khoa": "vận hạn · Thất Sát mờ ám",
+      "can_cu": [
+        "cach_cuc_all:Thất Sát mờ ám|Vận Hạn — Hay gặp những chuyện buồn bực, đau ốm, thường có tang, làm việc thất bại (doManh 4)"
+      ],
+      "chu_de": ["Thất Sát mờ ám"],
+      "van": "Sao sát đứng tối trong cung vận: sách ghi hay gặp chuyện buồn bực, đau ốm, có tang, làm việc thất bại. Quãng này không phải quãng mở rộng: làm ít việc, làm chắc, và để dành sức cho người nhà.",
+      "giai_doan": ["thanh_nien", "trung_nien", "lao_nien"]
+    },
+    "vh|Thiên Lương sáng sủa": {
+      "khoa": "vận hạn · Thiên Lương sáng sủa",
+      "can_cu": [
+        "cach_cuc_all:Thiên Lương sáng sủa|Vận Hạn — Danh tài hưng vượng hay gặp vui mừng, nếu đau ốm cũng chóng qua khỏi (doManh 4)"
+      ],
+      "chu_de": ["Thiên Lương sáng sủa"],
+      "van": "Sao che chở sáng cầm vận: danh tài hưng vượng, hay gặp chuyện vui, có ốm cũng chóng khỏi — quãng được người tin, được nhờ."
+    },
+    "vh|Cự Môn mờ ám": {
+      "khoa": "vận hạn · Cự Môn mờ ám",
+      "can_cu": [
+        "cach_cuc_all:Cự Môn mờ ám|Vận Hạn — Hay phiền lòng, mắc khẩu thiệt, thị phi, kiện cáo, hao tán tiền tài (dk: nhập hạn tại Tứ Mộ; doManh 4)"
+      ],
+      "chu_de": ["Cự Môn mờ ám"],
+      "van": {
+        "lao_nien": "Sao ăn nói đứng tối cầm vận khi đã cao tuổi: dễ phiền lòng vì lời qua tiếng lại trong nhà, chuyện chia của, chuyện con cháu. Nói ít, viết rõ những gì cần để lại.",
+        "mac_dinh": "Sao ăn nói đứng tối trong cung vận: sách ghi phiền lòng, khẩu thiệt, thị phi, kiện cáo, hao tiền. Quãng này giữ lời, giữ giấy tờ."
+      },
+      "giai_doan": ["thanh_nien", "trung_nien"]
+    },
+    "vh|Kim Mệnh hạn đến cung Tý": {
+      "khoa": "vận hạn · Kim Mệnh hạn đến cung Tý",
+      "can_cu": [
+        "cach_cuc_all:Kim Mệnh hạn đến cung Tý|Vận Hạn — Bản Mệnh bị hao tổn, thường mắc tai ương (doManh 3)"
+      ],
+      "chu_de": ["Kim Mệnh hạn đến cung Tý"],
+      "van": {
+        "lao_nien": "Bản mệnh Kim mà hạn đến đất Thủy (Tý): sách nói bản mệnh bị hao tổn, hay gặp tai ương. Ở tuổi rất cao, nghĩa là sức tụt nhanh hơn — giữ ấm, giữ ăn uống, luôn có người ở cạnh.",
+        "mac_dinh": "Bản mệnh Kim mà hạn đến đất Thủy (Tý): sách nói bản mệnh bị hao tổn, hay gặp tai ương — quãng này giữ sức, đừng làm quá tay."
+      }
+    },
+    "vh|Hạn gặp Thiên Hình": {
+      "khoa": "vận hạn · Hạn gặp Thiên Hình",
+      "can_cu": [
+        "cach_cuc_all:Hạn gặp Thiên Hình|Vận Hạn — Đòn đánh, ẩu đả, nếu không cũng mắc tù tội / Có thương tích ở đầu… (doManh 3)"
+      ],
+      "chu_de": ["Hạn gặp Thiên Hình"],
+      "van": {
+        "thieu_nien": "Sao hình trong cung vận lúc nhỏ: sách ghi đòn roi, ẩu đả, thương tích — với trẻ, đọc là dễ té ngã, đánh nhau với bạn, va chạm ở trường. Dạy trẻ tránh xung đột và để ý vết thương ở đầu.",
+        "mac_dinh": "Sao hình trong cung vận: sách ghi ẩu đả, kiện tụng, thương tích. Quãng này tránh xung đột trực diện, và đừng ký giấy tờ khi đang nóng."
+      }
+    },
+    "vh|Lộc Tồn": {
+      "khoa": "vận hạn · Lộc Tồn",
+      "can_cu": [
+        "cach_cuc_all:Lộc Tồn|Vận Hạn — Mọi sự hành thông, danh tài hưng vượng (doManh 4)"
+      ],
+      "chu_de": ["Lộc Tồn"],
+      "van": "Sao lộc trong cung vận: mọi sự hanh thông, danh tài lên — quãng làm gì cũng có người trả xứng."
+    },
+    "vh|Mộc Mệnh hạn đến cung Ngọ": {
+      "khoa": "vận hạn · Mộc Mệnh hạn đến cung Ngọ",
+      "can_cu": [
+        "cach_cuc_all:Mộc Mệnh hạn đến cung Ngọ|Vận Hạn — Bản Mệnh sáng sủa nhưng không lâu bền, khó tránh tai ương (doManh 3)"
+      ],
+      "chu_de": ["Mộc Mệnh hạn đến cung Ngọ"],
+      "van": "Bản mệnh Mộc gặp hạn ở đất Hỏa (Ngọ): sách nói bản mệnh sáng sủa nhưng không bền, khó tránh tai ương — quãng nổi lên nhanh, giữ được hay không là ở chỗ đừng vung tay."
+    },
+    "vh|Kình Dương": {
+      "khoa": "vận hạn · Kình Dương",
+      "can_cu": ["cach_cuc_all:Kình Dương|Vận Hạn — Khó tránh được tai họa (doManh 3)"],
+      "chu_de": ["Kình Dương"],
+      "van": "Sao kình trong cung vận: sách chỉ ghi một câu — khó tránh tai họa. Thực tế là va chạm, tai nạn, tranh chấp; quãng này lái xe cẩn thận, giải quyết tranh chấp bằng giấy chứ không bằng tay.",
+      "giai_doan": ["thanh_nien", "trung_nien", "lao_nien"]
+    },
+    "vh|Hạn gặp Thiên Mã": {
+      "khoa": "vận hạn · Hạn gặp Thiên Mã",
+      "can_cu": [
+        "cach_cuc_all:Hạn gặp Thiên Mã|Vận Hạn — Mưu sự được toại lòng, danh tài hưng vượng, đi xa buôn bán buôn một bán mười (doManh 3)"
+      ],
+      "chu_de": ["Hạn gặp Thiên Mã"],
+      "van": {
+        "lao_nien": "Sao ngựa trong cung vận khi đã cao tuổi: đi lại, đổi chỗ ở có lợi — về gần con cháu, chuyển tới nơi tiện chữa bệnh.",
+        "mac_dinh": "Sao ngựa trong cung vận: mưu sự toại lòng, đi xa buôn bán thì sách nói buôn một bán mười — quãng nên đi, nên mở ra ngoài."
+      },
+      "giai_doan": ["thanh_nien", "trung_nien"]
+    },
+    "vh|Thiên Tướng mờ ám": {
+      "khoa": "vận hạn · Thiên Tướng mờ ám",
+      "can_cu": [
+        "cach_cuc_all:Thiên Tướng mờ ám|Vận Hạn — Hay mắc kiện cáo, đau ốm và mắc lừa (doManh 3)"
+      ],
+      "chu_de": ["Thiên Tướng mờ ám"],
+      "van": "Sao tướng đứng tối trong cung vận: sách ghi kiện cáo, đau ốm, bị lừa. Quãng này kiểm hợp đồng kỹ, và đừng đứng tên giùm ai."
+    },
+    "vh|Cự Môn sáng sủa": {
+      "khoa": "vận hạn · Cự Môn sáng sủa",
+      "can_cu": [
+        "cach_cuc_all:Cự Môn sáng sủa|Vận Hạn — Mưu sự được toại lòng, hoạnh phát danh tài, nói được nhiều người nghe theo (doManh 4)"
+      ],
+      "chu_de": ["Cự Môn sáng sủa"],
+      "van": {
+        "lao_nien": "Sao ăn nói sáng cầm vận khi đã ngoài sáu mươi: lời {ban} có trọng lượng, con cháu nghe, người ngoài tìm đến hỏi ý — dùng tiếng nói ấy để giữ hòa khí trong nhà.",
+        "mac_dinh": "Sao ăn nói sáng cầm vận: mưu sự toại lòng, nói được nhiều người nghe theo — quãng nên đứng ra thuyết phục, đàm phán."
+      },
+      "giai_doan": ["thanh_nien", "trung_nien"]
+    },
+    "vh|Hạn gặp Tham Lang": {
+      "khoa": "vận hạn · Hạn gặp Tham Lang",
+      "can_cu": [
+        "cach_cuc_all:Hạn gặp Tham Lang|Vận Hạn — Mọi sự đều bế tắc, hao tán tiền tài (doManh 3)"
+      ],
+      "chu_de": ["Hạn gặp Tham Lang"],
+      "van": {
+        "lao_nien": "Sao tham trong cung vận khi đã cao tuổi: sách ghi bế tắc, hao tiền — dễ bị lôi vào chuyện đầu tư, cho vay của con cháu hay người quen. Giữ riêng tiền dưỡng già.",
+        "mac_dinh": "Sao tham trong cung vận: sách ghi mọi việc bế tắc, hao tán tiền. Quãng này đừng mở rộng, đừng vay để làm."
+      },
+      "giai_doan": ["thanh_nien", "trung_nien"]
+    },
+    "vh|Tham Vũ": {
+      "khoa": "vận hạn · Tham Vũ",
+      "can_cu": [
+        "cach_cuc_all:Tham Vũ|Vận Hạn — Mọi sự hành thông, danh tài hưng vượng, nếu kinh doanh lại càng phát đạt (doManh 4)"
+      ],
+      "chu_de": ["Tham Vũ"],
+      "van": {
+        "lao_nien": "Bộ tham – vũ trong cung vận: sách nói hanh thông, danh tài lên, nhất là kinh doanh — ở tuổi này là của tích lũy sinh lời, việc làm ăn của gia đình có người nối.",
+        "mac_dinh": "Bộ tham – vũ trong cung vận: mọi sự hanh thông, danh tài hưng vượng, kinh doanh càng phát — quãng nên làm ăn lớn."
+      },
+      "giai_doan": ["thanh_nien", "trung_nien"]
     }
   },
   "nam_xem": {
@@ -1511,6 +2984,48 @@
       "can_cu": ["chunks_all#78 [Hóa Kỵ ở Quan Lộc]: hay gặp sự phiền lòng, công danh trắc trở"],
       "van": "Sao kỵ của năm bay vào cung sự nghiệp ({sao}): giấy tờ, hợp đồng, quan hệ với cấp trên là chỗ dễ vướng nhất năm.",
       "chu_de": ["Kỵ"]
+    },
+    "tieu_han|Quan Lộc": {
+      "khoa": "năm xem · tiểu hạn rơi vào cung Quan Lộc",
+      "can_cu": ["engine ls.tieuHanIdx"],
+      "chu_de": ["Quan Lộc"],
+      "van": "Năm {nam} tiểu hạn đi vào cung sự nghiệp, trong khi đại vận đang đứng ở cung {cung_dh}: chuyện của năm xoay quanh vai trò và trách nhiệm — kể cả khi đã nghỉ làm, đó là vai trò trong nhà, trong họ."
+    },
+    "tieu_han|Phu Thê": {
+      "khoa": "năm xem · tiểu hạn rơi vào cung Phu Thê",
+      "can_cu": ["engine ls.tieuHanIdx"],
+      "chu_de": ["Phu Thê"],
+      "van": "Năm {nam} tiểu hạn đi vào cung vợ chồng, trong khi đại vận đang đứng ở cung {cung_dh}: người bạn đời là trục của năm — sức khỏe, công việc, quyết định của người ấy ảnh hưởng trực tiếp tới {ban}."
+    },
+    "luu|Lưu Đà La gặp Thất Sát|xau_nang": {
+      "khoa": "năm xem · Lưu Đà La gặp Thất Sát đồng cung (xấu nặng)",
+      "can_cu": ["engine danhGiaSaoLuu: Lưu Đà La gặp Thất Sát đồng cung"],
+      "chu_de": ["Lưu Đà La gặp Thất Sát"],
+      "van": "Điểm nặng nhất của năm nằm ở cung {cung}: sao Đà của năm chạm đúng sao sát cố định — sách xếp vào ca đáng lo nhất trong các ca Kình, Đà lưu. Đà mang tính dây dưa: chuyện nhỏ kéo thành chuyện dài, bệnh nhỏ thành bệnh dai. Xử lý dứt điểm, đừng để dồn."
+    },
+    "luu|Lưu Tang Môn|du_kien": {
+      "khoa": "năm xem · Lưu Tang Môn đồng cung sát/bại tinh",
+      "can_cu": ["engine danhGiaSaoLuu"],
+      "chu_de": ["Lưu Tang Môn"],
+      "van": "Sao Tang Môn của năm rơi vào cung {cung}, đứng cùng sát, bại tinh — sách nói gặp nhiều thì dễ ốm đau, buồn phiền, tang tóc, gặp ít thì nhẹ. Năm này để ý sức khỏe người lớn tuổi trong nhà."
+    },
+    "luu|Lưu Thiên Khốc|du_kien": {
+      "khoa": "năm xem · Lưu Thiên Khốc đồng cung sát/bại tinh",
+      "can_cu": ["engine danhGiaSaoLuu"],
+      "chu_de": ["Lưu Thiên Khốc"],
+      "van": "Sao Khốc của năm ở cung {cung}, đứng cùng sát, bại tinh: năm có chuyện buồn, có lúc phải lo cho người khác. Không phải điềm lớn — chỉ là năm cần dành chỗ cho chuyện tình cảm."
+    },
+    "luu_hoa|Kỵ|Phúc Đức": {
+      "khoa": "năm xem · Lưu Hóa Kỵ rơi vào cung Phúc Đức",
+      "can_cu": ["chunks_all#132"],
+      "chu_de": ["Kỵ"],
+      "van": "Sao kỵ của năm bay vào cung phúc ({sao}): chuyện họ hàng, mồ mả, giỗ chạp dễ có lời qua tiếng lại; tinh thần dễ nặng. Nhường một bước trong chuyện họ là đủ."
+    },
+    "luu_hoa|Kỵ|Phụ Mẫu": {
+      "khoa": "năm xem · Lưu Hóa Kỵ rơi vào cung Phụ Mẫu",
+      "can_cu": ["chunks_all#51"],
+      "chu_de": ["Kỵ"],
+      "van": "Sao kỵ của năm bay vào cung cha mẹ ({sao}): giấy tờ, nhà đất của bậc trên, hoặc sức khỏe người lớn trong nhà là chỗ dễ vướng nhất năm."
     }
   }
 }
