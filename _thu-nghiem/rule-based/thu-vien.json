@@ -3141,6 +3141,113 @@
         "mac_dinh": "Bộ tham – vũ trong cung vận: mọi sự hanh thông, danh tài hưng vượng, kinh doanh càng phát — quãng nên làm ăn lớn."
       },
       "giai_doan": ["thanh_nien", "trung_nien"]
+    },
+    "bo|TPVT>SPT": {
+      "khoa": "bộ sao Mệnh Tử-Phủ-Vũ-Tướng → bộ sao vận Sát-Phá-Tham-Liêm",
+      "can_cu": [
+        "engine SCORE_BO[TPVT:SPT] = 1,5 (điểm tương hợp bộ sao Mệnh/vận, tối đa 2)",
+        "RAG: Sát-Phá-Tham-Liêm \"100% thực hành\"; Tử-Phủ-Vũ-Tướng \"60% hành động, 40% lý thuyết\"; Cơ-Nguyệt-Đồng-Lương thiên về lý thuyết/mưu; Cự-Nhật thiên về lời nói, giao tiếp"
+      ],
+      "chu_de": ["TPVT>SPT"],
+      "van": "Bộ sao của vận (Sát – Phá – Tham – Liêm) nhanh và gắt hơn bộ sao Mệnh (Tử – Phủ – Vũ – Tướng): tương hợp ở mức khá. Mệnh quen nghĩ rồi mới làm, vận lại đòi làm ngay rồi mới tính — {ban} vừa vững vừa xông được, miễn đừng để cái xông lấn mất cái vững."
+    },
+    "bo|SPT>TPVT": {
+      "khoa": "bộ sao Mệnh Sát-Phá-Tham-Liêm → bộ sao vận Tử-Phủ-Vũ-Tướng",
+      "can_cu": [
+        "engine SCORE_BO[SPT:TPVT] = 1,5 (điểm tương hợp bộ sao Mệnh/vận, tối đa 2)",
+        "RAG: Sát-Phá-Tham-Liêm \"100% thực hành\"; Tử-Phủ-Vũ-Tướng \"60% hành động, 40% lý thuyết\"; Cơ-Nguyệt-Đồng-Lương thiên về lý thuyết/mưu; Cự-Nhật thiên về lời nói, giao tiếp"
+      ],
+      "chu_de": ["SPT>TPVT"],
+      "van": "Bộ sao của vận (Tử – Phủ – Vũ – Tướng) vững và có nếp hơn bộ sao Mệnh (Sát – Phá – Tham – Liêm): tương hợp ở mức khá. Mệnh quen lao vào làm, vận cho {ban} một cái khung để dựa — tận dụng là thành quả bớt phải làm lại từ đầu."
+    },
+    "bo|TPVT>CN": {
+      "khoa": "bộ sao Mệnh Tử-Phủ-Vũ-Tướng → bộ sao vận Cự-Nhật",
+      "can_cu": [
+        "engine SCORE_BO[TPVT:CN] = 0 (điểm tương hợp bộ sao Mệnh/vận, tối đa 2)",
+        "RAG: Sát-Phá-Tham-Liêm \"100% thực hành\"; Tử-Phủ-Vũ-Tướng \"60% hành động, 40% lý thuyết\"; Cơ-Nguyệt-Đồng-Lương thiên về lý thuyết/mưu; Cự-Nhật thiên về lời nói, giao tiếp"
+      ],
+      "chu_de": ["TPVT>CN"],
+      "van": "Bộ sao của vận (Cự – Nhật) lệch hẳn bộ sao Mệnh (Tử – Phủ – Vũ – Tướng): điểm tương hợp gần như bằng không. Mệnh quen quyết bằng hành động, vận lại xoay quanh lời nói và tiếng tăm — việc làm tốt mà khó được nhìn đúng, nên phải tự lên tiếng về phần mình."
+    },
+    "bo|CN>TPVT": {
+      "khoa": "bộ sao Mệnh Cự-Nhật → bộ sao vận Tử-Phủ-Vũ-Tướng",
+      "can_cu": [
+        "engine SCORE_BO[CN:TPVT] = 1 (điểm tương hợp bộ sao Mệnh/vận, tối đa 2)",
+        "RAG: Sát-Phá-Tham-Liêm \"100% thực hành\"; Tử-Phủ-Vũ-Tướng \"60% hành động, 40% lý thuyết\"; Cơ-Nguyệt-Đồng-Lương thiên về lý thuyết/mưu; Cự-Nhật thiên về lời nói, giao tiếp"
+      ],
+      "chu_de": ["CN>TPVT"],
+      "van": "Bộ sao của vận (Tử – Phủ – Vũ – Tướng) khác bộ sao Mệnh (Cự – Nhật) nhưng đỡ được ở mức thấp: Mệnh nặng về lời nói, vận cho {ban} chỗ đứng và quyền quyết. Đòi hỏi là chuyển từ nói hay sang làm chắc."
+    },
+    "bo|CNDL>SPT": {
+      "khoa": "bộ sao Mệnh Cơ-Nguyệt-Đồng-Lương → bộ sao vận Sát-Phá-Tham-Liêm",
+      "can_cu": [
+        "engine SCORE_BO[CNDL:SPT] = 0,5 (điểm tương hợp bộ sao Mệnh/vận, tối đa 2)",
+        "RAG: Sát-Phá-Tham-Liêm \"100% thực hành\"; Tử-Phủ-Vũ-Tướng \"60% hành động, 40% lý thuyết\"; Cơ-Nguyệt-Đồng-Lương thiên về lý thuyết/mưu; Cự-Nhật thiên về lời nói, giao tiếp"
+      ],
+      "chu_de": ["CNDL>SPT"],
+      "van": "Bộ sao của vận (Sát – Phá – Tham – Liêm) gắt hơn nhiều so với bộ sao Mệnh (Cơ – Nguyệt – Đồng – Lương): điểm tương hợp thấp. Mệnh thiên về nghĩ và mưu, vận bắt buộc phải làm thật, làm nhanh — dễ thấy bị đẩy khỏi chỗ quen, nhưng đây cũng là quãng buộc {ban} ra khỏi lý thuyết."
+    },
+    "bo|SPT>CNDL": {
+      "khoa": "bộ sao Mệnh Sát-Phá-Tham-Liêm → bộ sao vận Cơ-Nguyệt-Đồng-Lương",
+      "can_cu": [
+        "engine SCORE_BO[SPT:CNDL] = 0,5 (điểm tương hợp bộ sao Mệnh/vận, tối đa 2)",
+        "RAG: Sát-Phá-Tham-Liêm \"100% thực hành\"; Tử-Phủ-Vũ-Tướng \"60% hành động, 40% lý thuyết\"; Cơ-Nguyệt-Đồng-Lương thiên về lý thuyết/mưu; Cự-Nhật thiên về lời nói, giao tiếp"
+      ],
+      "chu_de": ["SPT>CNDL"],
+      "van": "Bộ sao của vận (Cơ – Nguyệt – Đồng – Lương) mềm và chậm hơn nhiều so với bộ sao Mệnh (Sát – Phá – Tham – Liêm): điểm tương hợp thấp. Mệnh quen hành động liên tục, vận lại bắt {ban} đứng lại nghĩ, chờ và dựa người khác — dễ sốt ruột, nhưng đáng dùng để sửa những thứ trước đây làm vội."
+    },
+    "bo|CN>CNDL": {
+      "khoa": "bộ sao Mệnh Cự-Nhật → bộ sao vận Cơ-Nguyệt-Đồng-Lương",
+      "can_cu": [
+        "engine SCORE_BO[CN:CNDL] = 1,5 (điểm tương hợp bộ sao Mệnh/vận, tối đa 2)",
+        "RAG: Sát-Phá-Tham-Liêm \"100% thực hành\"; Tử-Phủ-Vũ-Tướng \"60% hành động, 40% lý thuyết\"; Cơ-Nguyệt-Đồng-Lương thiên về lý thuyết/mưu; Cự-Nhật thiên về lời nói, giao tiếp"
+      ],
+      "chu_de": ["CN>CNDL"],
+      "van": "Bộ sao của vận (Cơ – Nguyệt – Đồng – Lương) mềm hơn bộ sao Mệnh (Cự – Nhật): điểm tương hợp khá. Mệnh nhiều lời, vận cho {ban} chỗ lắng xuống để nghĩ và sắp xếp lại — lời nói bớt, ý tưởng chín hơn."
+    },
+    "bo|SPT>CN": {
+      "khoa": "bộ sao Mệnh Sát-Phá-Tham-Liêm → bộ sao vận Cự-Nhật",
+      "can_cu": [
+        "engine SCORE_BO[SPT:CN] = 0 (điểm tương hợp bộ sao Mệnh/vận, tối đa 2)",
+        "RAG: Sát-Phá-Tham-Liêm \"100% thực hành\"; Tử-Phủ-Vũ-Tướng \"60% hành động, 40% lý thuyết\"; Cơ-Nguyệt-Đồng-Lương thiên về lý thuyết/mưu; Cự-Nhật thiên về lời nói, giao tiếp"
+      ],
+      "chu_de": ["SPT>CN"],
+      "van": "Bộ sao của vận (Cự – Nhật) lệch hẳn bộ sao Mệnh (Sát – Phá – Tham – Liêm): điểm tương hợp gần như bằng không. Mệnh quen làm hơn nói, vận lại xoay quanh lời nói và tiếng tăm — việc thì làm xong rồi mà phải giải thích nhiều hơn tưởng."
+    },
+    "bo|CN>SPT": {
+      "khoa": "bộ sao Mệnh Cự-Nhật → bộ sao vận Sát-Phá-Tham-Liêm",
+      "can_cu": [
+        "engine SCORE_BO[CN:SPT] = 0 (điểm tương hợp bộ sao Mệnh/vận, tối đa 2)",
+        "RAG: Sát-Phá-Tham-Liêm \"100% thực hành\"; Tử-Phủ-Vũ-Tướng \"60% hành động, 40% lý thuyết\"; Cơ-Nguyệt-Đồng-Lương thiên về lý thuyết/mưu; Cự-Nhật thiên về lời nói, giao tiếp"
+      ],
+      "chu_de": ["CN>SPT"],
+      "van": "Bộ sao của vận (Sát – Phá – Tham – Liêm) lệch hẳn bộ sao Mệnh (Cự – Nhật): điểm tương hợp gần như bằng không. Mệnh quen nói, vận bắt {ban} làm thật và làm gắt — những lời hứa trước kia phải trả bằng việc, nên đừng hứa quá tay."
+    },
+    "bo|SPT>SPT": {
+      "khoa": "bộ sao Mệnh Sát-Phá-Tham-Liêm → bộ sao vận Sát-Phá-Tham-Liêm",
+      "can_cu": [
+        "engine SCORE_BO[SPT:SPT] = 2 (điểm tương hợp bộ sao Mệnh/vận, tối đa 2)",
+        "RAG: Sát-Phá-Tham-Liêm \"100% thực hành\"; Tử-Phủ-Vũ-Tướng \"60% hành động, 40% lý thuyết\"; Cơ-Nguyệt-Đồng-Lương thiên về lý thuyết/mưu; Cự-Nhật thiên về lời nói, giao tiếp"
+      ],
+      "chu_de": ["SPT>SPT"],
+      "van": {
+        "thieu_nien": "Bộ sao của vận cùng nhóm với bộ sao Mệnh (Sát – Phá – Tham – Liêm): đứa trẻ hiếu động, thích thử, hợp với hoàn cảnh thoáng; chỉ cần người lớn để mắt để cái liều không thành tai nạn.",
+        "mac_dinh": "Bộ sao của vận cùng nhóm với bộ sao Mệnh (Sát – Phá – Tham – Liêm): tương hợp tối đa. Cả hai đều nghiêng về làm thật, làm gắt — vận hợp người, nhưng cái nhanh cũng nhân đôi cái liều, nên nhịp phải do {ban} giữ."
+      },
+      "giai_doan": ["thanh_nien", "trung_nien", "lao_nien"]
+    },
+    "bo|CN>CN": {
+      "khoa": "bộ sao Mệnh Cự-Nhật → bộ sao vận Cự-Nhật",
+      "can_cu": [
+        "engine SCORE_BO[CN:CN] = 2 (điểm tương hợp bộ sao Mệnh/vận, tối đa 2)",
+        "RAG: Sát-Phá-Tham-Liêm \"100% thực hành\"; Tử-Phủ-Vũ-Tướng \"60% hành động, 40% lý thuyết\"; Cơ-Nguyệt-Đồng-Lương thiên về lý thuyết/mưu; Cự-Nhật thiên về lời nói, giao tiếp"
+      ],
+      "chu_de": ["CN>CN"],
+      "van": {
+        "thieu_nien": "Bộ sao của vận cùng nhóm với bộ sao Mệnh (Cự – Nhật): đứa trẻ hay nói, hay hỏi, hợp với môi trường được phát biểu; lời lẽ là thế mạnh nhưng cũng là chỗ dễ thành cãi bướng.",
+        "mac_dinh": "Bộ sao của vận cùng nhóm với bộ sao Mệnh (Cự – Nhật): tương hợp tối đa. Cả hai đều xoay quanh lời nói và tiếng tăm — vận hợp người; cái được và cái mất đều đến qua miệng đời, nên giữ lời là giữ vận."
+      },
+      "giai_doan": ["thanh_nien", "trung_nien", "lao_nien"]
     }
   },
   "nam_xem": {

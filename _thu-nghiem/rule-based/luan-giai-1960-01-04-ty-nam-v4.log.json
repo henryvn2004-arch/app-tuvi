@@ -253,6 +253,11 @@
         "tran": 8
       },
       {
+        "cum": "bộ sao của vận",
+        "so_lan": 4,
+        "tran": 4
+      },
+      {
         "cum": "bộ tham",
         "so_lan": 4,
         "tran": 8
@@ -368,11 +373,6 @@
         "tran": 8
       },
       {
-        "cum": "thời gian",
-        "so_lan": 4,
-        "tran": 8
-      },
-      {
         "cum": "thư nói",
         "so_lan": 4,
         "tran": 8
@@ -401,11 +401,6 @@
         "cum": "bệnh nhỏ",
         "so_lan": 3,
         "tran": 8
-      },
-      {
-        "cum": "bộ sao của vận",
-        "so_lan": 3,
-        "tran": 4
       },
       {
         "cum": "cạnh tranh",
@@ -501,6 +496,11 @@
         "cum": "kéo dài",
         "so_lan": 3,
         "tran": 8
+      },
+      {
+        "cum": "kho đứng",
+        "so_lan": 3,
+        "tran": 8
       }
     ]
   },
@@ -535,15 +535,15 @@
         "dv_nam": "2002–2011",
         "dv_cung": "Tài Bạch",
         "dv_diem": 7.6,
-        "day_tuoi": "64–73",
-        "day_nam": "2022–2031",
-        "day_cung": "Thiên Di",
-        "day_diem": 3.4
+        "day_tuoi": "34–43",
+        "day_nam": "1992–2001",
+        "day_cung": "Tử Tức",
+        "day_diem": 2.5
       }
     }
   ],
-  "so_chu": 6286,
-  "so_khoi_dung": 105,
+  "so_chu": 6353,
+  "so_khoi_dung": 106,
   "khoi_dung": [
     "bien_dieu::hoa|Khoa|Thiên Lương|Tài Bạch",
     "bien_dieu::hoa|Kỵ|Văn Khúc|Phụ Mẫu",
@@ -574,6 +574,7 @@
     "cach_cuc::Tử (vòng Tràng Sinh) tại Tử Tức|Tử Tức",
     "dai_van::bo|CNDL>CN",
     "dai_van::bo|CNDL>CNDL",
+    "dai_van::bo|CNDL>SPT",
     "dai_van::bo|CNDL>TPVT",
     "dai_van::cung|Huynh Đệ",
     "dai_van::cung|Mệnh",
@@ -604,7 +605,7 @@
     "dv_tq::dang_di|thap",
     "dv_tq::day|tuong_lai",
     "dv_tq::dinh|qua_khu",
-    "dv_tq::hinh|giam",
+    "dv_tq::hinh|long_tung",
     "hook::tam_hop|Huynh Đệ|Yếu",
     "hook::tam_hop|Phu Thê|Trung bình",
     "hook::tam_hop|Quan Lộc|Khá",
@@ -896,11 +897,11 @@
     }
   },
   "dai_van_tong_quan": {
-    "hinh": "giam",
+    "hinh": "long_tung",
     "dinh": "4-13 (8) qua_khu",
-    "day": "74-83 (2.6) tuong_lai",
+    "day": "74-83 (1.5) tuong_lai",
     "hien_tai": "64-73 (3.4) thap",
-    "xu_huong": -1.77
+    "xu_huong": -1.43
   },
   "dai_van": [
     {
@@ -963,9 +964,9 @@
     {
       "tuoi": "24-33",
       "cung": "Phu Thê",
-      "tong": 5.3,
-      "flag": "🟡",
-      "bo": "bo|CNDL>CNDL",
+      "tong": 3.2,
+      "flag": "🔴",
+      "bo": "bo|CNDL>CN",
       "vh_ung_vien": [
         {
           "ten": "Mộc Mệnh hạn đến cung Ngọ",
@@ -979,14 +980,14 @@
         }
       ],
       "giai_doan": "thanh_nien",
-      "vh_chon": ["Lộc Tồn", "Mộc Mệnh hạn đến cung Ngọ"]
+      "vh_chon": ["Mộc Mệnh hạn đến cung Ngọ", "Lộc Tồn"]
     },
     {
       "tuoi": "34-43",
       "cung": "Tử Tức",
-      "tong": 3.6,
+      "tong": 2.5,
       "flag": "🔴",
-      "bo": "bo|CNDL>TPVT",
+      "bo": "bo|CNDL>SPT",
       "vh_ung_vien": [
         {
           "ten": "Kình Dương",
@@ -1079,9 +1080,9 @@
     {
       "tuoi": "74-83",
       "cung": "Nô Bộc",
-      "tong": 2.6,
+      "tong": 1.5,
       "flag": "🔴",
-      "bo": "bo|CNDL>TPVT",
+      "bo": "bo|CNDL>SPT",
       "vh_ung_vien": [
         {
           "ten": "Hạn gặp Tham Lang",

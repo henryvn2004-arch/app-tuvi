@@ -11,11 +11,6 @@
         "tran": 11
       },
       {
-        "cum": "lời xưa",
-        "so_lan": 6,
-        "tran": 6
-      },
-      {
         "cum": "giấy tờ",
         "so_lan": 3,
         "tran": 3
@@ -56,6 +51,16 @@
         "tran": 8
       },
       {
+        "cum": "lời xưa",
+        "so_lan": 5,
+        "tran": 6
+      },
+      {
+        "cum": "tầm trung",
+        "so_lan": 3,
+        "tran": 4
+      },
+      {
         "cum": "thế hợp ba cung",
         "so_lan": 2,
         "tran": 3
@@ -69,11 +74,6 @@
         "cum": "giữ giấy tờ",
         "so_lan": 1,
         "tran": 2
-      },
-      {
-        "cum": "tầm trung",
-        "so_lan": 2,
-        "tran": 4
       },
       {
         "cum": "đối diện",
@@ -238,6 +238,11 @@
         "tran": 8
       },
       {
+        "cum": "kết quả",
+        "so_lan": 5,
+        "tran": 8
+      },
+      {
         "cum": "lớp che",
         "so_lan": 5,
         "tran": 8
@@ -249,6 +254,11 @@
       },
       {
         "cum": "sách nói",
+        "so_lan": 5,
+        "tran": 8
+      },
+      {
+        "cum": "tai nạn",
         "so_lan": 5,
         "tran": 8
       },
@@ -323,11 +333,6 @@
         "tran": 8
       },
       {
-        "cum": "kết quả",
-        "so_lan": 4,
-        "tran": 8
-      },
-      {
         "cum": "lá chắn",
         "so_lan": 4,
         "tran": 8
@@ -344,11 +349,6 @@
       },
       {
         "cum": "sát tinh",
-        "so_lan": 4,
-        "tran": 8
-      },
-      {
-        "cum": "tai nạn",
         "so_lan": 4,
         "tran": 8
       },
@@ -371,6 +371,31 @@
         "cum": "bạn đời",
         "so_lan": 3,
         "tran": 8
+      },
+      {
+        "cum": "bệnh thường",
+        "so_lan": 3,
+        "tran": 8
+      },
+      {
+        "cum": "bộ sao của vận",
+        "so_lan": 3,
+        "tran": 4
+      },
+      {
+        "cum": "cần giữ",
+        "so_lan": 3,
+        "tran": 8
+      },
+      {
+        "cum": "cần người lớn",
+        "so_lan": 3,
+        "tran": 5
+      },
+      {
+        "cum": "chạm tới cung",
+        "so_lan": 3,
+        "tran": 5
       },
       {
         "cum": "che chắn",
@@ -419,11 +444,6 @@
       },
       {
         "cum": "điểm nổi",
-        "so_lan": 3,
-        "tran": 8
-      },
-      {
-        "cum": "điểm vận",
         "so_lan": 3,
         "tran": 8
       },
@@ -481,26 +501,6 @@
         "cum": "lời nói",
         "so_lan": 3,
         "tran": 8
-      },
-      {
-        "cum": "mang tính",
-        "so_lan": 3,
-        "tran": 8
-      },
-      {
-        "cum": "nhà cửa",
-        "so_lan": 3,
-        "tran": 8
-      },
-      {
-        "cum": "nối sang",
-        "so_lan": 3,
-        "tran": 8
-      },
-      {
-        "cum": "ổn định",
-        "so_lan": 3,
-        "tran": 8
       }
     ]
   },
@@ -524,7 +524,7 @@
         "dv_tuoi": "55–64",
         "dv_nam": "2016–2025",
         "dv_cung": "Tật Ách",
-        "dv_diem": 6.2
+        "dv_diem": 5.2
       }
     },
     {
@@ -538,7 +538,7 @@
       }
     }
   ],
-  "so_chu": 6354,
+  "so_chu": 6453,
   "so_khoi_dung": 100,
   "khoi_dung": [
     "bien_dieu::hoa|Khoa|Tả Phụ|Tật Ách",
@@ -564,8 +564,9 @@
     "cach_cuc::Tuần Lâm Hỏa Địa",
     "cach_cuc::Tuần Triệt Giải Tật Ách",
     "cach_cuc::Tử đồng cung|Phu Thê",
-    "dai_van::bo|TPVT>CNDL",
-    "dai_van::bo|TPVT>TPVT",
+    "dai_van::bo|SPT>CNDL",
+    "dai_van::bo|SPT>SPT",
+    "dai_van::bo|SPT>TPVT",
     "dai_van::cung|Huynh Đệ",
     "dai_van::cung|Mệnh",
     "dai_van::cung|Nô Bộc",
@@ -577,7 +578,6 @@
     "dai_van::cung|Tử Tức",
     "dai_van::flag|🔴",
     "dai_van::flag|🟡",
-    "dai_van::flag|🟢",
     "dai_van::vh|Cự Môn mờ ám",
     "dai_van::vh|Hạn gặp Song Hao",
     "dai_van::vh|Hạn gặp Thiên Việt",
@@ -589,7 +589,7 @@
     "dai_van::vh|Thiên Tướng sáng sủa",
     "dai_van::vh|Thiên Việt",
     "dai_van::vh|Thất Sát mờ ám",
-    "dv_tq::dang_di|cao",
+    "dv_tq::dang_di|vua",
     "dv_tq::day|tuong_lai",
     "dv_tq::dinh|qua_khu",
     "dv_tq::hinh|dinh_giua",
@@ -849,10 +849,10 @@
   },
   "dai_van_tong_quan": {
     "hinh": "dinh_giua",
-    "dinh": "25-34 (7.3) qua_khu",
+    "dinh": "25-34 (6.2) qua_khu",
     "day": "85-94 (3) tuong_lai",
-    "hien_tai": "65-74 (6.5) cao",
-    "xu_huong": -0.8
+    "hien_tai": "65-74 (5.3) vua",
+    "xu_huong": -0.73
   },
   "dai_van": [
     {
@@ -860,7 +860,7 @@
       "cung": "Mệnh",
       "tong": 3.1,
       "flag": "🔴",
-      "bo": "bo|TPVT>TPVT",
+      "bo": "bo|SPT>SPT",
       "vh_ung_vien": [
         {
           "ten": "Linh Riêu hội hợp",
@@ -935,9 +935,9 @@
     {
       "tuoi": "15-24",
       "cung": "Huynh Đệ",
-      "tong": 6.8,
+      "tong": 5.6,
       "flag": "🟡",
-      "bo": "bo|TPVT>CNDL",
+      "bo": "bo|SPT>CNDL",
       "vh_ung_vien": [],
       "giai_doan": "thanh_nien",
       "vh_chon": []
@@ -945,9 +945,9 @@
     {
       "tuoi": "25-34",
       "cung": "Phu Thê",
-      "tong": 7.3,
-      "flag": "🟢",
-      "bo": "bo|TPVT>TPVT",
+      "tong": 6.2,
+      "flag": "🟡",
+      "bo": "bo|SPT>TPVT",
       "vh_ung_vien": [],
       "giai_doan": "thanh_nien",
       "vh_chon": []
@@ -955,9 +955,9 @@
     {
       "tuoi": "35-44",
       "cung": "Tử Tức",
-      "tong": 4.5,
-      "flag": "🟡",
-      "bo": "bo|TPVT>CNDL",
+      "tong": 3.8,
+      "flag": "🔴",
+      "bo": "bo|SPT>CNDL",
       "vh_ung_vien": [
         {
           "ten": "Hạn gặp Thiên Việt",
@@ -971,14 +971,14 @@
         }
       ],
       "giai_doan": "trung_nien",
-      "vh_chon": ["Thiên Việt", "Hạn gặp Thiên Việt"]
+      "vh_chon": ["Hạn gặp Thiên Việt", "Thiên Việt"]
     },
     {
       "tuoi": "45-54",
       "cung": "Tài Bạch",
       "tong": 3.1,
       "flag": "🔴",
-      "bo": "bo|TPVT>TPVT",
+      "bo": "bo|SPT>SPT",
       "vh_ung_vien": [
         {
           "ten": "Linh Riêu hội hợp",
@@ -1012,9 +1012,9 @@
     {
       "tuoi": "55-64",
       "cung": "Tật Ách",
-      "tong": 6.2,
+      "tong": 5.2,
       "flag": "🟡",
-      "bo": "bo|TPVT>CNDL",
+      "bo": "bo|SPT>CNDL",
       "vh_ung_vien": [
         {
           "ten": "Thiên Lương sáng sủa",
@@ -1028,9 +1028,9 @@
     {
       "tuoi": "65-74",
       "cung": "Thiên Di",
-      "tong": 6.5,
+      "tong": 5.3,
       "flag": "🟡",
-      "bo": "bo|TPVT>TPVT",
+      "bo": "bo|SPT>TPVT",
       "vh_ung_vien": [
         {
           "ten": "Thiên Tướng sáng sủa",
@@ -1065,9 +1065,9 @@
     {
       "tuoi": "75-84",
       "cung": "Nô Bộc",
-      "tong": 5.3,
+      "tong": 4.4,
       "flag": "🟡",
-      "bo": "bo|TPVT>CNDL",
+      "bo": "bo|SPT>CNDL",
       "vh_ung_vien": [
         {
           "ten": "Cự Môn sáng sủa",
@@ -1094,7 +1094,7 @@
       "cung": "Quan Lộc",
       "tong": 3,
       "flag": "🔴",
-      "bo": "bo|TPVT>TPVT",
+      "bo": "bo|SPT>SPT",
       "vh_ung_vien": [
         {
           "ten": "Kim Mệnh hạn đến cung Tý",

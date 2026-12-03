@@ -180,7 +180,7 @@ Cung sức khỏe có sao giải bệnh và mặt trời cùng đứng sáng —
 
 **Tai nạn.** Không mang dấu tai nạn nặng; sao giải ở đây có tính che chắn. Rủi ro đáng để ý là say nắng, mất nước khi làm việc ngoài trời, và tai nạn do mệt mà vẫn lái xe.
 
-**Lúc dễ bệnh.** Không có quãng đại vận nào chạm cung sức khỏe bị chấm thấp; thấp nhất cũng còn 6.2/10 (55–64 tuổi, 2016–2025). Nghĩa là không có một hạn bệnh lớn rõ rệt — bệnh nếu có thường đến sau một quãng làm quá sức.
+**Lúc dễ bệnh.** Quãng cần giữ sức nhất là 55–64 tuổi (2016–2025): đại vận ở cung Tật Ách chỉ được chấm 5.2/10, thấp nhất trong các vận chạm tới cung sức khỏe. Với bộ sao này, bệnh thường đến sau một quãng làm quá sức — nghỉ trước khi cơ thể bắt nghỉ.
 
 **Dao kéo và tâm lý.** Ít duyên dao kéo. Tâm lý thường vững, nhưng đây là kiểu người hay gánh việc cho người khác nên dễ kiệt sức mà không nói ra.
 
@@ -289,40 +289,40 @@ Cung anh em để trống, mượn bộ sao ở cung đối diện mà luận �
 | Đại vận | Tuổi | Năm | Cung | Điểm (/10) |
 |---|---|---|---|---|
 | 1 | 5–14 | 1966–1975 | Mệnh | 3.1 |
-| 2 | 15–24 | 1976–1985 | Huynh Đệ | 6.8 |
-| 3 | 25–34 | 1986–1995 | Phu Thê | 7.3 |
-| 4 | 35–44 | 1996–2005 | Tử Tức | 4.5 |
+| 2 | 15–24 | 1976–1985 | Huynh Đệ | 5.6 |
+| 3 | 25–34 | 1986–1995 | Phu Thê | 6.2 |
+| 4 | 35–44 | 1996–2005 | Tử Tức | 3.8 |
 | 5 | 45–54 | 2006–2015 | Tài Bạch | 3.1 |
-| 6 | 55–64 | 2016–2025 | Tật Ách | 6.2 |
-| 7 (đang đi) | 65–74 | 2026–2035 | Thiên Di | 6.5 |
-| 8 | 75–84 | 2036–2045 | Nô Bộc | 5.3 |
+| 6 | 55–64 | 2016–2025 | Tật Ách | 5.2 |
+| 7 (đang đi) | 65–74 | 2026–2035 | Thiên Di | 5.3 |
+| 8 | 75–84 | 2036–2045 | Nô Bộc | 4.4 |
 | 9 | 85–94 | 2046–2055 | Quan Lộc | 3 |
 
-Nhìn toàn cảnh chín vận, điểm dồn lên ở giữa và nhẹ ở hai đầu — một cung đường có đỉnh, không phải đường thẳng. Đỉnh ấy là chặng 25–34 tuổi (7.3/10); trước nó là thời kỳ chuẩn bị, sau nó là thời kỳ gặt và giữ. Chặng cao điểm nhất nằm phía sau chị: đại vận 25–34 tuổi (1986–1995) tại Phu Thê, 7.3/10. Cái đã gây dựng được ở chặng ấy là vốn; phần đời còn lại là chuyện giữ vốn và dùng nó cho khéo. Chặng thấp nhất còn ở phía trước: đại vận 85–94 tuổi (2046–2055), đóng tại Quan Lộc, 3/10. Biết trước thì chuẩn bị được: dành dụm, giữ sức khỏe và đừng dồn hết vào một chỗ khi tới gần chặng này. Hiện chị đứng ở đại vận 65–74 tuổi (2026–2035), tại Thiên Di, 6.5/10 — một chặng được đỡ. Đừng để nó trôi qua chỉ vì mọi việc đang dễ.
+Nhìn toàn cảnh chín vận, điểm dồn lên ở giữa và nhẹ ở hai đầu — một cung đường có đỉnh, không phải đường thẳng. Đỉnh ấy là chặng 25–34 tuổi (6.2/10); trước nó là thời kỳ chuẩn bị, sau nó là thời kỳ gặt và giữ. Chặng cao điểm nhất nằm phía sau chị: đại vận 25–34 tuổi (1986–1995) tại Phu Thê, 6.2/10. Cái đã gây dựng được ở chặng ấy là vốn; phần đời còn lại là chuyện giữ vốn và dùng nó cho khéo. Chặng thấp nhất còn ở phía trước: đại vận 85–94 tuổi (2046–2055), đóng tại Quan Lộc, 3/10. Biết trước thì chuẩn bị được: dành dụm, giữ sức khỏe và đừng dồn hết vào một chỗ khi tới gần chặng này. Chặng chị đang đi (65–74 tuổi, 2026–2035, tại Thiên Di) được 5.3/10 — tầm trung: không cản mà cũng không đẩy, nên kết quả phụ thuộc nhiều vào việc chị chọn làm gì.
 
 ## 15. Đại Vận 1 · 5–14 tuổi
 
 **5–14 tuổi (1966–1975) · đại vận tại Mệnh (Thân) · điểm 3.1/10.**
 
-Đại vận đứng ngay trên cung Mệnh từ lúc còn nhỏ: tính cách hình thành sớm và rõ — đứa trẻ có chủ kiến, người lớn sớm nhận ra nó khác bạn cùng lứa. Điểm vận thấp (3.1/10) ngay từ tuổi nhỏ: nhà có thể khó khăn, đứa trẻ dễ ốm hoặc chịu thiệt — cần người lớn che chắn nhiều hơn. Bộ sao của vận cùng nhóm với bộ sao Mệnh (Tử – Phủ – Vũ – Tướng): hoàn cảnh hợp với tính đứa trẻ, ít bị ép uốn. Đại vận đầu đời đứng ngay trên cung Mệnh nặng sát tinh: tuổi nhỏ dễ vất vả hơn bạn bè — nhà khó khăn, hoặc đứa trẻ bướng, hay va chạm, hay ốm vặt. Cần người lớn kiên nhẫn hơn là nghiêm hơn. Sao phá đứng tối cầm vận lúc nhỏ: cổ thư ghi đau ốm, tang, chuyện pháp lý — với một đứa trẻ, đọc là quãng nhà có biến (ốm đau, mất người thân, kinh tế sa sút) và bản thân dễ ốm, dễ ngã. Người lớn cần giữ nhịp sinh hoạt của trẻ ổn định. Mặt sáng của quãng này: tiền trong nhà có lúc vào nhanh — với tuổi nhỏ, cái hưởng được chủ yếu là được cho đi đây đi đó, được học thêm thứ mới.
+Đại vận đứng ngay trên cung Mệnh từ lúc còn nhỏ: tính cách hình thành sớm và rõ — đứa trẻ có chủ kiến, người lớn sớm nhận ra nó khác bạn cùng lứa. Điểm vận thấp (3.1/10) ngay từ tuổi nhỏ: nhà có thể khó khăn, đứa trẻ dễ ốm hoặc chịu thiệt — cần người lớn che chắn nhiều hơn. Bộ sao của vận cùng nhóm với bộ sao Mệnh (Sát – Phá – Tham – Liêm): đứa trẻ hiếu động, thích thử, hợp với hoàn cảnh thoáng; chỉ cần người lớn để mắt để cái liều không thành tai nạn. Đại vận đầu đời đứng ngay trên cung Mệnh nặng sát tinh: tuổi nhỏ dễ vất vả hơn bạn bè — nhà khó khăn, hoặc đứa trẻ bướng, hay va chạm, hay ốm vặt. Cần người lớn kiên nhẫn hơn là nghiêm hơn. Sao phá đứng tối cầm vận lúc nhỏ: cổ thư ghi đau ốm, tang, chuyện pháp lý — với một đứa trẻ, đọc là quãng nhà có biến (ốm đau, mất người thân, kinh tế sa sút) và bản thân dễ ốm, dễ ngã. Người lớn cần giữ nhịp sinh hoạt của trẻ ổn định. Mặt sáng của quãng này: tiền trong nhà có lúc vào nhanh — với tuổi nhỏ, cái hưởng được chủ yếu là được cho đi đây đi đó, được học thêm thứ mới.
 
 ## 16. Đại Vận 2 · 15–24 tuổi
 
-**15–24 tuổi (1976–1985) · đại vận tại Huynh Đệ (Mùi) · điểm 6.8/10.**
+**15–24 tuổi (1976–1985) · đại vận tại Huynh Đệ (Mùi) · điểm 5.6/10.**
 
-Đại vận về cung anh em: mười năm bạn đồng lứa, anh chị em, người cùng trang lứa quyết định nhiều chuyện — chọn bạn quan trọng hơn chọn trường. 6.8/10, vận lưng chừng: kết quả tùy mình chọn trận. Bộ sao của vận (Cơ – Nguyệt – Đồng – Lương) mềm hơn bộ sao Mệnh (Tử – Phủ – Vũ – Tướng): cổ thư vẫn cho là xứng ý, với điều kiện chị chịu làm theo lối mềm, đi đường vòng thay vì đi thẳng.
+Đại vận về cung anh em: mười năm bạn đồng lứa, anh chị em, người cùng trang lứa quyết định nhiều chuyện — chọn bạn quan trọng hơn chọn trường. 5.6/10, vận lưng chừng: kết quả tùy mình chọn trận. Bộ sao của vận (Cơ – Nguyệt – Đồng – Lương) mềm và chậm hơn nhiều so với bộ sao Mệnh (Sát – Phá – Tham – Liêm): điểm tương hợp thấp. Mệnh quen hành động liên tục, vận lại bắt chị đứng lại nghĩ, chờ và dựa người khác — dễ sốt ruột, nhưng đáng dùng để sửa những thứ trước đây làm vội.
 
 ## 17. Đại Vận 3 · 25–34 tuổi
 
-**25–34 tuổi (1986–1995) · đại vận tại Phu Thê (Ngọ) · điểm 7.3/10.**
+**25–34 tuổi (1986–1995) · đại vận tại Phu Thê (Ngọ) · điểm 6.2/10.**
 
-Đại vận về cung vợ chồng: mười năm chuyện lập gia đình, giữ gia đình là trục chính. Điểm vận cao (7.3/10): thời thuận, việc đẩy thì đi. Đại vận về cung vợ chồng có sao đế: chuyện lập gia đình là trục của mười năm, và thường phải qua một lần trắc trở mới thành.
+Đại vận về cung vợ chồng: mười năm chuyện lập gia đình, giữ gia đình là trục chính. Điểm vận ở mức giữa (6.2/10): được mặt này thì phải giữ mặt kia. Bộ sao của vận (Tử – Phủ – Vũ – Tướng) vững và có nếp hơn bộ sao Mệnh (Sát – Phá – Tham – Liêm): tương hợp ở mức khá. Mệnh quen lao vào làm, vận cho chị một cái khung để dựa — tận dụng là thành quả bớt phải làm lại từ đầu. Đại vận về cung vợ chồng có sao đế: chuyện lập gia đình là trục của mười năm, và thường phải qua một lần trắc trở mới thành.
 
 ## 18. Đại Vận 4 · 35–44 tuổi
 
-**35–44 tuổi (1996–2005) · đại vận tại Tử Tức (Tỵ) · điểm 4.5/10.**
+**35–44 tuổi (1996–2005) · đại vận tại Tử Tức (Tỵ) · điểm 3.8/10.**
 
-Đại vận về cung con cái: mười năm con cái, học trò, người mình nuôi dạy chiếm nhiều tâm sức nhất. Điểm vận ở mức giữa (4.5/10): được mặt này thì phải giữ mặt kia. Ở đất Hỏa, lớp che của cung đại vận đang ở thời mạnh nhất — chuyện khó có lá chắn. Sao quý nhân trong cung vận: cổ thư nói hoạnh phát danh tài, có tiếng — quãng có người nâng, có cơ hội được biết đến. Lời xưa có một chữ rất nặng cho sao này khi vào hạn: sét đánh. Đọc thực tế là cẩn thận với điện, thời tiết xấu, những tai nạn đến bất ngờ — kiểm tra điện trong nhà, tránh ra ngoài lúc giông.
+Đại vận về cung con cái: mười năm con cái, học trò, người mình nuôi dạy chiếm nhiều tâm sức nhất. Vận xuống (3.8/10) — làm ít mà chắc, đừng mở rộng. Ở đất Hỏa, lớp che của cung đại vận đang ở thời mạnh nhất — chuyện khó có lá chắn. Cổ thư có một chữ rất nặng cho sao này khi vào hạn: sét đánh. Đọc thực tế là cẩn thận với điện, thời tiết xấu, những tai nạn đến bất ngờ — kiểm tra điện trong nhà, tránh ra ngoài lúc giông. Sao quý nhân trong cung vận: cổ thư nói hoạnh phát danh tài, có tiếng — quãng có người nâng, có cơ hội được biết đến.
 
 ## 19. Đại Vận 5 · 45–54 tuổi
 
@@ -332,21 +332,21 @@ Nhìn toàn cảnh chín vận, điểm dồn lên ở giữa và nhẹ ở hai 
 
 ## 20. Đại Vận 6 · 55–64 tuổi
 
-**55–64 tuổi (2016–2025) · đại vận tại Tật Ách (Mão) · điểm 6.2/10.**
+**55–64 tuổi (2016–2025) · đại vận tại Tật Ách (Mão) · điểm 5.2/10.**
 
-Đại vận về cung sức khỏe: mười năm phải coi cơ thể là việc chính, không phải việc phụ. 6.2/10, vận lưng chừng: kết quả tùy mình chọn trận. Cung đại vận có lá chắn giải bệnh — sức khỏe là chuyện phải lo, nhưng phần lớn đều chữa được. Sao che chở sáng cầm vận: danh tài hưng vượng, hay gặp chuyện vui, có ốm cũng chóng khỏi — quãng được người tin, được nhờ.
+Đại vận về cung sức khỏe: mười năm phải coi cơ thể là việc chính, không phải việc phụ. 5.2/10, vận lưng chừng: kết quả tùy mình chọn trận. Cung đại vận có lá chắn giải bệnh — sức khỏe là chuyện phải lo, nhưng phần lớn đều chữa được. Sao che chở sáng cầm vận: danh tài hưng vượng, hay gặp chuyện vui, có ốm cũng chóng khỏi — quãng được người tin, được nhờ.
 
 ## 21. Đại Vận 7 · 65–74 tuổi
 
-**65–74 tuổi (2026–2035) · đại vận tại Thiên Di (Dần) · điểm 6.5/10 · đang đi.**
+**65–74 tuổi (2026–2035) · đại vận tại Thiên Di (Dần) · điểm 5.3/10 · đang đi.**
 
-Đại vận về cung xuất hành khi đã ngoài sáu mươi: có thể là chuyện đổi chỗ ở, về gần con cháu, hoặc những chuyến đi xa còn đủ sức đi. Vận trung bình (6.5/10) — không có cú hích lớn, giữ nhịp là thắng. Đại vận đứng ở cung có sao kỵ của xuất hành khi đã ngoài sáu mươi: đi xa phải có người đi cùng, hồ sơ, thuốc men chuẩn bị kỹ; chuyện đổi chỗ ở nên làm chậm. Sao tướng sáng cầm vận: mưu sự toại lòng, có tiếng có tiền, đôi khi có món lộc ngoài dự tính. Lời xưa ghi hạn gặp song hao là đau ốm nặng, có tang. Ở tuổi này nghĩa là sức khỏe bản thân phải được theo dõi đều, và có thể phải tiễn bạn bè, người thân cùng lứa — chuẩn bị sẵn chuyện thuốc men, người chăm.
+Đại vận về cung xuất hành khi đã ngoài sáu mươi: có thể là chuyện đổi chỗ ở, về gần con cháu, hoặc những chuyến đi xa còn đủ sức đi. Vận trung bình (5.3/10) — không có cú hích lớn, giữ nhịp là thắng. Đại vận đứng ở cung có sao kỵ của xuất hành khi đã ngoài sáu mươi: đi xa phải có người đi cùng, hồ sơ, thuốc men chuẩn bị kỹ; chuyện đổi chỗ ở nên làm chậm. Sao tướng sáng cầm vận: mưu sự toại lòng, có tiếng có tiền, đôi khi có món lộc ngoài dự tính. Lời xưa ghi hạn gặp song hao là đau ốm nặng, có tang. Ở tuổi này nghĩa là sức khỏe bản thân phải được theo dõi đều, và có thể phải tiễn bạn bè, người thân cùng lứa — chuẩn bị sẵn chuyện thuốc men, người chăm.
 
 ## 22. Đại Vận 8 · 75–84 tuổi
 
-**75–84 tuổi (2036–2045) · đại vận tại Nô Bộc (Sửu) · điểm 5.3/10.**
+**75–84 tuổi (2036–2045) · đại vận tại Nô Bộc (Sửu) · điểm 4.4/10.**
 
-Đại vận về cung bạn bè – cộng sự: mười năm mà ai đứng cạnh mình quyết định nhiều hơn những gì mình tự làm. Vận trung bình (5.3/10) — không có cú hích lớn, giữ nhịp là thắng. Quãng này người chăm sóc, người lui tới đông — chọn một người tin cẩn để giao việc tiền nong, hồ sơ. Sao ăn nói đứng tối cầm vận khi đã cao tuổi: dễ phiền lòng vì lời qua tiếng lại trong nhà, chuyện chia của, chuyện con cháu. Nói ít, viết rõ những gì cần để lại.
+Đại vận về cung bạn bè – cộng sự: mười năm mà ai đứng cạnh mình quyết định nhiều hơn những gì mình tự làm. Vận trung bình (4.4/10) — không có cú hích lớn, giữ nhịp là thắng. Quãng này người chăm sóc, người lui tới đông — chọn một người tin cẩn để giao việc tiền nong, hồ sơ. Sao ăn nói đứng tối cầm vận khi đã cao tuổi: dễ phiền lòng vì lời qua tiếng lại trong nhà, chuyện chia của, chuyện con cháu. Nói ít, viết rõ những gì cần để lại.
 
 ## 23. Đại Vận 9 · 85–94 tuổi
 

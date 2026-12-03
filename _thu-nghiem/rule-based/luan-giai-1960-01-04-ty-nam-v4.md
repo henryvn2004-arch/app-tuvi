@@ -214,7 +214,7 @@ Tiền ở lá này đến bằng cái đầu: sao mưu trí và sao che chở c
 
 **Giữ được không.** Giữ được vì tính toán kỹ. Rủi ro là tính kỹ quá mà lỡ thời điểm.
 
-**Đỉnh và đáy.** Quãng tiền vào tốt nhất là 44–53 tuổi (2002–2011), đại vận ở cung Tài Bạch, 7.6/10 — quãng ấy chuyên môn được trả giá cao nhất, nên nhận thêm việc. Quãng phải thủ là 64–73 tuổi (2022–2031), vận ở cung Thiên Di chỉ 3.4/10: đừng tin lời mời đầu tư ngoài nghề.
+**Đỉnh và đáy.** Quãng tiền vào tốt nhất là 44–53 tuổi (2002–2011), đại vận ở cung Tài Bạch, 7.6/10 — quãng ấy chuyên môn được trả giá cao nhất, nên nhận thêm việc. Quãng phải thủ là 34–43 tuổi (1992–2001), vận ở cung Tử Tức chỉ 2.5/10: đừng tin lời mời đầu tư ngoài nghề.
 
 **Tiền nhàn hay tiền khó.** Tiền tương đối nhàn về sức, nặng về trí: đổi bằng thời gian học và trách nhiệm tư vấn cho người khác.
 
@@ -304,15 +304,15 @@ Cung anh em để trống, mượn bộ sao tiền bạc và ham muốn ở cung
 |---|---|---|---|---|
 | 1 | 4–13 | 1962–1971 | Mệnh | 8 |
 | 2 | 14–23 | 1972–1981 | Huynh Đệ | 6 |
-| 3 | 24–33 | 1982–1991 | Phu Thê | 5.3 |
-| 4 | 34–43 | 1992–2001 | Tử Tức | 3.6 |
+| 3 | 24–33 | 1982–1991 | Phu Thê | 3.2 |
+| 4 | 34–43 | 1992–2001 | Tử Tức | 2.5 |
 | 5 | 44–53 | 2002–2011 | Tài Bạch | 7.6 |
 | 6 | 54–63 | 2012–2021 | Tật Ách | 6.3 |
 | 7 (đang đi) | 64–73 | 2022–2031 | Thiên Di | 3.4 |
-| 8 | 74–83 | 2032–2041 | Nô Bộc | 2.6 |
+| 8 | 74–83 | 2032–2041 | Nô Bộc | 1.5 |
 | 9 | 84–93 | 2042–2051 | Quan Lộc | 8 |
 
-Nhìn toàn cảnh chín vận, điểm đi xuống theo thời gian: nửa đầu đời thuận hơn nửa sau. Người có đường đi như vậy nên dựng nền sớm rồi chuyển dần sang giữ gìn, thay vì mong chặng sau cho nhiều hơn chặng trước. Chặng cao điểm nhất nằm phía sau anh: đại vận 4–13 tuổi (1962–1971) tại Mệnh, 8/10. Cái đã gây dựng được ở chặng ấy là vốn; phần đời còn lại là chuyện giữ vốn và dùng nó cho khéo. Chặng thấp nhất còn ở phía trước: đại vận 74–83 tuổi (2032–2041), đóng tại Nô Bộc, 2.6/10. Biết trước thì chuẩn bị được: dành dụm, giữ sức khỏe và đừng dồn hết vào một chỗ khi tới gần chặng này. Hiện anh đứng ở đại vận 64–73 tuổi (2022–2031), tại Thiên Di, 3.4/10 — một chặng nặng. Đừng đặt cược lớn ở đây; giữ cái đang có và chờ chặng sau.
+Đường đi chín vận của anh gồ ghề: điểm lên xuống xen kẽ, cao nhất 8/10, thấp nhất 1.5/10, không có một xu hướng chung rõ ràng. Đời người kiểu này không đi thẳng — có chặng được, có chặng mất, và mỗi chặng cần một cách xử khác nhau. Chặng cao điểm nhất nằm phía sau anh: đại vận 4–13 tuổi (1962–1971) tại Mệnh, 8/10. Cái đã gây dựng được ở chặng ấy là vốn; phần đời còn lại là chuyện giữ vốn và dùng nó cho khéo. Chặng thấp nhất còn ở phía trước: đại vận 74–83 tuổi (2032–2041), đóng tại Nô Bộc, 1.5/10. Biết trước thì chuẩn bị được: dành dụm, giữ sức khỏe và đừng dồn hết vào một chỗ khi tới gần chặng này. Hiện anh đứng ở đại vận 64–73 tuổi (2022–2031), tại Thiên Di, 3.4/10 — một chặng nặng. Đừng đặt cược lớn ở đây; giữ cái đang có và chờ chặng sau.
 
 ## 15. Đại Vận 1 · 4–13 tuổi
 
@@ -328,15 +328,15 @@ Nhìn toàn cảnh chín vận, điểm đi xuống theo thời gian: nửa đ�
 
 ## 17. Đại Vận 3 · 24–33 tuổi
 
-**24–33 tuổi (1982–1991) · đại vận tại Phu Thê (Ngọ) · điểm 5.3/10.**
+**24–33 tuổi (1982–1991) · đại vận tại Phu Thê (Ngọ) · điểm 3.2/10.**
 
-Đại vận về cung vợ chồng: mười năm chuyện lập gia đình, giữ gia đình là trục chính. Vận trung bình (5.3/10) — không có cú hích lớn, giữ nhịp là thắng. Sao lộc trong cung vận: mọi sự hanh thông, danh tài lên — quãng làm gì cũng có người trả xứng. Bản mệnh Mộc gặp hạn ở đất Hỏa (Ngọ): người xưa nói bản mệnh sáng sủa nhưng không bền, khó tránh tai ương — quãng nổi lên nhanh, giữ được hay không là ở chỗ đừng vung tay.
+Đại vận về cung vợ chồng: mười năm chuyện lập gia đình, giữ gia đình là trục chính. Vận xuống (3.2/10) — làm ít mà chắc, đừng mở rộng. Bộ sao của vận (Cự – Nhật) lệch hẳn bộ sao Mệnh (Cơ – Nguyệt – Đồng – Lương): engine chấm thấp sự tương hợp này — vận nhiều lời ra tiếng vào, dễ mệt vì phải giải thích. Bản mệnh Mộc gặp hạn ở đất Hỏa (Ngọ): người xưa nói bản mệnh sáng sủa nhưng không bền, khó tránh tai ương — quãng nổi lên nhanh, giữ được hay không là ở chỗ đừng vung tay. Sao lộc trong cung vận: mọi sự hanh thông, danh tài lên — quãng làm gì cũng có người trả xứng.
 
 ## 18. Đại Vận 4 · 34–43 tuổi
 
-**34–43 tuổi (1992–2001) · đại vận tại Tử Tức (Tỵ) · điểm 3.6/10.**
+**34–43 tuổi (1992–2001) · đại vận tại Tử Tức (Tỵ) · điểm 2.5/10.**
 
-Đại vận về cung con cái: mười năm con cái, học trò, người mình nuôi dạy chiếm nhiều tâm sức nhất. 3.6/10 là quãng trũng: việc gì cũng nên có đường lui. Cung đại vận có sao Tử của vòng Tràng Sinh: mười năm con cái chiếm nhiều tâm sức — sức khỏe con, chuyện học của con. Sao kình trong cung vận: người xưa chỉ ghi một câu — khó tránh tai họa. Thực tế là đụng độ, tai nạn, tranh chấp; quãng này lái xe cẩn thận, giải quyết tranh chấp bằng giấy chứ không bằng tay. Sao ngựa trong cung vận: mưu sự toại lòng, đi xa buôn bán thì người xưa nói buôn một bán mười — quãng nên đi, nên mở ra ngoài.
+Đại vận về cung con cái: mười năm con cái, học trò, người mình nuôi dạy chiếm nhiều tâm sức nhất. 2.5/10 là quãng trũng: việc gì cũng nên có đường lui. Bộ sao của vận (Sát – Phá – Tham – Liêm) gắt hơn nhiều so với bộ sao Mệnh (Cơ – Nguyệt – Đồng – Lương): điểm tương hợp thấp. Mệnh thiên về nghĩ và mưu, vận bắt buộc phải làm thật, làm nhanh — dễ thấy bị đẩy khỏi chỗ quen, nhưng đây cũng là quãng buộc anh ra khỏi lý thuyết. Cung đại vận có sao Tử của vòng Tràng Sinh: mười năm con cái chiếm nhiều tâm sức — sức khỏe con, chuyện học của con. Sao kình trong cung vận: người xưa chỉ ghi một câu — khó tránh tai họa. Thực tế là đụng độ, tai nạn, tranh chấp; quãng này lái xe cẩn thận, giải quyết tranh chấp bằng giấy chứ không bằng tay. Sao ngựa trong cung vận: mưu sự toại lòng, đi xa buôn bán thì người xưa nói buôn một bán mười — quãng nên đi, nên mở ra ngoài.
 
 ## 19. Đại Vận 5 · 44–53 tuổi
 
@@ -354,13 +354,13 @@ Nhìn toàn cảnh chín vận, điểm đi xuống theo thời gian: nửa đ�
 
 **64–73 tuổi (2022–2031) · đại vận tại Thiên Di (Dần) · điểm 3.4/10 · đang đi.**
 
-Đại vận về cung xuất hành khi đã ngoài sáu mươi: có thể là chuyện đổi chỗ ở, về gần con cháu, hoặc những chuyến đi xa còn đủ sức đi. 3.4/10 là quãng trũng: việc gì cũng nên có đường lui. Bộ sao của vận (Cự – Nhật) lệch hẳn bộ sao Mệnh (Cơ – Nguyệt – Đồng – Lương): engine chấm thấp sự tương hợp này — vận nhiều lời ra tiếng vào, dễ mệt vì phải giải thích. Sao ăn nói sáng cầm vận khi đã ngoài sáu mươi: lời anh có trọng lượng, con cháu nghe, người ngoài tìm đến hỏi ý — dùng tiếng nói ấy để giữ hòa khí trong nhà.
+Đại vận về cung xuất hành khi đã ngoài sáu mươi: có thể là chuyện đổi chỗ ở, về gần con cháu, hoặc những chuyến đi xa còn đủ sức đi. 3.4/10 là quãng trũng: việc gì cũng nên có đường lui. Sao ăn nói sáng cầm vận khi đã ngoài sáu mươi: lời anh có trọng lượng, con cháu nghe, người ngoài tìm đến hỏi ý — dùng tiếng nói ấy để giữ hòa khí trong nhà.
 
 ## 22. Đại Vận 8 · 74–83 tuổi
 
-**74–83 tuổi (2032–2041) · đại vận tại Nô Bộc (Sửu) · điểm 2.6/10.**
+**74–83 tuổi (2032–2041) · đại vận tại Nô Bộc (Sửu) · điểm 1.5/10.**
 
-Đại vận về cung bạn bè – cộng sự: mười năm mà ai đứng cạnh mình quyết định nhiều hơn những gì mình tự làm. Điểm vận thấp (2.6/10): quãng nên phòng thủ — giữ tiền, giữ sức, tránh cam kết dài. Cung đại vận có bộ tham – vũ: tuổi già có người tìm đến bàn chuyện làm ăn, chuyện chia của — giữ tiền dưỡng già riêng, đừng góp vào cuộc chơi của người khác. Sao tham trong cung vận khi đã cao tuổi: người xưa ghi bế tắc, hao tiền — dễ bị lôi vào chuyện đầu tư, cho vay của con cháu hay người quen. Giữ riêng tiền dưỡng già. Bộ tham – vũ trong cung vận: các thầy xưa nói hanh thông, danh tài lên, nhất là kinh doanh — ở tuổi này là của tích lũy sinh lời, việc làm ăn của gia đình có người nối.
+Đại vận về cung bạn bè – cộng sự: mười năm mà ai đứng cạnh mình quyết định nhiều hơn những gì mình tự làm. Điểm vận thấp (1.5/10): quãng nên phòng thủ — giữ tiền, giữ sức, tránh cam kết dài. Cung đại vận có bộ tham – vũ: tuổi già có người tìm đến bàn chuyện làm ăn, chuyện chia của — giữ tiền dưỡng già riêng, đừng góp vào cuộc chơi của người khác. Sao tham trong cung vận khi đã cao tuổi: người xưa ghi bế tắc, hao tiền — dễ bị lôi vào chuyện đầu tư, cho vay của con cháu hay người quen. Giữ riêng tiền dưỡng già. Bộ tham – vũ trong cung vận: các thầy xưa nói hanh thông, danh tài lên, nhất là kinh doanh — ở tuổi này là của tích lũy sinh lời, việc làm ăn của gia đình có người nối.
 
 ## 23. Đại Vận 9 · 84–93 tuổi
 

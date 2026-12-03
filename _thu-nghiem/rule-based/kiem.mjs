@@ -257,6 +257,43 @@ console.log('== chiều cung trống chính tinh (vô chính diệu)');
   );
 }
 
+console.log('== quét ngẫu nhiên: mọi khoá dai_van :: bo|… đều có khối');
+{
+  // Engine đổi cách xếp bộ sao (getBoSao) thì phân bố cặp bộ sao đổi theo; bài này để khoá thiếu không lọt.
+  let seed = 20261203;
+  const rnd = () => (seed = (Math.imul(seed, 1103515245) + 12345) >>> 0) / 4294967296;
+  const thay = new Set();
+  const gap = {};
+  for (let i = 0; i < 300; i++) {
+    const b = {
+      day: 1 + Math.floor(rnd() * 28),
+      month: 1 + Math.floor(rnd() * 12),
+      year: 1940 + Math.floor(rnd() * 80),
+      hour: Math.floor(rnd() * 24),
+      minute: 30,
+      gender: rnd() < 0.5 ? 'nam' : 'nu',
+    };
+    const kq = compose(b, { library, namXem: NAM_XEM, engine });
+    for (const d of kq.report.dai_van) {
+      gap[d.bo] = (gap[d.bo] || 0) + 1;
+      if (!library.dai_van[d.bo]) thay.add(d.bo);
+    }
+  }
+  ok(
+    `300 lá × 9 vận: mọi khoá bo|… có khối (gặp ${Object.keys(gap).length} khoá)`,
+    thay.size === 0,
+    [...thay].join(' ; ')
+  );
+  const du = ['TPVT', 'CNDL', 'SPT', 'CN'].flatMap((a) =>
+    ['TPVT', 'CNDL', 'SPT', 'CN'].map((b) => `bo|${a}>${b}`)
+  );
+  ok(
+    'thư viện có đủ 16 cặp bo|A>B',
+    du.every((k) => library.dai_van[k]),
+    du.filter((k) => !library.dai_van[k]).join(' ; ')
+  );
+}
+
 console.log('== nơi sinh');
 {
   const tw = KET_QUA[3].kq;

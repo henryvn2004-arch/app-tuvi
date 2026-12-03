@@ -388,6 +388,11 @@
         "tran": 8
       },
       {
+        "cum": "bộ sao của vận",
+        "so_lan": 3,
+        "tran": 4
+      },
+      {
         "cum": "cầm vận",
         "so_lan": 3,
         "tran": 8
@@ -496,11 +501,6 @@
         "cum": "gần như chắc",
         "so_lan": 3,
         "tran": 5
-      },
-      {
-        "cum": "giữ sức",
-        "so_lan": 3,
-        "tran": 8
       }
     ]
   },
@@ -538,12 +538,12 @@
         "day_tuoi": "23–32",
         "day_nam": "2006–2015",
         "day_cung": "Phúc Đức",
-        "day_diem": 4.9
+        "day_diem": 4.1
       }
     }
   ],
-  "so_chu": 8004,
-  "so_khoi_dung": 106,
+  "so_chu": 8065,
+  "so_khoi_dung": 107,
   "khoi_dung": [
     "bien_dieu::hoa|Khoa|Vũ Khúc|Tài Bạch",
     "bien_dieu::hoa|Kỵ|Thái Dương|Tử Tức|Sửu",
@@ -575,6 +575,7 @@
     "cach_cuc::Đào Hoa Nhập Nô Bộc",
     "cach_cuc::Đế Vượng|Huynh Đệ",
     "dai_van::bo|TPVT>CNDL",
+    "dai_van::bo|TPVT>SPT",
     "dai_van::bo|TPVT>TPVT",
     "dai_van::cung|Mệnh",
     "dai_van::cung|Nô Bộc",
@@ -924,7 +925,7 @@
     "dinh": "3-12 (8.9) qua_khu",
     "day": "73-82 (3.3) tuong_lai",
     "hien_tai": "43-52 (8.7) cao",
-    "xu_huong": -0.4
+    "xu_huong": -0.43
   },
   "dai_van": [
     {
@@ -984,9 +985,9 @@
     {
       "tuoi": "23-32",
       "cung": "Phúc Đức",
-      "tong": 4.9,
+      "tong": 4.1,
       "flag": "🟡",
-      "bo": "bo|TPVT>TPVT",
+      "bo": "bo|TPVT>SPT",
       "vh_ung_vien": [
         {
           "ten": "Thiên Khốc",
@@ -1067,9 +1068,9 @@
     {
       "tuoi": "63-72",
       "cung": "Thiên Di",
-      "tong": 6,
+      "tong": 5.1,
       "flag": "🟡",
-      "bo": "bo|TPVT>TPVT",
+      "bo": "bo|TPVT>SPT",
       "vh_ung_vien": [
         {
           "ten": "Phá Quân sáng sủa",

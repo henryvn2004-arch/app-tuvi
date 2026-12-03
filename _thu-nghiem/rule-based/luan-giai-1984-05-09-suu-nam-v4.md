@@ -212,7 +212,7 @@ Cung bệnh tật có Tuần hay Triệt chặn ngang — lời xưa coi là cá
 
 **Giữ được không.** Giữ được — đây là điểm mạnh nhất của cung. Sao kho đứng cạnh khiến anh có phản xạ để dành, có quỹ dự phòng, khó tiêu hết. Cái cần tránh không phải tiêu hoang mà là để tiền nằm im quá lâu không sinh lời.
 
-**Đỉnh và đáy.** Quãng tiền vào mạnh nhất là 43–52 tuổi (2026–2035), khi đại vận ở cung Quan Lộc được chấm 8.7/10 — lúc ấy mà được giao giữ quỹ, giữ sổ cho một mối làm ăn lớn hơn mình thì nhận. Quãng phải thủ nhất là 23–32 tuổi (2006–2015), vận ở cung Phúc Đức chỉ 4.9/10: đáy tiền thường đến từ một lần bảo lãnh hay cho vay vì nể, nên quãng ấy đừng ký đứng tên cho ai.
+**Đỉnh và đáy.** Quãng tiền vào mạnh nhất là 43–52 tuổi (2026–2035), khi đại vận ở cung Quan Lộc được chấm 8.7/10 — lúc ấy mà được giao giữ quỹ, giữ sổ cho một mối làm ăn lớn hơn mình thì nhận. Quãng phải thủ nhất là 23–32 tuổi (2006–2015), vận ở cung Phúc Đức chỉ 4.1/10: đáy tiền thường đến từ một lần bảo lãnh hay cho vay vì nể, nên quãng ấy đừng ký đứng tên cho ai.
 
 **Tiền nhàn hay tiền khó.** Tiền không nhàn nhưng sạch: đổi bằng trí và kỷ luật hơn bằng sức. Áp lực lớn nhất là trách nhiệm — giữ tiền người khác, ra quyết định chi. Giữ sổ sách minh bạch thì gần như không có rủi ro pháp lý.
 
@@ -304,11 +304,11 @@ Sao của sức vượng ngồi ở cung anh em — người xưa đếm thành 
 |---|---|---|---|---|
 | 1 | 3–12 | 1986–1995 | Mệnh | 8.9 |
 | 2 | 13–22 | 1996–2005 | Phụ Mẫu | 4.8 |
-| 3 | 23–32 | 2006–2015 | Phúc Đức | 4.9 |
+| 3 | 23–32 | 2006–2015 | Phúc Đức | 4.1 |
 | 4 | 33–42 | 2016–2025 | Điền Trạch | 3.6 |
 | 5 (đang đi) | 43–52 | 2026–2035 | Quan Lộc | 8.7 |
 | 6 | 53–62 | 2036–2045 | Nô Bộc | 4.9 |
-| 7 | 63–72 | 2046–2055 | Thiên Di | 6 |
+| 7 | 63–72 | 2046–2055 | Thiên Di | 5.1 |
 | 8 | 73–82 | 2056–2065 | Tật Ách | 3.3 |
 | 9 | 83–92 | 2066–2075 | Tài Bạch | 8.1 |
 
@@ -328,9 +328,9 @@ Sao của sức vượng ngồi ở cung anh em — người xưa đếm thành 
 
 ## 17. Đại Vận 3 · 23–32 tuổi
 
-**23–32 tuổi (2006–2015) · đại vận tại Phúc Đức (Ngọ) · điểm 4.9/10.**
+**23–32 tuổi (2006–2015) · đại vận tại Phúc Đức (Ngọ) · điểm 4.1/10.**
 
-Đại vận về cung phúc: mười năm của những lựa chọn lối sống, tinh thần và chuyện họ hàng; thành bại đo bằng độ yên trong lòng hơn là tiền. Vận trung bình (4.9/10) — không có cú hích lớn, giữ nhịp là thắng. Đúng như các thầy xưa tả về cặp Khốc – Hư ở đất này: trước ba mươi là quãng thiếu, sau đó mới lên. Sao khóc ở vận lại có mặt hoạnh phát: các thầy xưa nói tranh chấp với ai cũng thắng, danh tài lên nhanh — nhất là khi chịu đứng ra tranh thay vì nhường. Mặt còn lại: buồn phiền, sức khỏe xuống, việc gì cũng trước khó sau dễ — kiên nhẫn qua đoạn đầu là được.
+Đại vận về cung phúc: mười năm của những lựa chọn lối sống, tinh thần và chuyện họ hàng; thành bại đo bằng độ yên trong lòng hơn là tiền. Vận trung bình (4.1/10) — không có cú hích lớn, giữ nhịp là thắng. Bộ sao của vận (Sát – Phá – Tham – Liêm) nhanh và gắt hơn bộ sao Mệnh (Tử – Phủ – Vũ – Tướng): tương hợp ở mức khá. Mệnh quen nghĩ rồi mới làm, vận lại đòi làm ngay rồi mới tính — anh vừa vững vừa xông được, miễn đừng để cái xông lấn mất cái vững. Đúng như các thầy xưa tả về cặp Khốc – Hư ở đất này: trước ba mươi là quãng thiếu, sau đó mới lên. Sao khóc ở vận lại có mặt hoạnh phát: các thầy xưa nói tranh chấp với ai cũng thắng, danh tài lên nhanh — nhất là khi chịu đứng ra tranh thay vì nhường. Mặt còn lại: buồn phiền, sức khỏe xuống, việc gì cũng trước khó sau dễ — kiên nhẫn qua đoạn đầu là được.
 
 ## 18. Đại Vận 4 · 33–42 tuổi
 
@@ -352,9 +352,9 @@ Sao của sức vượng ngồi ở cung anh em — người xưa đếm thành 
 
 ## 21. Đại Vận 7 · 63–72 tuổi
 
-**63–72 tuổi (2046–2055) · đại vận tại Thiên Di (Tuất) · điểm 6/10.**
+**63–72 tuổi (2046–2055) · đại vận tại Thiên Di (Tuất) · điểm 5.1/10.**
 
-Đại vận về cung xuất hành khi đã ngoài sáu mươi: có thể là chuyện đổi chỗ ở, về gần con cháu, hoặc những chuyến đi xa còn đủ sức đi. Vận trung bình (6/10) — không có cú hích lớn, giữ nhịp là thắng. Sao phá sáng cầm vận khi đã ngoài sáu mươi: chưa phải lúc nghỉ hẳn — một việc mới, một chỗ ở mới, hay vai cố vấn cho con cháu làm ăn đều có thể thành; cái được là thấy mình còn dùng được. Có sao Phượng trong cung vận, cổ nhân ghi bị trách oán: làm tốt mà vẫn bị nói, vì thay đổi thường làm phật lòng ai đó. Nói trước, giải thích trước thì đỡ.
+Đại vận về cung xuất hành khi đã ngoài sáu mươi: có thể là chuyện đổi chỗ ở, về gần con cháu, hoặc những chuyến đi xa còn đủ sức đi. Vận trung bình (5.1/10) — không có cú hích lớn, giữ nhịp là thắng. Sao phá sáng cầm vận khi đã ngoài sáu mươi: chưa phải lúc nghỉ hẳn — một việc mới, một chỗ ở mới, hay vai cố vấn cho con cháu làm ăn đều có thể thành; cái được là thấy mình còn dùng được. Có sao Phượng trong cung vận, cổ nhân ghi bị trách oán: làm tốt mà vẫn bị nói, vì thay đổi thường làm phật lòng ai đó. Nói trước, giải thích trước thì đỡ.
 
 ## 22. Đại Vận 8 · 73–82 tuổi
 
