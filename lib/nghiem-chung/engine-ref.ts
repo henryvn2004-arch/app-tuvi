@@ -55,7 +55,8 @@ export interface BanKeNam {
   cau: Cau[];
 }
 
-const NOI_BO: Parameters<typeof luanGiaiTool.run>[1] = {
+/** Gọi thẳng `run` của tool MCP (không qua cổng key/quota). Dùng chung với lib/nghiem-chung/du-lieu.ts. */
+export const NOI_BO: Parameters<typeof luanGiaiTool.run>[1] = {
   key: 'internal:nghiem-chung',
   tier: 'master',
   label: 'nghiem-chung',
