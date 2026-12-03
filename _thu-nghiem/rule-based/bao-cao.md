@@ -191,3 +191,39 @@ Thư viện nay có **234 khối, khoảng 20.300 chữ**.
   - **biến điệu: khoảng 470 khối** nếu khoá không có địa chi. Nếu thêm chiều "cung vô chính diệu" và các ngoại lệ theo địa chi thì vào khoảng 1.000–5.000.
 - **Tổng ước lượng: khoảng 3.300–4.500 khối, 750–900 nghìn chữ.** Số khối giữ nguyên như ước lượng v2; số chữ tăng lên vì mỗi khoá nền cần nhiều giọng câu mở và mỗi khối vận hạn cần nhiều bản theo tuổi.
 - Chi phí thực đo ở vòng này: mỗi lá số mới chạm vào khoảng 60–70 khối chưa có, tức khoảng 5.000 chữ phải viết và soát. Con số này chỉ giảm mạnh khi tầng nền đã viết gần đủ 1.728 khoá.
+
+## v4
+
+Tách module (`composer/`), báo cáo 24 chương, nơi sinh, ngân sách cụm, lint vị trí, chiều "cung trống chính tinh". `ghep.mjs` chỉ còn là CLI. Kiểm: `node _thu-nghiem/rule-based/kiem.mjs` (thêm `--ghi` để ghi các bản `…-v4.md/.json`); lint riêng: `node _thu-nghiem/rule-based/lint.mjs`. Bản v1–v3 giữ nguyên để so.
+
+**Module.** `composer/engine.mjs` (`loadEngine(rootOrFiles)`, nạp bằng `new Function` như cũ, nhận thư mục repo hoặc object nguồn đã đọc) · `composer/compose.mjs` (`compose(birth, { library, namXem, engine? })`, hàm thuần, mọi bộ đếm nằm trong thân hàm, không đọc đồng hồ/file) · `composer/lint.mjs` · `composer/ngan-sach.mjs` · `composer/chuong.mjs`. `namXem` truyền vào, không còn dùng `lib/engine/namxem.ts` (CLI mới đọc đồng hồ). `kiem.mjs` kiểm hai lần chạy (bản sao thư viện, engine nạp lại) ra cùng từng byte.
+
+**1. Chiều "cung trống chính tinh".** Khoá biến điệu thêm tầng `…|VCD` tra TRƯỚC khi cung không có chính tinh; Tuần/Triệt dùng khoá `tt|*|<cung>|VCD` và `tt|*|VCD` với chỗ trống `{tt}`. Viết 7 khối: Tuần/Triệt ở Mệnh, Phúc Đức, Quan Lộc, Tài Bạch và một khối chung cho cung khác; Địa Không và Địa Kiếp ở Mệnh trống (hai mặt, theo cổ thư). Căn cứ: `chunks_all#83`, `#104`; `cach_cuc_all` "Mệnh vô chính diệu đắc tam không…", "Phi yểu tắc bần", "Ngộ Không", "Vô Chính diệu có Tuần, Triệt…" (Phúc Đức), "Tuần, Triệt án ngữ" (Tài Bạch). Lá B (04/01/1960): Triệt ở Mệnh trống nay đọc là cứu giải, hết câu "tiềm năng bị kìm"; đối chứng bỏ khối VCD thì câu cũ quay lại (kiểm tự động). Quét 300 lá ngẫu nhiên: cả 7 khối đều có lá chạm tới (khối chung 95 lần).
+
+**2. Ngân sách cụm.** Đếm n-gram 2–5 âm tiết trong một bản; cụm có tên riêng engine điền (sao, cung, chi), từ chủ đề (cha mẹ, vợ chồng…) và từ ghép chứa âm tiết đắt ("ngân sách", "sổ sách") được ngắt ra, không tính. Trần chung: 8 / 5 / 4 / 3 cho n = 2 / 3 / 4 / 5; cụm đắt có trần riêng trong `_ngan_sach.cum` (sách 11, giấy tờ 3, thế tam hợp 3, mức vừa 7, va chạm 6…). Bộ ghép chọn biến thể ít vượt nhất, bỏ câu phụ (hook, mệnh đề lật gắn, câu nối) nếu vẫn vượt, và có luật **đổi chữ đồng nghĩa** (`_ngan_sach.thay_the`: "sách nói" → "cổ thư/lời xưa/người xưa…", "thế tam hợp" → "thế ba cung hợp lại"…, "giấy tờ" → "hồ sơ/văn bản", "đại vận về cung" → "vận đi tới cung"…). Đây là phần tôi thêm ngoài đề: viết biến thể cho từng khối cố định thì quá nhiều, nên bộ ghép đổi chữ khi cụm hết trần. Chỉ đổi chữ, không đổi nghĩa, nhưng mới kiểm bằng mắt trên 4 bản chứ chưa kiểm ngữ pháp trên mọi tổ hợp. Số đo (bản v3 lá 1962 → v4 cùng lá): sách 24 → 11, thế tam hợp 8 → 3, giấy tờ 7 → 3; bộ dò chạy ngược trên bản v3 cũ bắt đúng cả ba. Script in thống kê sau mỗi lần ghép (stderr), `--log` ghi đủ.
+
+**3. Lint vị trí.** `lint.mjs`: khối mở bằng từ nối giả định có khối trước (Thêm, Ngoài ra, Cũng, Còn, Mặt khác, Bên cạnh đó, Có điều, Nhưng…) phải có `<trường>_dau` (câu mở khi đứng ĐẦU cung/đại vận/năm), và `_dau` không được tự mở bằng từ nối. Lần chạy đầu bắt 16 chuỗi ở 10 khối (2 biến điệu "Thêm sao lửa", 7 câu lật R1/R3/R4, 1 khối vận hạn) cộng 1 báo oan ("Ngoài xã hội" — giới từ, đã bỏ "Ngoài" đứng một mình khỏi danh sách). Đã viết bản `_dau` cho cả 10; bộ ghép chọn theo vị trí thật. Kiểm: đột biến "Thêm…" bị bắt; mọi cung của 4 lá không có đoạn động đầu tiên nào mở bằng từ nối.
+
+**4. 24 chương** (`composer/chuong.mjs`, khớp `lib/pdf/phan-labels.ts`; `kiem.mjs` đọc chính file TS để đối chiếu): 1 Tổng Quan · 2–13 mười hai cung theo đúng thứ tự trong PHAN_LABELS (Cung Mệnh, Phụ Mẫu, Phúc Đức, Điền Trạch, Quan Lộc, Nô Bộc, Thiên Di, Tật Ách, Tài Bạch, Tử Tức, Phu Thê, Huynh Đệ) · 14 Tổng Quan Đại Vận · 15–23 chín đại vận · 24 Lưu Niên (năm xem). Chương 14 là khối mới: bảng 9 vận từ engine, hình đường điểm (tăng, giảm, đỉnh giữa, đáy giữa, lồng chộn, phẳng), đỉnh và đáy (đã qua / đang đi / còn ở trước), vận đang đi theo mức điểm. Viết 15 khối `dv_tq`. JSON `{ meta, chapters: [{ n, key, title, markdown }] }`.
+
+**5. Nơi sinh.** `giaiNoiSinh`: sinh ở VN (hoặc bỏ trống) đi đúng đường cũ `VnTimezone.toVnHour(…, 420, …)`, lịch `vn`; nơi khác đi `NoiSinh.quyDoi`, đưa ngày/giờ/lịch quy đổi vào engine. CLI: `ghep.mjs 23 11 1984 14 30 nam TW Asia/Taipei`. Lá Đài Bắc: nam, 23/11/1984 14:30 giờ Đài Bắc; âm lịch Đài Loan là 1/10 Giáp Tý, còn lịch VN cho 1/11, cùng ngày dương mà lệch một tháng. Chọn lá bằng cách quét mọi ngày 1960–2005 mà lịch cn ≠ vn, mỗi ngày 12 giờ × 2 giới (12.648 lá, chạy đủ bộ ghép), lấy lá ít khối thiếu nhất (7).
+
+**Kết quả kiểm 4 lá (NAM_XEM = 2026):**
+
+| Lá | thiếu | câu lặp nguyên văn | cụm vượt ngân sách | lint vị trí | chữ | khối dùng |
+|---|---|---|---|---|---|---|
+| Nam 09/05/1984 1:45 | 0 | 0 | 0 | 0 | 8.004 | 106 |
+| Nữ 27/12/1962 9:30 | 0 | 0 | 0 | 0 | 6.354 | 100 |
+| Nam 04/01/1960 9:30 | 0 | 0 | 0 | 0 | 6.286 | 105 |
+| Nam 23/11/1984 14:30 Đài Bắc | 0 | 0 | 0 | 0 | 7.949 | 107 |
+
+Đã viết thêm **29 khối** (thư viện 234 → 263 khối, +3.429 chữ): VCD 7 · tổng quan đại vận 15 · lá Đài Bắc 7 (3 cách cục, 4 sát tinh), cộng bản `_dau` cho 10 khối cũ.
+
+**Bản 1984 đổi so với v2** (290/343 câu giữ nguyên; 53 câu đổi hoặc bỏ, 61 câu mới): (a) cấu trúc: chia 24 chương, chương 14 mới (7 câu), dòng "Cung đóng tại…" thay tiêu đề cung; (b) ngân sách cụm đổi chữ ở khoảng 45 câu ("sách nói" → "cổ thư/lời xưa/người xưa/cổ nhân/các thầy xưa…", "thế tam hợp" → "thế ba cung hợp lại / thế hợp ba cung", "giấy tờ" → "hồ sơ / văn bản", "va chạm" → "xích mích", "mức vừa" → "mức trung bình/tầm trung"), nghĩa không đổi; (c) chiều VCD không làm đổi lá này: Triệt ở Nô Bộc trống đã bị khử trùng nhường cho "Tuần Triệt Nô Bộc" như v2 (khối VCD vẫn được tra); (d) không còn câu phụ nào bị bỏ.
+
+**Còn đuối.**
+- Ngân sách là hiệu chỉnh trên các lá test: trần "sách" chạm đúng 11/11 ở cả 4 lá. Quét 400 lá ngẫu nhiên (hạt giống cố định): 4 lá (1%) còn vượt một cụm ("giữ nhịp là thắng", "mười năm", "mức trung bình", "cung vận"), 9 câu phụ bị bỏ; trung bình một lá ngẫu nhiên còn thiếu 43 khối, nên chưa lá nào ngoài 4 lá test chạy được mà không viết thêm.
+- Đổi chữ đồng nghĩa là che triệu chứng: văn gốc vẫn dày "sách nói/cổ thư nói"; chữ khác đi nhưng nhịp "X nói/ghi/xếp…" vẫn như cũ. Muốn sâu hơn phải thêm biến thể câu cho từng khối.
+- Chương 14 nói theo điểm engine; một worker khác đang sửa `getBoSao` làm đổi điểm và bộ sao của đại vận, nên bảng và đỉnh/đáy sẽ đổi theo (chữ vẫn đúng vì chỉ đọc `scoring`). Điểm hiển thị dạng "8.7" (dấu chấm), chưa theo ngôn ngữ.
+- VCD mới phủ Tuần/Triệt (5 khối) và Không/Kiếp ở Mệnh. Kình, Đà, Hỏa, Linh và tứ hoá ở cung trống chưa có tầng riêng; chưa có chiều VCD cho phán quyết và nền. Cách cục "Mệnh vô Chính diệu" của engine vẫn không được chọn khi có cách khác điểm cao hơn.
+- Vẫn chỉ tiếng Việt; danh sách từ nối của lint là tiếng Việt, bản dịch 8 ngôn ngữ cần lint riêng.
