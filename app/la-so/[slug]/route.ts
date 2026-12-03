@@ -62,6 +62,7 @@ async function sbFetch<T = Rec>(url: string, timeoutMs = SB_TIMEOUT_MS): Promise
   try {
     const r = await fetch(url, {
       headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` },
+      cache: 'no-store',
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (!r.ok) return { ok: false, rows: [] };
@@ -1485,6 +1486,27 @@ async function withTimeout<T>(p: Promise<T>, ms: number, fallback: T): Promise<T
   ]);
 }
 
+// ── Nhớ trong RAM instance cho 4 khối TRANG TRÍ của trang ISR ────────────────
+// 🔴 VÌ SAO: bot cào đuôi dài (ShapBot ~29K req/giờ, 02/12/2026) gõ vào từng slug MỚI nên CDN
+//    không bao giờ HIT được (mỗi URL chỉ bị hỏi một lần). Mỗi lượt MISS từng hỏi Supabase thêm
+//    4 lần chỉ để dựng: bài liên quan · thẻ báo cáo · đơn giá USD · thẻ thầy — các giá trị này
+//    gần như hằng số. Nhớ 10 phút/instance ⇒ lượt ấm chỉ còn 2 lượt đọc (laso_public + laso_pregen).
+// Chỉ nhớ kết quả HỎI ĐƯỢC (`ok`): hụt/rỗng do Supabase chớp thì lượt sau hỏi lại, không ghim.
+// Nguồn gốc vẫn `cache:'no-store'`; đây không phải cache fetch của Next mà là biến module.
+const MEMO_TTL_MS = 10 * 60 * 1000;
+const MEMO_MAX = 200;
+const _memo = new Map<string, { at: number; v: unknown }>();
+async function memo<T>(key: string, ok: (v: T) => boolean, fn: () => Promise<T>): Promise<T> {
+  const hit = _memo.get(key);
+  if (hit && Date.now() - hit.at < MEMO_TTL_MS) return hit.v as T;
+  const v = await fn();
+  if (ok(v)) {
+    if (_memo.size >= MEMO_MAX) _memo.delete(_memo.keys().next().value as string);
+    _memo.set(key, { at: Date.now(), v });
+  }
+  return v;
+}
+
 async function fetchNextStepTool(toolId: string): Promise<NextStepTool> {
   const r = await sbFetch<{ label: string; app_path: string; credits: number }>(
     `${SB_URL}/rest/v1/tool_pricing?tool_id=eq.${encodeURIComponent(toolId)}&enabled=eq.true&select=label,app_path,credits&limit=1`,
@@ -1889,19 +1911,23 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
           //    thêm cho một khối TRANG TRÍ — đo được nó kéo lượt hỏng từ 4,1s
           //    lên 9,1s mà chắc chắn trả về rỗng.
           const sbAlive = pub.ok || pre.ok;
-          const relatedArticles = sbAlive ? await fetchRelatedArticles(cungMenh, chinhTinh) : [];
+          const relatedArticles = sbAlive
+            ? await memo(`rel|${cungMenh}|${chinhTinh}`, (v) => v.length > 0, () => fetchRelatedArticles(cungMenh, chinhTinh))
+            : [];
           // Cùng gate `sbAlive` — Supabase vừa không trả lời được thì đừng hỏi
           // thêm cho một khối TRANG TRÍ khác; thẻ chat vẫn hiện (không cần DB).
           const nextStepTool = sbAlive
-            ? await withTimeout(fetchNextStepTool('chu-trinh-cuoc-doi'), SB_TIMEOUT_MS, null)
+            ? await memo('next', (v) => v !== null, () => withTimeout(fetchNextStepTool('chu-trinh-cuoc-doi'), SB_TIMEOUT_MS, null))
             : null;
           // Hụt giờ / Supabase chết ⇒ `null` ⇒ thẻ chỉ nói Lượng. Trước đây rơi về
           // hằng số 500 — một đơn giá ĐOÁN in vào trang ISR giữ cả năm.
-          const usdRate = sbAlive ? await withTimeout<number | null>(usdPerCredit(), SB_TIMEOUT_MS, null) : null;
+          const usdRate = sbAlive
+            ? await memo('usd', (v) => v !== null, () => withTimeout<number | null>(usdPerCredit(), SB_TIMEOUT_MS, null))
+            : null;
           // Thẻ thầy chỉ là trang trí cho ô Hỏi Thầy — Supabase chết thì ô vẫn
           // dựng (thiếu tên), không hỏi thêm.
           const thay = sbAlive
-            ? await fetchThayCard(THAY_LA_SO)
+            ? await memo('thay', (v) => !!v.name, () => fetchThayCard(THAY_LA_SO))
             : { id: THAY_LA_SO, name: null, mon: null, greeting: null };
           const html = buildIsrHTML(ls, isrParams, slug, relatedArticles, nextStepTool, usdRate, thay);
           // Lá số ISR là văn engine tiếng Việt, không có bản dịch ⇒ bản ≠ vi noindex.
