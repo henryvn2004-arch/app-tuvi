@@ -1,6 +1,6 @@
 # Nhật ký phát triển — mục lục
 
-631 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
+632 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
 
 **Bảy file dưới đây KHÔNG được nạp tự động.** Cần thì tra:
 
