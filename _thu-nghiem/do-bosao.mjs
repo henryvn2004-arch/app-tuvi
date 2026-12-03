@@ -1,4 +1,5 @@
-// Đo ảnh hưởng của getBoSao (engine) lên điểm đại vận — CHỈ ĐO, không sửa engine.
+// Đo ảnh hưởng của cách xếp bộ chính tinh (engine) lên điểm đại vận — CHỈ ĐO.
+// Sau sửa 2026-12-03: bộ engine = cột [C] ⇒ phân bố 'hiện tại' phải trùng 'theo đặc tả', [C] = 0% đổi.
 // Chạy từ gốc repo: node _thu-nghiem/do-bosao.mjs . 20   (step 20 = mẫu đều 1/20 khoá âm lịch; 1 = vét cạn, ~35 phút)
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -24,10 +25,16 @@ const src = [
 ]
   .map((f) => readFileSync(join(ROOT, f), 'utf8'))
   .join('\n');
-const E = new Function('window', 'globalThis', src + '\nreturn{anSaoLaSo,getBoSao,BO_CHINH_TINH};')(
-  g,
-  g
-);
+const E = new Function(
+  'window',
+  'globalThis',
+  src +
+    '\nreturn{anSaoLaSo,BO_CHINH_TINH,getBoSao:typeof getBoSao==="function"?getBoSao:null,getBoChinhTinhCung:typeof getBoChinhTinhCung==="function"?getBoChinhTinhCung:null};'
+)(g, g);
+
+// Bộ ĐANG chạy của engine: sau sửa 2026-12-03 là getBoChinhTinhCung(cung); trước đó là getBoSao(tuChinhStars)
+const boEngine = (p) =>
+  E.getBoChinhTinhCung ? E.getBoChinhTinhCung(p) : E.getBoSao(p.tuChinhStars || p.majorStars);
 
 const CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
 const CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
@@ -120,7 +127,7 @@ for (let y = 1984; y < 2044; y++) {
           });
           const P = ls.palaces;
           const menh = P.find((p) => p.isMenh);
-          const aMenh = E.getBoSao(menh.tuChinhStars || menh.majorStars);
+          const aMenh = boEngine(menh);
           const bMenh = boB(menh),
             b2Menh = boB2(menh);
           S.la++;
@@ -140,7 +147,7 @@ for (let y = 1984; y < 2044; y++) {
             const pv = P[dv.cungIdx];
             S.dv++;
             // Kiểm chính mình: tính lại bằng bộ HIỆN TẠI phải ra đúng tong engine
-            const aVan = E.getBoSao(pv.tuChinhStars || pv.majorStars);
+            const aVan = boEngine(pv);
             if (tongVoi(sc, scoreBo(aMenh, aVan)) !== sc.tong) S.sanityFail++;
             for (const [k, fm, fv] of [
               ['B', bMenh, boB(pv)],
@@ -177,7 +184,7 @@ for (let y = 1984; y < 2044; y++) {
 }
 const pct = (a, b) => ((100 * a) / b).toFixed(1) + '%';
 console.log(JSON.stringify({ step: STEP, la: S.la, daiVan: S.dv, sanityFail: S.sanityFail }));
-console.log('Bộ Mệnh hiện tại (getBoSao) phân bố:', S.distA);
+console.log('Bộ Mệnh engine đang chạy, phân bố:', S.distA);
 console.log('Bộ Mệnh theo chính tinh tại Mệnh (VCD mượn xung chiếu):', S.distB);
 console.log('Mệnh có 2 chính tinh khác bộ (vd Tử Phá):', pct(S.mixedMenh, S.la));
 console.log(

@@ -1997,17 +1997,34 @@ function tinhDiaLoi(daiVanDC, napAmHanh) {
   return { score, qh, hCung, hMenh };
 }
 
-function getBoSao(palaceStars) {
-  const names = palaceStars.map(s => s.ten);
-  for (const [bo, list] of Object.entries(BO_CHINH_TINH)) {
-    if (list.some(s => names.includes(s))) return bo;
+// Bộ chính tinh của MỘT cung (dùng cho Nhân Hoà đại vận) — sửa 2026-12-03.
+// Luật: xét chính tinh của chính cung + 2 cung tam hợp (KHÔNG xung chiếu), đếm sao theo từng nhóm
+// BO_CHINH_TINH, nhóm nhiều sao nhất thắng; hoà → nhóm của chính tinh ĐẦU tại chính cung nếu nằm trong
+// các nhóm hoà, không thì nhóm khai báo trước; không có chính tinh nào → null.
+// (Bản cũ getBoSao(tuChinhStars) trả nhóm ĐẦU danh sách có MỘT sao, xung chiếu lẫn vào ⇒ SPT chỉ 1,5% lá.)
+// ⚠️ KHÁC MỤC ĐÍCH với phanTichDaiVanRules (xếp theo MỘT chính tinh đầu để dựng câu luật) — đừng gộp.
+function getBoChinhTinhCung(palace) {
+  if (!palace) return null;
+  const cnt = {};
+  for (const c of [palace, ...(palace.tamHopCungs || [])]) {
+    for (const s of (c.majorStars || [])) {
+      for (const [bo, list] of Object.entries(BO_CHINH_TINH)) {
+        if (list.includes(s.ten)) { cnt[bo] = (cnt[bo] || 0) + 1; break; }
+      }
+    }
   }
-  return null;
+  const max = Math.max(0, ...Object.values(cnt));
+  if (!max) return null;
+  const top = Object.keys(BO_CHINH_TINH).filter(bo => cnt[bo] === max);
+  if (top.length === 1) return top[0];
+  const first = (palace.majorStars || [])[0];
+  const own = first ? top.find(bo => BO_CHINH_TINH[bo].includes(first.ten)) : null;
+  return own || top[0];
 }
 
-function tinhNhanHoa(menhStars, vanStars, dvPalace, dvTuoiStart, dvTuoiEnd) {
-  const boMenh = getBoSao(menhStars);
-  const boVan  = getBoSao(vanStars);
+function tinhNhanHoa(menhPalace, dvPalace, dvTuoiStart, dvTuoiEnd) {
+  const boMenh = getBoChinhTinhCung(menhPalace);
+  const boVan  = getBoChinhTinhCung(dvPalace);
 
   // ── Phần 1: So sánh bộ Mệnh vs bộ Đại Vận (max 2 điểm) ──
   const SCORE_BO = {
@@ -2086,19 +2103,14 @@ function tinhScoringAllDaiVan(daiVans, palaces, canChiNam, chiNam, napAm, chiNam
   if (!menhPalace) return daiVans;
   const ls_ctx = { palaces, napAmHanh: napAm, chiNamSinh };
 
-  // Dùng tuChinhStars đã tính sẵn lúc an sao
-  const menhStars = menhPalace.tuChinhStars || menhPalace.majorStars;
-
   return daiVans.map((dv, i) => {
     if (i >= 9) return dv;
     const dvPalace = palaces[dv.cungIdx];
     if (!dvPalace) return dv;
 
-    const dvStars = dvPalace.tuChinhStars || dvPalace.majorStars;
-
     const tt = tinhThienThoi(dv.diaChi, chiNam);
     const dl = tinhDiaLoi(dv.diaChi, napAm);
-    const nh = tinhNhanHoa(menhStars, dvStars, dvPalace, dv.tuoiStart, dv.tuoiEnd);
+    const nh = tinhNhanHoa(menhPalace, dvPalace, dv.tuoiStart, dv.tuoiEnd);
     const sc = scoreDaiVan(tt, dl, nh);
 
     const dvRules = phanTichDaiVanRules(dvPalace, menhPalace, { ...ls_ctx, napAmHanh: napAm });
@@ -4418,7 +4430,7 @@ function phanTichDaiVanRules(dvPalace, menhPalace, ls) {
   const TU_MO = ['Thìn','Tuất','Sửu','Mùi'];
   const isDVTuMo = TU_MO.includes(dvDC);
 
-  // Bộ sao groups
+  // Bộ sao groups — xếp theo MỘT chính tinh (đầu) để dựng câu luật; KHÁC getBoChinhTinhCung (chấm điểm Nhân Hoà, đếm nhóm Mệnh/cung + tam hợp). Cố ý không gộp.
   const BO_MAP = {
     TPVT: ['Tử Vi','Thiên Phủ','Vũ Khúc','Thiên Tướng'],
     CNDL: ['Thiên Cơ','Thái Âm','Thiên Đồng','Thiên Lương'],

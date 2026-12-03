@@ -1,8 +1,8 @@
 # Nhật ký phát triển — mục lục
 
-629 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
+630 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
 
-**Sáu file dưới đây KHÔNG được nạp tự động.** Cần thì tra:
+**Bảy file dưới đây KHÔNG được nạp tự động.** Cần thì tra:
 
 ```bash
 grep -n 'từ khoá' docs/nhat-ky/*.md          # tìm mục
@@ -12,6 +12,7 @@ sed -n '120,190p' docs/nhat-ky/2026-08.md    # đọc đúng đoạn, đừng ca
 
 | file | số mục | dung lượng |
 |---|---:|---:|
+| `2026-12.md` | 1 | 2763 B |
 | `2026-11.md` | 88 | 303,311 B |
 | `2026-10.md` | 16 | 39,635 B |
 | `2026-09.md` | 360 | 1,241,867 B |
@@ -28,6 +29,7 @@ Luật rút ra từ các mục này đã được cô đọng lên `CLAUDE.md`. 
 
 | # | tháng | file | mục |
 |---:|---|---|---|
+| 1 | 2026-12 | `2026-12.md` | 🀄 Nhân Hoà đại vận: xếp BỘ chính tinh theo đặc tả (cung + 2 tam hợp, nhóm đông sao nhất, bỏ xung chiếu) thay `getBoSao(tuChinhStars)`; SPT 1,5%→25% lá, 42% đại vận đổi điểm (đặc tả vs cũ); JS + TS; không bump SHAPE |
 | 1 | 2026-11 | `2026-11.md` | 🏠 Trang chủ `/`: lưới công cụ lên màn đầu, mọi thẻ → `/app/<tên>`, "Tất cả công cụ" → `/app/cong-cu`; ô Hỏi Thầy hạ xuống dưới; bỏ khối công cụ trùng; bẫy `.tool-card span` đè màu icon |
 | 1 | 2026-11 | `2026-11.md` | 🔌 Thanh Tướng Pro "bấm không chạy" trên iPhone: gốc là soft-nav (`_leftPage` bật ngay khi vào trang + overlay ở `<body>` bị mất); thêm nút Tải PDF ở cuối kết quả cho cả hai tool; ba bẫy soft-nav ở `luat/bay.md` |
 | 1 | 2026-11 | `2026-11.md` | 🎤 Thanh Tướng Pro: màn hình thu âm (overlay + chữ karaoke), lỗi micro tiếng Việt (NotFound/NotAllowed/NotReadable), đường dự phòng MediaRecorder khi ScriptProcessor không chạy; bản thường cùng cách báo lỗi micro |
