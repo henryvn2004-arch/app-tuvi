@@ -127,7 +127,7 @@ sửa bằng SQL không cần deploy) · `lib/marketing/*` (digest · cảnh bá
 `railwrap` `cacheshape` `hao` `motifs` `illus` `terms` `publish` `thuvien` `jobs` `token`
 `prompt` `topics` `batrach` `sodep` `lunar` `vntz` `tooltip` `cns` `celebanh`
 `nguoithan` `nhatky` `slug` `lasogolden` `refbenchmarks` `lavong` `hooktag`
-`webdriver` `payossig` `amduong` `saoluu` `tietkhi`.
+`webdriver` `payossig` `amduong` `saoluu` `tietkhi` `ncso`.
 **Bộ dò kêu oan là bộ dò bị tắt đi** — thà thu hẹp còn hơn để nó báo bừa.
 
 ## 📐 QUY ƯỚC BẮT BUỘC (đọc trước khi viết UI mới)
@@ -245,6 +245,8 @@ Mỗi luật dưới đây sinh ra từ một lần cắn thật. Cột cuối l
   nợ CỐ Ý** — đổi là đổi tứ trụ người VN. `npm run check:tietkhi`.
 - **Khoá "cùng lá số" là ÂM LỊCH + giới tính, không phải ngày dương** (lá số lặp
   chu kỳ **60 năm**). ⚠️ `lasoKey()` băm ngày DƯƠNG — không tái dùng để gom lá số.
+- **Văn biên tập KHÔNG chép số engine** (hồ sơ Nghiệm Chứng: trỏ mã `{DV4.diem}`, trang điền lúc render) — engine đổi là
+  trang tự mâu thuẫn im lặng. Đổi engine ⇒ đo lại `laSoRef` + hạng đại vận của hồ sơ. `check:ncso` · `docs/luat/engine-cophap.md`.
 - **Bảng ĐỐI XỨNG tự kiểm được, không cần nguồn ngoài** (A nhìn B = B nhìn A).
   `BatTrachTool` (`tools-shared/bat-trach.js`) là nguồn DUY NHẤT; 3 bản chép tay cũ
   đều sai 12-15/64 ô. `npm run check:batrach`.
@@ -384,8 +386,6 @@ Mỗi luật dưới đây sinh ra từ một lần cắn thật. Cột cuối l
   (proxy 403 ở CONNECT) — việc cần 1 trong 2 thứ đó phải mở session ở environment
   khác. ĐỪNG đoán qua TÊN environment, xem `docs/QC.md` "Claude Code Remote environments".
 ### Nợ kỹ thuật đã ghi nhận
-- `seo_pages` (7.080 trang) đang được cron `viral-seo-pages` viết lại theo viral-core,
-  120 dòng/ngày từ 07/09 (~hết đầu 11/2026). Rải theo NGÀY vì chi phí LLM, không vì lastmod.
 
 ## QC & Testing — cấu hình đầy đủ ở `docs/QC.md`
 

@@ -442,6 +442,11 @@ jobs:
       - name: Nghiệm Chứng đa ngôn ngữ — chữ khung + thuật ngữ phủ engine
         run: npm run check:nci18n
 
+      # Văn hồ sơ Nghiệm Chứng trỏ số engine bằng mã {DV4.diem}, không chép số: engine đổi (PR #1320) thì bảng điểm đổi
+      # mà lời "Điểm 2.6" ở lại ⇒ trang tự mâu thuẫn IM LẶNG. Khoá cóc nợ còn lại ở data/nghiem-chung/so-cung-ton.json.
+      - name: Nghiệm Chứng — không chép cứng số engine trong văn hồ sơ
+        run: npm run check:ncso
+
       # Chữ Hán của bảng thuật ngữ là GÕ TAY: tra từng chữ sang âm Hán-Việt bằng lib/hanviet.ts, ghép lại so với tên Việt
       # (chuanHoaDauThanh). Lệch → đỏ; chữ chưa có trong hanviet.ts được liệt kê riêng, không tính là đạt.
       - name: Thuật ngữ Hán-Việt khớp lib/hanviet.ts (bộ dò tất định)

@@ -18,6 +18,7 @@ import { join } from 'node:path';
 import { Converter } from 'opencc-js';
 import { extractProse, hashProse, thieuKhoa } from '../lib/nghiem-chung/i18n/prose.ts';
 import { termsInText, missingTerms, wrongVariant } from '../lib/i18n/glossary/index.ts';
+import { MA_SO } from '../lib/nghiem-chung/so-cung.mjs';
 
 const [cmd, ...rest] = process.argv.slice(2);
 const opt = (n, d) => (rest.includes(n) ? rest[rest.indexOf(n) + 1] : d);
@@ -251,8 +252,21 @@ function kiem(locale, srcItem, it) {
     ['ngheNghiep', p.ngheNghiep, it.ngheNghiep || ''],
     ...Object.keys(p.f).map((k) => [k, p.f[k], f[k] || '']),
   ];
-  for (const [k, s, t] of pairs) {
-    if (!t) continue;
+  // Mã số engine ({DV4.diem}, {C.Quan Lộc.diem}…) chép NGUYÊN VĂN — trang điền số lúc render; tên cung trong mã là
+  // khoá tra, không dịch. Bỏ mã ra trước khi dò chữ Việt / đếm số (số trong "DV4" không phải con số của câu).
+  const maCua = (x) =>
+    [...x.matchAll(MA_SO)]
+      .map((m) => m[0])
+      .sort()
+      .join(' ');
+  for (const [k, s0, t0] of pairs) {
+    if (!t0) continue;
+    if (maCua(s0) !== maCua(t0))
+      err.push(
+        `${k}: mã số engine phải giữ nguyên văn — gốc [${maCua(s0)}], bản dịch [${maCua(t0)}]`
+      );
+    const s = s0.replace(MA_SO, '');
+    const t = t0.replace(MA_SO, '');
     const cv = conViet(t);
     if (cv) err.push(`${k}: còn chữ Việt "${cv}"`);
     const soDich = numsDich(t);

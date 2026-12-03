@@ -163,6 +163,22 @@ năm. Với `lich` ∈ {cn, kr, jp}:
   data.go.kr cần service key). Làm mới fixture:
   `NODE_USE_ENV_PROXY=1 node scripts/oracle/fetch-tietkhi-refs.mjs --hko --naoj`.
 
+## Văn biên tập KHÔNG chép số engine — trỏ mã, điền lúc render (2026-12, PR #1320)
+
+- **Lỗi đã cắn:** hồ sơ Nghiệm Chứng (`data/nghiem-chung/ho-so/*.json.gz`) viết "Điểm 2.6 chấm hạn xấu…" ngay cạnh bảng
+  điểm tính bằng engine. PR #1320 (Nhân Hoà theo cung + 2 tam hợp) hạ DV4 của A. R. Rahman 2,6 → 1,4 ⇒ bảng 1,4, lời
+  2,6, không bộ dò nào kêu. Đo toàn kho: 56.873 số chép cứng ở 3.180/3.392 hồ sơ; 23.678 số (2.941 hồ sơ) lệch engine mới.
+- **Luật:** văn trỏ mã `{DV<n>.diem}` · `{C.<cung>.diem}` · `{…@<canh giờ>}` (lá số giờ cạnh / bảng 12 giờ).
+  `lib/nghiem-chung/so-engine.ts` `dienSoHoSo()` điền ở `trang-ho-so.ts` và API `du-lieu.ts`, SAU khi ghép bản dịch.
+  Khuôn mã + bộ dò số ghi cứng: `lib/nghiem-chung/so-cung.mjs` (dùng chung `check:ncso`, `sinh/kiem.ts`, `nc-i18n.mjs`).
+- **Bộ dò dò theo KHUÔN, không gọi engine** (CI không đủ thời gian lập ~20k lá số): số 0–10 ≤1 chữ số thập phân ở trường
+  bàn về lá số; `doiThat` chỉ bắt sau "điểm/mức" hoặc trước "/10". Nợ lúc chuyển (câu nói khoảng "4.0–4.3", "đều dưới
+  3.5", câu không định danh được) bị KHOÁ CÓC ở `data/nghiem-chung/so-cung-ton.json` — chỉ được giảm.
+- **Chữ định tính vẫn trôi:** mã sửa SỐ, không sửa "điểm cao", "hạng vừa", hay `ketLuan`. Đổi công thức điểm thì phải đo
+  lại số dòng đại vận đổi hạng (PR #1320: 4.000/21.262 dòng) — đó là kết luận chấm theo hạng cũ.
+- **`laSoRef` là chỉ số vào danh sách câu engine** (`C.<cung>.y<i>`): engine thêm/bớt/dời câu là mã trỏ sang câu KHÁC
+  hoặc chết (trang lặng lẽ bỏ dòng "Lá số gốc"). Đo + dời: `scripts/nghiem-chung/dump-ref.ts` + `doi-ma-ref.py`.
+
 ## Khoá "cùng lá số" là ÂM LỊCH, không phải ngày dương
 
 An sao chỉ phụ thuộc (can chi năm · tháng ÂL · ngày ÂL · giờ · giới); số năm âm

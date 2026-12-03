@@ -47,6 +47,8 @@ Ra: `{"locale":"ja","items":[{"slug","ten","ngheNghiep","f":{…ĐỦ MỌI kho�
 | `en` | Zi Wei Dou Shu | plain, trung tính | Sao theo pinyin trong glossary ("Tian Ji"), cung theo glossary ("Career Palace"). Đang **chờ duyệt** bản en. |
 
 Quy tắc chung:
+- **Mã `{DV4.diem}`, `{C.Quan Lộc.diem}`, `{DV3.diem@Dần}` chép NGUYÊN VĂN** (kể cả chữ Việt bên trong) — đó là chỗ trang
+  điền điểm engine lúc hiển thị. `save` từ chối bản dịch thiếu/sửa mã.
 - **Giữ mọi con số** (năm, điểm, %, tuổi). `450.000` viết `450,000` hay `45万`/`45만` đều được; thập phân phẩy hay chấm đều được.
 - Tên cung/sao **phải** dùng đúng chữ trong `glossary` (bộ kiểm sẽ báo sai). Cung đơn âm viết "cung Mệnh" ở gốc → `命宮`.
 - Tên tác phẩm/địa danh/tổ chức Latin (L'Étranger, Bletchley Park) được giữ nguyên hoặc dịch theo quy ước ngôn ngữ đích.

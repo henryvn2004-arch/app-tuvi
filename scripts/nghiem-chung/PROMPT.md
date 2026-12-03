@@ -75,6 +75,8 @@ Mục tiêu: tỷ lệ khớp phản ánh thật. Một hồ sơ toàn 100% là 
 - Người còn sống: KHÔNG nói về sức khỏe, cái chết, tù tội, tình ái, tự tử; KHÔNG trích câu engine có các chủ đề đó.
   Hôn nhân/con cái chỉ ghi khi bài nêu trung tính (vd "có hai con").
 - Người đã mất: được nhắc năm mất và nguyên nhân nếu bài nêu, giọng trang trọng, không giật gân.
+- **Không chép số điểm engine vào văn** — trỏ mã, trang tự điền: `{DV4.diem}` (đại vận), `{C.Quan Lộc.diem}` (cung),
+  `{DV3.diem@Dần}` (lá số canh giờ khác: giờ cạnh, bảng 12 giờ). Vd "Điểm {DV4.diem} chấm hạn xấu…". Bộ kiểm tra từ chối số chép cứng.
 - Tiếng Việt tự nhiên, câu ngắn; tên tác phẩm giữ nguyên gốc kèm nghĩa tiếng Việt lần đầu.
   KHÔNG viết "AI"/"trí tuệ nhân tạo"; không viết "hội đồng"; không hứa hẹn/phán số mệnh người đọc.
 - `gioRanhGioi`: so 2–3 đại vận giữa lá số chính và `gioCanh.laSo` với đời thật; nói lá số nào khớp hơn

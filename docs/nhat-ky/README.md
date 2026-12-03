@@ -1,6 +1,6 @@
 # Nhật ký phát triển — mục lục
 
-633 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
+634 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
 
 **Bảy file dưới đây KHÔNG được nạp tự động.** Cần thì tra:
 
@@ -12,7 +12,7 @@ sed -n '120,190p' docs/nhat-ky/2026-08.md    # đọc đúng đoạn, đừng ca
 
 | file | số mục | dung lượng |
 |---|---:|---:|
-| `2026-12.md` | 4 | 11,270 B |
+| `2026-12.md` | 5 | 14,909 B |
 | `2026-11.md` | 88 | 303,311 B |
 | `2026-10.md` | 16 | 39,635 B |
 | `2026-09.md` | 360 | 1,241,867 B |
@@ -29,6 +29,7 @@ Luật rút ra từ các mục này đã được cô đọng lên `CLAUDE.md`. 
 
 | # | tháng | file | mục |
 |---:|---|---|---|
+| 1 | 2026-12 | `2026-12.md` | 🔢 Nghiệm Chứng: văn trỏ số engine bằng mã `{DV4.diem}` (56.873 số / 3.180 hồ sơ, 23.678 lệch engine mới), `check:ncso` khoá cóc 616 nợ; báo 4.000 dòng đổi hạng + 2.262 `laSoRef` chết sau #1320 |
 | 1 | 2026-12 | `2026-12.md` | 🀄 Cách cục: 61 mục nhãn Nô Bộc thật ra chương Thiên Di → đổi nhãn (JSON + `CACH_CUC_DATA`), khử 5 mục trùng (965→960, 748→743), số chốt i18n + bản dịch mồ côi |
 | 1 | 2026-12 | `2026-12.md` | 🀄 Nhân Hoà đại vận: xếp BỘ chính tinh theo đặc tả (cung + 2 tam hợp, nhóm đông sao nhất, bỏ xung chiếu) thay `getBoSao(tuChinhStars)`; SPT 1,5%→25% lá, 42% đại vận đổi điểm (đặc tả vs cũ); JS + TS; không bump SHAPE |
 | 1 | 2026-12 | `2026-12.md` | 🔌 API JSON `/api/v1/nghiem-chung/[slug]` (`lib/nghiem-chung/du-lieu.ts`): số tử vi + biên tập cho Hororacle đọc lại, cùng hàm engine với trang; không chép engine sang site khác |
