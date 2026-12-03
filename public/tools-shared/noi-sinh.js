@@ -30,8 +30,14 @@
   /** Nơi sinh không thuộc truyền thống lịch nào dưới đây → dùng lịch này. Đổi một chỗ là đủ. */
   var LICH_MAC_DINH = 'vn';
 
-  /** Mã quốc gia (ISO 3166-1) → lịch âm theo truyền thống. */
-  var LICH_THEO_NUOC = { VN: 'vn', CN: 'cn', TW: 'cn', HK: 'cn', MO: 'cn', KR: 'kr', JP: 'jp' };
+  /** Mã quốc gia (ISO 3166-1) → lịch âm theo truyền thống.
+   *  SG/MY/TH/ID → 'cn' (Henry chốt 2026-12): khách người Hoa Đông Nam Á tra lịch
+   *  vạn niên Hoa (UTC+8). ⚠️ TH + Tây Indonesia ở UTC+7 ⇒ giờ đưa vào engine là
+   *  giờ UTC+8 (sớm hơn đồng hồ 1 tiếng) — xem docs/luat/engine-cophap.md. */
+  var LICH_THEO_NUOC = {
+    VN: 'vn', CN: 'cn', TW: 'cn', HK: 'cn', MO: 'cn', KR: 'kr', JP: 'jp',
+    SG: 'cn', MY: 'cn', TH: 'cn', ID: 'cn',
+  };
 
   /** Giờ của lịch (phút so với UTC) tại ngày yyyymmdd — nguồn ở chú thích đầu file. */
   var GIO_LICH = {
