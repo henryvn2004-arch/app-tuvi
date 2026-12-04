@@ -203,7 +203,6 @@ window.I18n&&window.I18n.defineLong("to-hop",{
 "ten.33395c0f":{"t":"Lian Zhen and Qi Sha together","h":"9908c98c"},
 "ten.a0ddaef9":{"t":"Lian Zhen and Po Jun together","h":"b6ed908a"},
 "ten.734f0150":{"t":"Lian Zhen and Tan Lang together","h":"c78a9b0d"},
-"ten.692d7609":{"t":"Zi Wei sharing a palace with Po Jun","h":"f0774dac"},
 "ten.4193d76e":{"t":"Lian Zhen sharing a palace with Po Jun","h":"562c46ba"},
 "ten.baafb693":{"t":"Wu Qu sharing a palace with Po Jun","h":"6eadbf2b"},
 "ten.c3644adb":{"t":"Chang and Qu","h":"d0aa623c"},
