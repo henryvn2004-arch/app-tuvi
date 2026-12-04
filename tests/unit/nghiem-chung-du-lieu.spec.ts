@@ -9,7 +9,9 @@ test('a-r-rahman: tỷ lệ, điểm cung, đại vận, lưu niên và câu lá
   if (!d) return;
   expect(d.v).toBe(1);
   expect(d.muc).toBe('nghiem-chung');
-  expect([d.dem.banMenh.tyLe, d.dem.daiVan.tyLe, d.dem.namMoc.tyLe]).toEqual([75, 80, 75]);
+  // Bản mệnh 75 → 71%: PR #1320 dời câu "[Thiên Mã] Nay đây mai đó…" về chương Thiên Di (Thiên Mã của ông ở Nô Bộc,
+  // không ở Thiên Di) ⇒ engine thôi sinh câu đó, dòng "khớp" dựa trên nó bị bỏ (scripts/nghiem-chung/bo-dong-chet.py).
+  expect([d.dem.banMenh.tyLe, d.dem.daiVan.tyLe, d.dem.namMoc.tyLe]).toEqual([71, 80, 75]);
   expect(d.laSo.cuc).toBe('Hỏa Lục Cục');
   expect(d.laSo.menh.diaChi).toBe('Dậu');
   expect(d.laSo.gioChi).toBe('Mão');
@@ -36,7 +38,9 @@ test('a-r-rahman: tỷ lệ, điểm cung, đại vận, lưu niên và câu lá
   expect(n?.luuThaiTue?.cung).toBe('Huynh Đệ');
   expect(n?.tieuHan?.cung).toBe('Tử Tức');
   expect(n?.luuTuHoa.find((t) => t.hoa === 'Kỵ')?.cung).toBe('Tử Tức');
-  // Mọi mã laSoRef của hồ sơ đều có câu nguyên văn.
+  // Dòng có mã câu engine đã chết bị loại khỏi bảng (không còn ở tỷ lệ lẫn trang); mọi mã CÒN LẠI đều có câu nguyên văn.
+  expect(d.hoSo.banMenh.flatMap((r) => r.laSoRef || [])).not.toContain('C.Nô Bộc.y6');
+  expect(d.hoSo.banMenh.some((r) => /Thiên Mã tại Nô Bộc/.test(r.laSoNoi))).toBe(false);
   const refs = [...d.hoSo.banMenh, ...d.hoSo.daiVan, ...d.hoSo.namMoc].flatMap((r) => r.laSoRef || []);
   expect(refs.length).toBeGreaterThan(0);
   for (const r of refs) expect(d.laSoGoc[r], r).toBeTruthy();
