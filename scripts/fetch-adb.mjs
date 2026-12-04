@@ -50,7 +50,8 @@ const opt = (k, d) => {
 // ⚠️ PHẢI là đường /wiki/ — `/astro-databank/api.php` bị `cgi/prep.cgi` chặn
 // bằng trang "One moment..." (HTML, không phải JSON). Đã đo.
 const API = 'https://www.astro.com/wiki/astro-databank/api.php';
-const UA = 'tuviminhbao.com research (henryvn2004@gmail.com)';
+// Liên hệ (nếu muốn ghi vào UA) đặt qua biến môi trường IMPORT_UA — đừng hard-code email vào mã.
+const UA = process.env.IMPORT_UA || 'tuviminhbao.com research';
 const SLEEP_MS = 1000;
 const LIMIT = Number(opt('limit', 5000));
 const OUT = opt('out', 'adb.csv');
@@ -79,13 +80,25 @@ const PATTERNS = {
   // Đây là offset ADB THỰC SỰ dùng (đã tính cả giờ mùa hè qua `stimetype`),
   // nên lấy thẳng, KHÔNG tự suy lại từ toạ độ.
   zone: [/\|\s*stmerid\s*=\s*h(\d{1,2})(?::(\d{2}))?\s*([ew])/i],
+  // `stmerid=m<độ>[e|w]<phút>[<giây>]` = múi giờ theo KINH TUYẾN (giờ địa phương LMT, giờ Paris/Pulkovo…),
+  // thời trước khi có giờ múi chuẩn. Đo trên mẫu "1901 births": 26/50 trang dạng này, và bản cũ chỉ nhận `h…`
+  // ⇒ âm thầm bỏ cả nhóm (phần lớn sinh trước ~1930). Kiểm: `m103w25` = kinh độ nơi sinh `103w25` + LMT;
+  // `m2e2015` = 2°20'15"E = giờ Paris. Offset phút = kinh độ × 4, làm tròn phút (toVnHour cần số nguyên).
+  zoneRaw: [/\|\s*stmerid\s*=[ \t]*(\S[^\n]*?)[ \t]*$/im],
+  zoneM: [/\|\s*stmerid\s*=\s*m(\d{1,3})([ew])(\d{2})(\d{2})?[ \t]*$/im],
   rating: [/\|\s*sroddenrating\s*=\s*(AA|A|B|C|DD|X|XX)\s*$/im],
   gender: [/\|\s*Gender\s*=\s*([MF])\s*$/im],
   // Không rỗng = ADB tự khai KHÔNG biết giờ sinh → bỏ, dù rating có đẹp.
-  // 🪤 `|t_unknown=` RỖNG nghĩa là giờ sinh CÓ biết. Phải neo `[ \\t]*$` vào cuối
-  // DÒNG: dùng `\\s*` thì nó nhảy qua newline và ăn luôn `|Copyright=All…` của
+  // 🪤 `|t_unknown=` RỖNG nghĩa là giờ sinh CÓ biết. Phải neo `[ \t]*$` vào cuối
+  // DÒNG: dùng `\s*` thì nó nhảy qua newline và ăn luôn `|Copyright=All…` của
   // dòng kế ⇒ mọi hồ sơ đều bị coi là "không rõ giờ". Đã cắn đúng lỗi này.
-  timeUnknown: [/\\|\\s*t_unknown\\s*=[ \\t]*(\\S+)[ \\t]*$/im],
+  // 🔴 Bản cũ gõ NHẦM backslash đôi (`/\\|\\s*t_unknown…/`) ⇒ regex thành "một dấu \ HOẶC …"
+  // ⇒ bộ lọc này KHÔNG BAO GIỜ chạy, và trang nào có ký tự `\` bị loại nhầm. Phải đo lại sau khi vá.
+  timeUnknown: [/\|\s*t_unknown\s*=[ \t]*(\S+)[ \t]*$/im],
+  // Tiêu đề enwiki (ghép Wikidata CHÍNH XÁC, khỏi đoán theo tên), tên dạng "Tên Họ", ID trang ADB.
+  wikiname: [/\|\s*swikiname\s*=[ \t]*(\S[^\n]*?)[ \t]*$/im],
+  flname: [/\|\s*sflname\s*=[ \t]*(\S[^\n]*?)[ \t]*$/im],
+  adbId: [/\|\s*DatamainID\s*=\s*(\d+)/i],
 };
 const MONTHS = {
   january: 1,
@@ -116,15 +129,25 @@ function parsePage(title, wikitext) {
   const d = first(wikitext, PATTERNS.date);
   const t = first(wikitext, PATTERNS.time);
   const z = first(wikitext, PATTERNS.zone);
+  const zm = z ? null : first(wikitext, PATTERNS.zoneM);
   const r = first(wikitext, PATTERNS.rating);
   const g = first(wikitext, PATTERNS.gender);
-  const missing = [!d && 'sbdate', !t && 'sbtime', !r && 'sroddenrating', !z && 'stmerid'].filter(
-    Boolean
-  );
+  const missing = [
+    !d && 'sbdate',
+    !t && 'sbtime',
+    !r && 'sroddenrating',
+    !z && !zm && 'stmerid',
+  ].filter(Boolean);
   // `stmerid` nằm trong danh sách BẮT BUỘC: không có múi giờ thì không quy được
   // về giờ VN, mà đoán múi giờ là đoán luôn canh giờ ⇒ T2 cho "trùng lá số" GIẢ.
   if (missing.length) return { title, ok: false, missing };
-  const off = (Number(z[1]) * 60 + Number(z[2] || 0)) * (z[3].toLowerCase() === 'w' ? -1 : 1);
+  const off = z
+    ? (Number(z[1]) * 60 + Number(z[2] || 0)) * (z[3].toLowerCase() === 'w' ? -1 : 1)
+    : Math.round(
+        ((Number(zm[1]) * 3600 + Number(zm[3]) * 60 + Number(zm[4] || 0)) / 3600) *
+          4 *
+          (zm[2].toLowerCase() === 'w' ? -1 : 1)
+      );
   return {
     title,
     ok: true,
@@ -133,14 +156,32 @@ function parsePage(title, wikitext) {
     rating: r[1].toUpperCase(),
     gender: g ? (g[1].toUpperCase() === 'F' ? 'nu' : 'nam') : '',
     off,
+    wikiEn: (first(wikitext, PATTERNS.wikiname)?.[1] || '').replace(/_/g, ' '),
+    flName: first(wikitext, PATTERNS.flname)?.[1] || '',
+    adbId: first(wikitext, PATTERNS.adbId)?.[1] || '',
+    zone: first(wikitext, PATTERNS.zoneRaw)?.[1] || '',
   };
 }
 
 async function api(params) {
   const url = `${API}?${new URLSearchParams({ format: 'json', ...params })}`;
-  const res = await fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow' });
-  if (!res.ok) throw new Error(`HTTP ${res.status} — ${(await res.text()).slice(0, 200)}`);
-  return res.json();
+  // Mẻ chạy ~25 phút: một lỗi mạng/5xx thoáng qua (đã gặp "fetch failed" ở "1900 births") không được
+  // làm rụng cả danh mục ⇒ thử lại 4 lần, giãn dần 2s/4s/8s/16s. 4xx khác 429 là lỗi thật, ném luôn.
+  let loi;
+  for (let i = 0; i < 5; i++) {
+    if (i) await sleep(2000 * 2 ** (i - 1));
+    let res;
+    try {
+      res = await fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow' });
+    } catch (e) {
+      loi = e;
+      continue;
+    }
+    if (res.ok) return res.json();
+    loi = new Error(`HTTP ${res.status} — ${(await res.text()).slice(0, 200)}`);
+    if (res.status < 500 && res.status !== 429) throw loi;
+  }
+  throw loi;
 }
 
 async function pageTitles(cat, cap) {
@@ -242,6 +283,16 @@ async function main() {
   const good = rows.filter((r) => r.ok);
   const pct = (100 * good.length) / rows.length;
   console.log(`\n\nBóc được ${good.length}/${rows.length} (${pct.toFixed(0)}%)`);
+  // Phân rã để báo cáo: rating của phần bóc được, và LÝ DO rớt của phần còn lại.
+  const byRating = {};
+  for (const r of good) byRating[r.rating] = (byRating[r.rating] || 0) + 1;
+  const byMissing = {};
+  for (const r of rows.filter((x) => !x.ok)) {
+    const k = r.missing.join('+');
+    byMissing[k] = (byMissing[k] || 0) + 1;
+  }
+  console.log('  theo rating :', JSON.stringify(byRating));
+  console.log('  rớt vì      :', JSON.stringify(byMissing));
   if (has('probe')) {
     console.log('\nĐúng thì chạy: node scripts/fetch-adb.mjs --run --out adb.csv');
     return;
@@ -256,10 +307,14 @@ async function main() {
     process.exitCode = 1;
     return;
   }
+  // Trích dẫn CSV đúng chuẩn: `"` nhân đôi thành `""` (JSON.stringify ra `\"` — csvFields của
+  // import-celeb-births.mjs không hiểu). Ba cột cuối THÊM SAU để bản đọc theo vị trí không vỡ.
+  const q = (v) => `"${String(v).replace(/"/g, '""')}"`;
   const csv = [
-    'ten,ngay_sinh,gio_sinh,rating,utc_offset_phut,gioi_tinh',
+    'ten,ngay_sinh,gio_sinh,rating,utc_offset_phut,gioi_tinh,wiki_en,ten_fl,adb_id,stmerid',
     ...good.map(
-      (r) => `${JSON.stringify(r.title)},${r.iso},${r.hhmm},${r.rating},${r.off},${r.gender}`
+      (r) =>
+        `${q(r.title)},${r.iso},${r.hhmm},${r.rating},${r.off},${r.gender},${q(r.wikiEn)},${q(r.flName)},${r.adbId},${r.zone}`
     ),
   ].join('\n');
   writeFileSync(OUT, csv + '\n');
