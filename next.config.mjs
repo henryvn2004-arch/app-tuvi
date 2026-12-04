@@ -41,20 +41,6 @@ const nextConfig = {
     '/api/cron/indexnow': ['./i18n/*.json', './data/nghiem-chung/manifest.json'],
     '/llms/[locale]': ['./i18n/availability.json', './data/nghiem-chung/manifest.json'],
     '/llms-full/[locale]': ['./i18n/availability.json', './data/nghiem-chung/manifest.json'],
-    // Cron sinh hồ sơ: hàng đợi (celebs.jsonl), danh sách đã xong (manifest + loai-tru) và luật viết (PROMPT.md).
-    '/api/cron/nghiem-chung': [
-      './data/nghiem-chung/celebs.jsonl',
-      './data/nghiem-chung/manifest.json',
-      './data/nghiem-chung/loai-tru/**',
-      './scripts/nghiem-chung/PROMPT.md',
-    ],
-    '/api/cron/xac-dinh-gio-sinh': [
-      './data/nghiem-chung/celebs.jsonl',
-      './data/nghiem-chung/doan-gio.jsonl',
-      './data/nghiem-chung/manifest.json',
-      './data/nghiem-chung/loai-tru/**',
-      './scripts/nghiem-chung/PROMPT.md',
-    ],
     // Từ điển đa ngôn ngữ đọc bằng fs lúc chạy — app/i18n-render (lib/i18n/dict.mjs).
     '/i18n-render/[locale]/[[...path]]': ['./i18n/*.json'],
     // W33a: `/<locale>/la-so/<slug>` dựng khung từ từ điển + lớp ngoài renderLocalized (cùng file).
