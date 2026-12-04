@@ -250,7 +250,7 @@ const BLOCK_OCC = new Set([
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const QUERY = (y) => `
+const QUERY = (y, m0 = 1, m1 = 12) => `
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX p: <http://www.wikidata.org/prop/>
@@ -265,7 +265,7 @@ SELECT ?p ?dob ?sl ?gender ?viTitle ?enTitle ?enLabel (SAMPLE(?img) AS ?img)
   ?p wdt:P31 wd:Q5 ; wdt:P18 ?img ; wikibase:sitelinks ?sl ;
      p:P569/psv:P569 ?node .
   ?node wikibase:timeValue ?dob ; wikibase:timePrecision ?prec .
-  FILTER(?prec >= 11) FILTER(?sl >= ${MIN_SITELINKS}) FILTER(YEAR(?dob) = ${y})
+  FILTER(?prec >= 11) FILTER(?sl >= ${MIN_SITELINKS}) FILTER(YEAR(?dob) = ${y}) FILTER(MONTH(?dob) >= ${m0} && MONTH(?dob) <= ${m1})
   OPTIONAL { ?p wdt:P21 ?gender }
   OPTIONAL { ?p wdt:P27 ?ctry }
   OPTIONAL { ?p wdt:P106 ?occ }
@@ -440,7 +440,19 @@ async function main() {
     try {
       if (cacheFile && existsSync(cacheFile)) bind = JSON.parse(readFileSync(cacheFile, 'utf-8'));
       else {
-        bind = await sparql(QUERY(y));
+        try {
+          bind = await sparql(QUERY(y));
+        } catch (e) {
+          // Vài năm (đo được: 1963, 1972, 1980) quá nặng cho một truy vấn 60 giây ⇒ 504/ngắt mãi, cả khi tách
+          // 4 quý. Tách theo THÁNG rồi gộp — rụng cả năm là lệch bảng số một cách IM LẶNG. Trùng qid giữa các
+          // lượt được `seenQid` lọc.
+          console.error(`\n  ${y}: ${e.message.slice(0, 60)} — tách 12 tháng`);
+          bind = [];
+          for (let m = 1; m <= 12; m++) {
+            bind.push(...(await sparql(QUERY(y, m, m))));
+            await sleep(500);
+          }
+        }
         // Chỉ giữ `.value` (bỏ type/datatype/lang) — nhẹ hơn ~60%, và code bên dưới chỉ đọc `.value`.
         if (cacheFile)
           writeFileSync(
