@@ -1,0 +1,1171 @@
+{
+  "cau_lap_nguyen_van": [],
+  "ngan_sach": {
+    "vuot_cum": [],
+    "vuot_chung": [],
+    "so_vuot": 0,
+    "cum_dat": [
+      {
+        "cum": "sách",
+        "so_lan": 11,
+        "tran": 11
+      },
+      {
+        "cum": "lời xưa",
+        "so_lan": 6,
+        "tran": 6
+      },
+      {
+        "cum": "người xưa",
+        "so_lan": 6,
+        "tran": 6
+      },
+      {
+        "cum": "giấy tờ",
+        "so_lan": 3,
+        "tran": 3
+      },
+      {
+        "cum": "thế tam hợp",
+        "so_lan": 3,
+        "tran": 3
+      },
+      {
+        "cum": "thế ba cung hợp lại",
+        "so_lan": 3,
+        "tran": 3
+      },
+      {
+        "cum": "mức vừa",
+        "so_lan": 7,
+        "tran": 7
+      },
+      {
+        "cum": "mức trung bình",
+        "so_lan": 5,
+        "tran": 5
+      },
+      {
+        "cum": "mức giữa",
+        "so_lan": 4,
+        "tran": 4
+      },
+      {
+        "cum": "va chạm",
+        "so_lan": 6,
+        "tran": 6
+      },
+      {
+        "cum": "xích mích",
+        "so_lan": 4,
+        "tran": 4
+      },
+      {
+        "cum": "đụng độ",
+        "so_lan": 2,
+        "tran": 2
+      },
+      {
+        "cum": "môi trường",
+        "so_lan": 6,
+        "tran": 6
+      },
+      {
+        "cum": "chỗ yếu tương đối",
+        "so_lan": 3,
+        "tran": 3
+      },
+      {
+        "cum": "cổ thư",
+        "so_lan": 7,
+        "tran": 8
+      },
+      {
+        "cum": "hoàn cảnh",
+        "so_lan": 6,
+        "tran": 8
+      },
+      {
+        "cum": "thế hợp ba cung",
+        "so_lan": 2,
+        "tran": 3
+      },
+      {
+        "cum": "các thầy xưa",
+        "so_lan": 2,
+        "tran": 4
+      },
+      {
+        "cum": "bất hòa",
+        "so_lan": 2,
+        "tran": 4
+      },
+      {
+        "cum": "đối diện",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "thầy xưa",
+        "so_lan": 2,
+        "tran": 4
+      },
+      {
+        "cum": "thế tam phương",
+        "so_lan": 1,
+        "tran": 3
+      },
+      {
+        "cum": "quan hệ",
+        "so_lan": 4,
+        "tran": 12
+      },
+      {
+        "cum": "điểm yếu tương đối",
+        "so_lan": 1,
+        "tran": 3
+      },
+      {
+        "cum": "hồ sơ",
+        "so_lan": 1,
+        "tran": 4
+      },
+      {
+        "cum": "người đi trước",
+        "so_lan": 1,
+        "tran": 4
+      },
+      {
+        "cum": "giữ giấy tờ",
+        "so_lan": 0,
+        "tran": 2
+      },
+      {
+        "cum": "văn bản",
+        "so_lan": 0,
+        "tran": 3
+      },
+      {
+        "cum": "thủ tục",
+        "so_lan": 0,
+        "tran": 3
+      },
+      {
+        "cum": "đại vận về cung",
+        "so_lan": 0,
+        "tran": 3
+      },
+      {
+        "cum": "chặng vận này vào cung",
+        "so_lan": 0,
+        "tran": 3
+      },
+      {
+        "cum": "vận đi tới cung",
+        "so_lan": 0,
+        "tran": 3
+      },
+      {
+        "cum": "đại vận bước sang cung",
+        "so_lan": 0,
+        "tran": 3
+      },
+      {
+        "cum": "tầm trung",
+        "so_lan": 0,
+        "tran": 4
+      },
+      {
+        "cum": "cổ nhân",
+        "so_lan": 0,
+        "tran": 5
+      },
+      {
+        "cum": "tiền nhân",
+        "so_lan": 0,
+        "tran": 3
+      },
+      {
+        "cum": "tài liệu xưa",
+        "so_lan": 0,
+        "tran": 3
+      },
+      {
+        "cum": "phần kém hơn",
+        "so_lan": 0,
+        "tran": 3
+      },
+      {
+        "cum": "chỗ thiệt hơn",
+        "so_lan": 0,
+        "tran": 3
+      }
+    ],
+    "chung_top": [
+      {
+        "cum": "cung vận",
+        "so_lan": 8,
+        "tran": 8
+      },
+      {
+        "cum": "chuyên môn",
+        "so_lan": 7,
+        "tran": 8
+      },
+      {
+        "cum": "đứng sáng",
+        "so_lan": 7,
+        "tran": 8
+      },
+      {
+        "cum": "mười năm",
+        "so_lan": 7,
+        "tran": 8
+      },
+      {
+        "cum": "xưa nói",
+        "so_lan": 7,
+        "tran": 8
+      },
+      {
+        "cum": "che chở",
+        "so_lan": 6,
+        "tran": 8
+      },
+      {
+        "cum": "ăn nói",
+        "so_lan": 5,
+        "tran": 8
+      },
+      {
+        "cum": "cung con",
+        "so_lan": 5,
+        "tran": 8
+      },
+      {
+        "cum": "cung tiền",
+        "so_lan": 5,
+        "tran": 8
+      },
+      {
+        "cum": "điều kiện",
+        "so_lan": 5,
+        "tran": 8
+      },
+      {
+        "cum": "bộ sao của vận",
+        "so_lan": 4,
+        "tran": 4
+      },
+      {
+        "cum": "bộ tham",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "buôn bán",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "chăm sóc",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "chiếu sang",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "cổ thư nói",
+        "so_lan": 4,
+        "tran": 5
+      },
+      {
+        "cum": "cốt cách",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "cơ hội",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "danh tài",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "điểm vận",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "đối tác",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "đời thường",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "giai đoạn",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "khó nuôi",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "lúc nhỏ",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "mặt trời",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "mượn bộ",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "nhà cửa",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "phần lớn",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "rủi ro",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "sách nói",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "sách xếp",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "sáng ở cung",
+        "so_lan": 4,
+        "tran": 5
+      },
+      {
+        "cum": "tai nạn",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "thư nói",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "thực tế",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "tiếng nói",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "tư vấn",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "xưa ghi",
+        "so_lan": 4,
+        "tran": 8
+      },
+      {
+        "cum": "bệnh nhỏ",
+        "so_lan": 3,
+        "tran": 8
+      },
+      {
+        "cum": "cạnh tranh",
+        "so_lan": 3,
+        "tran": 8
+      },
+      {
+        "cum": "cầm vận",
+        "so_lan": 3,
+        "tran": 8
+      },
+      {
+        "cum": "con cháu",
+        "so_lan": 3,
+        "tran": 8
+      },
+      {
+        "cum": "con không hợp",
+        "so_lan": 3,
+        "tran": 5
+      },
+      {
+        "cum": "con không hợp tính",
+        "so_lan": 3,
+        "tran": 4
+      },
+      {
+        "cum": "cố định",
+        "so_lan": 3,
+        "tran": 8
+      },
+      {
+        "cum": "cố vấn",
+        "so_lan": 3,
+        "tran": 8
+      },
+      {
+        "cum": "cung nghề",
+        "so_lan": 3,
+        "tran": 8
+      },
+      {
+        "cum": "cung trống",
+        "so_lan": 3,
+        "tran": 8
+      },
+      {
+        "cum": "diện là cung",
+        "so_lan": 3,
+        "tran": 5
+      },
+      {
+        "cum": "đất tuyệt",
+        "so_lan": 3,
+        "tran": 8
+      },
+      {
+        "cum": "đầu tư",
+        "so_lan": 3,
+        "tran": 8
+      },
+      {
+        "cum": "đối diện là cung",
+        "so_lan": 3,
+        "tran": 4
+      },
+      {
+        "cum": "đứng sáng ở cung",
+        "so_lan": 3,
+        "tran": 4
+      },
+      {
+        "cum": "giữ tiền",
+        "so_lan": 3,
+        "tran": 8
+      },
+      {
+        "cum": "ham muốn",
+        "so_lan": 3,
+        "tran": 8
+      },
+      {
+        "cum": "học hành",
+        "so_lan": 3,
+        "tran": 8
+      },
+      {
+        "cum": "hợp tính",
+        "so_lan": 3,
+        "tran": 8
+      },
+      {
+        "cum": "kéo dài",
+        "so_lan": 3,
+        "tran": 8
+      },
+      {
+        "cum": "kho đứng",
+        "so_lan": 3,
+        "tran": 8
+      }
+    ]
+  },
+  "cau_phu_bi_bo": [],
+  "loc_tuoi": [],
+  "o_thoi_diem": [
+    {
+      "cung": "Quan Lộc",
+      "o": "Lúc lên đỉnh",
+      "slots": {
+        "dv_tuoi": "44–53",
+        "dv_nam": "2002–2011",
+        "dv_cung": "Tài Bạch",
+        "dv_diem": 7.6
+      }
+    },
+    {
+      "cung": "Tật Ách",
+      "o": "Lúc dễ bệnh",
+      "slots": {
+        "dv_tuoi": "14–23",
+        "dv_nam": "1972–1981",
+        "dv_cung": "Huynh Đệ",
+        "dv_diem": 6
+      }
+    },
+    {
+      "cung": "Tài Bạch",
+      "o": "Đỉnh và đáy",
+      "slots": {
+        "dv_tuoi": "44–53",
+        "dv_nam": "2002–2011",
+        "dv_cung": "Tài Bạch",
+        "dv_diem": 7.6,
+        "day_tuoi": "34–43",
+        "day_nam": "1992–2001",
+        "day_cung": "Tử Tức",
+        "day_diem": 2.5
+      }
+    }
+  ],
+  "so_chu": 6353,
+  "so_khoi_dung": 106,
+  "khoi_dung": [
+    "bien_dieu::hoa|Khoa|Thiên Lương|Tài Bạch",
+    "bien_dieu::hoa|Kỵ|Văn Khúc|Phụ Mẫu",
+    "bien_dieu::hoa|Lộc|Vũ Khúc|Nô Bộc",
+    "bien_dieu::hoa|Quyền|Tham Lang|Nô Bộc",
+    "bien_dieu::sat|Hỏa Tinh|Tài Bạch",
+    "bien_dieu::sat|Kình Dương|Tử Tức",
+    "bien_dieu::sat|Linh Tinh|Tật Ách",
+    "bien_dieu::sat|Đà La|Huynh Đệ",
+    "bien_dieu::sat|Địa Không|Phu Thê",
+    "bien_dieu::sat|Địa Kiếp|Tài Bạch",
+    "bien_dieu::tt|*|Mệnh|VCD",
+    "bien_dieu::tt|Triệt|Phụ Mẫu",
+    "bien_dieu::tt|Tuần|Tài Bạch",
+    "bien_dieu::tt|Tuần|Tử Tức",
+    "cach_cuc::Cự Môn, Nhật đồng cung tại Dần xung chiếu Thân|Mệnh",
+    "cach_cuc::Hóa Kỵ Phụ Mẫu",
+    "cach_cuc::Kình Dương, Đà La|Nô Bộc",
+    "cach_cuc::Lộc Tồn|Phu Thê",
+    "cach_cuc::Nghịch Lý — Dương cư Âm vị / Âm cư Dương vị",
+    "cach_cuc::Nguyệt Sinh Thương Hải",
+    "cach_cuc::Tham Lang đồng cung Vũ Khúc|Nô Bộc",
+    "cach_cuc::Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương, Khoa, Tả, Hữu, Quang, Quý, Quan, Phúc|Quan Lộc",
+    "cach_cuc::Thiên Phủ Minh Điền Trạch",
+    "cach_cuc::Tuyệt Địa",
+    "cach_cuc::Tuần Lâm Hỏa Địa",
+    "cach_cuc::Tuần Triệt Phụ Mẫu",
+    "cach_cuc::Tử (vòng Tràng Sinh) tại Tử Tức|Tử Tức",
+    "dai_van::bo|CNDL>CN",
+    "dai_van::bo|CNDL>CNDL",
+    "dai_van::bo|CNDL>SPT",
+    "dai_van::bo|CNDL>TPVT",
+    "dai_van::cung|Huynh Đệ",
+    "dai_van::cung|Mệnh",
+    "dai_van::cung|Nô Bộc",
+    "dai_van::cung|Phu Thê",
+    "dai_van::cung|Quan Lộc",
+    "dai_van::cung|Thiên Di",
+    "dai_van::cung|Tài Bạch",
+    "dai_van::cung|Tật Ách",
+    "dai_van::cung|Tử Tức",
+    "dai_van::flag|🔴",
+    "dai_van::flag|🟡",
+    "dai_van::flag|🟢",
+    "dai_van::vh|Bạch Hổ có tang",
+    "dai_van::vh|Cự Môn sáng sủa",
+    "dai_van::vh|Hạn gặp Tham Lang",
+    "dai_van::vh|Hạn gặp Thiên Hình",
+    "dai_van::vh|Hạn gặp Thiên Mã",
+    "dai_van::vh|Kình Dương",
+    "dai_van::vh|Lộc Tồn",
+    "dai_van::vh|Mộc Mệnh hạn đến cung Ngọ",
+    "dai_van::vh|Song Hao hoạnh phát danh tài",
+    "dai_van::vh|Tham Vũ",
+    "dai_van::vh|Thiên Khốc",
+    "dai_van::vh|Thiên Lương sáng sủa",
+    "dai_van::vh|Thiên Tướng mờ ám",
+    "dai_van::vh|Thiên Việt",
+    "dv_tq::dang_di|thap",
+    "dv_tq::day|tuong_lai",
+    "dv_tq::dinh|qua_khu",
+    "dv_tq::hinh|long_tung",
+    "hook::tam_hop|Huynh Đệ|Yếu",
+    "hook::tam_hop|Phu Thê|Trung bình",
+    "hook::tam_hop|Quan Lộc|Khá",
+    "hook::tam_hop|Tử Tức|Trung bình",
+    "hook::tam_hop|Điền Trạch|Khá",
+    "hook::xung_chieu|Phu Thê|Trung bình",
+    "hook::xung_chieu|Quan Lộc|Khá",
+    "hook::xung_chieu|Tử Tức|Trung bình",
+    "hook::xung_chieu|Điền Trạch|Khá",
+    "lat::R1|sat_tam_phuong",
+    "lat::R3|Tuần",
+    "lat::R4|tot",
+    "nam_xem::luu_hoa|Kỵ|Phụ Mẫu",
+    "nam_xem::luu|Lưu Tang Môn|du_kien",
+    "nam_xem::luu|Lưu Thiên Khốc|du_kien",
+    "nam_xem::luu|Lưu Thái Tuế|trong_tam",
+    "nam_xem::tieu_han|Phu Thê",
+    "nen::Huynh Đệ|VCD(Tham Lang+Vũ Khúc @Sửu)|Mùi",
+    "nen::Mệnh|VCD(Cự Môn+Thái Dương @Dần)|Thân",
+    "nen::Nô Bộc|Tham Lang+Vũ Khúc|Sửu",
+    "nen::Phu Thê|VCD(Thiên Đồng+Thái Âm @Tý)|Ngọ",
+    "nen::Phúc Đức|VCD(Thiên Cơ+Thiên Lương @Thìn)|Tuất",
+    "nen::Phụ Mẫu|Liêm Trinh+Phá Quân|Dậu",
+    "nen::Quan Lộc|Thiên Đồng+Thái Âm|Tý",
+    "nen::Thiên Di|Cự Môn+Thái Dương|Dần",
+    "nen::Tài Bạch|Thiên Cơ+Thiên Lương|Thìn",
+    "nen::Tật Ách|Thiên Tướng|Mão",
+    "nen::Tử Tức|Thất Sát+Tử Vi|Tỵ",
+    "nen::Điền Trạch|Thiên Phủ|Hợi",
+    "phan_quyet::Huynh Đệ|Yếu",
+    "phan_quyet::Mệnh|Trung bình",
+    "phan_quyet::Nô Bộc|Yếu",
+    "phan_quyet::Phu Thê|Trung bình",
+    "phan_quyet::Phúc Đức|Trung bình",
+    "phan_quyet::Phụ Mẫu|Trung bình",
+    "phan_quyet::Quan Lộc|Khá",
+    "phan_quyet::Thiên Di|Trung bình",
+    "phan_quyet::Tài Bạch|Trung bình",
+    "phan_quyet::Tật Ách|Yếu",
+    "phan_quyet::Tử Tức|Trung bình",
+    "phan_quyet::Điền Trạch|Khá",
+    "tong_quan::menh_cuc|cuc_khac_menh",
+    "tong_quan::thai_tue|Mệnh|nhom2",
+    "tong_quan::thai_tue|Thân|nhom4",
+    "tong_quan::than_cu|Phu Thê"
+  ],
+  "thieu": [],
+  "cung": {
+    "Mệnh": {
+      "nen": "Mệnh|VCD(Cự Môn+Thái Dương @Dần)|Thân",
+      "vcd": true,
+      "bac": "Trung bình",
+      "w": 1.6,
+      "ung_vien": [
+        "Tuyệt Địa [xấu·dong_cung·dm4·đt1] = 4",
+        "Cự Môn, Nhật đồng cung tại Dần xung chiếu Thân [tốt·xung_chieu·dm4·đt1.1] = 3.52",
+        "Cự Môn, Hình củng chiếu [tốt·xung_chieu·dm4·đt1.1] = 3.52",
+        "Nghịch Lý — Dương cư Âm vị / Âm cư Dương vị [xấu·dong_cung·dm3·đt1] = 3",
+        "Mệnh Vô Chính Diệu [trung·dong_cung·dm3·đt1] = 3",
+        "Triệt Đáo Kim Cung [tốt·dong_cung·dm3·đt1] = 3",
+        "Triệt Án Cung Mệnh [xấu·dong_cung·dm3·đt1] = 3",
+        "Nhật Nguyệt tịnh minh [tốt·hoi_hop·dm4·đt1.1] = 2.64",
+        "Đào Riêu [xấu·hoi_hop·dm3·đt1.1] = 1.98",
+        "Hình Riêu [xấu·hoi_hop·dm3·đt1.1] = 1.98",
+        "Nhật xuất phù tang [tốt·hoi_hop·dm4·đt0.6] = 1.44",
+        "Nhật Nguyệt Tịnh Tranh Quang [tốt·hoi_hop·dm4·đt0·LOẠI:đòi mờ ám mà sao sáng] = 0"
+      ],
+      "don_vi_giu": [
+        "cach:Tuyệt Địa [Tuyệt địa]",
+        "cach:Nghịch Lý — Dương cư Âm vị / Âm cư Dương vị [âm dương thuận nghịch]",
+        "lat:R4|tot [Cự Môn, Thái Dương]",
+        "bd:tt|*|Mệnh|VCD [Triệt]"
+      ],
+      "don_vi_bo": [],
+      "chu_de_dem": {
+        "Tuyệt địa": 1,
+        "âm dương thuận nghịch": 1,
+        "Cự Môn": 1,
+        "Thái Dương": 1,
+        "Triệt": 1
+      },
+      "hook": "tam_hop → Quan Lộc (Khá)"
+    },
+    "Phụ Mẫu": {
+      "nen": "Phụ Mẫu|Liêm Trinh+Phá Quân|Dậu",
+      "vcd": false,
+      "bac": "Trung bình",
+      "w": 0.2,
+      "ung_vien": [
+        "Tuần Triệt Phụ Mẫu [xấu·dong_cung·dm4·đt1.1] = 4.4",
+        "Hóa Kỵ Phụ Mẫu [xấu·dong_cung·dm4·đt1] = 4",
+        "Triệt Đáo Kim Cung [tốt·dong_cung·dm3·đt1] = 3"
+      ],
+      "don_vi_giu": [
+        "cach:Tuần Triệt Phụ Mẫu [Tuần, Triệt] + lật gắn: R4|tot",
+        "cach:Hóa Kỵ Phụ Mẫu [Hóa Kỵ]"
+      ],
+      "don_vi_bo": [
+        "R4|tot → thành câu lật gắn vào Tuần Triệt Phụ Mẫu (ngược cực)",
+        "hoa|Kỵ|Văn Khúc|Phụ Mẫu → bỏ, trùng chủ đề [Hóa Kỵ] với Hóa Kỵ Phụ Mẫu",
+        "tt|Triệt|Phụ Mẫu → bỏ, trùng chủ đề [Triệt] với Tuần Triệt Phụ Mẫu"
+      ],
+      "chu_de_dem": {
+        "Tuần": 1,
+        "Triệt": 1,
+        "Hóa Kỵ": 1
+      },
+      "hook": "tam_hop → Tử Tức (Trung bình)"
+    },
+    "Phúc Đức": {
+      "nen": "Phúc Đức|VCD(Thiên Cơ+Thiên Lương @Thìn)|Tuất",
+      "vcd": true,
+      "bac": "Trung bình",
+      "w": 0.2,
+      "ung_vien": [],
+      "don_vi_giu": [],
+      "don_vi_bo": [],
+      "chu_de_dem": {},
+      "hook": "tam_hop → Phu Thê (Trung bình)"
+    },
+    "Điền Trạch": {
+      "nen": "Điền Trạch|Thiên Phủ|Hợi",
+      "vcd": false,
+      "bac": "Khá",
+      "w": 2.2,
+      "ung_vien": ["Thiên Phủ Minh Điền Trạch [tốt·dong_cung·dm4·đt1] = 4"],
+      "don_vi_giu": [
+        "cach:Thiên Phủ Minh Điền Trạch [Thiên Phủ]",
+        "lat:R1|sat_tam_phuong [Kình Dương, Đà La, Linh Tinh]"
+      ],
+      "don_vi_bo": [],
+      "chu_de_dem": {
+        "Thiên Phủ": 1,
+        "Kình Dương": 1,
+        "Đà La": 1,
+        "Linh Tinh": 1
+      },
+      "hook": "xung_chieu → Tử Tức (Trung bình)"
+    },
+    "Quan Lộc": {
+      "nen": "Quan Lộc|Thiên Đồng+Thái Âm|Tý",
+      "vcd": false,
+      "bac": "Khá",
+      "w": 3.8,
+      "ung_vien": [
+        "Nguyệt Sinh Thương Hải [tốt·dong_cung·dm5·đt1] = 5",
+        "Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương, Khoa, Tả, Hữu, Quang, Quý, Quan, Phúc [tốt·tam_hop·dm5·đt1.3] = 3.9"
+      ],
+      "don_vi_giu": [
+        "cach:Nguyệt Sinh Thương Hải [Thái Âm]",
+        "cach:Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương, Khoa, Tả, Hữu, Quang, Quý, Quan, Phúc [Cơ Nguyệt Đồng Lương]",
+        "lat:R1|sat_tam_phuong [Hỏa Tinh, Địa Không, Địa Kiếp]"
+      ],
+      "don_vi_bo": [],
+      "chu_de_dem": {
+        "Thái Âm": 1,
+        "Cơ Nguyệt Đồng Lương": 1,
+        "Hỏa Tinh": 1,
+        "Địa Không": 1,
+        "Địa Kiếp": 1
+      },
+      "hook": "xung_chieu → Phu Thê (Trung bình)"
+    },
+    "Nô Bộc": {
+      "nen": "Nô Bộc|Tham Lang+Vũ Khúc|Sửu",
+      "vcd": false,
+      "bac": "Yếu",
+      "w": -0.4,
+      "ung_vien": [
+        "Tham Lang đồng cung Vũ Khúc [trung·dong_cung·dm3·đt1.1] = 3.3",
+        "Kình Dương, Đà La [trung·tam_hop·dm3·đt1.1] = 1.98",
+        "Tham Lang, Phá Quân [xấu·tam_hop·dm3·đt1.1] = 1.98",
+        "Song Hao [trung·tam_hop·dm3·đt1] = 1.8",
+        "Thiên Mã [trung·tam_hop·dm3·đt1] = 1.8"
+      ],
+      "don_vi_giu": [
+        "cach:Tham Lang đồng cung Vũ Khúc [Tham Lang, Vũ Khúc]",
+        "cach:Kình Dương, Đà La [Kình Dương, Đà La]",
+        "bd:hoa|Lộc|Vũ Khúc|Nô Bộc [Hóa Lộc]",
+        "bd:hoa|Quyền|Tham Lang|Nô Bộc [Hóa Quyền]"
+      ],
+      "don_vi_bo": [],
+      "chu_de_dem": {
+        "Tham Lang": 1,
+        "Vũ Khúc": 1,
+        "Kình Dương": 1,
+        "Đà La": 1,
+        "Hóa Lộc": 1,
+        "Hóa Quyền": 1
+      },
+      "hook": "tam_hop → Tử Tức (Trung bình)"
+    },
+    "Thiên Di": {
+      "nen": "Thiên Di|Cự Môn+Thái Dương|Dần",
+      "vcd": false,
+      "bac": "Trung bình",
+      "w": 0,
+      "ung_vien": [],
+      "don_vi_giu": [],
+      "don_vi_bo": [],
+      "chu_de_dem": {},
+      "hook": "tam_hop → Phu Thê (Trung bình)"
+    },
+    "Tật Ách": {
+      "nen": "Tật Ách|Thiên Tướng|Mão",
+      "vcd": false,
+      "bac": "Yếu",
+      "w": -1.4,
+      "ung_vien": [],
+      "don_vi_giu": ["bd:sat|Linh Tinh|Tật Ách [Linh Tinh]"],
+      "don_vi_bo": [],
+      "chu_de_dem": {
+        "Linh Tinh": 1
+      },
+      "hook": "tam_hop → Huynh Đệ (Yếu)"
+    },
+    "Tài Bạch": {
+      "nen": "Tài Bạch|Thiên Cơ+Thiên Lương|Thìn",
+      "vcd": false,
+      "bac": "Trung bình",
+      "w": 0,
+      "ung_vien": [],
+      "don_vi_giu": [
+        "lat:R3|Tuần [Tuần]",
+        "bd:sat|Địa Kiếp|Tài Bạch [Địa Kiếp]",
+        "bd:sat|Hỏa Tinh|Tài Bạch [Hỏa Tinh]",
+        "bd:hoa|Khoa|Thiên Lương|Tài Bạch [Hóa Khoa]"
+      ],
+      "don_vi_bo": ["tt|Tuần|Tài Bạch → bỏ, trùng chủ đề [Tuần] với R3|Tuần"],
+      "chu_de_dem": {
+        "Tuần": 1,
+        "Địa Kiếp": 1,
+        "Hỏa Tinh": 1,
+        "Hóa Khoa": 1
+      },
+      "hook": "tam_hop → Quan Lộc (Khá)"
+    },
+    "Tử Tức": {
+      "nen": "Tử Tức|Thất Sát+Tử Vi|Tỵ",
+      "vcd": false,
+      "bac": "Trung bình",
+      "w": 0.2,
+      "ung_vien": [
+        "Tử (vòng Tràng Sinh) tại Tử Tức [xấu·dong_cung·dm4·đt1] = 4",
+        "Tuần Lâm Hỏa Địa [tốt·dong_cung·dm3·đt1] = 3"
+      ],
+      "don_vi_giu": [
+        "cach:Tử (vòng Tràng Sinh) tại Tử Tức [sao Tử (Tràng Sinh)]",
+        "lat:R4|tot [Tuần]",
+        "bd:sat|Kình Dương|Tử Tức [Kình Dương]"
+      ],
+      "don_vi_bo": [
+        "R3|Tuần → bỏ, trùng chủ đề [Tuần] với R4|tot",
+        "tt|Tuần|Tử Tức → bỏ, trùng chủ đề [Tuần] với R4|tot"
+      ],
+      "chu_de_dem": {
+        "sao Tử (Tràng Sinh)": 1,
+        "Tuần": 1,
+        "Kình Dương": 1
+      },
+      "hook": "xung_chieu → Điền Trạch (Khá)"
+    },
+    "Phu Thê": {
+      "nen": "Phu Thê|VCD(Thiên Đồng+Thái Âm @Tý)|Ngọ",
+      "vcd": true,
+      "bac": "Trung bình",
+      "w": 0.4,
+      "ung_vien": ["Lộc Tồn [trung·dong_cung·dm2·đt1] = 2"],
+      "don_vi_giu": ["cach:Lộc Tồn [Lộc Tồn]", "bd:sat|Địa Không|Phu Thê [Địa Không]"],
+      "don_vi_bo": [],
+      "chu_de_dem": {
+        "Lộc Tồn": 1,
+        "Địa Không": 1
+      },
+      "hook": "xung_chieu → Quan Lộc (Khá)"
+    },
+    "Huynh Đệ": {
+      "nen": "Huynh Đệ|VCD(Tham Lang+Vũ Khúc @Sửu)|Mùi",
+      "vcd": true,
+      "bac": "Yếu",
+      "w": -0.2,
+      "ung_vien": [],
+      "don_vi_giu": ["bd:sat|Đà La|Huynh Đệ [Đà La]"],
+      "don_vi_bo": [],
+      "chu_de_dem": {
+        "Đà La": 1
+      },
+      "hook": "tam_hop → Điền Trạch (Khá)"
+    }
+  },
+  "dai_van_tong_quan": {
+    "hinh": "long_tung",
+    "dinh": "4-13 (8) qua_khu",
+    "day": "74-83 (1.5) tuong_lai",
+    "hien_tai": "64-73 (3.4) thap",
+    "xu_huong": -1.43
+  },
+  "dai_van": [
+    {
+      "tuoi": "4-13",
+      "cung": "Mệnh",
+      "tong": 8,
+      "flag": "🟢",
+      "bo": "bo|CNDL>CNDL",
+      "vh_ung_vien": [
+        {
+          "ten": "Hạn gặp Thiên Hình",
+          "loai": "xấu",
+          "diem": 3
+        },
+        {
+          "ten": "Hạn gặp Thiên Việt",
+          "loai": "xấu",
+          "diem": 2
+        },
+        {
+          "ten": "Hạn gặp Thiên Hình",
+          "loai": "xấu",
+          "diem": 3
+        },
+        {
+          "ten": "Thiên Việt",
+          "loai": "tốt",
+          "diem": 2.4
+        }
+      ],
+      "giai_doan": "thieu_nien",
+      "vh_chon": ["Thiên Việt", "Hạn gặp Thiên Hình"]
+    },
+    {
+      "tuoi": "14-23",
+      "cung": "Huynh Đệ",
+      "tong": 6,
+      "flag": "🟡",
+      "bo": "bo|CNDL>TPVT",
+      "vh_ung_vien": [
+        {
+          "ten": "Thiên Khốc",
+          "loai": "tốt",
+          "diem": 2.4
+        },
+        {
+          "ten": "Bạch Hổ có tang",
+          "loai": "xấu",
+          "diem": 3
+        },
+        {
+          "ten": "Thiên Khốc đau yếu",
+          "loai": "xấu",
+          "diem": 3
+        }
+      ],
+      "giai_doan": "thanh_nien",
+      "vh_chon": ["Thiên Khốc", "Bạch Hổ có tang"]
+    },
+    {
+      "tuoi": "24-33",
+      "cung": "Phu Thê",
+      "tong": 3.2,
+      "flag": "🔴",
+      "bo": "bo|CNDL>CN",
+      "vh_ung_vien": [
+        {
+          "ten": "Mộc Mệnh hạn đến cung Ngọ",
+          "loai": "xấu",
+          "diem": 3
+        },
+        {
+          "ten": "Lộc Tồn",
+          "loai": "tốt",
+          "diem": 4
+        }
+      ],
+      "giai_doan": "thanh_nien",
+      "vh_chon": ["Mộc Mệnh hạn đến cung Ngọ", "Lộc Tồn"]
+    },
+    {
+      "tuoi": "34-43",
+      "cung": "Tử Tức",
+      "tong": 2.5,
+      "flag": "🔴",
+      "bo": "bo|CNDL>SPT",
+      "vh_ung_vien": [
+        {
+          "ten": "Kình Dương",
+          "loai": "xấu",
+          "diem": 3
+        },
+        {
+          "ten": "Hạn gặp Thiên Mã",
+          "loai": "tốt",
+          "diem": 3
+        },
+        {
+          "ten": "Thiên Hư buồn bực",
+          "loai": "xấu",
+          "diem": 3
+        }
+      ],
+      "giai_doan": "trung_nien",
+      "vh_chon": ["Kình Dương", "Hạn gặp Thiên Mã"]
+    },
+    {
+      "tuoi": "44-53",
+      "cung": "Tài Bạch",
+      "tong": 7.6,
+      "flag": "🟢",
+      "bo": "bo|CNDL>CNDL",
+      "vh_ung_vien": [
+        {
+          "ten": "Thiên Lương sáng sủa",
+          "loai": "tốt",
+          "diem": 4
+        }
+      ],
+      "giai_doan": "trung_nien",
+      "vh_chon": ["Thiên Lương sáng sủa"]
+    },
+    {
+      "tuoi": "54-63",
+      "cung": "Tật Ách",
+      "tong": 6.3,
+      "flag": "🟡",
+      "bo": "bo|CNDL>TPVT",
+      "vh_ung_vien": [
+        {
+          "ten": "Thiên Tướng sáng sủa",
+          "loai": "tốt",
+          "diem": 0,
+          "bo": "đòi sáng mà sao hãm"
+        },
+        {
+          "ten": "Thiên Tướng mờ ám",
+          "loai": "xấu",
+          "diem": 3
+        },
+        {
+          "ten": "Hạn gặp Song Hao",
+          "loai": "xấu",
+          "diem": 3
+        },
+        {
+          "ten": "Song Hao thay đổi chỗ ở hay công việc",
+          "loai": "trung",
+          "diem": 3
+        },
+        {
+          "ten": "Song Hao hoạnh phát danh tài",
+          "loai": "tốt",
+          "diem": 4
+        }
+      ],
+      "giai_doan": "trung_nien",
+      "vh_chon": ["Song Hao hoạnh phát danh tài", "Thiên Tướng mờ ám"]
+    },
+    {
+      "tuoi": "64-73",
+      "cung": "Thiên Di",
+      "tong": 3.4,
+      "flag": "🔴",
+      "bo": "bo|CNDL>CN",
+      "vh_ung_vien": [
+        {
+          "ten": "Cự Môn sáng sủa",
+          "loai": "tốt",
+          "diem": 4
+        }
+      ],
+      "giai_doan": "lao_nien",
+      "vh_chon": ["Cự Môn sáng sủa"]
+    },
+    {
+      "tuoi": "74-83",
+      "cung": "Nô Bộc",
+      "tong": 1.5,
+      "flag": "🔴",
+      "bo": "bo|CNDL>SPT",
+      "vh_ung_vien": [
+        {
+          "ten": "Hạn gặp Tham Lang",
+          "loai": "xấu",
+          "diem": 3
+        },
+        {
+          "ten": "Tham Vũ",
+          "loai": "tốt",
+          "diem": 4.4
+        },
+        {
+          "ten": "Tham Vũ",
+          "loai": "tốt",
+          "diem": 4.4
+        },
+        {
+          "ten": "Tang Môn có tang",
+          "loai": "xấu",
+          "diem": 3
+        }
+      ],
+      "giai_doan": "lao_nien",
+      "vh_chon": ["Hạn gặp Tham Lang", "Tham Vũ"]
+    },
+    {
+      "tuoi": "84-93",
+      "cung": "Quan Lộc",
+      "tong": 8,
+      "flag": "🟢",
+      "bo": "bo|CNDL>CNDL",
+      "vh_ung_vien": [],
+      "giai_doan": "lao_nien",
+      "vh_chon": []
+    }
+  ],
+  "lat": [
+    {
+      "cung": "Mệnh",
+      "luat": "R4|tot",
+      "dang": "đứng riêng"
+    },
+    {
+      "cung": "Phụ Mẫu",
+      "luat": "R4|tot",
+      "dang": "gắn vào Tuần Triệt Phụ Mẫu"
+    },
+    {
+      "cung": "Điền Trạch",
+      "luat": "R1|sat_tam_phuong",
+      "dang": "đứng riêng"
+    },
+    {
+      "cung": "Quan Lộc",
+      "luat": "R1|sat_tam_phuong",
+      "dang": "đứng riêng"
+    },
+    {
+      "cung": "Tài Bạch",
+      "luat": "R3|Tuần",
+      "dang": "đứng riêng"
+    },
+    {
+      "cung": "Tử Tức",
+      "luat": "R4|tot",
+      "dang": "đứng riêng"
+    }
+  ],
+  "hook": [
+    "Mệnh → tam_hop Quan Lộc [tam_hop|Quan Lộc|Khá]",
+    "Phụ Mẫu → tam_hop Tử Tức [tam_hop|Tử Tức|Trung bình]",
+    "Phúc Đức → tam_hop Phu Thê [tam_hop|Phu Thê|Trung bình]",
+    "Điền Trạch → xung_chieu Tử Tức [xung_chieu|Tử Tức|Trung bình]",
+    "Quan Lộc → xung_chieu Phu Thê [xung_chieu|Phu Thê|Trung bình]",
+    "Nô Bộc → tam_hop Tử Tức [tam_hop|Tử Tức|Trung bình]",
+    "Thiên Di → tam_hop Phu Thê [tam_hop|Phu Thê|Trung bình]",
+    "Tật Ách → tam_hop Huynh Đệ [tam_hop|Huynh Đệ|Yếu]",
+    "Tài Bạch → tam_hop Quan Lộc [tam_hop|Quan Lộc|Khá]",
+    "Tử Tức → xung_chieu Điền Trạch [xung_chieu|Điền Trạch|Khá]",
+    "Phu Thê → xung_chieu Quan Lộc [xung_chieu|Quan Lộc|Khá]",
+    "Huynh Đệ → tam_hop Điền Trạch [tam_hop|Điền Trạch|Khá]"
+  ],
+  "ghi_chu": [
+    "NAM_XEM {\"tieu_han\":\"Phu Thê\",\"dai_han\":\"Thiên Di\",\"diem_nong\":[\"luu|Lưu Thái Tuế|trong_tam\",\"luu|Lưu Tang Môn|du_kien\",\"luu|Lưu Thiên Khốc|du_kien\"]}"
+  ]
+}

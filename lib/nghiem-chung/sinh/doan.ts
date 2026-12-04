@@ -28,6 +28,8 @@ Người này KHÔNG có giờ sinh công khai. Với MỖI giờ dưới đây,
 - Sau đó: Mệnh + Quan Lộc (tính cách, nghề, kiểu thành công), Tài Bạch, Thiên Di (xuất ngoại, danh tiếng ngoài), Phúc Đức.
 - KHÔNG dùng hôn nhân, sức khoẻ, đời tư người đang sống để chấm. Chỉ sự kiện công khai có trong bài.
 - Chấm phân hoá thật: giờ khớp nhất và kém nhất phải chênh rõ; nếu nhiều giờ ngang nhau thì doTinCay = "thap".
+- KHÔNG chép số điểm engine vào lyDo/giaiThich — trỏ mã kèm canh giờ, trang tự điền: "đại vận 1992–2001 chỉ {DV4.diem@Tý}",
+  "Quan Lộc {C.Quan Lộc.diem@Dần}".
 JSON: {"bang":[{"gio":"Tý","diem":0-100,"lyDo":"1–2 câu cụ thể, 30–300 ký tự"} … đủ 12 giờ Tý→Hợi],
  "chon":"<giờ điểm cao nhất>","doTinCay":"cao|vua|thap",
  "giaiThich":"2–4 câu (100–700 ký tự): vì sao giờ này khớp nhất, giờ nào bám sát thứ hai, và nhắc đây là giờ xác định qua đối chiếu với đời thật, không phải giờ khai sinh — KHÔNG dùng chữ \"đoán\""}

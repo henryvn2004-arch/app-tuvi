@@ -51,23 +51,36 @@ export function tinhDiaLoi(daiVanDC: string, napAmHanh: NguHanh | null): any {
   return { score, qh, hCung, hMenh };
 }
 
-function getBoSao(palaceStars: { ten: string }[]): string | null {
-  const names = palaceStars.map(s => s.ten);
-  for (const [bo, list] of Object.entries(BO_CHINH_TINH)) {
-    if (list.some(s => names.includes(s))) return bo;
+// Bộ chính tinh của MỘT cung (Nhân Hoà đại vận) — sửa 2026-12-03, khớp public/tuvi-ansao-engine.js.
+// Chính tinh của chính cung + 2 cung tam hợp (KHÔNG xung chiếu); nhóm nhiều sao nhất thắng; hoà → nhóm của
+// chính tinh ĐẦU tại chính cung nếu nằm trong các nhóm hoà, không thì nhóm khai báo trước; không có → null.
+function getBoChinhTinhCung(palace: Palace | undefined): string | null {
+  if (!palace) return null;
+  const cnt: Record<string, number> = {};
+  for (const c of [palace, ...(palace.tamHopCungs ?? [])]) {
+    for (const s of c.majorStars ?? []) {
+      for (const [bo, list] of Object.entries(BO_CHINH_TINH)) {
+        if (list.includes(s.ten)) { cnt[bo] = (cnt[bo] ?? 0) + 1; break; }
+      }
+    }
   }
-  return null;
+  const max = Math.max(0, ...Object.values(cnt));
+  if (!max) return null;
+  const top = Object.keys(BO_CHINH_TINH).filter(bo => cnt[bo] === max);
+  if (top.length === 1) return top[0]!;
+  const first = (palace.majorStars ?? [])[0];
+  const own = first ? top.find(bo => BO_CHINH_TINH[bo]!.includes(first.ten)) : undefined;
+  return own ?? top[0]!;
 }
 
 export function tinhNhanHoa(
-  menhStars: { ten: string }[],
-  vanStars: { ten: string }[],
+  menhPalace: Palace | undefined,
   dvPalace: Palace | undefined,
   dvTuoiStart: number,
   dvTuoiEnd: number,
 ): any {
-  const boMenh = getBoSao(menhStars);
-  const boVan  = getBoSao(vanStars);
+  const boMenh = getBoChinhTinhCung(menhPalace);
+  const boVan  = getBoChinhTinhCung(dvPalace);
   const SCORE_BO: Record<string, number> = {
     'TPVT:TPVT':2,'CNDL:CNDL':2,'SPT:SPT':2,'CN:CN':2,
     'TPVT:SPT':1.5,'SPT:TPVT':1.5,
@@ -136,16 +149,14 @@ export function tinhScoringAllDaiVan(
   const menhPalace = palaces.find(p => p.isMenh);
   if (!menhPalace) return daiVans;
   const ls_ctx = { palaces, napAmHanh: napAm, chiNamSinh };
-  const menhStars = (menhPalace as any).tuChinhStars || menhPalace.majorStars;
 
   return daiVans.map((dv, i) => {
     if (i >= 9) return dv;
     const dvPalace = palaces[dv.cungIdx];
     if (!dvPalace) return dv;
-    const dvStars = (dvPalace as any).tuChinhStars || dvPalace.majorStars;
     const tt = tinhThienThoi(dv.diaChi, chiNam);
     const dl = tinhDiaLoi(dv.diaChi, napAm);
-    const nh = tinhNhanHoa(menhStars, dvStars, dvPalace, dv.tuoiStart, dv.tuoiEnd);
+    const nh = tinhNhanHoa(menhPalace, dvPalace, dv.tuoiStart, dv.tuoiEnd);
     const sc = scoreDaiVan(tt, dl, nh);
     const dvRules = phanTichDaiVanRulesFn(dvPalace, menhPalace, { ...ls_ctx, napAmHanh: napAm });
     return { ...dv, scoring: sc, rules: dvRules } as DaiVan;

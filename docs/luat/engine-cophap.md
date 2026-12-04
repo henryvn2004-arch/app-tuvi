@@ -37,6 +37,18 @@ Nghi sai thì GHI LẠI, không sửa. Đang treo:
   (lấy) ⇒ "thủ truyền" = cách LẤY ba truyền (sách Hoa gọi 九宗門 / 取傳法), không phải truyền thứ nhất.
   ⇒ Chữ gốc ĐÚNG nghĩa; cái sai là bản dịch nếu đổi nó thành 初伝/초전/"first transmission". Glossary ghi
   `lucnham|Thủ truyền = 取傳` (W15b). Còn treo: chọn từ hiển thị cho khách ngoài VN (取傳法 hay 九宗門) — người duyệt.
+- **ĐÃ SỬA 2026-12-03 — bộ chính tinh của Nhân Hoà đại vận** (trước: `getBoSao(tuChinhStars)` lệch đặc tả; Henry duyệt).
+  Gốc: `tuChinhStars` = Mệnh + tam hợp **+ xung chiếu**, `getBoSao` trả nhóm ĐẦU `BO_CHINH_TINH` có MỘT sao (TPVT thắng)
+  ⇒ Thất Sát xung Thiên Phủ, Phá Quân xung Thiên Tướng nên SPT gần như không bao giờ được xếp. Đặc tả gốc: *"So BỘ
+  CHÍNH TINH của (Mệnh + tam hợp) với … (Đại vận + tam hợp) — phân loại bộ sao (không tách lẻ)"*.
+  **Luật nay** (`getBoChinhTinhCung`, `tuvi-ansao-engine.js` + `tuvi-engine/src/scoring/index.ts`, áp cho CẢ Mệnh lẫn đại
+  vận): chính tinh của chính cung + 2 tam hợp (BỎ xung chiếu), nhóm nhiều sao nhất thắng; hoà → nhóm của `majorStars[0]`
+  nếu nằm trong nhóm hoà, không thì nhóm khai báo trước; không chính tinh → `null` (điểm bộ = 1). `phanTichDaiVanRules`
+  vẫn xếp theo MỘT chính tinh đầu để dựng câu luật — cố ý khác mục đích, ĐỪNG gộp.
+  **Số đo** (`_thu-nghiem/do-bosao.mjs . 20`, 25.920 lá / 233.280 đại vận): bộ Mệnh TPVT 48,5→25% · CNDL 48,6→37,6% ·
+  SPT 1,5→25% · CN 1,4→12,4%; 34,4% lá đổi bộ Mệnh; 42,0% đại vận đổi điểm (chênh TB 1,36, tối đa 3,8; 18,9% đổi màu
+  xanh/vàng/đỏ) so với bản cũ, nay engine = đặc tả (0% lệch). Không bump `SHAPE` (bản luận đã bán giữ nguyên).
+  `docs/nhat-ky/2026-12.md`.
 
 ## Một nguồn số
 
@@ -150,6 +162,22 @@ năm. Với `lich` ∈ {cn, kr, jp}:
   120°E. Không có nguồn Hàn công khai không khoá (KASI 24절기 chỉ qua API
   data.go.kr cần service key). Làm mới fixture:
   `NODE_USE_ENV_PROXY=1 node scripts/oracle/fetch-tietkhi-refs.mjs --hko --naoj`.
+
+## Văn biên tập KHÔNG chép số engine — trỏ mã, điền lúc render (2026-12, PR #1320)
+
+- **Lỗi đã cắn:** hồ sơ Nghiệm Chứng (`data/nghiem-chung/ho-so/*.json.gz`) viết "Điểm 2.6 chấm hạn xấu…" ngay cạnh bảng
+  điểm tính bằng engine. PR #1320 (Nhân Hoà theo cung + 2 tam hợp) hạ DV4 của A. R. Rahman 2,6 → 1,4 ⇒ bảng 1,4, lời
+  2,6, không bộ dò nào kêu. Đo toàn kho: 56.873 số chép cứng ở 3.180/3.392 hồ sơ; 23.678 số (2.941 hồ sơ) lệch engine mới.
+- **Luật:** văn trỏ mã `{DV<n>.diem}` · `{C.<cung>.diem}` · `{…@<canh giờ>}` (lá số giờ cạnh / bảng 12 giờ).
+  `lib/nghiem-chung/so-engine.ts` `dienSoHoSo()` điền ở `trang-ho-so.ts` và API `du-lieu.ts`, SAU khi ghép bản dịch.
+  Khuôn mã + bộ dò số ghi cứng: `lib/nghiem-chung/so-cung.mjs` (dùng chung `check:ncso`, `sinh/kiem.ts`, `nc-i18n.mjs`).
+- **Bộ dò dò theo KHUÔN, không gọi engine** (CI không đủ thời gian lập ~20k lá số): số 0–10 ≤1 chữ số thập phân ở trường
+  bàn về lá số; `doiThat` chỉ bắt sau "điểm/mức" hoặc trước "/10". Nợ lúc chuyển (câu nói khoảng "4.0–4.3", "đều dưới
+  3.5", câu không định danh được) bị KHOÁ CÓC ở `data/nghiem-chung/so-cung-ton.json` — chỉ được giảm.
+- **Chữ định tính vẫn trôi:** mã sửa SỐ, không sửa "điểm cao", "hạng vừa", hay `ketLuan`. Đổi công thức điểm thì phải đo
+  lại số dòng đại vận đổi hạng (PR #1320: 4.000/21.262 dòng) — đó là kết luận chấm theo hạng cũ.
+- **`laSoRef` là chỉ số vào danh sách câu engine** (`C.<cung>.y<i>`): engine thêm/bớt/dời câu là mã trỏ sang câu KHÁC
+  hoặc chết (trang lặng lẽ bỏ dòng "Lá số gốc"). Đo + dời: `scripts/nghiem-chung/dump-ref.ts` + `doi-ma-ref.py`.
 
 ## Khoá "cùng lá số" là ÂM LỊCH, không phải ngày dương
 
