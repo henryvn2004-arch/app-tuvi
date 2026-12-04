@@ -20,6 +20,7 @@
  * Đừng hạ `SLEEP_MS` — bị chặn IP giữa chừng thì mất cả mẻ.
  */
 import { writeFileSync } from 'fs';
+import { zoneToOffsetMin } from './lib/adb-match.mjs';
 
 // ── Node fetch KHÔNG tự đi qua proxy (curl thì có) ───────────
 // Đã cắn thật: `curl` trả JSON đúng trong khi `fetch` trần nhận
@@ -76,16 +77,10 @@ const PATTERNS = {
   // Template {{ASTRODATABANK_dma}} có trường tên sẵn — không phải đoán từ văn xuôi.
   date: [/\|\s*sbdate\s*=\s*(\d{4})\/(\d{2})\/(\d{2})/i],
   time: [/\|\s*sbtime\s*=\s*(\d{1,2}):(\d{2})/i],
-  // `stmerid=h8w` = kinh tuyến giờ 8 tiếng TÂY = UTC−8; `h1e` = UTC+1.
-  // Đây là offset ADB THỰC SỰ dùng (đã tính cả giờ mùa hè qua `stimetype`),
-  // nên lấy thẳng, KHÔNG tự suy lại từ toạ độ.
-  zone: [/\|\s*stmerid\s*=\s*h(\d{1,2})(?::(\d{2}))?\s*([ew])/i],
-  // `stmerid=m<độ>[e|w]<phút>[<giây>]` = múi giờ theo KINH TUYẾN (giờ địa phương LMT, giờ Paris/Pulkovo…),
-  // thời trước khi có giờ múi chuẩn. Đo trên mẫu "1901 births": 26/50 trang dạng này, và bản cũ chỉ nhận `h…`
-  // ⇒ âm thầm bỏ cả nhóm (phần lớn sinh trước ~1930). Kiểm: `m103w25` = kinh độ nơi sinh `103w25` + LMT;
-  // `m2e2015` = 2°20'15"E = giờ Paris. Offset phút = kinh độ × 4, làm tròn phút (toVnHour cần số nguyên).
+  // `stmerid` — CHỈ lấy lần xuất hiện ĐẦU TIÊN (khối ngày sinh) rồi giải bằng `zoneToOffsetMin`
+  // (`h8w` = UTC−8 · `m2e2015` = kinh tuyến địa phương, xem hàm đó). Trang lặp `stmerid` ở các khối sự kiện
+  // sau; mẫu cũ "`h…` đầu tiên bất kỳ" nhảy qua khối sinh dạng `m…` mà bắt `h2e` của khối nơi ở ⇒ offset sai.
   zoneRaw: [/\|\s*stmerid\s*=[ \t]*(\S[^\n]*?)[ \t]*$/im],
-  zoneM: [/\|\s*stmerid\s*=\s*m(\d{1,3})([ew])(\d{2})(\d{2})?[ \t]*$/im],
   rating: [/\|\s*sroddenrating\s*=\s*(AA|A|B|C|DD|X|XX)\s*$/im],
   gender: [/\|\s*Gender\s*=\s*([MF])\s*$/im],
   // Không rỗng = ADB tự khai KHÔNG biết giờ sinh → bỏ, dù rating có đẹp.
@@ -128,26 +123,19 @@ function parsePage(title, wikitext) {
     return { title, ok: false, missing: ['giờ sinh ADB tự khai KHÔNG rõ'] };
   const d = first(wikitext, PATTERNS.date);
   const t = first(wikitext, PATTERNS.time);
-  const z = first(wikitext, PATTERNS.zone);
-  const zm = z ? null : first(wikitext, PATTERNS.zoneM);
+  const zone = first(wikitext, PATTERNS.zoneRaw)?.[1] || '';
+  const off = zoneToOffsetMin(zone);
   const r = first(wikitext, PATTERNS.rating);
   const g = first(wikitext, PATTERNS.gender);
   const missing = [
     !d && 'sbdate',
     !t && 'sbtime',
     !r && 'sroddenrating',
-    !z && !zm && 'stmerid',
+    off === null && 'stmerid',
   ].filter(Boolean);
   // `stmerid` nằm trong danh sách BẮT BUỘC: không có múi giờ thì không quy được
   // về giờ VN, mà đoán múi giờ là đoán luôn canh giờ ⇒ T2 cho "trùng lá số" GIẢ.
   if (missing.length) return { title, ok: false, missing };
-  const off = z
-    ? (Number(z[1]) * 60 + Number(z[2] || 0)) * (z[3].toLowerCase() === 'w' ? -1 : 1)
-    : Math.round(
-        ((Number(zm[1]) * 3600 + Number(zm[3]) * 60 + Number(zm[4] || 0)) / 3600) *
-          4 *
-          (zm[2].toLowerCase() === 'w' ? -1 : 1)
-      );
   return {
     title,
     ok: true,
@@ -159,7 +147,7 @@ function parsePage(title, wikitext) {
     wikiEn: (first(wikitext, PATTERNS.wikiname)?.[1] || '').replace(/_/g, ' '),
     flName: first(wikitext, PATTERNS.flname)?.[1] || '',
     adbId: first(wikitext, PATTERNS.adbId)?.[1] || '',
-    zone: first(wikitext, PATTERNS.zoneRaw)?.[1] || '',
+    zone,
   };
 }
 

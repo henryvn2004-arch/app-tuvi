@@ -37,6 +37,26 @@ export function nameKey(s) {
 
 const tokens = (s) => new Set(normName(s).split(' ').filter(Boolean));
 
+/**
+ * `stmerid` ADB → offset phút so với UTC (dương = đông), hoặc `null` nếu không nhận ra định dạng.
+ *   `h8w` · `h5:30e` = múi giờ chuẩn (đã gồm giờ mùa hè, ADB tự tính qua `stimetype`)
+ *   `m<độ>[e|w]<phút>[<giây>]` = KINH TUYẾN địa phương (LMT/giờ Paris…): `m2e2015` = 2°20'15"E → 9 phút,
+ *   `m4e53` → 20 phút. Offset = kinh độ × 4 phút, làm tròn (toVnHour cần số nguyên).
+ * 🔴 CHỈ đưa vào đây giá trị `stmerid` ĐẦU TIÊN của trang (khối ngày sinh). Trang còn lặp `stmerid` ở các khối
+ * sự kiện sau (nơi ở, di chuyển — `h2e`…); lấy "h… đầu tiên bất kỳ" là gắn nhầm múi giờ nơi khác cho người sinh
+ * theo kinh tuyến (Oort `m4e53` ra 120 thay vì 20).
+ */
+export function zoneToOffsetMin(raw) {
+  const h = /^h(\d{1,2})(?::(\d{2}))?\s*([ew])/i.exec(raw || '');
+  if (h) return (Number(h[1]) * 60 + Number(h[2] || 0)) * (h[3].toLowerCase() === 'w' ? -1 : 1);
+  const m = /^m(\d{1,3})([ew])(\d{2})(\d{2})?$/i.exec(raw || '');
+  if (m) {
+    const gio = (Number(m[1]) * 3600 + Number(m[3]) * 60 + Number(m[4] || 0)) / 3600;
+    return Math.round(gio * 4 * (m[2].toLowerCase() === 'w' ? -1 : 1)) + 0; // +0: tránh -0
+  }
+  return null;
+}
+
 /** CSV một dòng, có nháy. `""` trong ô nháy là một dấu `"`. */
 export function csvFields(line) {
   const out = [];

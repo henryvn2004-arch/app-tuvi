@@ -368,41 +368,63 @@ const shiftIso = (iso, d) => {
   return t.toISOString().slice(0, 10);
 };
 
-/** Bảng số ghép ADB ↔ Wikidata theo rating + LÝ DO không ghép được (chỉ in, không ghi gì). */
-function reportAdb(adb, matched, wdByDate, how, show, wdTotal) {
+/**
+ * Bảng số ghép ADB ↔ Wikidata theo rating + LÝ DO không ghép được (chỉ in, không ghi gì).
+ * Lý do xét theo THỨ TỰ, mỗi hồ sơ rơi vào đúng một ô:
+ *   1. cùng NGÀY + cùng TÊN nhưng không nhận  → nhập nhằng (>1 ứng viên) — cố ý bỏ, không đoán
+ *   2. cùng TÊN, khác ngày ±1                 → KHÔNG nhận: ngày Wikidata sai thì lá số sai
+ *   3. cùng TÊN, khác ngày xa hơn              → hai người trùng tên, hoặc một bên ghi sai ngày
+ *   4. tên KHÔNG có trong Wikidata, ADB có link wiki → người đó nằm ngoài lượt kéo (thiếu ảnh P18 / sitelinks thấp)
+ *   5. tên KHÔNG có trong Wikidata, ADB không link wiki → người không nổi tiếng (ADB gom cả người thường)
+ * (Bản trước gộp 1-5 thành "cùng ngày khác tên" — ngày trùng thì chung quy hầu như luôn có AI ĐÓ sinh cùng ngày,
+ * nên con số ấy không nói lên điều gì.)
+ */
+function reportAdb(adb, matched, wdByDate, wdByName, how, show, wdTotal) {
   const inRange = (r) => Number(r.iso.slice(0, 4)) >= Y_FROM && Number(r.iso.slice(0, 4)) <= Y_TO;
   const recs = adb.recs.filter(inRange);
   const ok = recs.filter((r) => matched.has(r));
   const no = recs.filter((r) => !matched.has(r));
-  const noDay = no.filter((r) => !wdByDate.has(r.iso));
-  const sameDay = no.filter((r) => wdByDate.has(r.iso));
-  // Tên khớp nhưng lệch ĐÚNG 1 ngày (múi giờ/quy ước) — KHÔNG nhận: ngày Wikidata sai thì lá số sai.
-  const off1 = no.filter((r) =>
-    [-1, 1].some((d) =>
-      (wdByDate.get(shiftIso(r.iso, d)) || []).some((c) => [...r.keys].some((k) => c.keys.has(k)))
-    )
-  );
+  const nameDates = (r) => {
+    const out = new Set();
+    for (const k of r.keys) for (const d of wdByName.get(k) || []) out.add(d);
+    return out;
+  };
+  const cls = { amb: [], off1: [], offN: [], noWd: [], noWdNoLink: [] };
+  for (const r of no) {
+    const sameDay = (wdByDate.get(r.iso) || []).some((c) => [...r.keys].some((k) => c.keys.has(k)));
+    if (sameDay) {
+      cls.amb.push(r);
+      continue;
+    }
+    const ds = nameDates(r);
+    if (ds.size) {
+      (ds.has(shiftIso(r.iso, -1)) || ds.has(shiftIso(r.iso, 1)) ? cls.off1 : cls.offN).push(r);
+    } else (r.wikiEn || r.flName.startsWith('wikipedia') ? cls.noWd : cls.noWdNoLink).push(r);
+  }
   const row = (label, list) =>
-    `  ${label.padEnd(34)} ${list.length}  (${fmtCount(countBy(list, (r) => r.rodden))})`;
+    `  ${label.padEnd(46)} ${String(list.length).padStart(6)}  (${fmtCount(countBy(list, (r) => r.rodden))})`;
   console.log('\n── GHÉP ADB ↔ WIKIDATA ─────────────────────────────────────');
   console.log(`  Wikidata (sitelinks ≥ ${MIN_SITELINKS}, có ảnh) : ${wdTotal} người`);
   console.log(row(`ADB có giờ, trong ${Y_FROM}–${Y_TO}`, recs));
   console.log(row('  → ghép được', ok));
   console.log(row('  → KHÔNG ghép được', no));
-  console.log(row('      không ai trong Wikidata cùng ngày', noDay));
-  console.log(row('      cùng ngày nhưng khác tên', sameDay));
-  console.log(row('      (tên khớp, lệch đúng ±1 ngày)', off1));
+  console.log(row('      tên+ngày trùng nhưng nhập nhằng (bỏ)', cls.amb));
+  console.log(row('      tên khớp, lệch đúng ±1 ngày (không nhận)', cls.off1));
+  console.log(row('      tên khớp, lệch ngày xa hơn', cls.offN));
+  console.log(row('      tên không có trong lượt kéo, ADB có link wiki', cls.noWd));
+  console.log(row('      tên không có trong lượt kéo, ADB không link', cls.noWdNoLink));
   console.log(
     `  tầng ghép: khoá-tên ${how.key} · tập-con-tên ${how.subset} · nhập nhằng (bỏ) ${how.amb} · ` +
       `hồ sơ ADB nhận bởi >1 người Wikidata: ${[...matched.values()].filter((v) => v > 1).length}`
   );
   if (show > 0) {
-    console.log(`\n  ${show} hồ sơ ADB CÙNG NGÀY nhưng KHÁC TÊN (mẫu):`);
-    for (const r of sameDay.slice(0, show)) {
-      const cs = (wdByDate.get(r.iso) || []).slice(0, 3).map((c) => [...c.keys][0]);
-      console.log(
-        `    ${r.rodden.padEnd(2)} ${r.iso} "${r.ten}" / wiki_en "${r.wikiEn}"  ↔  ${cs.join(' | ')}`
-      );
+    for (const [nhan, list] of [
+      ['tên khớp, lệch ±1 ngày', cls.off1],
+      ['tên không có trong lượt kéo, ADB có link wiki', cls.noWd],
+    ]) {
+      console.log(`\n  ${show} hồ sơ ADB — ${nhan} (mẫu):`);
+      for (const r of list.slice(0, show))
+        console.log(`    ${r.rodden.padEnd(2)} ${r.iso} "${r.ten}" / wiki_en "${r.wikiEn}"`);
     }
   }
 }
@@ -430,6 +452,7 @@ async function main() {
   const stat = { rows: 0, withTime: 0, outOfRange: 0, blocked: 0, vi: 0, asia: 0, wdTotal: 0 };
   const preview = [];
   const wdByDate = new Map(); // iso → [candidateNames] — TOÀN BỘ người Wikidata, kể cả bị chặn/ngoài tầm
+  const wdByName = new Map(); // khoá tên → [iso…] — chỉ để chẩn đoán lý do không ghép được
   const matched = new Map(); // hồ sơ ADB → số người Wikidata đã nhận giờ của nó
   const how = { key: 0, subset: 0, amb: 0 };
   if (WD_CACHE) mkdirSync(WD_CACHE, { recursive: true });
@@ -483,6 +506,7 @@ async function main() {
       const [Y, M, D] = iso.split('-').map(Number);
       const cand = candidateNames([r.viTitle?.value, r.enTitle?.value, r.enLabel?.value]);
       (wdByDate.get(iso) || wdByDate.set(iso, []).get(iso)).push(cand);
+      for (const k of cand.keys) (wdByName.get(k) || wdByName.set(k, []).get(k)).push(iso);
       stat.wdTotal++;
 
       const occs = (r.occs?.value || '')
@@ -628,7 +652,7 @@ async function main() {
       `  ⚠️ ${stat.yearErrors} năm LỖI SPARQL — bảng số thiếu, chạy lại (có --wd-cache thì chỉ hỏi lại năm lỗi)`
     );
   if (adbRecs.length) {
-    reportAdb(adb, matched, wdByDate, how, Number(opt('show', 0)), stat.wdTotal);
+    reportAdb(adb, matched, wdByDate, wdByName, how, Number(opt('show', 0)), stat.wdTotal);
     const rowRatings = countBy(
       allRows.filter((r) => r.rodden),
       (r) => r.rodden
