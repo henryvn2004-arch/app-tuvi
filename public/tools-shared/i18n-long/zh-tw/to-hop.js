@@ -203,7 +203,6 @@ window.I18n&&window.I18n.defineLong("to-hop",{
 "ten.33395c0f":{"t":"廉貞七殺同宮","h":"9908c98c"},
 "ten.a0ddaef9":{"t":"廉貞破軍同宮","h":"b6ed908a"},
 "ten.734f0150":{"t":"廉貞貪狼同宮","h":"c78a9b0d"},
-"ten.692d7609":{"t":"紫微與破軍同宮","h":"f0774dac"},
 "ten.4193d76e":{"t":"廉貞與破軍同宮","h":"562c46ba"},
 "ten.baafb693":{"t":"武曲與破軍同宮","h":"6eadbf2b"},
 "ten.c3644adb":{"t":"昌曲","h":"d0aa623c"},
