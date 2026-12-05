@@ -77,7 +77,7 @@ export interface BirthParams {
   isLeapMonth?: boolean;
   /**
    * Truyền thống LỊCH ÂM theo nơi sinh (i18n W3, thêm 2026-11): 'vn' (mặc định)
-   * · 'cn' (Trung/Đài/HK/Ma Cao, UTC+8) · 'kr' · 'jp'. Khác 'vn' thì
+   * · 'cn' (Trung/Đài/HK/Ma Cao + SG/MY/TH/ID, UTC+8) · 'kr' · 'jp'. Khác 'vn' thì
    * day/month/year/hourBranch là giờ dân sự CỦA LỊCH ĐÓ — form đã quy đổi từ giờ
    * nơi sinh qua `public/tools-shared/noi-sinh.js`; isLunar thì day/month/year
    * là ngày âm theo lịch đó. Thiếu/giá trị lạ ⇒ server coi như 'vn' (y như cũ).

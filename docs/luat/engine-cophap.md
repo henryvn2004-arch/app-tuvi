@@ -101,8 +101,14 @@ giờ đồng hồ nơi sinh → thời điểm tuyệt đối (múi + giờ mù
 `Intl`, không gõ tay offset dân sự) → giờ dân sự CỦA LỊCH nơi đó → engine
 `convertDuongToAm(d,m,y,h,lich)`. Sinh ở VN KHÔNG đi qua đường này — y nguyên cũ.
 
-- **Lịch theo nước** (`LICH_THEO_NUOC`): VN→`vn` · CN/TW/HK/MO→`cn` · KR→`kr` ·
+- **Lịch theo nước** (`LICH_THEO_NUOC`): VN→`vn` · CN/TW/HK/MO/SG/MY/TH/ID→`cn` · KR→`kr` ·
   JP→`jp`; còn lại → `LICH_MAC_DINH = 'vn'` (quyết định của chỉ huy, một hằng số).
+  SG/MY/TH/ID thêm 2026-12 (Henry chốt: khách người Hoa Đông Nam Á dùng lịch Hoa).
+  ⚠️ **Giờ đưa vào engine là giờ CỦA LỊCH (UTC+8), không phải giờ đồng hồ nơi sinh** —
+  ở TH + Tây Indonesia (UTC+7) sớm hơn 1 tiếng ⇒ ~50% ca sinh đổi GIỜ CHI so với
+  đồng hồ (đo 1982–2010); Jayapura (UTC+9) muộn 1 tiếng. SG/MY (UTC+8 từ 1982) và
+  Makassar thì ngược lại: `cn` KHỚP giờ đồng hồ, còn đường `vn` cũ lệch ~50%.
+  Chưa quyết: giờ chi theo đồng hồ địa phương hay theo giờ lịch — `nhat-ky/2026-12.md`.
 - **Giờ của lịch** (`GIO_LICH`, cũng là quy tắc khi SINH bảng — `scripts/lunar-lich.mjs`
   đọc chính nó): cn UTC+8 (HKO) · jp UTC+9 · kr UTC+8 trước 1912, UTC+9 từ 1912 (ICU
   `dangical.cpp`, dẫn KASI: 1908–11 giờ chuẩn +8:30 nhưng lịch vẫn +8; 1954–61 giờ

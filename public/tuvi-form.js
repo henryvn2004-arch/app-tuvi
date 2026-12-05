@@ -73,7 +73,7 @@ window.TuviForm = (window.TuviForm && window.TuviForm._noiSinh) ? window.TuviFor
   // khi thiếu (khác vn-timezone.js): `shell.js` nạp lười file này mà chưa biết
   // noi-sinh.js — thiếu thì tự chèn script, trong lúc chờ ô nơi sinh chỉ có "—"
   // nên mọi lá số đi đường VN như cũ (an toàn), nạp xong thì đổ danh sách nước.
-  const NOI_SINH_SRC = '/tools-shared/noi-sinh.js?v=2';
+  const NOI_SINH_SRC = '/tools-shared/noi-sinh.js?v=3';
   const nsApi = () => window.NoiSinh;
   if (!window.NoiSinh && !document.querySelector('script[src^="/tools-shared/noi-sinh.js"]')) {
     const sc = document.createElement('script');
