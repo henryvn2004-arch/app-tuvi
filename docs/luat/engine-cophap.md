@@ -49,6 +49,10 @@ Nghi sai thì GHI LẠI, không sửa. Đang treo:
   SPT 1,5→25% · CN 1,4→12,4%; 34,4% lá đổi bộ Mệnh; 42,0% đại vận đổi điểm (chênh TB 1,36, tối đa 3,8; 18,9% đổi màu
   xanh/vàng/đỏ) so với bản cũ, nay engine = đặc tả (0% lệch). Không bump `SHAPE` (bản luận đã bán giữ nguyên).
   `docs/nhat-ky/2026-12.md`.
+- **ĐÃ SỬA 2026-12-04 — Đà La đắc Thìn Tuất Sửu Mùi** (Henry chốt theo Tân Biên — Thái Thứ Lang; bảng cũ để Tuất ở `ham`).
+  ⚠️ Hai trường phái ĐAN nhau CỐ Ý: cách AN Kình/Đà theo Thiên Lương (P3, đảo chiều theo âm dương × giới), độ SÁNG theo
+  Thái Thứ Lang — dù Thiên Lương xếp Đà hãm cả Tứ Mộ. Đừng "thống nhất" một chiều. Hai bản: `STAR_DATA` engine JS +
+  `tuvi-engine/src/stars/star-data.ts`. `docs/nhat-ky/2026-12.md` "Đà La đắc ở Tuất".
 
 ## Một nguồn số
 
