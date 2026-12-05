@@ -1,6 +1,6 @@
 # Nhật ký phát triển — mục lục
 
-636 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
+637 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
 
 **Bảy file dưới đây KHÔNG được nạp tự động.** Cần thì tra:
 
@@ -12,7 +12,7 @@ sed -n '120,190p' docs/nhat-ky/2026-08.md    # đọc đúng đoạn, đừng ca
 
 | file | số mục | dung lượng |
 |---|---:|---:|
-| `2026-12.md` | 7 | 21456 B |
+| `2026-12.md` | 8 | 27252 B |
 | `2026-11.md` | 88 | 303,311 B |
 | `2026-10.md` | 16 | 39,635 B |
 | `2026-09.md` | 360 | 1,241,867 B |
@@ -29,6 +29,7 @@ Luật rút ra từ các mục này đã được cô đọng lên `CLAUDE.md`. 
 
 | # | tháng | file | mục |
 |---:|---|---|---|
+| 1 | 2026-12 | `2026-12.md` | 🀄 Đà La đắc Tuất (286/3.000 lá: nam Nhâm + nam Tân) · `matchVanHanData` siết theo `saoPhuTro` (2.690/24.000 đại vận bớt khớp, "chết chém" 439→8) + ghi lại 17 mục Hóa chết · khử trùng Phu Thê 289=306 |
 | 1 | 2026-12 | `2026-12.md` | 📥 Kho giờ sinh ADB: dừng 2 cron sinh hồ sơ bằng LLM; import nhận mọi rating (T2 chỉ AA/A), ghép tên tốt hơn (AA/A 14.910→17.717, tất cả 20.522); vá `t_unknown` + múi giờ `m…` + `stmerid` lặp (339 offset sai) |
 | 1 | 2026-12 | `2026-12.md` | ✂️ Nghiệm Chứng: bỏ 2.248 dòng bản mệnh mất câu engine sau #1320 (tỷ lệ gộp 77,1→75,3%), 612 hồ sơ giữ index qua `indexed.txt`; nợ 12.019 câu Thiên Di mới chưa chấm |
 | 1 | 2026-12 | `2026-12.md` | 🔢 Nghiệm Chứng: văn trỏ số engine bằng mã `{DV4.diem}` (56.873 số / 3.180 hồ sơ, 23.678 lệch engine mới), `check:ncso` khoá cóc 616 nợ; báo 4.000 dòng đổi hạng + 2.262 `laSoRef` chết sau #1320 |
