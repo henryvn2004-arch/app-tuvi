@@ -9,11 +9,15 @@
 //   · Người còn sống: cấm chủ đề chết/bệnh/tù tội/tình ái/tự tử — kể cả trong
 //     câu engine được trích.
 //   · Ngưỡng tối thiểu để không thành trang mỏng.
+//   · Số engine (điểm cung, điểm đại vận) KHÔNG chép vào văn — trỏ mã {DV4.diem} / {C.Mệnh.diem} /
+//     {DV3.diem@Dần}; trang điền lúc render (lib/nghiem-chung/so-engine.ts). Chép cứng thì engine đổi là
+//     trang tự mâu thuẫn (PR #1320: bảng 1,4 · lời "Điểm 2.6").
 //   · Các trường định danh (qid, ngày giờ, ảnh, sameAs, wiki) LẤY TỪ GÓI,
 //     không tin bản agent chép lại.
 // ============================================================
 import { banKeNam, bangTra, type BanKeLaSo } from '@/lib/nghiem-chung/engine-ref';
 import { dem, type KetLuan } from '@/lib/nghiem-chung';
+import { timSoCung, loiMa, truongVan } from '@/lib/nghiem-chung/so-cung.mjs';
 
 const NAM_NAY = 2026;
 
@@ -196,6 +200,17 @@ export async function kiemNhap(pack: Any, d: Any, doanG: Any, ngay: string): Pro
         }),
       };
     }
+  }
+
+  // ── Số engine: văn trỏ mã, không chép số (cùng khuôn với `npm run check:ncso`) ──
+  // Lỗi ở bảng 12 giờ mang tiền tố "doan." để viet.ts gửi lại sửa BẢNG CHẤM, không phải nháp.
+  for (const [k0, v, chiDiem] of truongVan({ ...d, gioDoan: doanG ? { giaiThich: doanG.giaiThich, bang: doanG.bang } : undefined })) {
+    const k = k0.startsWith('gioDoan.') ? `doan.${k0}` : k0;
+    for (const x of timSoCung(v, { chiDiem }))
+      loi.push(`${k}: chép cứng số "${x.so}" — thay bằng mã {DV<n>.diem} / {C.<cung>.diem} (lá số canh giờ khác: …@<canh giờ>)`);
+    for (const e of loiMa(v)) loi.push(`${k}: ${e}`);
+    for (const m of v.matchAll(/\{DV(\d{1,2})\.diem\}/gu))
+      if (!ls.daiVan.some((x) => x.thuTu === Number(m[1]))) loi.push(`${k}: mã {DV${m[1]}.diem} — đại vận ${m[1]} chưa có điểm`);
   }
 
   if (loi.length) return { loi };

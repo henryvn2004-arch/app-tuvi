@@ -46,9 +46,10 @@ if (process.env.HTTPS_PROXY && process.env.NODE_USE_ENV_PROXY !== '1') {
   process.exit(r.status ?? 1);
 }
 
-import { readFileSync, writeFileSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join } from 'path';
 import { createRequire } from 'module';
+import { loadAdbFiles, buildAdbIndex, candidateNames, matchAdb } from './lib/adb-match.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const require_ = createRequire(import.meta.url);
@@ -62,13 +63,25 @@ const opt = (k, d) => {
 const Y_FROM = Number(opt('from', 1900));
 const Y_TO = Number(opt('to', 2010));
 const MIN_SITELINKS = Number(opt('sitelinks', 5));
+// `--adb a.csv,b.csv` — một hoặc nhiều file do `fetch-adb.mjs` sinh (nối lại thành một chỉ mục).
 const ADB_CSV = opt('adb', null);
+// `--wd-cache <thư mục>` — lưu/đọc kết quả SPARQL từng năm (111 truy vấn, chậm). Có sẵn thì khỏi hỏi lại Wikidata;
+// chạy lại để thử cách ghép khác trên CÙNG dữ liệu Wikidata.
+const WD_CACHE = opt('wd-cache', null);
 const DRY = has('dry');
+/**
+ * Rating ADB đủ tin để dùng giờ sinh tạo KHOÁ AN SAO (`key_t2b`/`key_t2`) — hai khoá này quyết định "cùng lá số
+ * cùng giờ" (`app/api/v1/cung-ngay-sinh`), nơi một giờ sai = một lần trúng số GIẢ. Rating khác (B/C/DD/X…) vẫn
+ * được LƯU (`birth_time`, `birth_tz_off`, `rodden`, `gio_idx`) để ai cần thì lọc theo `rodden`, nhưng KHÔNG
+ * vào khoá tầng T2. Muốn nới thì sửa MỘT chỗ này và biết mình đang đổi nghĩa của T2.
+ */
+const KEY_RATINGS = new Set(['AA', 'A']);
 // Container phiên Claude Code KHÔNG có SUPABASE_SERVICE_KEY (env nằm ở Vercel),
 // nên có đường ghi ra SQL để nạp bằng kênh khác. Mẻ lớn vẫn nên chạy bằng REST
 // ở máy có key — 350k dòng qua SQL text là phí.
 const SQL_OUT = opt('sql-out', null);
-const UA = 'tuviminhbao.com celeb-births import (henryvn2004@gmail.com)';
+// Liên hệ (nếu muốn ghi vào UA) đặt qua biến môi trường IMPORT_UA — đừng hard-code email vào mã.
+const UA = process.env.IMPORT_UA || 'tuviminhbao.com celeb-births import';
 const SB_URL = process.env.SUPABASE_URL;
 const SB_KEY = process.env.SUPABASE_SERVICE_KEY;
 
@@ -237,92 +250,53 @@ const BLOCK_OCC = new Set([
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const QUERY = (y) => `
+const QUERY = (y, m0 = 1, m1 = 12) => `
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX p: <http://www.wikidata.org/prop/>
 PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
 PREFIX schema: <http://schema.org/>
-SELECT ?p ?dob ?sl ?gender ?viTitle ?enTitle (SAMPLE(?img) AS ?img)
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?p ?dob ?sl ?gender ?viTitle ?enTitle ?enLabel (SAMPLE(?img) AS ?img)
        (GROUP_CONCAT(DISTINCT ?occ;   separator="|") AS ?occs)
        (GROUP_CONCAT(DISTINCT ?ctry;  separator="|") AS ?ctries)
        (GROUP_CONCAT(DISTINCT ?cjk;   separator="|") AS ?cjks) WHERE {
   ?p wdt:P31 wd:Q5 ; wdt:P18 ?img ; wikibase:sitelinks ?sl ;
      p:P569/psv:P569 ?node .
   ?node wikibase:timeValue ?dob ; wikibase:timePrecision ?prec .
-  FILTER(?prec >= 11) FILTER(?sl >= ${MIN_SITELINKS}) FILTER(YEAR(?dob) = ${y})
+  FILTER(?prec >= 11) FILTER(?sl >= ${MIN_SITELINKS}) FILTER(YEAR(?dob) = ${y}) FILTER(MONTH(?dob) >= ${m0} && MONTH(?dob) <= ${m1})
   OPTIONAL { ?p wdt:P21 ?gender }
   OPTIONAL { ?p wdt:P27 ?ctry }
   OPTIONAL { ?p wdt:P106 ?occ }
   OPTIONAL { ?vi schema:about ?p ; schema:isPartOf <https://vi.wikipedia.org/> ; schema:name ?viTitle }
   OPTIONAL { ?en schema:about ?p ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?enTitle }
+  OPTIONAL { ?p rdfs:label ?enLabel FILTER(LANG(?enLabel) = "en") }
   OPTIONAL { ?c schema:about ?p ; schema:isPartOf ?cjk .
              FILTER(?cjk IN (<https://zh.wikipedia.org/>, <https://ko.wikipedia.org/>, <https://ja.wikipedia.org/>)) }
 }
-GROUP BY ?p ?dob ?sl ?gender ?viTitle ?enTitle`;
+GROUP BY ?p ?dob ?sl ?gender ?viTitle ?enTitle ?enLabel`;
 
 async function sparql(q) {
-  const res = await fetch(
-    `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`,
-    { headers: { Accept: 'application/sparql-results+json', 'User-Agent': UA } }
-  );
-  if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  return (await res.json()).results.bindings;
-}
-
-/**
- * Chuẩn hoá tên để ghép Wikidata ↔ Astro-Databank.
- * ADB ghi "Họ, Tên"; Wikidata ghi "Tên Họ". Bỏ dấu, bỏ chấm phẩy, sắp từ theo
- * thứ tự chữ cái ⇒ "Blasetti, Alessandro" và "Alessandro Blasetti" ra CÙNG khoá.
- * ⚠️ Chỉ dùng KÈM ngày sinh trùng khít — tên không thôi thì trùng nhau đầy.
- */
-function nameKey(s) {
-  return (s || '')
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .split(/\s+/)
-    .filter(Boolean)
-    .sort()
-    .join(' ');
-}
-
-function csvFields(line) {
-  const out = [];
-  let cur = '',
-    q = false;
-  for (let i = 0; i < line.length; i++) {
-    const c = line[i];
-    if (q) {
-      if (c === '"') {
-        if (line[i + 1] === '"') {
-          cur += '"';
-          i++;
-        } else q = false;
-      } else cur += c;
-    } else if (c === '"') q = true;
-    else if (c === ',') {
-      out.push(cur);
-      cur = '';
-    } else cur += c;
+  // Wikidata hay trả 429/502/504 thoáng qua (đã gặp 502 khi dò) — một năm rụng là lệch cả bảng số, nên thử lại.
+  let loi;
+  for (let i = 0; i < 4; i++) {
+    if (i) await sleep(3000 * 2 ** (i - 1));
+    let res;
+    try {
+      res = await fetch(
+        `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`,
+        { headers: { Accept: 'application/sparql-results+json', 'User-Agent': UA } }
+      );
+    } catch (e) {
+      loi = e;
+      continue;
+    }
+    if (res.ok) return (await res.json()).results.bindings;
+    loi = new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    if (res.status < 500 && res.status !== 429) throw loi;
   }
-  out.push(cur);
-  return out.map((f) => f.trim());
-}
-
-/** Chỉ mục ADB: `nameKey|YYYY-MM-DD` → { hhmm, off, rodden }. */
-function loadAdb(path) {
-  const idx = new Map();
-  if (!path) return idx;
-  for (const line of readFileSync(path, 'utf-8').trim().split('\n').slice(1)) {
-    const [ten, iso, hhmm, rodden, off] = csvFields(line);
-    if (!/^(AA|A)$/i.test(rodden || '')) continue; // chỉ giờ ĐÁNG TIN
-    if (!iso || !hhmm || off === '' || !Number.isFinite(Number(off))) continue;
-    idx.set(`${nameKey(ten)}|${iso}`, { hhmm, off: Number(off), rodden: rodden.toUpperCase() });
-  }
-  return idx;
+  throw loi;
 }
 
 async function upsert(rows) {
@@ -375,6 +349,86 @@ SELECT ?x ?xLabel WHERE {
   return out;
 }
 
+const RATING_ORDER = ['AA', 'A', 'B', 'C', 'DD', 'X', 'XX'];
+const countBy = (arr, f) => {
+  const o = {};
+  for (const x of arr) o[f(x)] = (o[f(x)] || 0) + 1;
+  return o;
+};
+const fmtCount = (o) =>
+  [
+    ...RATING_ORDER.filter((k) => k in o),
+    ...Object.keys(o).filter((k) => !RATING_ORDER.includes(k)),
+  ]
+    .map((k) => `${k} ${o[k]}`)
+    .join(' · ') || '—';
+const shiftIso = (iso, d) => {
+  const t = new Date(`${iso}T00:00:00Z`);
+  t.setUTCDate(t.getUTCDate() + d);
+  return t.toISOString().slice(0, 10);
+};
+
+/**
+ * Bảng số ghép ADB ↔ Wikidata theo rating + LÝ DO không ghép được (chỉ in, không ghi gì).
+ * Lý do xét theo THỨ TỰ, mỗi hồ sơ rơi vào đúng một ô:
+ *   1. cùng NGÀY + cùng TÊN nhưng không nhận  → nhập nhằng (>1 ứng viên) — cố ý bỏ, không đoán
+ *   2. cùng TÊN, khác ngày ±1                 → KHÔNG nhận: ngày Wikidata sai thì lá số sai
+ *   3. cùng TÊN, khác ngày xa hơn              → hai người trùng tên, hoặc một bên ghi sai ngày
+ *   4. tên KHÔNG có trong Wikidata, ADB có link wiki → người đó nằm ngoài lượt kéo (thiếu ảnh P18 / sitelinks thấp)
+ *   5. tên KHÔNG có trong Wikidata, ADB không link wiki → người không nổi tiếng (ADB gom cả người thường)
+ * (Bản trước gộp 1-5 thành "cùng ngày khác tên" — ngày trùng thì chung quy hầu như luôn có AI ĐÓ sinh cùng ngày,
+ * nên con số ấy không nói lên điều gì.)
+ */
+function reportAdb(adb, matched, wdByDate, wdByName, how, show, wdTotal) {
+  const inRange = (r) => Number(r.iso.slice(0, 4)) >= Y_FROM && Number(r.iso.slice(0, 4)) <= Y_TO;
+  const recs = adb.recs.filter(inRange);
+  const ok = recs.filter((r) => matched.has(r));
+  const no = recs.filter((r) => !matched.has(r));
+  const nameDates = (r) => {
+    const out = new Set();
+    for (const k of r.keys) for (const d of wdByName.get(k) || []) out.add(d);
+    return out;
+  };
+  const cls = { amb: [], off1: [], offN: [], noWd: [], noWdNoLink: [] };
+  for (const r of no) {
+    const sameDay = (wdByDate.get(r.iso) || []).some((c) => [...r.keys].some((k) => c.keys.has(k)));
+    if (sameDay) {
+      cls.amb.push(r);
+      continue;
+    }
+    const ds = nameDates(r);
+    if (ds.size) {
+      (ds.has(shiftIso(r.iso, -1)) || ds.has(shiftIso(r.iso, 1)) ? cls.off1 : cls.offN).push(r);
+    } else (r.wikiEn || r.flName.startsWith('wikipedia') ? cls.noWd : cls.noWdNoLink).push(r);
+  }
+  const row = (label, list) =>
+    `  ${label.padEnd(46)} ${String(list.length).padStart(6)}  (${fmtCount(countBy(list, (r) => r.rodden))})`;
+  console.log('\n── GHÉP ADB ↔ WIKIDATA ─────────────────────────────────────');
+  console.log(`  Wikidata (sitelinks ≥ ${MIN_SITELINKS}, có ảnh) : ${wdTotal} người`);
+  console.log(row(`ADB có giờ, trong ${Y_FROM}–${Y_TO}`, recs));
+  console.log(row('  → ghép được', ok));
+  console.log(row('  → KHÔNG ghép được', no));
+  console.log(row('      tên+ngày trùng nhưng nhập nhằng (bỏ)', cls.amb));
+  console.log(row('      tên khớp, lệch đúng ±1 ngày (không nhận)', cls.off1));
+  console.log(row('      tên khớp, lệch ngày xa hơn', cls.offN));
+  console.log(row('      tên không có trong lượt kéo, ADB có link wiki', cls.noWd));
+  console.log(row('      tên không có trong lượt kéo, ADB không link', cls.noWdNoLink));
+  console.log(
+    `  tầng ghép: khoá-tên ${how.key} · tập-con-tên ${how.subset} · nhập nhằng (bỏ) ${how.amb} · ` +
+      `hồ sơ ADB nhận bởi >1 người Wikidata: ${[...matched.values()].filter((v) => v > 1).length}`
+  );
+  if (show > 0) {
+    for (const [nhan, list] of [
+      ['tên khớp, lệch ±1 ngày', cls.off1],
+      ['tên không có trong lượt kéo, ADB có link wiki', cls.noWd],
+    ]) {
+      console.log(`\n  ${show} hồ sơ ADB — ${nhan} (mẫu):`);
+      for (const r of list.slice(0, show))
+        console.log(`    ${r.rodden.padEnd(2)} ${r.iso} "${r.ten}" / wiki_en "${r.wikiEn}"`);
+    }
+  }
+}
+
 async function main() {
   if (!DRY && !SQL_OUT && (!SB_URL || !SB_KEY)) {
     console.error(
@@ -383,23 +437,59 @@ async function main() {
     process.exitCode = 1;
     return;
   }
-  const adb = loadAdb(ADB_CSV);
-  console.log(`Astro-Databank: ${adb.size} hồ sơ AA/A có giờ + múi giờ`);
+  const adbRecs = ADB_CSV ? loadAdbFiles(ADB_CSV.split(',')) : [];
+  const adb = buildAdbIndex(adbRecs);
+  const adbByRating = countBy(adbRecs, (r) => r.rodden);
+  console.log(
+    `Astro-Databank: ${adbRecs.length} hồ sơ có giờ + múi giờ — theo rating ${fmtCount(adbByRating)}`
+  );
   console.log(`Wikidata: ${Y_FROM}–${Y_TO}, sitelinks ≥ ${MIN_SITELINKS}, bắt buộc có ảnh (P18)`);
   console.log(DRY ? '⚠️  --dry: KHÔNG ghi vào DB\n' : '');
 
   const sqlRows = [];
   const needLabel = new Set();
   const allRows = [];
-  const stat = { rows: 0, withTime: 0, outOfRange: 0, blocked: 0, vi: 0, asia: 0 };
+  const stat = { rows: 0, withTime: 0, outOfRange: 0, blocked: 0, vi: 0, asia: 0, wdTotal: 0 };
   const preview = [];
+  const wdByDate = new Map(); // iso → [candidateNames] — TOÀN BỘ người Wikidata, kể cả bị chặn/ngoài tầm
+  const wdByName = new Map(); // khoá tên → [iso…] — chỉ để chẩn đoán lý do không ghép được
+  const matched = new Map(); // hồ sơ ADB → số người Wikidata đã nhận giờ của nó
+  const how = { key: 0, subset: 0, amb: 0 };
+  if (WD_CACHE) mkdirSync(WD_CACHE, { recursive: true });
 
   for (let y = Y_FROM; y <= Y_TO; y++) {
     let bind;
+    const cacheFile = WD_CACHE && join(WD_CACHE, `${y}.json`);
     try {
-      bind = await sparql(QUERY(y));
+      if (cacheFile && existsSync(cacheFile)) bind = JSON.parse(readFileSync(cacheFile, 'utf-8'));
+      else {
+        try {
+          bind = await sparql(QUERY(y));
+        } catch (e) {
+          // Vài năm (đo được: 1963, 1972, 1980) quá nặng cho một truy vấn 60 giây ⇒ 504/ngắt mãi, cả khi tách
+          // 4 quý. Tách theo THÁNG rồi gộp — rụng cả năm là lệch bảng số một cách IM LẶNG. Trùng qid giữa các
+          // lượt được `seenQid` lọc.
+          console.error(`\n  ${y}: ${e.message.slice(0, 60)} — tách 12 tháng`);
+          bind = [];
+          for (let m = 1; m <= 12; m++) {
+            bind.push(...(await sparql(QUERY(y, m, m))));
+            await sleep(500);
+          }
+        }
+        // Chỉ giữ `.value` (bỏ type/datatype/lang) — nhẹ hơn ~60%, và code bên dưới chỉ đọc `.value`.
+        if (cacheFile)
+          writeFileSync(
+            cacheFile,
+            JSON.stringify(
+              bind.map((r) =>
+                Object.fromEntries(Object.entries(r).map(([k, v]) => [k, { value: v.value }]))
+              )
+            )
+          );
+      }
     } catch (e) {
       console.error(`\n  ${y}: LỖI ${e.message}`);
+      stat.yearErrors = (stat.yearErrors || 0) + 1;
       continue;
     }
 
@@ -414,6 +504,10 @@ async function main() {
       seenQid.add(qid);
       const iso = r.dob.value.slice(0, 10);
       const [Y, M, D] = iso.split('-').map(Number);
+      const cand = candidateNames([r.viTitle?.value, r.enTitle?.value, r.enLabel?.value]);
+      (wdByDate.get(iso) || wdByDate.set(iso, []).get(iso)).push(cand);
+      for (const k of cand.keys) (wdByName.get(k) || wdByName.set(k, []).get(k)).push(iso);
+      stat.wdTotal++;
 
       const occs = (r.occs?.value || '')
         .split('|')
@@ -431,9 +525,15 @@ async function main() {
       const gq = r.gender?.value?.split('/').pop();
       const gender = gq === 'Q6581097' ? 'nam' : gq === 'Q6581072' ? 'nu' : null;
 
-      // Giờ sinh từ ADB — ghép bằng (tên chuẩn hoá + ngày sinh trùng khít)
+      // Giờ sinh từ ADB — ghép bằng (ngày sinh trùng khít + tên, MỌI biến thể hai phía) — xem lib/adb-match.mjs
       const name = r.viTitle?.value || r.enTitle?.value || qid;
-      const hit = adb.get(`${nameKey(name)}|${iso}`);
+      const m = matchAdb(adb, iso, cand);
+      if (m?.amb) how.amb++;
+      const hit = m?.rec || null;
+      if (hit) {
+        how[m.how]++;
+        matched.set(hit, (matched.get(hit) || 0) + 1);
+      }
       let gioIdx = null,
         birth_time = null,
         tzOff = null,
@@ -449,7 +549,8 @@ async function main() {
         stat.withTime++;
       }
 
-      const k = keys(D, M, Y, gioIdx, gender);
+      // Khoá T2/T2b CHỈ từ rating tin cậy (KEY_RATINGS); B/C/DD/X giữ giờ để tra cứu nhưng KHÔNG vào khoá.
+      const k = keys(D, M, Y, KEY_RATINGS.has(rodden) ? gioIdx : null, gender);
       if (!k) {
         stat.outOfRange++;
         continue;
@@ -546,6 +647,21 @@ async function main() {
     `  châu Á       : ${stat.asia}  (${((100 * stat.asia) / (stat.rows || 1)).toFixed(1)}%)`
   );
   console.log(`  bỏ (nghề chặn / ngoài tầm âm lịch): ${stat.blocked} / ${stat.outOfRange}`);
+  if (stat.yearErrors)
+    console.error(
+      `  ⚠️ ${stat.yearErrors} năm LỖI SPARQL — bảng số thiếu, chạy lại (có --wd-cache thì chỉ hỏi lại năm lỗi)`
+    );
+  if (adbRecs.length) {
+    reportAdb(adb, matched, wdByDate, wdByName, how, Number(opt('show', 0)), stat.wdTotal);
+    const rowRatings = countBy(
+      allRows.filter((r) => r.rodden),
+      (r) => r.rodden
+    );
+    console.log(`  dòng sẽ ghi có giờ theo rating : ${fmtCount(rowRatings)}`);
+    console.log(
+      `  trong đó có khoá T2 (chỉ ${[...KEY_RATINGS].join('/')}): ${allRows.filter((r) => r.key_t2b).length}`
+    );
+  }
   if (preview.length) {
     console.log('\nMẫu có giờ sinh (kiểm mắt trước khi tin cả mẻ):');
     for (const r of preview) {

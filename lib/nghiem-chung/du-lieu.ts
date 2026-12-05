@@ -14,6 +14,7 @@ import { CHI_NAMES, parseGioSinh } from '@/lib/mcp/tools/_shared';
 import { dem, type BangDem, type HoSoNghiemChung } from '@/lib/nghiem-chung';
 import { taiHoSo, danhMuc } from '@/lib/nghiem-chung/store';
 import { NOI_BO, banKeLaSo, banKeNam, bangTra } from '@/lib/nghiem-chung/engine-ref';
+import { dienSoHoSo } from '@/lib/nghiem-chung/so-engine';
 
 interface Sao {
   ten: string;
@@ -42,7 +43,7 @@ export interface DuLieuHoSo {
   muc: 'nghiem-chung' | 'xac-dinh-gio-sinh';
   /** Cờ mở index (manifest), như thẻ robots của trang. */
   indexed: boolean;
-  /** Hồ sơ biên tập nguyên trạng (tiếng Việt). */
+  /** Hồ sơ biên tập (tiếng Việt); mã số engine trong văn (`{DV4.diem}`) đã được điền bằng số engine hiện hành. */
   hoSo: HoSoNghiemChung;
   /** Bảng đếm khớp/trượt — nguồn của "x% khớp" trên trang. */
   dem: { banMenh: BangDem; daiVan: BangDem; namMoc: BangDem };
@@ -104,10 +105,16 @@ function daiVanSo(ls: Any, namSinh: number): DaiVanSo[] {
 
 /** null = không có hồ sơ (hoặc engine không lập được lá số). */
 export async function duLieuHoSo(slug: string): Promise<DuLieuHoSo | null> {
-  const h = await taiHoSo(slug);
-  if (!h) return null;
-  const ls = await luanGiai(h, h.sinh.gioEngine);
+  const hGoc = await taiHoSo(slug);
+  if (!hGoc) return null;
+  const ls = await luanGiai(hGoc, hGoc.sinh.gioEngine);
   if (!ls) return null;
+  // Mã số engine trong văn ({DV4.diem}…) điền như trang (dấu phẩy thập phân) — site đọc API không phải biết mã.
+  const h = await dienSoHoSo(
+    hGoc,
+    (g) => (g === hGoc.sinh.gioEngine ? Promise.resolve(ls) : luanGiai(hGoc, g)),
+    (d) => (d == null ? '—' : String(d).replace('.', ',')),
+  );
   const namSinh = Number(h.sinh.ngay.slice(0, 4));
   const indexed = h.indexed !== false || !!(await danhMuc()).find((x) => x.slug === h.slug)?.indexed;
   const than = (ls.cung as Any[]).find((c) => c.is_than);

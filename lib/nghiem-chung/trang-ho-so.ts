@@ -32,6 +32,7 @@ import { term, termAny, localizeText, type GlossaryLocale } from '@/lib/i18n/glo
 import { chuoi, fmt, type Chuoi } from './chuoi';
 import { applyProse, extractProse, hashProse, thieuKhoa, type NcLocale } from './i18n/prose';
 import { dbTaiBanDich, dbNgonNguCuaSlug, dbDanhMucDich } from './i18n/db';
+import { dienSoHoSo } from './so-engine';
 
 const BASE = 'https://www.tuviminhbao.com';
 
@@ -198,10 +199,22 @@ export async function trangHoSo(slug: string, muc: Muc, locale: Locale = DEFAULT
   // Ngôn ngữ đã có bản dịch của hồ sơ này → hreflang (chỉ bản ĐANG CÓ; x-default → vi).
   const coDich = await dbNgonNguCuaSlug(h.slug);
   // Cờ index lấy từ MANIFEST (ngưỡng + indexed.txt), không từ file hồ sơ — validate.ts luôn ghi `indexed:false`.
-  const moIndex = h.indexed !== false || !!(await danhMuc()).find((x) => x.slug === h.slug)?.indexed;
+  const slugH = h.slug;
+  const moIndex = h.indexed !== false || !!(await danhMuc()).find((x) => x.slug === slugH)?.indexed;
 
   const ls = await laSo(h, h.sinh.gioEngine);
   if (!ls) return new NextResponse(L.noChart, { status: 500 });
+  // Văn biên tập trỏ số engine bằng mã ({DV4.diem}…) — điền TRƯỚC mọi chỗ đọc văn (bảng, FAQ, JSON-LD, meta).
+  const lsTheoGio = new Map<number, Promise<LuanGiaiOut | null>>([[h.sinh.gioEngine, Promise.resolve(ls)]]);
+  const hSo = h;
+  h = await dienSoHoSo(
+    h,
+    (g) => {
+      if (!lsTheoGio.has(g)) lsTheoGio.set(g, laSo(hSo, g));
+      return lsTheoGio.get(g)!;
+    },
+    diemTxt,
+  );
 
   const namSinh = Number(h.sinh.ngay.slice(0, 4));
 

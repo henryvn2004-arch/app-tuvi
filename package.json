@@ -94,6 +94,7 @@
     "check:payossig": "node scripts/check-payos-signature.mjs",
     "check:geminiusage": "node scripts/check-gemini-usage-once.mjs",
     "check:nci18n": "node scripts/check-nc-i18n.mjs",
+    "check:ncso": "node scripts/check-nc-so.mjs",
     "check:glossary": "node scripts/check-glossary.mjs",
     "check:lasoi18n": "node scripts/check-laso-i18n.mjs",
     "check:tokushoho": "node scripts/check-tokushoho.mjs",
