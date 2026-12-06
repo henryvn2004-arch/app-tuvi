@@ -71,6 +71,12 @@ const ADB_CSV = opt('adb', null);
 const WD_CACHE = opt('wd-cache', null);
 const DRY = has('dry');
 /**
+ * `--adb-only`: chỉ ghi phần LIÊN QUAN ADB — (a) dòng MỚI chỉ khi có giờ ADB (người chỉ do lượt kéo Wikidata mới
+ * thấy, không có giờ, KHÔNG vào); (b) dòng cũ được thêm/đổi giờ: PATCH đúng 6 cột giờ (birth_time, birth_tz_off,
+ * rodden, gio_idx, key_t2b, key_t2), mọi cột khác của dòng cũ giữ nguyên. Không xoá, không ghi đè giờ bằng NULL.
+ */
+const ADB_ONLY = has('adb-only');
+/**
  * Rating ADB đủ tin để dùng giờ sinh tạo KHOÁ AN SAO (`key_t2b`/`key_t2`) — hai khoá này quyết định "cùng lá số
  * cùng giờ" (`app/api/v1/cung-ngay-sinh`), nơi một giờ sai = một lần trúng số GIẢ. Rating khác (B/C/DD/X…) vẫn
  * được LƯU (`birth_time`, `birth_tz_off`, `rodden`, `gio_idx`) để ai cần thì lọc theo `rodden`, nhưng KHÔNG
@@ -354,7 +360,7 @@ async function loadDbState() {
   const m = new Map();
   for (let off = 0; ; off += 1000) {
     const res = await fetch(
-      `${SB_URL}/rest/v1/celeb_births?select=qid,birth_time,rodden,image_file&order=id&limit=1000&offset=${off}`,
+      `${SB_URL}/rest/v1/celeb_births?select=qid,name,birth_time,rodden,image_file&order=id&limit=1000&offset=${off}`,
       { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }, cache: 'no-store' }
     );
     if (!res.ok) throw new Error(`đọc DB HTTP ${res.status}`);
@@ -363,6 +369,48 @@ async function loadDbState() {
     if (page.length < 1000) break;
   }
   return m;
+}
+
+/** Phân loại dòng bản mới so với DB. `matGio` = DB có giờ mà bản mới không ghép được (không bao giờ ghi đè). */
+function classify(rows, db) {
+  const c = { mois: [], gan: [], khac: [], chiRating: [], matGio: [] };
+  for (const r of rows) {
+    const o = db.get(r.qid);
+    if (!o) {
+      c.mois.push(r);
+      continue;
+    }
+    const oldT = o.birth_time ? o.birth_time.slice(0, 5) : null;
+    const newT = r.birth_time || null;
+    if (oldT && !newT) c.matGio.push(r);
+    else if (!oldT && newT) c.gan.push(r);
+    else if (oldT !== newT) c.khac.push(r);
+    else if ((o.rodden || null) !== (r.rodden || null)) c.chiRating.push(r);
+  }
+  return c;
+}
+
+const TIME_COLS = ['birth_time', 'birth_tz_off', 'rodden', 'gio_idx', 'key_t2b', 'key_t2'];
+/** PATCH đúng cột giờ của MỘT dòng theo qid; ném lỗi nếu không đúng 1 dòng bị sửa. */
+async function patchTime(r) {
+  const body = Object.fromEntries(TIME_COLS.map((k) => [k, r[k] ?? null]));
+  const res = await fetch(
+    `${SB_URL}/rest/v1/celeb_births?qid=eq.${encodeURIComponent(r.qid)}&select=qid`,
+    {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: SB_KEY,
+        Authorization: `Bearer ${SB_KEY}`,
+        Prefer: 'return=representation',
+      },
+      body: JSON.stringify(body),
+    }
+  );
+  if (!res.ok)
+    throw new Error(`PATCH ${r.qid} HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  const out = await res.json();
+  if (out.length !== 1) throw new Error(`PATCH ${r.qid}: sửa ${out.length} dòng, cần đúng 1`);
 }
 
 async function upsert(rows) {
@@ -760,7 +808,50 @@ async function main() {
   }
   console.log(`\n\nDịch nhãn: ${labels.size}/${needLabel.size} Q-id ra chữ đọc được`);
 
-  if (!DRY && !SQL_OUT) {
+  if (!DRY && ADB_ONLY) {
+    const db = await loadDbState();
+    const { mois, gan, khac, chiRating } = classify(allRows, db);
+    const moiGhi = mois.filter((r) => r.birth_time);
+    console.log(
+      `\n[--adb-only] ghi: ${moiGhi.length} dòng mới có giờ · PATCH giờ ${gan.length + khac.length + chiRating.length} dòng cũ`
+    );
+    for (const r of khac) {
+      const o = db.get(r.qid);
+      console.log(
+        `  ĐỔI GIỜ ${r.qid} "${r.name}" : ${o.birth_time?.slice(0, 5)} (${o.rodden}) → ${r.birth_time} (${r.rodden})`
+      );
+    }
+    let ghi = 0,
+      loi = 0;
+    for (let i = 0; i < moiGhi.length; i += 500) {
+      try {
+        await upsert(moiGhi.slice(i, i + 500));
+        ghi += Math.min(500, moiGhi.length - i);
+      } catch (e) {
+        loi++;
+        console.error(`\n  mẻ mới ${i}: ${e.message}`);
+      }
+    }
+    console.log(`  dòng mới đã ghi: ${ghi}/${moiGhi.length} (${loi} mẻ lỗi)`);
+    const sua = [...gan, ...khac, ...chiRating];
+    let xong = 0,
+      loiP = 0;
+    for (let i = 0; i < sua.length; i += 8) {
+      await Promise.all(
+        sua.slice(i, i + 8).map((r) =>
+          patchTime(r).then(
+            () => xong++,
+            (e) => {
+              loiP++;
+              console.error(`\n  ${e.message}`);
+            }
+          )
+        )
+      );
+      if (i % 400 === 0) process.stdout.write(`\r  PATCH ${xong}/${sua.length}`);
+    }
+    console.log(`\n  PATCH giờ xong: ${xong}/${sua.length} (${loiP} lỗi)`);
+  } else if (!DRY && !SQL_OUT) {
     // Không bao giờ để import mới XOÁ một giờ sinh đã có trong DB (ghép mới không bắt được người mà bản cũ bắt được).
     const db = await loadDbState();
     const giu = allRows.filter((r) => !r.birth_time && db.get(r.qid)?.birth_time);
@@ -830,24 +921,7 @@ async function main() {
     if (!SB_URL || !SB_KEY) console.error('--compare cần SUPABASE_URL/KEY');
     else {
       const db = await loadDbState();
-      const mois = [];
-      const gan = []; // DB chưa có giờ → bản mới có
-      const khac = []; // DB có giờ, bản mới có giờ KHÁC
-      const chiRating = []; // cùng giờ, khác rodden
-      const matGio = []; // DB có giờ, bản mới không có ⇒ KHÔNG ghi đè (xem keepDbTime)
-      for (const r of allRows) {
-        const o = db.get(r.qid);
-        if (!o) {
-          mois.push(r);
-          continue;
-        }
-        const oldT = o.birth_time ? o.birth_time.slice(0, 5) : null;
-        const newT = r.birth_time || null;
-        if (oldT && !newT) matGio.push(r);
-        else if (!oldT && newT) gan.push(r);
-        else if (oldT !== newT) khac.push(r);
-        else if ((o.rodden || null) !== (r.rodden || null)) chiRating.push(r);
-      }
+      const { mois, gan, khac, chiRating, matGio } = classify(allRows, db);
       const rt = (l) =>
         fmtCount(
           countBy(
@@ -869,7 +943,17 @@ async function main() {
       console.log(
         `  dòng DB có giờ mà bản mới không ghép : ${matGio.length}  → sẽ KHÔNG ghi đè (giữ nguyên dòng DB)`
       );
-      console.log(`  tổng kho sau import (không xoá dòng) : ${db.size + mois.length}`);
+      const moiGhi = ADB_ONLY ? mois.filter((r) => r.birth_time) : mois;
+      console.log(
+        `  ${ADB_ONLY ? '[--adb-only] dòng MỚI sẽ ghi (chỉ có giờ ADB)' : 'dòng mới sẽ ghi'} : ${moiGhi.length}`
+      );
+      console.log(`  tổng kho sau import (không xoá dòng) : ${db.size + moiGhi.length}`);
+      for (const r of khac) {
+        const o = db.get(r.qid);
+        console.log(
+          `  ĐỔI GIỜ ${r.qid} "${r.name}" : ${o.birth_time?.slice(0, 5)} (${o.rodden}) → ${r.birth_time} (${r.rodden}) · nguồn ADB · ${r.wiki_url}`
+        );
+      }
     }
   }
   if (preview.length) {
