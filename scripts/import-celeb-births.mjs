@@ -522,7 +522,7 @@ async function main() {
 
   const sqlRows = [];
   const needLabel = new Set();
-  const allRows = [];
+  let allRows = [];
   const stat = {
     titleSeen: 0,
     titleOk: 0,
@@ -761,6 +761,16 @@ async function main() {
   console.log(`\n\nDịch nhãn: ${labels.size}/${needLabel.size} Q-id ra chữ đọc được`);
 
   if (!DRY && !SQL_OUT) {
+    // Không bao giờ để import mới XOÁ một giờ sinh đã có trong DB (ghép mới không bắt được người mà bản cũ bắt được).
+    const db = await loadDbState();
+    const giu = allRows.filter((r) => !r.birth_time && db.get(r.qid)?.birth_time);
+    if (giu.length) {
+      const bo = new Set(giu);
+      allRows = allRows.filter((r) => !bo.has(r));
+      console.log(
+        `Giữ nguyên ${giu.length} dòng DB đã có giờ mà lần ghép này không bắt được (không ghi đè).`
+      );
+    }
     console.log(`Ghi ${allRows.length} dòng vào DB (mẻ 500, SAU khi đã dịch nhãn)...`);
     let ghi = 0,
       loiMe = 0;
@@ -821,8 +831,10 @@ async function main() {
     else {
       const db = await loadDbState();
       const mois = [];
-      const doi = [];
-      const matGio = [];
+      const gan = []; // DB chưa có giờ → bản mới có
+      const khac = []; // DB có giờ, bản mới có giờ KHÁC
+      const chiRating = []; // cùng giờ, khác rodden
+      const matGio = []; // DB có giờ, bản mới không có ⇒ KHÔNG ghi đè (xem keepDbTime)
       for (const r of allRows) {
         const o = db.get(r.qid);
         if (!o) {
@@ -830,32 +842,33 @@ async function main() {
           continue;
         }
         const oldT = o.birth_time ? o.birth_time.slice(0, 5) : null;
-        if (oldT !== (r.birth_time || null) || (o.rodden || null) !== (r.rodden || null)) {
-          (oldT && !r.birth_time ? matGio : doi).push(r);
-        }
+        const newT = r.birth_time || null;
+        if (oldT && !newT) matGio.push(r);
+        else if (!oldT && newT) gan.push(r);
+        else if (oldT !== newT) khac.push(r);
+        else if ((o.rodden || null) !== (r.rodden || null)) chiRating.push(r);
       }
+      const rt = (l) =>
+        fmtCount(
+          countBy(
+            l.filter((r) => r.rodden),
+            (r) => r.rodden
+          )
+        );
       console.log('\n── SO VỚI DB HIỆN TẠI (chỉ đọc) ───────────────────────────');
       console.log(`  dòng DB hiện có                     : ${db.size}`);
       console.log(
         `  dòng MỚI (qid chưa có)              : ${mois.length}  (có giờ ${mois.filter((r) => r.birth_time).length}, không ảnh ${mois.filter((r) => !r.image_file).length})`
       );
+      console.log(`     rating của dòng mới có giờ       : ${rt(mois)}`);
+      console.log(`  dòng cũ ĐƯỢC THÊM giờ (DB chưa có)   : ${gan.length}  (${rt(gan)})`);
+      console.log(`  dòng cũ ĐỔI sang giờ KHÁC            : ${khac.length}  (${rt(khac)})`);
       console.log(
-        `     rating của dòng mới có giờ       : ${fmtCount(
-          countBy(
-            mois.filter((r) => r.rodden),
-            (r) => r.rodden
-          )
-        )}`
+        `  dòng cũ chỉ đổi rodden, cùng giờ     : ${chiRating.length}  (${rt(chiRating)})`
       );
       console.log(
-        `  dòng ĐỔI birth_time/rodden          : ${doi.length}  (rating mới: ${fmtCount(
-          countBy(
-            doi.filter((r) => r.rodden),
-            (r) => r.rodden
-          )
-        )})`
+        `  dòng DB có giờ mà bản mới không ghép : ${matGio.length}  → sẽ KHÔNG ghi đè (giữ nguyên dòng DB)`
       );
-      console.log(`  dòng sẽ MẤT giờ (DB có, bản mới không): ${matGio.length}`);
       console.log(`  tổng kho sau import (không xoá dòng) : ${db.size + mois.length}`);
     }
   }
