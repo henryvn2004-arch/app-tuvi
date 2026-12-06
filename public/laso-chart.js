@@ -168,9 +168,9 @@ function renderCenter(ls, fd) {
     <div class="center-row">${_lcT('js.lasochart.dai-van','Đại vận: {chi} ({a}–{b}t)',{chi: '<b style="color:#1E6B3C">' + esc((dvHT && _lcG('chi', dvHT.diaChi)) || '?') + '</b>', a: dvHT ? dvHT.tuoiStart : '', b: dvHT ? dvHT.tuoiEnd : ''})}${dvScore}</div>
     <div class="center-row">${_lcT('js.lasochart.tieu-han','Tiểu hạn: {chi} · {cung}',{chi: '<b style="color:#1E6B3C">' + esc((tvCung && _lcG('chi', tvCung.diaChi)) || '?') + '</b>', cung: esc(_lcG('cung', (tvCung && tvCung.cungName) || ''))})}</div>
     <div class="center-row">${_lcT('js.lasochart.luu-dai-han','Lưu đại hạn: {chi} · {cung}',{chi: '<b style="color:var(--gold)">' + esc((ldh && _lcG('chi', ldh.diaChi)) || '?') + '</b>', cung: esc(_lcG('cung', (ldh && ldh.cungName) || ''))})}</div>
-    <hr class="center-divider">
-    <div class="center-row" style="font-size:10px;color:var(--text-lt)"><span class="ic-inline" data-icon="calendar-days" data-icon-emoji="🗓" style="display:inline-flex;width:1em;height:1em;vertical-align:-2px">🗓</span> ${_lcT('js.lasochart.lap-la-so','Lập lá số: {t}',{t: nowStr})}</div>
-    <div class="center-row" style="font-size:10px;color:var(--text-lt)">© 2026 紫微明寶 | Tử Vi Minh Bảo</div>
+    ${fd.hideCreated && fd.brand === '' ? '' : '<hr class="center-divider">'}
+    ${fd.hideCreated ? '' : `<div class="center-row" style="font-size:10px;color:var(--text-lt)"><span class="ic-inline" data-icon="calendar-days" data-icon-emoji="🗓" style="display:inline-flex;width:1em;height:1em;vertical-align:-2px">🗓</span> ${_lcT('js.lasochart.lap-la-so','Lập lá số: {t}',{t: nowStr})}</div>`}
+    ${fd.brand === '' ? '' : `<div class="center-row" style="font-size:10px;color:var(--text-lt)">${fd.brand != null ? esc(fd.brand) : '© 2026 紫微明寶 | Tử Vi Minh Bảo'}</div>`}
   </div></div>`;
 }
 
