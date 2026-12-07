@@ -1,6 +1,6 @@
 {
   "repo": "hororacle",
-  "commit": "8e7a4d79d87b228027dd7af1e271b4de1b775ec7",
+  "commit": "79094a12f6756b3af685efaaa3c8a9de54baf7fa",
   "note": "Chép nguyên văn bằng scripts/sync-composer.mjs. KHÔNG sửa tay — sửa ở hororacle rồi sync lại.",
   "files": {
     "vendor/composer/chuong.d.mts": {
@@ -15,8 +15,8 @@
     },
     "vendor/composer/compose.mjs": {
       "path": "composer/compose.mjs",
-      "sha256": "1c39051936b5e636c6ab314b9100014787c240dec5267cd163ec5732faaa5afa",
-      "bytes": 50100
+      "sha256": "0c8fcdcb2ebcaeed8c225110a4852e8987d86a847895bb970f11e8cc24bfc872",
+      "bytes": 50125
     },
     "vendor/composer/engine.mjs": {
       "path": "composer/engine.mjs",
@@ -95,13 +95,13 @@
     },
     "vendor/lib/engine-core.mjs": {
       "path": "lib/engine-core.mjs",
-      "sha256": "63ec8db774042ca3f74cbda214c13d802d19fc07dbbaf0353b8ad12c63c32866",
-      "bytes": 6763
+      "sha256": "3096ba187ddfff7b521227c8837671f600f5537272702fc28022a7adf8acb2c3",
+      "bytes": 7464
     },
     "vendor/lib/engine-core.d.mts": {
       "path": "lib/engine-core.d.mts",
-      "sha256": "866aa62ca97c9b3a16fb306ba5d76d7c4ae20d3519cde8f838b791d574030e2b",
-      "bytes": 2629
+      "sha256": "390c8889905c1e1293db5c644e81556c32ebfa160337d4683a1bfe5048b713e3",
+      "bytes": 2654
     },
     "data/vi/thu-vien.json": {
       "path": "library/vi/thu-vien.json",

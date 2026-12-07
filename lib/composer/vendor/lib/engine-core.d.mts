@@ -84,4 +84,4 @@ export interface Engine {
   amDuong: unknown;
   formatLaSoV2: (ls: unknown) => string;
 }
-export declare function createEngine(dir: string): Engine;
+export declare function createEngine(src: string | Record<string, string>): Engine;

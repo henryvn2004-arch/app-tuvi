@@ -16,7 +16,7 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { createHash } from 'crypto';
-import { compose, giaiNoiSinh, loadEngine } from './vendor/composer/index.mjs';
+import { compose, loadEngine } from './vendor/composer/index.mjs';
 import type { ComposerEngine } from './vendor/composer/index.mjs';
 import { buildEngineBase } from './engine';
 
@@ -81,24 +81,6 @@ export function stripBlockquote(md: string): string {
   return md.replace(/^>[ \t]?/gm, '');
 }
 
-const GIO_HOURS = [23, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21];
-
-/**
- * Văn bản lá số của CHÍNH engine bộ ghép dựng cho `birth` — cùng chuỗi bước với `compose()` (giaiNoiSinh → âm lịch → an sao →
- * formatLaSoV2). Dựng lại ở đây thay vì sửa vendor để lấy `report.laso_text`; test đối chiếu với lá số client nên trôi là lộ.
- */
-function laSoTextOf(birth: Parameters<typeof giaiNoiSinh>[0], gender: 'nam' | 'nu', namXem: number): string {
-  const eng = getEngine();
-  const E = eng.E as Record<string, (...a: unknown[]) => any>; // eslint-disable-line @typescript-eslint/no-explicit-any
-  const ns = giaiNoiSinh(birth, eng) as { ngay: number; thang: number; nam: number; gio: number; phut: number; lich: string };
-  const gioIdx = (eng.VnTimezone as { hourMinToGioIdx: (h: number, m: number) => number }).hourMinToGioIdx(ns.gio, ns.phut);
-  const conv = E.convertDuongToAm(ns.ngay, ns.thang, ns.nam, GIO_HOURS[gioIdx], ns.lich);
-  if (!conv || !conv.amLich) return '';
-  const al = conv.amLich;
-  const ls = E.anSaoLaSo({ ngayAL: al.day, thangAL: al.month, namAL: al.year, canNam: conv.canNam, chiNam: conv.chiNam, gioIdx, gioitinh: gender, namXem });
-  return String(E.formatLaSoV2(ls) || '');
-}
-
 const int = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
 
 export function composeLuanGiaiPhan(args: {
@@ -142,7 +124,7 @@ export function composeLuanGiaiPhan(args: {
         ...(vn ? { asRecorded: true } : {}),
       };
       const kq = compose(birthForCompose, { library: getLibrary(), namXem: xem, engine: getEngine(), locale: 'vi' });
-      const serverText = laSoTextOf(birthForCompose, g, xem);
+      const serverText = String((kq.report as { laso_text?: string }).laso_text || '');
       if (!serverText || normalizeLaSo(serverText) !== normalizeLaSo(laSoText)) return { ok: false, reason: 'lech-la-so' };
       got = { chapters: kq.chapters.map((c) => ({ n: c.n, markdown: c.markdown })) };
       if (cache.size >= CACHE_MAX) cache.delete(cache.keys().next().value as string);

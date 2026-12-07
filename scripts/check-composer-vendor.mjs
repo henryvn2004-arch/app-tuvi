@@ -4,9 +4,8 @@
  * của app-tuvi còn khớp khuôn nạp engine của upstream.
  *
  * VÌ SAO: (1) sửa tay file vendor là phân nhánh khỏi hororacle mà không ai biết — nên sha256 từng file phải khớp
- * `lib/composer/SOURCE.json` (do scripts/sync-composer.mjs ghi); (2) 3 chỗ vá cũ đã chuyển thành lớp bọc
- * `lib/composer/engine.ts` (che `Pchip`) + `index.ts` (dựng văn bản lá số) — lớp bọc chỉ đúng khi khuôn
- * `return{…}` nạp engine của upstream không đổi; (3) JSON 6,4 MB phải nằm trong gói hàm serverless, thiếu là
+ * `lib/composer/SOURCE.json` (do scripts/sync-composer.mjs ghi); (2) lớp bọc `engine.ts`/`index.ts` dựa vào 3 thứ upstream đã nhận (hororacle#95): `createEngine(bảng)`,
+ * che `Pchip`, `report.laso_text` — mất một trong ba là cổng khớp lá số hỏng hoặc phụ thuộc trạng thái; (3) JSON 6,4 MB phải nằm trong gói hàm serverless, thiếu là
  * composer chết ⇒ rơi LLM IM LẶNG. Tính XÁC ĐỊNH (không phụ thuộc `globalThis.Pchip`) do
  * tests/unit/composer.spec.ts dò bằng chạy thật.
  */
@@ -48,18 +47,16 @@ if (src) {
   }
 }
 
-// 1b) lớp bọc còn khớp khuôn upstream
-const eng = read('lib/composer/engine.ts');
-const ret = /ENGINE_RETURN =\s*'([^']+)'/.exec(eng);
-if (!ret) bad('engine.ts: không tìm thấy ENGINE_RETURN');
-else if (!read('lib/composer/vendor/lib/engine-core.mjs').includes(ret[1])) {
-  bad(
-    'engine-core.mjs của upstream ĐỔI khuôn `return{…}` nạp engine — soát rồi cập nhật ENGINE_RETURN trong lib/composer/engine.ts'
-  );
-}
-if (!/'window',\s*'globalThis',\s*'Pchip'/.test(eng)) bad('engine.ts: mất tham số che Pchip');
-if (!/\)\(\s*win,\s*win,\s*undefined,?\s*\)/.test(eng))
-  bad('engine.ts: không truyền Pchip = undefined');
+// 1b) upstream còn giữ 3 thứ lớp bọc dựa vào: createEngine(bảng file), che Pchip, report.laso_text
+const core = read('lib/composer/vendor/lib/engine-core.mjs');
+if (!/typeof src === 'string' \? join\(src, f\) : src\[f\]/.test(core))
+  bad('engine-core.mjs: createEngine không còn nhận bảng {tên file → đường dẫn}');
+if (!/'window',\s*'globalThis',\s*'Pchip'/.test(core))
+  bad('engine-core.mjs: upstream không còn che Pchip ⇒ lá số phụ thuộc globalThis.Pchip');
+if (!read('lib/composer/vendor/composer/compose.mjs').includes('laso_text'))
+  bad('compose.mjs: report.laso_text biến mất — cổng khớp lá số mất nguồn');
+if (!/createEngine\(ENGINE_FILES\)/.test(read('lib/composer/engine.ts')))
+  bad('engine.ts: không còn gọi createEngine(ENGINE_FILES)');
 
 // 2) dữ liệu + đóng gói serverless
 for (const f of [
