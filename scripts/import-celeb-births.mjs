@@ -84,6 +84,8 @@ const ADB_ONLY = has('adb-only');
  */
 const FROM_DB = has('from-db');
 const ONLY_NEW = has('only-new');
+/** `--patch-only-empty`: dòng cũ chỉ được PATCH giờ khi DB đang RỖNG giờ (không đổi giờ đã có); lọc cả ở câu PATCH. */
+const PATCH_EMPTY = has('patch-only-empty');
 /**
  * Rating ADB đủ tin để dùng giờ sinh tạo KHOÁ AN SAO (`key_t2b`/`key_t2`) — hai khoá này quyết định "cùng lá số
  * cùng giờ" (`app/api/v1/cung-ngay-sinh`), nơi một giờ sai = một lần trúng số GIẢ. Rating khác (B/C/DD/X…) vẫn
@@ -531,7 +533,7 @@ const TIME_COLS = ['birth_time', 'birth_tz_off', 'rodden', 'gio_idx', 'key_t2b',
 async function patchTime(r) {
   const body = Object.fromEntries(TIME_COLS.map((k) => [k, r[k] ?? null]));
   const res = await fetch(
-    `${SB_URL}/rest/v1/celeb_births?qid=eq.${encodeURIComponent(r.qid)}&select=qid`,
+    `${SB_URL}/rest/v1/celeb_births?qid=eq.${encodeURIComponent(r.qid)}${PATCH_EMPTY ? '&birth_time=is.null' : ''}&select=qid`,
     {
       method: 'PATCH',
       headers: {
@@ -1090,7 +1092,7 @@ async function main() {
       }
     }
     console.log(`  dòng mới đã ghi: ${ghi}/${moiGhi.length} (${loi} mẻ lỗi)`);
-    const sua = ONLY_NEW ? [] : [...gan, ...khac, ...chiRating];
+    const sua = ONLY_NEW ? [] : PATCH_EMPTY ? gan : [...gan, ...khac, ...chiRating];
     let xong = 0,
       loiP = 0;
     for (let i = 0; i < sua.length; i += 8) {
