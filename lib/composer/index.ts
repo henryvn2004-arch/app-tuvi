@@ -62,7 +62,9 @@ function getLibrary(): unknown {
 
 // ── Cache bộ nhớ: client gọi 23 lần cho CÙNG một lá số ⇒ ghép MỘT lần, lấy 23 chương ──
 interface Composed {
-  chapters: { n: number; markdown: string }[];
+  chapters: { n: number; key: string; title: string; markdown: string }[];
+  /** `meta.thong_ke.thieu` của bộ ghép: số khối thư viện còn thiếu (>0 ⇒ bài luận có lỗ hổng). */
+  thieu: number;
 }
 const CACHE_MAX = 24;
 const cache = new Map<string, Composed>();
@@ -93,17 +95,12 @@ export function stripBlockquote(md: string): string {
 
 const int = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
 
-export function composeLuanGiaiPhan(args: {
-  phan: number;
-  laSoText: string;
-  gioiTinh: unknown;
-  namXem: unknown;
-  birth: unknown;
-}): ComposeOutcome {
-  const t0 = Date.now();
+type ComposeAllCore = { ok: true; got: Composed } | { ok: false; reason: string };
+
+/** Lõi dùng chung: kiểm đầu vào → ghép (cache bộ nhớ) → CỔNG KHỚP lá số. Không bao giờ ném. */
+function composeCore(args: { laSoText: string; gioiTinh: unknown; namXem: unknown; birth: unknown }): ComposeAllCore {
   try {
-    const { phan, laSoText } = args;
-    if (!int(phan) || phan < COMPOSER_PHAN_MIN || phan > COMPOSER_PHAN_MAX) return { ok: false, reason: 'phan-ngoai-pham-vi' };
+    const { laSoText } = args;
     const b = args.birth as Partial<ComposerBirthIn> | null | undefined;
     if (!b || typeof b !== 'object') return { ok: false, reason: 'thieu-birth' };
     const g = args.gioiTinh === 'nam' || args.gioiTinh === 'nu' ? (args.gioiTinh as 'nam' | 'nu') : null;
@@ -138,16 +135,58 @@ export function composeLuanGiaiPhan(args: {
       );
       const serverText = String((kq.report as { laso_text?: string }).laso_text || '');
       if (!serverText || normalizeLaSo(serverText) !== normalizeLaSo(laSoText)) return { ok: false, reason: 'lech-la-so' };
-      got = { chapters: kq.chapters.map((c) => ({ n: c.n, markdown: c.markdown })) };
+      got = {
+        chapters: kq.chapters.map((c) => ({ n: c.n, key: String(c.key), title: String(c.title), markdown: c.markdown })),
+        thieu: Number((kq.meta as { thong_ke?: { thieu?: number } }).thong_ke?.thieu ?? 0),
+      };
       if (cache.size >= CACHE_MAX) cache.delete(cache.keys().next().value as string);
       cache.set(key, got);
     }
-    const ch = got.chapters.find((c) => c.n === phan);
-    if (!ch || !ch.markdown.trim()) return { ok: false, reason: 'chuong-rong' };
-    return { ok: true, text: stripBlockquote(ch.markdown).trim(), ms: Date.now() - t0 };
+    return { ok: true, got };
   } catch (e) {
     return { ok: false, reason: 'loi: ' + (e as Error).message };
   }
+}
+
+export function composeLuanGiaiPhan(args: {
+  phan: number;
+  laSoText: string;
+  gioiTinh: unknown;
+  namXem: unknown;
+  birth: unknown;
+}): ComposeOutcome {
+  const t0 = Date.now();
+  const { phan } = args;
+  if (!int(phan) || phan < COMPOSER_PHAN_MIN || phan > COMPOSER_PHAN_MAX) return { ok: false, reason: 'phan-ngoai-pham-vi' };
+  const r = composeCore(args);
+  if (!r.ok) return r;
+  const ch = r.got.chapters.find((c) => c.n === phan);
+  if (!ch || !ch.markdown.trim()) return { ok: false, reason: 'chuong-rong' };
+  return { ok: true, text: stripBlockquote(ch.markdown).trim(), ms: Date.now() - t0 };
+}
+
+export interface ComposedChapter {
+  n: number;
+  key: string;
+  title: string;
+  /** Markdown NGUYÊN của bộ ghép (còn dòng meta `> …` / `*…*`) — trang tự dàn bố cục kiểu Hororacle. */
+  markdown: string;
+}
+export type ComposeAllOutcome = { ok: true; chapters: ComposedChapter[]; ms: number } | { ok: false; reason: string };
+
+/**
+ * Trang "Luận Giải Tử Vi" (`/api/luan-giai-tuvi`): TOÀN BỘ 23 chương một lượt. Khác `composeLuanGiaiPhan` ở chỗ
+ * thà ẨN còn hơn bán bản thiếu: `meta.thong_ke.thieu > 0` hoặc chương rỗng/thiếu ⇒ `ok:false` (route hoàn Lượng).
+ */
+export function composeLuanGiaiAll(args: { laSoText: string; gioiTinh: unknown; namXem: unknown; birth: unknown }): ComposeAllOutcome {
+  const t0 = Date.now();
+  const r = composeCore(args);
+  if (!r.ok) return r;
+  if (r.got.thieu > 0) return { ok: false, reason: `thieu-khoi:${r.got.thieu}` };
+  const chapters = r.got.chapters.filter((c) => c.n >= COMPOSER_PHAN_MIN && c.n <= COMPOSER_PHAN_MAX);
+  const have = new Set(chapters.filter((c) => c.markdown.trim()).map((c) => c.n));
+  for (let n = COMPOSER_PHAN_MIN; n <= COMPOSER_PHAN_MAX; n++) if (!have.has(n)) return { ok: false, reason: `chuong-rong:${n}` };
+  return { ok: true, chapters, ms: Date.now() - t0 };
 }
 
 // ── Công tắc tắt khẩn (app_config 'luan_giai.composer' = 'off'), đọc có TTL ngắn ──

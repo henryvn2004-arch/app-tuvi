@@ -51,12 +51,15 @@ for (const f of [
     bad(`${f}: thiếu hoặc quá nhỏ`);
 }
 const nc = read('next.config.mjs');
-const m = /'\/api\/lasotuvi':\s*\[([\s\S]*?)\]/.exec(nc);
-if (!m)
-  bad(
-    "next.config.mjs: thiếu outputFileTracingIncludes['/api/lasotuvi'] — JSON 6,4 MB không vào hàm serverless ⇒ composer chết ⇒ rơi LLM IM LẶNG"
-  );
-else {
+// Mọi route gọi composer đều phải đóng dữ liệu + engine vào hàm serverless (thiếu ⇒ composer chết IM LẶNG).
+for (const route of ['/api/lasotuvi', '/api/luan-giai-tuvi']) {
+  const m = new RegExp(`'${route.replace(/\//g, '\\/')}':\\s*\\[([\\s\\S]*?)\\]`).exec(nc);
+  if (!m) {
+    bad(
+      `next.config.mjs: thiếu outputFileTracingIncludes['${route}'] — JSON 6,4 MB không vào hàm serverless ⇒ composer chết (lasotuvi: rơi LLM IM LẶNG · luan-giai-tuvi: không dựng được bản luận)`
+    );
+    continue;
+  }
   for (const need of [
     'lib/composer/data/**',
     'public/tuvi-ansao-engine.js',
@@ -66,7 +69,7 @@ else {
     'public/tools-shared/noi-sinh.js',
     'public/tools-shared/am-duong.js',
   ]) {
-    if (!m[1].includes(need)) bad(`next.config.mjs '/api/lasotuvi' thiếu ${need}`);
+    if (!m[1].includes(need)) bad(`next.config.mjs '${route}' thiếu ${need}`);
   }
 }
 
