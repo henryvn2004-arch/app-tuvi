@@ -360,6 +360,10 @@ jobs:
       - name: Bộ ghép luận giải — vá vendor + đóng gói + xác định
         run: npm run check:composer
 
+      # Thư viện người nổi tiếng: MỘT quy ước lịch (asRecorded chỉ ở lib/kho/lich.mjs), đọc DB no-store, công tắc kho.trang mặc định TẮT.
+      - name: Thư viện người nổi tiếng — quy ước lịch + lớp đọc
+        run: npm run check:kho
+
       # Slug thanh toán phải bắt đầu bằng đúng tool_id — đường lùi
       # `hasRecentToolPayment` (lib/billing/credits.ts) khớp THEO TIỀN TỐ, sai
       # tiền tố thì đường lùi chết oan (trừ tiền xong vẫn 402 ⇒ bấm lại ⇒ trừ
