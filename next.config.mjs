@@ -50,6 +50,16 @@ const nextConfig = {
     '/api/duyen-no-tien-kiep': ['./public/tools-shared/i18n-long/*/past-life-ten.js'],
     // W30f-9: rail chat (`runAgent`) nối tên/danh xưng đã dịch của nhân vật tiền kiếp vào tin user.
     '/api/v1/chat': ['./public/tools-shared/i18n-long/*/past-life-ten.js'],
+    // Pha B: bộ ghép luận giải đọc thư viện 6,4 MB + cách cục bằng fs, và 6 file engine trong public/ (lib/composer/index.ts).
+    '/api/lasotuvi': [
+      './lib/composer/data/**',
+      './public/tuvi-ansao-engine.js',
+      './public/tuvi-laso-format.js',
+      './public/tools-shared/pchip.js',
+      './public/tools-shared/vn-timezone.js',
+      './public/tools-shared/noi-sinh.js',
+      './public/tools-shared/am-duong.js',
+    ],
     '/api/luan-giai/email-pdf': PDF_FONT_FILES,
     // Cùng lý do: các route dưới cũng dựng PDF (resend-pdf · gửi PDF vào kênh chat
     // từ web và từ webhook 4 kênh) — lib/pdf/paid-reports.ts.
