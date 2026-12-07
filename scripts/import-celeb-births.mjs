@@ -317,7 +317,60 @@ SELECT ?p ?dob ?sl ?gender ?viTitle ?enTitle ?enLabel (SAMPLE(?img) AS ?img)
 }
 GROUP BY ?p ?dob ?sl ?gender ?viTitle ?enTitle ?enLabel`;
 
+/**
+ * Như `QUERY_TITLES` nhưng tìm theo tiêu đề của wiki NGÔN NGỮ KHÁC (`lang` = fr/es/de/it/pt/no/nl/pl/tr/cs…) — hồ sơ ADB
+ * chỉ có link kiểu `wikipedia fr:Charpini`. enwiki/viwiki là OPTIONAL (người này có thể chỉ có bài ở wiki đó).
+ */
+const QUERY_TITLES_LANG = (titles, lang) => `
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?p ?dob ?sl ?gender ?viTitle ?viLabel ?enTitle ?enLabel ?wTitle (SAMPLE(?img) AS ?img)
+       (GROUP_CONCAT(DISTINCT ?occ;   separator="|") AS ?occs)
+       (GROUP_CONCAT(DISTINCT ?ctry;  separator="|") AS ?ctries)
+       (GROUP_CONCAT(DISTINCT ?cjk;   separator="|") AS ?cjks) WHERE {
+  VALUES ?wTitle { ${titles.map((t) => `"${t.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"@${lang}`).join(' ')} }
+  ?w schema:about ?p ; schema:isPartOf <https://${lang}.wikipedia.org/> ; schema:name ?wTitle .
+  ?p wdt:P31 wd:Q5 ; wikibase:sitelinks ?sl ; p:P569/psv:P569 ?node .
+  ?node wikibase:timeValue ?dob ; wikibase:timePrecision ?prec .
+  FILTER(?prec >= 11) FILTER(YEAR(?dob) >= ${Y_FROM} && YEAR(?dob) <= ${Y_TO})
+  OPTIONAL { ?p wdt:P18 ?img }
+  OPTIONAL { ?p wdt:P21 ?gender }
+  OPTIONAL { ?p wdt:P27 ?ctry }
+  OPTIONAL { ?p wdt:P106 ?occ }
+  OPTIONAL { ?vi schema:about ?p ; schema:isPartOf <https://vi.wikipedia.org/> ; schema:name ?viTitle }
+  OPTIONAL { ?en schema:about ?p ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?enTitle }
+  OPTIONAL { ?p rdfs:label ?viLabel FILTER(LANG(?viLabel) = "vi") }
+  OPTIONAL { ?p rdfs:label ?enLabel FILTER(LANG(?enLabel) = "en") }
+  OPTIONAL { ?c schema:about ?p ; schema:isPartOf ?cjk .
+             FILTER(?cjk IN (<https://zh.wikipedia.org/>, <https://ko.wikipedia.org/>, <https://ja.wikipedia.org/>)) }
+}
+GROUP BY ?p ?dob ?sl ?gender ?viTitle ?viLabel ?enTitle ?enLabel ?wTitle`;
+
 let titleErr = 0;
+async function sparqlTitlesLang(titles, lang) {
+  try {
+    return (await sparql(QUERY_TITLES_LANG(titles, lang))).map((r) => ({
+      ...r,
+      lang: { value: lang },
+    }));
+  } catch (e) {
+    if (titles.length <= 1) {
+      console.error(`\n  [${lang}] "${titles[0]}": ${e.message.slice(0, 80)} — bỏ`);
+      titleErr++;
+      return [];
+    }
+    const h = titles.length >> 1;
+    return [
+      ...(await sparqlTitlesLang(titles.slice(0, h), lang)),
+      ...(await sparqlTitlesLang(titles.slice(h), lang)),
+    ];
+  }
+}
 /** Chia lô tiêu đề; lô lỗi thì CHIA ĐÔI thử lại (không rụng im lặng). Trả mảng bindings gộp. */
 async function sparqlTitles(titles) {
   try {
@@ -572,6 +625,9 @@ async function main() {
   const needLabel = new Set();
   let allRows = [];
   const stat = {
+    langSeen: 0,
+    langOk: 0,
+    langDateMiss: 0,
     titleSeen: 0,
     titleOk: 0,
     titleDateMiss: 0,
@@ -587,20 +643,53 @@ async function main() {
   const wdByDate = new Map(); // iso → [candidateNames] — TOÀN BỘ người Wikidata, kể cả bị chặn/ngoài tầm
   const wdByName = new Map(); // khoá tên → [iso…] — chỉ để chẩn đoán lý do không ghép được
   const matched = new Map(); // hồ sơ ADB → số người Wikidata đã nhận giờ của nó
-  const how = { key: 0, subset: 0, amb: 0, title: 0 };
+  const how = { key: 0, subset: 0, amb: 0, title: 0, lang: 0 };
   let y_titles = [];
   if (WD_CACHE) mkdirSync(WD_CACHE, { recursive: true });
 
   // Việc cuối cùng ('titles'): hỏi Wikidata theo tiêu đề enwiki của hồ sơ ADB CHƯA ghép được (xem QUERY_TITLES).
   const seenQid = new Set(); // dùng chung mọi lượt: người đã gặp ở lượt theo năm thì lượt tiêu đề bỏ qua
+  const langMap = new Map(); // `${lang}\t${tiêu đề}` → hồ sơ ADB (null nếu trùng)
+  const langByLang = new Map(); // lang → [tiêu đề]
+  const langFound = new Set(); // khoá lang\ttiêu đề mà Wikidata trả về người (bất kể ngày)
+  const langQids = new Set(); // qid của dòng được ghép ở lượt lang
   const titleMap = new Map(); // tiêu đề enwiki → hồ sơ ADB (null nếu >1 hồ sơ cùng tiêu đề ⇒ bỏ, không đoán)
   const jobs = Array.from({ length: Y_TO - Y_FROM + 1 }, (_, i) => Y_FROM + i);
   if (adbRecs.length && !has('no-titles')) jobs.push('titles');
+  if (adbRecs.length && !has('no-lang')) jobs.push('lang');
   for (const y of jobs) {
-    const byTitle = y === 'titles';
+    const byLang = y === 'lang';
+    const byTitle = y === 'titles' || byLang;
     let bind;
     let cacheFile = WD_CACHE && join(WD_CACHE, `${y}.json`);
-    if (byTitle) {
+    if (byLang) {
+      for (const r of adbRecs) {
+        const yr = Number(r.iso.slice(0, 4));
+        if (matched.has(r) || yr < Y_FROM || yr > Y_TO) continue;
+        const mm = /^(?:wikipedia\s+|awiki)([a-z-]+):\s*(.+)$/i.exec(r.wikiEn || '');
+        if (!mm) continue;
+        const key = `${mm[1].toLowerCase()}\t${mm[2].trim()}`;
+        langMap.set(key, langMap.has(key) ? null : r);
+      }
+      for (const [key, r] of langMap) {
+        if (!r) continue;
+        const [lg, t] = key.split('\t');
+        (langByLang.get(lg) || langByLang.set(lg, []).get(lg)).push(t);
+      }
+      for (const l of langByLang.values()) l.sort();
+      console.log(
+        `\n  hồ sơ ADB chưa ghép có link wiki ngôn ngữ khác: ${[...langMap.values()].filter(Boolean).length} (${[...langByLang].map(([l, a]) => `${l} ${a.length}`).join(' · ')})`
+      );
+      if (cacheFile)
+        cacheFile = join(
+          WD_CACHE,
+          `adb-lang-${createHash('sha1')
+            .update(JSON.stringify([...langByLang]))
+            .digest('hex')
+            .slice(0, 12)}.json`
+        );
+    }
+    if (y === 'titles') {
       for (const r of adbRecs) {
         const yr = Number(r.iso.slice(0, 4));
         if (!r.wikiEn || matched.has(r) || yr < Y_FROM || yr > Y_TO) continue;
@@ -620,7 +709,28 @@ async function main() {
     }
     try {
       if (cacheFile && existsSync(cacheFile)) bind = JSON.parse(readFileSync(cacheFile, 'utf-8'));
-      else if (byTitle) {
+      else if (byLang) {
+        bind = [];
+        let n = 0;
+        const tong = [...langByLang.values()].reduce((a, l) => a + l.length, 0);
+        for (const [lg, ts] of langByLang) {
+          for (let i = 0; i < ts.length; i += 200) {
+            bind.push(...(await sparqlTitlesLang(ts.slice(i, i + 200), lg)));
+            n += Math.min(200, ts.length - i);
+            process.stdout.write(`\r  [${lg}] tiêu đề ${n}/${tong}`);
+            await sleep(1500);
+          }
+        }
+        if (cacheFile)
+          writeFileSync(
+            cacheFile,
+            JSON.stringify(
+              bind.map((r) =>
+                Object.fromEntries(Object.entries(r).map(([k, v]) => [k, { value: v.value }]))
+              )
+            )
+          );
+      } else if (byTitle) {
         bind = [];
         for (let i = 0; i < y_titles.length; i += 60) {
           bind.push(...(await sparqlTitles(y_titles.slice(i, i + 60))));
@@ -676,7 +786,8 @@ async function main() {
     for (const r of bind) {
       const qid = r.p.value.split('/').pop();
       if (seenQid.has(qid)) {
-        if (byTitle) stat.titleSeen++;
+        if (byLang) stat.langSeen++;
+        else if (byTitle) stat.titleSeen++;
         continue;
       }
       seenQid.add(qid);
@@ -704,9 +815,22 @@ async function main() {
       const gender = gq === 'Q6581097' ? 'nam' : gq === 'Q6581072' ? 'nu' : null;
 
       // Giờ sinh từ ADB — ghép bằng (ngày sinh trùng khít + tên, MỌI biến thể hai phía) — xem lib/adb-match.mjs
-      const name = r.viTitle?.value || r.enTitle?.value || qid;
+      const name = byLang
+        ? r.viTitle?.value ||
+          r.viLabel?.value ||
+          r.enTitle?.value ||
+          r.enLabel?.value ||
+          r.wTitle?.value ||
+          qid
+        : r.viTitle?.value || r.enTitle?.value || qid;
       let m;
-      if (byTitle) {
+      if (byLang) {
+        const lkey = `${r.lang?.value}\t${r.wTitle?.value}`;
+        langFound.add(lkey);
+        const rec = langMap.get(lkey) || null;
+        if (rec && !matched.has(rec) && rec.iso === iso) m = { rec, how: 'lang' };
+        else if (rec) stat.langDateMiss++;
+      } else if (byTitle) {
         // Tìm bằng tiêu đề, nhưng NHẬN chỉ khi ngày sinh trùng khít; lệch (kể cả ±1) thì bỏ như #1325.
         const rec = titleMap.get(r.enTitle?.value) || null;
         if (rec && !matched.has(rec) && rec.iso === iso) m = { rec, how: 'title' };
@@ -716,7 +840,10 @@ async function main() {
       const hit = m?.rec || null;
       if (hit) {
         how[m.how]++;
-        if (byTitle) stat.titleOk++;
+        if (byLang) {
+          stat.langOk++;
+          langQids.add(qid);
+        } else if (byTitle) stat.titleOk++;
         matched.set(hit, (matched.get(hit) || 0) + 1);
       }
       let gioIdx = null,
@@ -764,7 +891,9 @@ async function main() {
           ? `https://vi.wikipedia.org/wiki/${encodeURIComponent(r.viTitle.value.replace(/ /g, '_'))}`
           : r.enTitle?.value
             ? `https://en.wikipedia.org/wiki/${encodeURIComponent(r.enTitle.value.replace(/ /g, '_'))}`
-            : null,
+            : byLang && r.wTitle?.value
+              ? `https://${r.lang.value}.wikipedia.org/wiki/${encodeURIComponent(r.wTitle.value.replace(/ /g, '_'))}`
+              : null,
         ...(r.img?.value
           ? { image_file: decodeURIComponent(r.img.value.split('Special:FilePath/').pop()) }
           : {}),
@@ -917,11 +1046,23 @@ async function main() {
       )}`
     );
   }
+  if (adbRecs.length && !has('no-lang')) {
+    const tong = [...langMap.values()].filter(Boolean).length;
+    console.log(
+      `  lượt wiki NGÔN NGỮ KHÁC: ${tong} tiêu đề · tìm được người ${langFound.size} · KHÔNG tìm được ${tong - langFound.size} · ` +
+        `ghép được (ngày trùng khít) ${stat.langOk} · có người nhưng ngày không trùng (bỏ) ${stat.langDateMiss} · ` +
+        `người đã có ở lượt trước (bỏ qua) ${stat.langSeen}`
+    );
+  }
   if (has('compare')) {
     if (!SB_URL || !SB_KEY) console.error('--compare cần SUPABASE_URL/KEY');
     else {
       const db = await loadDbState();
       const { mois, gan, khac, chiRating, matGio } = classify(allRows, db);
+      const lq = allRows.filter((r) => langQids.has(r.qid));
+      console.log(
+        `  [lượt wiki ngôn ngữ khác] ${lq.length} dòng: mới ${lq.filter((r) => !db.has(r.qid)).length} · qid ĐÃ có trong celeb_births ${lq.filter((r) => db.has(r.qid)).length} (rating ${fmtCount(countBy(lq, (r) => r.rodden))})`
+      );
       const rt = (l) =>
         fmtCount(
           countBy(
