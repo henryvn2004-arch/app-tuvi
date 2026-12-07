@@ -374,18 +374,24 @@ async function mwResolve(lang, titles) {
     if (!batch.length) continue;
     const url = `https://${lang}.wikipedia.org/w/api.php?${new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', redirects: '1', prop: 'pageprops', ppprop: 'wikibase_item', titles: batch.join('|') })}`;
     let j;
+    let lastErr = '';
     for (let k = 0; k < 4 && !j; k++) {
       if (k) await sleep(3000 * 2 ** (k - 1));
       try {
         const res = await fetch(url, { headers: { 'User-Agent': UA } });
         if (res.ok) j = await res.json();
-        else if (res.status < 500 && res.status !== 429) break;
-      } catch {
-        /* thử lại */
+        else {
+          lastErr = `HTTP ${res.status}`;
+          if (res.status < 500 && res.status !== 429) break;
+        }
+      } catch (e) {
+        lastErr = String(e.message || e).slice(0, 80); // thử lại
       }
     }
     if (!j?.query) {
-      console.error(`\n  [${lang}] MediaWiki lô ${i}: lỗi — bỏ ${batch.length} tiêu đề`);
+      console.error(
+        `\n  [${lang}] MediaWiki lô ${i}: lỗi (${lastErr || 'không có query'}) — bỏ ${batch.length} tiêu đề`
+      );
       titleErr += batch.length;
       continue;
     }
