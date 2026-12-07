@@ -47,6 +47,7 @@ if (process.env.HTTPS_PROXY && process.env.NODE_USE_ENV_PROXY !== '1') {
 }
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
+import { createHash } from 'crypto';
 import { join } from 'path';
 import { createRequire } from 'module';
 import { loadAdbFiles, buildAdbIndex, candidateNames, matchAdb } from './lib/adb-match.mjs';
@@ -70,6 +71,12 @@ const ADB_CSV = opt('adb', null);
 const WD_CACHE = opt('wd-cache', null);
 const DRY = has('dry');
 /**
+ * `--adb-only`: chỉ ghi phần LIÊN QUAN ADB — (a) dòng MỚI chỉ khi có giờ ADB (người chỉ do lượt kéo Wikidata mới
+ * thấy, không có giờ, KHÔNG vào); (b) dòng cũ được thêm/đổi giờ: PATCH đúng 6 cột giờ (birth_time, birth_tz_off,
+ * rodden, gio_idx, key_t2b, key_t2), mọi cột khác của dòng cũ giữ nguyên. Không xoá, không ghi đè giờ bằng NULL.
+ */
+const ADB_ONLY = has('adb-only');
+/**
  * Rating ADB đủ tin để dùng giờ sinh tạo KHOÁ AN SAO (`key_t2b`/`key_t2`) — hai khoá này quyết định "cùng lá số
  * cùng giờ" (`app/api/v1/cung-ngay-sinh`), nơi một giờ sai = một lần trúng số GIẢ. Rating khác (B/C/DD/X…) vẫn
  * được LƯU (`birth_time`, `birth_tz_off`, `rodden`, `gio_idx`) để ai cần thì lọc theo `rodden`, nhưng KHÔNG
@@ -82,8 +89,8 @@ const KEY_RATINGS = new Set(['AA', 'A']);
 const SQL_OUT = opt('sql-out', null);
 // Liên hệ (nếu muốn ghi vào UA) đặt qua biến môi trường IMPORT_UA — đừng hard-code email vào mã.
 const UA = process.env.IMPORT_UA || 'tuviminhbao.com celeb-births import';
-const SB_URL = process.env.SUPABASE_URL;
-const SB_KEY = process.env.SUPABASE_SERVICE_KEY;
+const SB_URL = process.env.SUPABASE_URL || process.env.MINHBAO_SUPABASE_URL;
+const SB_KEY = process.env.SUPABASE_SERVICE_KEY || process.env.MINHBAO_SUPABASE_SERVICE_KEY;
 
 // ── Múi giờ: CÙNG module mà form người dùng chạy ─────────────
 // Chép sang đây là hai bản trôi khỏi nhau im lặng — `npm run check:vntz` canh.
@@ -277,6 +284,55 @@ SELECT ?p ?dob ?sl ?gender ?viTitle ?enTitle ?enLabel (SAMPLE(?img) AS ?img)
 }
 GROUP BY ?p ?dob ?sl ?gender ?viTitle ?enTitle ?enLabel`;
 
+/**
+ * Truy vấn THEO TIÊU ĐỀ enwiki (cột `wiki_en` của ADB) — dành cho người ADB có bài Wikipedia nhưng KHÔNG nằm trong
+ * lượt kéo theo năm (thiếu ảnh P18 / sitelinks < MIN_SITELINKS). Khác `QUERY`: ảnh là OPTIONAL, không lọc sitelinks.
+ * Ghép vẫn đòi ngày sinh trùng khít (kiểm ở vòng xử lý), nên tiêu đề chỉ là cách TÌM người, không phải bằng chứng.
+ */
+const QUERY_TITLES = (titles) => `
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?p ?dob ?sl ?gender ?viTitle ?enTitle ?enLabel (SAMPLE(?img) AS ?img)
+       (GROUP_CONCAT(DISTINCT ?occ;   separator="|") AS ?occs)
+       (GROUP_CONCAT(DISTINCT ?ctry;  separator="|") AS ?ctries)
+       (GROUP_CONCAT(DISTINCT ?cjk;   separator="|") AS ?cjks) WHERE {
+  VALUES ?enTitle { ${titles.map((t) => `"${t.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"@en`).join(' ')} }
+  ?en schema:about ?p ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?enTitle .
+  ?p wdt:P31 wd:Q5 ; wikibase:sitelinks ?sl ; p:P569/psv:P569 ?node .
+  ?node wikibase:timeValue ?dob ; wikibase:timePrecision ?prec .
+  FILTER(?prec >= 11) FILTER(YEAR(?dob) >= ${Y_FROM} && YEAR(?dob) <= ${Y_TO})
+  OPTIONAL { ?p wdt:P18 ?img }
+  OPTIONAL { ?p wdt:P21 ?gender }
+  OPTIONAL { ?p wdt:P27 ?ctry }
+  OPTIONAL { ?p wdt:P106 ?occ }
+  OPTIONAL { ?vi schema:about ?p ; schema:isPartOf <https://vi.wikipedia.org/> ; schema:name ?viTitle }
+  OPTIONAL { ?p rdfs:label ?enLabel FILTER(LANG(?enLabel) = "en") }
+  OPTIONAL { ?c schema:about ?p ; schema:isPartOf ?cjk .
+             FILTER(?cjk IN (<https://zh.wikipedia.org/>, <https://ko.wikipedia.org/>, <https://ja.wikipedia.org/>)) }
+}
+GROUP BY ?p ?dob ?sl ?gender ?viTitle ?enTitle ?enLabel`;
+
+let titleErr = 0;
+/** Chia lô tiêu đề; lô lỗi thì CHIA ĐÔI thử lại (không rụng im lặng). Trả mảng bindings gộp. */
+async function sparqlTitles(titles) {
+  try {
+    return await sparql(QUERY_TITLES(titles));
+  } catch (e) {
+    if (titles.length <= 1) {
+      console.error(`\n  tiêu đề "${titles[0]}": ${e.message.slice(0, 80)} — bỏ`);
+      titleErr++;
+      return [];
+    }
+    const h = titles.length >> 1;
+    return [...(await sparqlTitles(titles.slice(0, h))), ...(await sparqlTitles(titles.slice(h)))];
+  }
+}
+
 async function sparql(q) {
   // Wikidata hay trả 429/502/504 thoáng qua (đã gặp 502 khi dò) — một năm rụng là lệch cả bảng số, nên thử lại.
   let loi;
@@ -299,8 +355,74 @@ async function sparql(q) {
   throw loi;
 }
 
+/** Đọc (qid, birth_time, rodden, image_file) của TOÀN BỘ bảng — CHỈ ĐỌC, để --compare đếm dòng mới/đổi. */
+async function loadDbState() {
+  const m = new Map();
+  for (let off = 0; ; off += 1000) {
+    const res = await fetch(
+      `${SB_URL}/rest/v1/celeb_births?select=qid,name,birth_time,rodden,image_file&order=id&limit=1000&offset=${off}`,
+      { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }, cache: 'no-store' }
+    );
+    if (!res.ok) throw new Error(`đọc DB HTTP ${res.status}`);
+    const page = await res.json();
+    for (const r of page) m.set(r.qid, r);
+    if (page.length < 1000) break;
+  }
+  return m;
+}
+
+/** Phân loại dòng bản mới so với DB. `matGio` = DB có giờ mà bản mới không ghép được (không bao giờ ghi đè). */
+function classify(rows, db) {
+  const c = { mois: [], gan: [], khac: [], chiRating: [], matGio: [] };
+  for (const r of rows) {
+    const o = db.get(r.qid);
+    if (!o) {
+      c.mois.push(r);
+      continue;
+    }
+    const oldT = o.birth_time ? o.birth_time.slice(0, 5) : null;
+    const newT = r.birth_time || null;
+    if (oldT && !newT) c.matGio.push(r);
+    else if (!oldT && newT) c.gan.push(r);
+    else if (oldT !== newT) c.khac.push(r);
+    else if ((o.rodden || null) !== (r.rodden || null)) c.chiRating.push(r);
+  }
+  return c;
+}
+
+const TIME_COLS = ['birth_time', 'birth_tz_off', 'rodden', 'gio_idx', 'key_t2b', 'key_t2'];
+/** PATCH đúng cột giờ của MỘT dòng theo qid; ném lỗi nếu không đúng 1 dòng bị sửa. */
+async function patchTime(r) {
+  const body = Object.fromEntries(TIME_COLS.map((k) => [k, r[k] ?? null]));
+  const res = await fetch(
+    `${SB_URL}/rest/v1/celeb_births?qid=eq.${encodeURIComponent(r.qid)}&select=qid`,
+    {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: SB_KEY,
+        Authorization: `Bearer ${SB_KEY}`,
+        Prefer: 'return=representation',
+      },
+      body: JSON.stringify(body),
+    }
+  );
+  if (!res.ok)
+    throw new Error(`PATCH ${r.qid} HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  const out = await res.json();
+  if (out.length !== 1) throw new Error(`PATCH ${r.qid}: sửa ${out.length} dòng, cần đúng 1`);
+}
+
 async function upsert(rows) {
   if (!rows.length) return;
+  // PostgREST đòi mọi object cùng bộ khoá. Dòng KHÔNG ảnh bỏ hẳn khoá `image_file` (không gửi null) để một dòng
+  // đã có ảnh sẵn trong DB không bị xoá ảnh; dòng mới thì cột tự NULL. Hai nhóm ⇒ hai request.
+  const withImg = rows.filter((r) => 'image_file' in r);
+  const noImg = rows.filter((r) => !('image_file' in r));
+  if (withImg.length && noImg.length) {
+    await upsert(withImg);
+    return upsert(noImg);
+  }
   const res = await fetch(`${SB_URL}/rest/v1/celeb_births?on_conflict=qid`, {
     method: 'POST',
     headers: {
@@ -414,7 +536,7 @@ function reportAdb(adb, matched, wdByDate, wdByName, how, show, wdTotal) {
   console.log(row('      tên không có trong lượt kéo, ADB có link wiki', cls.noWd));
   console.log(row('      tên không có trong lượt kéo, ADB không link', cls.noWdNoLink));
   console.log(
-    `  tầng ghép: khoá-tên ${how.key} · tập-con-tên ${how.subset} · nhập nhằng (bỏ) ${how.amb} · ` +
+    `  tầng ghép: khoá-tên ${how.key} · tập-con-tên ${how.subset} · tiêu-đề ${how.title} · nhập nhằng (bỏ) ${how.amb} · ` +
       `hồ sơ ADB nhận bởi >1 người Wikidata: ${[...matched.values()].filter((v) => v > 1).length}`
   );
   if (show > 0) {
@@ -448,21 +570,75 @@ async function main() {
 
   const sqlRows = [];
   const needLabel = new Set();
-  const allRows = [];
-  const stat = { rows: 0, withTime: 0, outOfRange: 0, blocked: 0, vi: 0, asia: 0, wdTotal: 0 };
+  let allRows = [];
+  const stat = {
+    titleSeen: 0,
+    titleOk: 0,
+    titleDateMiss: 0,
+    rows: 0,
+    withTime: 0,
+    outOfRange: 0,
+    blocked: 0,
+    vi: 0,
+    asia: 0,
+    wdTotal: 0,
+  };
   const preview = [];
   const wdByDate = new Map(); // iso → [candidateNames] — TOÀN BỘ người Wikidata, kể cả bị chặn/ngoài tầm
   const wdByName = new Map(); // khoá tên → [iso…] — chỉ để chẩn đoán lý do không ghép được
   const matched = new Map(); // hồ sơ ADB → số người Wikidata đã nhận giờ của nó
-  const how = { key: 0, subset: 0, amb: 0 };
+  const how = { key: 0, subset: 0, amb: 0, title: 0 };
+  let y_titles = [];
   if (WD_CACHE) mkdirSync(WD_CACHE, { recursive: true });
 
-  for (let y = Y_FROM; y <= Y_TO; y++) {
+  // Việc cuối cùng ('titles'): hỏi Wikidata theo tiêu đề enwiki của hồ sơ ADB CHƯA ghép được (xem QUERY_TITLES).
+  const seenQid = new Set(); // dùng chung mọi lượt: người đã gặp ở lượt theo năm thì lượt tiêu đề bỏ qua
+  const titleMap = new Map(); // tiêu đề enwiki → hồ sơ ADB (null nếu >1 hồ sơ cùng tiêu đề ⇒ bỏ, không đoán)
+  const jobs = Array.from({ length: Y_TO - Y_FROM + 1 }, (_, i) => Y_FROM + i);
+  if (adbRecs.length && !has('no-titles')) jobs.push('titles');
+  for (const y of jobs) {
+    const byTitle = y === 'titles';
     let bind;
-    const cacheFile = WD_CACHE && join(WD_CACHE, `${y}.json`);
+    let cacheFile = WD_CACHE && join(WD_CACHE, `${y}.json`);
+    if (byTitle) {
+      for (const r of adbRecs) {
+        const yr = Number(r.iso.slice(0, 4));
+        if (!r.wikiEn || matched.has(r) || yr < Y_FROM || yr > Y_TO) continue;
+        titleMap.set(r.wikiEn, titleMap.has(r.wikiEn) ? null : r);
+      }
+      const titles = [...titleMap]
+        .filter(([, r]) => r)
+        .map(([t]) => t)
+        .sort();
+      console.log(`\n  tiêu đề enwiki của hồ sơ ADB chưa ghép: ${titles.length}`);
+      if (cacheFile)
+        cacheFile = join(
+          WD_CACHE,
+          `adb-titles-${createHash('sha1').update(titles.join('\n')).digest('hex').slice(0, 12)}.json`
+        );
+      y_titles = titles;
+    }
     try {
       if (cacheFile && existsSync(cacheFile)) bind = JSON.parse(readFileSync(cacheFile, 'utf-8'));
-      else {
+      else if (byTitle) {
+        bind = [];
+        for (let i = 0; i < y_titles.length; i += 60) {
+          bind.push(...(await sparqlTitles(y_titles.slice(i, i + 60))));
+          process.stdout.write(
+            `\r  tiêu đề ${Math.min(i + 60, y_titles.length)}/${y_titles.length}`
+          );
+          await sleep(500);
+        }
+        if (cacheFile)
+          writeFileSync(
+            cacheFile,
+            JSON.stringify(
+              bind.map((r) =>
+                Object.fromEntries(Object.entries(r).map(([k, v]) => [k, { value: v.value }]))
+              )
+            )
+          );
+      } else {
         try {
           bind = await sparql(QUERY(y));
         } catch (e) {
@@ -497,10 +673,12 @@ async function main() {
     // thể ra nhiều dòng. Upsert theo `qid` vẫn đúng, nhưng SỐ ĐẾM thì sai —
     // và một con số sai mà trông hợp lý là thứ đắt nhất ở đây.
     const batch = [];
-    const seenQid = new Set();
     for (const r of bind) {
       const qid = r.p.value.split('/').pop();
-      if (seenQid.has(qid)) continue;
+      if (seenQid.has(qid)) {
+        if (byTitle) stat.titleSeen++;
+        continue;
+      }
       seenQid.add(qid);
       const iso = r.dob.value.slice(0, 10);
       const [Y, M, D] = iso.split('-').map(Number);
@@ -527,11 +705,18 @@ async function main() {
 
       // Giờ sinh từ ADB — ghép bằng (ngày sinh trùng khít + tên, MỌI biến thể hai phía) — xem lib/adb-match.mjs
       const name = r.viTitle?.value || r.enTitle?.value || qid;
-      const m = matchAdb(adb, iso, cand);
+      let m;
+      if (byTitle) {
+        // Tìm bằng tiêu đề, nhưng NHẬN chỉ khi ngày sinh trùng khít; lệch (kể cả ±1) thì bỏ như #1325.
+        const rec = titleMap.get(r.enTitle?.value) || null;
+        if (rec && !matched.has(rec) && rec.iso === iso) m = { rec, how: 'title' };
+        else if (rec) stat.titleDateMiss++;
+      } else m = matchAdb(adb, iso, cand);
       if (m?.amb) how.amb++;
       const hit = m?.rec || null;
       if (hit) {
         how[m.how]++;
+        if (byTitle) stat.titleOk++;
         matched.set(hit, (matched.get(hit) || 0) + 1);
       }
       let gioIdx = null,
@@ -580,7 +765,9 @@ async function main() {
           : r.enTitle?.value
             ? `https://en.wikipedia.org/wiki/${encodeURIComponent(r.enTitle.value.replace(/ /g, '_'))}`
             : null,
-        image_file: decodeURIComponent(r.img.value.split('Special:FilePath/').pop()),
+        ...(r.img?.value
+          ? { image_file: decodeURIComponent(r.img.value.split('Special:FilePath/').pop()) }
+          : {}),
         birth_date: iso,
         birth_time,
         birth_tz_off: tzOff,
@@ -621,7 +808,60 @@ async function main() {
   }
   console.log(`\n\nDịch nhãn: ${labels.size}/${needLabel.size} Q-id ra chữ đọc được`);
 
-  if (!DRY && !SQL_OUT) {
+  if (!DRY && ADB_ONLY) {
+    const db = await loadDbState();
+    const { mois, gan, khac, chiRating } = classify(allRows, db);
+    const moiGhi = mois.filter((r) => r.birth_time);
+    console.log(
+      `\n[--adb-only] ghi: ${moiGhi.length} dòng mới có giờ · PATCH giờ ${gan.length + khac.length + chiRating.length} dòng cũ`
+    );
+    for (const r of khac) {
+      const o = db.get(r.qid);
+      console.log(
+        `  ĐỔI GIỜ ${r.qid} "${r.name}" : ${o.birth_time?.slice(0, 5)} (${o.rodden}) → ${r.birth_time} (${r.rodden})`
+      );
+    }
+    let ghi = 0,
+      loi = 0;
+    for (let i = 0; i < moiGhi.length; i += 500) {
+      try {
+        await upsert(moiGhi.slice(i, i + 500));
+        ghi += Math.min(500, moiGhi.length - i);
+      } catch (e) {
+        loi++;
+        console.error(`\n  mẻ mới ${i}: ${e.message}`);
+      }
+    }
+    console.log(`  dòng mới đã ghi: ${ghi}/${moiGhi.length} (${loi} mẻ lỗi)`);
+    const sua = [...gan, ...khac, ...chiRating];
+    let xong = 0,
+      loiP = 0;
+    for (let i = 0; i < sua.length; i += 8) {
+      await Promise.all(
+        sua.slice(i, i + 8).map((r) =>
+          patchTime(r).then(
+            () => xong++,
+            (e) => {
+              loiP++;
+              console.error(`\n  ${e.message}`);
+            }
+          )
+        )
+      );
+      if (i % 400 === 0) process.stdout.write(`\r  PATCH ${xong}/${sua.length}`);
+    }
+    console.log(`\n  PATCH giờ xong: ${xong}/${sua.length} (${loiP} lỗi)`);
+  } else if (!DRY && !SQL_OUT) {
+    // Không bao giờ để import mới XOÁ một giờ sinh đã có trong DB (ghép mới không bắt được người mà bản cũ bắt được).
+    const db = await loadDbState();
+    const giu = allRows.filter((r) => !r.birth_time && db.get(r.qid)?.birth_time);
+    if (giu.length) {
+      const bo = new Set(giu);
+      allRows = allRows.filter((r) => !bo.has(r));
+      console.log(
+        `Giữ nguyên ${giu.length} dòng DB đã có giờ mà lần ghép này không bắt được (không ghi đè).`
+      );
+    }
     console.log(`Ghi ${allRows.length} dòng vào DB (mẻ 500, SAU khi đã dịch nhãn)...`);
     let ghi = 0,
       loiMe = 0;
@@ -661,6 +901,60 @@ async function main() {
     console.log(
       `  trong đó có khoá T2 (chỉ ${[...KEY_RATINGS].join('/')}): ${allRows.filter((r) => r.key_t2b).length}`
     );
+  }
+  if (adbRecs.length) {
+    console.log(
+      `  lượt theo tiêu đề enwiki: ghép được ${stat.titleOk} · tiêu đề có người nhưng ngày KHÔNG trùng khít (bỏ) ${stat.titleDateMiss} · ` +
+        `người đã có ở lượt theo năm (bỏ qua) ${stat.titleSeen} · tiêu đề lỗi truy vấn ${titleErr}`
+    );
+    const noImg = allRows.filter((r) => !r.image_file);
+    console.log(
+      `  dòng KHÔNG ảnh (image_file để trống): ${noImg.length} — có giờ theo rating: ${fmtCount(
+        countBy(
+          noImg.filter((r) => r.rodden),
+          (r) => r.rodden
+        )
+      )}`
+    );
+  }
+  if (has('compare')) {
+    if (!SB_URL || !SB_KEY) console.error('--compare cần SUPABASE_URL/KEY');
+    else {
+      const db = await loadDbState();
+      const { mois, gan, khac, chiRating, matGio } = classify(allRows, db);
+      const rt = (l) =>
+        fmtCount(
+          countBy(
+            l.filter((r) => r.rodden),
+            (r) => r.rodden
+          )
+        );
+      console.log('\n── SO VỚI DB HIỆN TẠI (chỉ đọc) ───────────────────────────');
+      console.log(`  dòng DB hiện có                     : ${db.size}`);
+      console.log(
+        `  dòng MỚI (qid chưa có)              : ${mois.length}  (có giờ ${mois.filter((r) => r.birth_time).length}, không ảnh ${mois.filter((r) => !r.image_file).length})`
+      );
+      console.log(`     rating của dòng mới có giờ       : ${rt(mois)}`);
+      console.log(`  dòng cũ ĐƯỢC THÊM giờ (DB chưa có)   : ${gan.length}  (${rt(gan)})`);
+      console.log(`  dòng cũ ĐỔI sang giờ KHÁC            : ${khac.length}  (${rt(khac)})`);
+      console.log(
+        `  dòng cũ chỉ đổi rodden, cùng giờ     : ${chiRating.length}  (${rt(chiRating)})`
+      );
+      console.log(
+        `  dòng DB có giờ mà bản mới không ghép : ${matGio.length}  → sẽ KHÔNG ghi đè (giữ nguyên dòng DB)`
+      );
+      const moiGhi = ADB_ONLY ? mois.filter((r) => r.birth_time) : mois;
+      console.log(
+        `  ${ADB_ONLY ? '[--adb-only] dòng MỚI sẽ ghi (chỉ có giờ ADB)' : 'dòng mới sẽ ghi'} : ${moiGhi.length}`
+      );
+      console.log(`  tổng kho sau import (không xoá dòng) : ${db.size + moiGhi.length}`);
+      for (const r of khac) {
+        const o = db.get(r.qid);
+        console.log(
+          `  ĐỔI GIỜ ${r.qid} "${r.name}" : ${o.birth_time?.slice(0, 5)} (${o.rodden}) → ${r.birth_time} (${r.rodden}) · nguồn ADB · ${r.wiki_url}`
+        );
+      }
+    }
   }
   if (preview.length) {
     console.log('\nMẫu có giờ sinh (kiểm mắt trước khi tin cả mẻ):');

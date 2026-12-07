@@ -1,6 +1,6 @@
 # Nhật ký phát triển — mục lục
 
-638 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
+639 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
 
 **Bảy file dưới đây KHÔNG được nạp tự động.** Cần thì tra:
 
@@ -12,7 +12,7 @@ sed -n '120,190p' docs/nhat-ky/2026-08.md    # đọc đúng đoạn, đừng ca
 
 | file | số mục | dung lượng |
 |---|---:|---:|
-| `2026-12.md` | 9 | 30,295 B |
+| `2026-12.md` | 10 | 32,992 B |
 | `2026-11.md` | 88 | 303,311 B |
 | `2026-10.md` | 16 | 39,635 B |
 | `2026-09.md` | 360 | 1,241,867 B |
@@ -29,6 +29,7 @@ Luật rút ra từ các mục này đã được cô đọng lên `CLAUDE.md`. 
 
 | # | tháng | file | mục |
 |---:|---|---|---|
+| 1 | 2026-12 | `2026-12.md` | 📥 Kho giờ sinh ADB: import THẬT (+13.119 dòng, 5.489 thêm giờ, 4 đổi giờ, kho 285.902), ghép theo tiêu đề enwiki + ngày trùng khít, `--adb-only`; nợ 9.364 link wiki ngôn ngữ khác |
 | 1 | 2026-12 | `2026-12.md` | 🌏 Nơi sinh SG/MY/TH/ID → lịch âm `cn` (`LICH_THEO_NUOC`); vn≠cn 2.037 ngày/1900–2100; ⚠️ TH/Jakarta giờ chi lệch +1h so với đồng hồ |
 | 1 | 2026-12 | `2026-12.md` | 🀄 Đà La đắc Tuất (286/3.000 lá: nam Nhâm + nam Tân) · `matchVanHanData` siết theo `saoPhuTro` (2.690/24.000 đại vận bớt khớp, "chết chém" 439→8) + ghi lại 17 mục Hóa chết · khử trùng Phu Thê 289=306 |
 | 1 | 2026-12 | `2026-12.md` | 📥 Kho giờ sinh ADB: dừng 2 cron sinh hồ sơ bằng LLM; import nhận mọi rating (T2 chỉ AA/A), ghép tên tốt hơn (AA/A 14.910→17.717, tất cả 20.522); vá `t_unknown` + múi giờ `m…` + `stmerid` lặp (339 offset sai) |
