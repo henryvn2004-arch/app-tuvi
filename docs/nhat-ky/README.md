@@ -1,6 +1,6 @@
 # Nhật ký phát triển — mục lục
 
-640 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
+641 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
 
 **Bảy file dưới đây KHÔNG được nạp tự động.** Cần thì tra:
 
@@ -12,7 +12,7 @@ sed -n '120,190p' docs/nhat-ky/2026-08.md    # đọc đúng đoạn, đừng ca
 
 | file | số mục | dung lượng |
 |---|---:|---:|
-| `2026-12.md` | 11 | 34,133 B |
+| `2026-12.md` | 12 | 38,732 B |
 | `2026-11.md` | 88 | 303,311 B |
 | `2026-10.md` | 16 | 39,635 B |
 | `2026-09.md` | 360 | 1,241,867 B |
@@ -29,6 +29,7 @@ Luật rút ra từ các mục này đã được cô đọng lên `CLAUDE.md`. 
 
 | # | tháng | file | mục |
 |---:|---|---|---|
+| 1 | 2026-12 | `2026-12.md` | 🧩 Pha B: Luận Giải phần 1-23 ghép rule-based từ hororacle (0 token; cổng khớp lá số, kill-switch `luan_giai.composer`); bẫy `Pchip` rò global làm kết quả phụ thuộc tiến trình; `check:composer` |
 | 1 | 2026-12 | `2026-12.md` | ✂️ Pha A: `preview.enabled` (mặc định TẮT), gỡ lịch `cmo-digest`, provider mặc định → anthropic; `viral.free_gen_*` chỉ là trần, không phải nguồn free |
 | 1 | 2026-12 | `2026-12.md` | 📥 Kho giờ sinh ADB: import THẬT (+13.119 dòng, 5.489 thêm giờ, 4 đổi giờ, kho 285.902), ghép theo tiêu đề enwiki + ngày trùng khít, `--adb-only`; nợ 9.364 link wiki ngôn ngữ khác |
 | 1 | 2026-12 | `2026-12.md` | 🌏 Nơi sinh SG/MY/TH/ID → lịch âm `cn` (`LICH_THEO_NUOC`); vn≠cn 2.037 ngày/1900–2100; ⚠️ TH/Jakarta giờ chi lệch +1h so với đồng hồ |
