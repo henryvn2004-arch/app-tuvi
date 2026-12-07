@@ -26,7 +26,7 @@ import { createHash } from 'crypto';
 import { ok, err, options, parseBody } from '@/lib/cors';
 import { llmTextFull } from '@/lib/llm/complete';
 import { logLlmUsage, logLlmParseFail } from '@/lib/agent/usage';
-import { previewGate, previewIpHash } from '@/lib/billing/anon-preview';
+import { previewEnabled, previewGateFor, previewIpHash } from '@/lib/billing/anon-preview';
 import { previewCacheGet, previewCachePut } from '@/lib/llm/preview-cache';
 import { authUserFromRequest } from '@/lib/api/tool-helpers';
 import { hasToppedUp } from '@/lib/billing/credits';
@@ -140,6 +140,8 @@ export async function POST(request: NextRequest) {
     .update(`hook-narrative|${toolId}|${JSON.stringify(facts)}${localeKeySuffix(locale)}`)
     .digest('hex');
 
+  // Hook là phần xem trước miễn phí — đã TẮT (Henry 2026-12-07), chặn cả đường cache.
+  if (!(await previewEnabled())) return ok({ allowed: false, reason: 'disabled' });
   const hit = await previewCacheGet(cacheKey);
   if (hit) {
     try {
@@ -165,10 +167,8 @@ export async function POST(request: NextRequest) {
   // đầu, nên bản cũ cho phép BẤT KỲ ai đăng ký xong cũng bypass hẳn cầu dao,
   // không riêng khách đã trả tiền thật. Xem `hasToppedUp` (lib/billing/credits.ts).
   const toppedUp = 'error' in auth ? false : await hasToppedUp(auth.user.id);
-  if (!toppedUp) {
-    const gate = await previewGate(pKey, previewIpHash(request), toolId, request.headers.get('user-agent'));
-    if (!gate.allowed) return ok({ allowed: false, reason: gate.reason });
-  }
+  const gate = await previewGateFor(toppedUp, pKey, previewIpHash(request), toolId, request.headers.get('user-agent'));
+  if (!gate.allowed) return ok({ allowed: false, reason: gate.reason });
 
   const prompt = withLang(buildHookNarrativePrompt(toolLabel, facts), locale, facts.map((f) => `${f.title} ${f.body}`), { json: true });
   const ask = async (nudge: boolean) => {

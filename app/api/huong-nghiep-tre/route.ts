@@ -19,7 +19,7 @@ import { refundIfSystemFailure } from '@/lib/ops/refund';
 import { llmTextFull } from '@/lib/llm/complete';
 import { logLlmUsage, logLlmParseFail } from '@/lib/agent/usage';
 import { railFreeGrant, railFreeTurnsPerGen } from '@/lib/billing/viral-budget';
-import { previewGate, previewIpHash } from '@/lib/billing/anon-preview';
+import { previewGateFor, previewIpHash } from '@/lib/billing/anon-preview';
 import { previewOf } from '@/lib/llm/preview-fields';
 import { computeLaso } from '@/lib/engine/laso';
 import {
@@ -332,7 +332,7 @@ async function runPreview(request: NextRequest) {
   // user mới đăng ký đã có `signup_bonus` ngay từ đầu — xem `hasToppedUp`
   // (lib/billing/credits.ts).
   const toppedUp = 'error' in auth ? false : await hasToppedUp(auth.user.id);
-  const gate = toppedUp ? { allowed: true as const, reason: 'ok' as const } : await previewGate(pKey, previewIpHash(request), TOOL_ID, request.headers.get('user-agent'));
+  const gate = await previewGateFor(toppedUp, pKey, previewIpHash(request), TOOL_ID, request.headers.get('user-agent'));
   if (!gate.allowed) {
     console.error(`[huong-nghiep-tre] xem trước bị chặn (${gate.reason})`);
     return ok(khung);

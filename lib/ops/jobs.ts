@@ -113,8 +113,6 @@ export const JOBS: JobSpec[] = [
   { key: 'ops-digest', label: 'Digest Vận Hành', source: 'vercel', everyMinutes: D,
     schedule: '07:30 VN hằng ngày', sink: 'Telegram admin + events', path: '/api/cron/ops-digest',
     since: '2026-07-28' },
-  { key: 'cmo-digest', label: 'CMO Digest', source: 'vercel', everyMinutes: D,
-    schedule: '08:00 VN hằng ngày', sink: 'Telegram admin', path: '/api/cron/cmo-digest' },
   { key: 'anomaly-alerts', label: 'Cảnh báo bất thường', source: 'vercel', everyMinutes: 3 * H,
     schedule: 'mỗi 3 giờ', sink: 'Telegram admin + events', path: '/api/cron/anomaly-alerts' },
   // Sinh ra sau sự cố 29/07 (Supabase bị hạ Pro→Free rồi pause, prod hỏng hơn
@@ -185,6 +183,8 @@ export const JOBS: JobSpec[] = [
   // backlink-* (4), growth-accounts, growth-insights, autopilot-* (3),
   // media-build, seeding-build, content-pack, yt-drain, content-metrics, viral-seo-pages,
   // email-reminder-idle, email-abandoned-checkout; pg_cron auto-pipeline; Actions video-build.
+  // ⏸ ĐÃ GỠ LỊCH 2026-12-07: cmo-digest (gọi LLM, không do khách trả tiền) — lịch cũ
+  // `0 1 * * *` ở vercel.json, sổ cũ: key 'cmo-digest', everyMinutes: D, path /api/cron/cmo-digest.
   // Route vẫn nằm ở app/ — KHÔNG có trong sổ nên không bị báo "quá hạn". Để bật lại: đưa
   // lại dòng sổ (lấy từ git log của file này) VÀ dòng lịch tương ứng trong vercel.json.
 ];
