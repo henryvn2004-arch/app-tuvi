@@ -12,6 +12,7 @@
  *   node scripts/sync-celeb-photos.mjs --limit 2000          # một mẻ
  *   node scripts/sync-celeb-photos.mjs                       # tới khi hết (trần WARM_PER_KEY)
  *   node scripts/sync-celeb-photos.mjs --all                 # BỎ trần WARM_PER_KEY: cả kho
+ *   --phut N: dừng sạch sau N phút (workflow Actions dùng 50).
  *   Chạy lại sau khi ngắt: chỉ làm dòng `image_url is null` nên tự nối tiếp.
  *   Nhật ký tiến độ: --log <file> (mặc định thư mục tạm), ghi mỗi 1.000 ảnh.
  *
@@ -68,6 +69,8 @@ const opt = (k, d) => {
 const DRY = has('dry');
 const LIMIT = Number(opt('limit', 0)) || Infinity;
 const SLEEP_MS = Number(opt('sleep', 1000)); // nhịp nền; tự hạ khi gặp 429
+const PHUT = Number(opt('phut', 0)) || Infinity; // dừng SẠCH sau chừng này phút; lần sau chạy tiếp
+const DEADLINE = Date.now() + PHUT * 60000;
 const BATCH = 50; // số file/request metadata (giới hạn API của Commons)
 const RETRY_ERR = has('retry-err'); // thử lại cả những dòng đã hỏng lần trước
 const ALL = has('all'); // bỏ trần WARM_PER_KEY
@@ -325,7 +328,12 @@ async function main() {
     }
   };
   let i = 0; // số dòng đã xử lý (kể cả tạm bỏ)
-  for (let off = 0; off < lam.length; off += BATCH) {
+  let dungSom = false;
+  for (let off = 0; off < lam.length && !dungSom; off += BATCH) {
+    if (Date.now() > DEADLINE) {
+      dungSom = true;
+      break;
+    }
     const lo = lam.slice(off, off + BATCH);
     let meta;
     try {
@@ -338,6 +346,10 @@ async function main() {
       continue;
     }
     for (const r of lo) {
+      if (Date.now() > DEADLINE) {
+        dungSom = true;
+        break;
+      }
       i++;
       try {
         const m = meta.get(r.qid);
@@ -399,6 +411,8 @@ async function main() {
     }
   }
 
+  if (dungSom)
+    console.log(`\n⏱️ Hết ${PHUT} phút — dừng sạch ở ${i}/${lam.length}, lần sau chạy tiếp.`);
   console.log(
     `\n✅ Xong mẻ: ${ok} ảnh về kho (${(stats.bytes / 1048576).toFixed(1)} MB, TB ` +
       `${ok ? (stats.bytes / ok / 1024).toFixed(1) : 0} KB/ảnh), ${hong} hỏng (ghi trong image_sync_err), ` +
