@@ -375,13 +375,15 @@ async function mwResolve(lang, titles) {
     const url = `https://${lang}.wikipedia.org/w/api.php?${new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', redirects: '1', prop: 'pageprops', ppprop: 'wikibase_item', titles: batch.join('|') })}`;
     let j;
     let lastErr = '';
-    for (let k = 0; k < 4 && !j; k++) {
-      if (k) await sleep(3000 * 2 ** (k - 1));
+    let retryAfter = 0;
+    for (let k = 0; k < 6 && !j; k++) {
+      if (k) await sleep(Math.max(retryAfter * 1000, 10000 * 2 ** (k - 1)));
       try {
         const res = await fetch(url, { headers: { 'User-Agent': UA } });
         if (res.ok) j = await res.json();
         else {
           lastErr = `HTTP ${res.status}`;
+          retryAfter = Number(res.headers.get('retry-after')) || 0;
           if (res.status < 500 && res.status !== 429) break;
         }
       } catch (e) {
@@ -403,7 +405,7 @@ async function mwResolve(lang, titles) {
       const q = pages.get(t)?.pageprops?.wikibase_item;
       if (q) out.set(t0, { qid: q, title: t });
     }
-    await sleep(1000);
+    await sleep(2500);
   }
   return out;
 }
