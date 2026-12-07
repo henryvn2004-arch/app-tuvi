@@ -16,22 +16,12 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { createHash } from 'crypto';
-import { createEngine } from './vendor/lib/engine-core.mjs';
-import { compose, loadEngine } from './vendor/composer/index.mjs';
+import { compose, giaiNoiSinh, loadEngine } from './vendor/composer/index.mjs';
 import type { ComposerEngine } from './vendor/composer/index.mjs';
+import { buildEngineBase } from './engine';
 
 const ROOT = process.cwd();
 const DATA = join(ROOT, 'lib', 'composer', 'data');
-
-/** 6 file engine của app-tuvi — MỘT nguồn với lib/engine/laso.ts và các trang client. */
-const ENGINE_FILES: Record<string, string> = {
-  'pchip.js': join(ROOT, 'public', 'tools-shared', 'pchip.js'),
-  'tuvi-ansao-engine.js': join(ROOT, 'public', 'tuvi-ansao-engine.js'),
-  'tuvi-laso-format.js': join(ROOT, 'public', 'tuvi-laso-format.js'),
-  'vn-timezone.js': join(ROOT, 'public', 'tools-shared', 'vn-timezone.js'),
-  'noi-sinh.js': join(ROOT, 'public', 'tools-shared', 'noi-sinh.js'),
-  'am-duong.js': join(ROOT, 'public', 'tools-shared', 'am-duong.js'),
-};
 
 /** Phần composer phủ: 1-13 (laso) + 14-23 (chu-trinh-cuoc-doi). 24 = Tiểu Vận Năm Xem → LLM. */
 export const COMPOSER_PHAN_MIN = 1;
@@ -54,7 +44,7 @@ let engineCache: ComposerEngine | null = null;
 let libraryCache: unknown = null;
 
 function getEngine(): ComposerEngine {
-  return (engineCache ??= loadEngine(createEngine(ENGINE_FILES), { sourcesDir: join(DATA, 'sources') }));
+  return (engineCache ??= loadEngine(buildEngineBase(), { sourcesDir: join(DATA, 'sources') }));
 }
 function getLibrary(): unknown {
   return (libraryCache ??= JSON.parse(readFileSync(join(DATA, 'vi', 'thu-vien.json'), 'utf8')));
@@ -91,6 +81,24 @@ export function stripBlockquote(md: string): string {
   return md.replace(/^>[ \t]?/gm, '');
 }
 
+const GIO_HOURS = [23, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21];
+
+/**
+ * Văn bản lá số của CHÍNH engine bộ ghép dựng cho `birth` — cùng chuỗi bước với `compose()` (giaiNoiSinh → âm lịch → an sao →
+ * formatLaSoV2). Dựng lại ở đây thay vì sửa vendor để lấy `report.laso_text`; test đối chiếu với lá số client nên trôi là lộ.
+ */
+function laSoTextOf(birth: Parameters<typeof giaiNoiSinh>[0], gender: 'nam' | 'nu', namXem: number): string {
+  const eng = getEngine();
+  const E = eng.E as Record<string, (...a: unknown[]) => any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  const ns = giaiNoiSinh(birth, eng) as { ngay: number; thang: number; nam: number; gio: number; phut: number; lich: string };
+  const gioIdx = (eng.VnTimezone as { hourMinToGioIdx: (h: number, m: number) => number }).hourMinToGioIdx(ns.gio, ns.phut);
+  const conv = E.convertDuongToAm(ns.ngay, ns.thang, ns.nam, GIO_HOURS[gioIdx], ns.lich);
+  if (!conv || !conv.amLich) return '';
+  const al = conv.amLich;
+  const ls = E.anSaoLaSo({ ngayAL: al.day, thangAL: al.month, namAL: al.year, canNam: conv.canNam, chiNam: conv.chiNam, gioIdx, gioitinh: gender, namXem });
+  return String(E.formatLaSoV2(ls) || '');
+}
+
 const int = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
 
 export function composeLuanGiaiPhan(args: {
@@ -121,22 +129,20 @@ export function composeLuanGiaiPhan(args: {
       .digest('hex');
     let got = cache.get(key);
     if (!got) {
-      const kq = compose(
-        {
-          day: b.day,
-          month: b.month,
-          year: b.year,
-          hour: b.hour,
-          minute: b.minute ?? 0,
-          gender: g,
-          country,
-          tz,
-          // VN: client đã đổi giờ sang múi VN lịch sử rồi (TuviForm.getData) ⇒ đọc NGUYÊN giờ, không đổi lần hai.
-          ...(vn ? { asRecorded: true } : {}),
-        },
-        { library: getLibrary(), namXem: xem, engine: getEngine(), locale: 'vi' },
-      );
-      const serverText = String((kq.report as { laso_text?: string }).laso_text || '');
+      const birthForCompose = {
+        day: b.day,
+        month: b.month,
+        year: b.year,
+        hour: b.hour,
+        minute: b.minute ?? 0,
+        gender: g,
+        country,
+        tz,
+        // VN: client đã đổi giờ sang múi VN lịch sử rồi (TuviForm.getData) ⇒ đọc NGUYÊN giờ, không đổi lần hai.
+        ...(vn ? { asRecorded: true } : {}),
+      };
+      const kq = compose(birthForCompose, { library: getLibrary(), namXem: xem, engine: getEngine(), locale: 'vi' });
+      const serverText = laSoTextOf(birthForCompose, g, xem);
       if (!serverText || normalizeLaSo(serverText) !== normalizeLaSo(laSoText)) return { ok: false, reason: 'lech-la-so' };
       got = { chapters: kq.chapters.map((c) => ({ n: c.n, markdown: c.markdown })) };
       if (cache.size >= CACHE_MAX) cache.delete(cache.keys().next().value as string);

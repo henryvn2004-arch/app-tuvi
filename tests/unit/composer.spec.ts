@@ -8,6 +8,7 @@ import { createRequire } from 'module';
 import { join } from 'path';
 import { composeLuanGiaiPhan, normalizeLaSo, stripBlockquote } from '@/lib/composer';
 import { computeLaso, formatLaSoV2 } from '@/lib/engine/laso';
+import { buildEngineBase } from '@/lib/composer/engine';
 
 const req = createRequire(join(process.cwd(), 'package.json'));
 const VT = req('./public/tools-shared/vn-timezone.js');
@@ -106,4 +107,17 @@ test('composer · chuẩn hoá: bỏ dòng Tứ Trụ + xuống dòng; bỏ bloc
   const t = 'A\r\n[NGŨ HÀNH TỨ TRỤ · x]  \nB  \n';
   expect(normalizeLaSo(t)).toBe('A\nB');
   expect(stripBlockquote('> dòng một\n\nthường\n> hai')).toBe('dòng một\n\nthường\nhai');
+});
+
+test('composer · xác định: engine bộ ghép KHÔNG đọc globalThis.Pchip (lib/engine/laso.ts làm nó rò ra)', () => {
+  // Điều kiện đầu: nạp engine kiểu laso.ts để globalThis.Pchip THẬT SỰ tồn tại — nếu không, test xanh oan.
+  const o = computeLaso({ day: 15, month: 3, year: 1990, hourBranch: 0, gender: 'nu', lich: 'vn' }, NAM_XEM);
+  expect(o.ok).toBe(true);
+  expect(typeof (globalThis as { Pchip?: unknown }).Pchip, 'điều kiện đầu: Pchip phải đã rò ra global').toBe('object');
+  // Cùng lá số: engine của laso.ts (thấy Pchip) CÓ dòng 3 QUÃNG; engine bộ ghép (che Pchip) thì KHÔNG.
+  expect(formatLaSoV2(o.ls!)).toContain('3 QUÃNG TRONG ĐẠI VẬN');
+  const { E } = buildEngineBase() as unknown as { E: { convertDuongToAm: Function; anSaoLaSo: Function; formatLaSoV2: Function } };
+  const conv = E.convertDuongToAm(15, 3, 1990, 23, 'vn');
+  const ls = E.anSaoLaSo({ ngayAL: conv.amLich.day, thangAL: conv.amLich.month, namAL: conv.amLich.year, canNam: conv.canNam, chiNam: conv.chiNam, gioIdx: 0, gioitinh: 'nu', namXem: NAM_XEM });
+  expect(String(E.formatLaSoV2(ls))).not.toContain('3 QUÃNG TRONG ĐẠI VẬN');
 });
