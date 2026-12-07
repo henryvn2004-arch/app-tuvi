@@ -1303,6 +1303,14 @@
   "t": "명반 →",
   "h": "2d56714d"
  },
+ "chutrinh.lap-la-so-truoc-tinh-luong": {
+  "t": "먼저 명반을 만듭니다. 전체 풀이를 열 때 크레딧이 차감됩니다.",
+  "h": "04ae09a7"
+ },
+ "chutrinh.luan-giai-btn": {
+  "t": "<span class=\"bg-label\"><span class=\"ic\" data-icon=\"hourglass\"></span><b id=\"btnGoLabel\">풀이하기 →</b></span>",
+  "h": "1a6eccb7"
+ },
  "chutrinh.luan-giai-mien-phi": {
   "t": "<span class=\"bg-label\"><span class=\"ic\" data-icon=\"hourglass\"></span><b id=\"btnGoLabel\">풀이 →</b></span> <small>무료</small>",
   "h": "e4e89914"
@@ -3503,6 +3511,18 @@
   "t": "사주 · 기문둔갑",
   "h": "926e6ab4"
  },
+ "home.bat-tu-xem-tuoi-ngay-tot-tuong": {
+  "t": "사주, 궁합, 길일, 관상, 풍수…",
+  "h": "4bac894d"
+ },
+ "home.cac-chang-dai-van-tu-nho": {
+  "t": "어릴 때부터 노년까지의 대운 단계별로, 순탄한 때와 몸을 낮춰야 할 때를 짚습니다.",
+  "h": "f22b91fe"
+ },
+ "home.cac-cong-cu-le-gom-o-mot-cho": {
+  "t": "나머지 도구는 한곳에 모아 두었습니다. 각 도구로 바로 들어가며 가격이 표시됩니다.",
+  "h": "63be8ada"
+ },
  "home.cac-thay": {
   "t": "선생님들",
   "h": "edb6a720"
@@ -3522,6 +3542,10 @@
  "home.chu-trinh-cuoc-doi": {
   "t": "인생<br>사이클",
   "h": "fb7add62"
+ },
+ "home.chu-trinh-cuoc-doi-2": {
+  "t": "인생 주기",
+  "h": "38c0c6ce"
  },
  "home.chuan-hoa-da-truong-phai": {
   "t": "<span><span class=\"ic\" data-icon=\"settings\"></span>표준화</span> <span><span class=\"ic\" data-icon=\"compass\"></span>다양한 유파</span>",
@@ -3543,6 +3567,10 @@
   "t": "실제 사람들",
   "h": "aff2ca01"
  },
+ "home.cong-cu": {
+  "t": "도구",
+  "h": "6029ffef"
+ },
  "home.cong-cu-chinh": {
   "t": "주요 도구",
   "h": "fac531f0"
@@ -3558,6 +3586,10 @@
  "home.dang-hoat-dong": {
   "t": "운영 중",
   "h": "9a616fcd"
+ },
+ "home.dang-nhap-de-hoi-thay": {
+  "t": "로그인 후 스승께 질문",
+  "h": "04961b81"
  },
  "home.dat-ten-day-con": {
   "t": "작명 · 자녀 교육",
@@ -3618,6 +3650,10 @@
  "home.du-lieu-that-con-nguoi-that": {
   "t": "<span><span class=\"ic\" data-icon=\"shield-check\"></span>진짜 데이터</span> <span><span class=\"ic\" data-icon=\"users\"></span>실제 사람들</span> <span><span class=\"ic\" data-icon=\"bar-chart-3\"></span>진짜 가치</span>",
   "h": "f0a66482"
+ },
+ "home.gia-hien-tren-moi-nut": {
+  "t": "명반 하나당 한 번만 차감되며, 나중에 다시 봐도 추가 비용이 없습니다.",
+  "h": "937cabc3"
  },
  "home.gia-tri-that": {
   "t": "진짜 가치",
@@ -3691,6 +3727,10 @@
   "t": "명반",
   "h": "685adfe6"
  },
+ "home.la-so-cua-rieng-ban-duoc-luan": {
+  "t": "나만의 명반을 고법에 따라 풀이합니다",
+  "h": "14376a53"
+ },
  "home.la-so-da-doi-chieu": {
   "t": "대조를 마친 명반",
   "h": "019936ff"
@@ -3727,9 +3767,29 @@
   "t": "명반<br>풀이",
   "h": "a7be39ef"
  },
+ "home.luan-giai-la-so-13-phan": {
+  "t": "명반 풀이 · 13부",
+  "h": "d1448ff3"
+ },
+ "home.luan-giai-la-so-cua-toi": {
+  "t": "내 명반 풀이하기 →",
+  "h": "e1183c74"
+ },
+ "home.luong": {
+  "t": "크레딧",
+  "h": "6614284e"
+ },
+ "home.luong-2": {
+  "t": "크레딧",
+  "h": "6614284e"
+ },
  "home.luot-hoi-hom-nay": {
   "t": "오늘의 질문 수",
   "h": "565415a7"
+ },
+ "home.moi-cung-mot-phan-luan-rieng": {
+  "t": "궁마다 따로 풀이하고, 각 궁의 격국과 사화를 짚으며, 전체 PDF가 함께 제공됩니다.",
+  "h": "6c2571cb"
  },
  "home.moi-thay-phu-trach-mot-mon": {
   "t": "선생님은 각자 한 분야를 맡아 그 분야의 도구를 감수합니다. 무엇을 물으시든 그 분야 담당 선생님이 답해 드려요.",
@@ -3758,6 +3818,10 @@
  "home.nhan-tuong-xem-tuong-mat": {
   "t": "안상<br>눈 관상",
   "h": "3e8f9b9f"
+ },
+ "home.nhap-ngay-gio-sinh-nhom-minh-bao": {
+  "t": "생년월일시를 입력하면 별을 배치해 12궁 명반을 만들고, Minh Bảo 팀이 궁마다 차례로 풀이합니다. PDF로도 내려받을 수 있습니다.",
+  "h": "c4bd6ddb"
  },
  "home.nhat-nguyen": {
   "t": "일원",
@@ -3971,6 +4035,10 @@
   "t": "\"자미두수는 작은 등불, 귀 기울이는 이의 길을 비춰 줍니다.\"",
   "h": "9c806662"
  },
+ "home.tu-vi-luan-giai-eyebrow": {
+  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>자미두수 풀이",
+  "h": "92142d94"
+ },
  "home.tu-vi-minh-bao-cong-menh": {
   "t": "명보 자미두수 — 명리 포털 · 고법 도구 50종",
   "h": "4e8e12be"
@@ -4018,6 +4086,10 @@
  "home.xem-cach-he-thong-hoat-dong": {
   "t": "작동 방식 보기 →",
   "h": "4d01e2f2"
+ },
+ "home.xem-chu-trinh-cua-toi": {
+  "t": "내 인생 주기 보기 →",
+  "h": "aec26e0d"
  },
  "home.xem-ho-so": {
   "t": "기록 보기 →",
@@ -4070,6 +4142,10 @@
  "js.auth.chao-mung-ban-da-nhan-luong": {
   "t": "환영해요! <strong>냥</strong>을 받았어요 — 선생님께 묻기를 눌러 체험해 보세요",
   "h": "3ebea363"
+ },
+ "js.auth.chao-mung-ban-da-nhan-luong-2": {
+  "t": "환영합니다! <strong>크레딧</strong>이 지급되었습니다. '스승께 질문'을 눌러 시작하세요",
+  "h": "cde5a50b"
  },
  "js.auth.chua-luu-tai-khoan": {
   "t": "계정 미저장",
@@ -10675,6 +10751,10 @@
   "t": "— 항목마다 ↻ 다시 시도를 누른 뒤 페이지를 새로 불러오세요.",
   "h": "e7534682"
  },
+ "js.luangiai.ban-day-du-13-phan": {
+  "t": "전체 풀이는 13부로, 궁마다 고법에 따라 따로 풀이하며 PDF 다운로드나 이메일 전송도 가능합니다.",
+  "h": "8497d6f4"
+ },
  "js.luangiai.ban-vua-doc-1-phan-dau": {
   "t": "무료로 첫 항목 1개를 읽으셨어요. 나머지 12개 항목 — 궁마다 고법에 따른 별도 풀이 — 은 전체 판에 들어 있고, PDF 다운로드나 이메일 발송도 함께 제공돼요.",
   "h": "a83e4f9a"
@@ -10791,9 +10871,17 @@
   "t": "명반 세우고 바로 풀이 →",
   "h": "7d7efd95"
  },
+ "js.luangiai.lap-la-so-truoc-tinh-luong": {
+  "t": "먼저 명반을 만듭니다. 전체 풀이를 열 때 크레딧이 차감됩니다.",
+  "h": "04ae09a7"
+ },
  "js.luangiai.lock-12-cung": {
   "t": "나머지 12궁 — 궁마다 고법에 따른 개별 풀이",
   "h": "c7949691"
+ },
+ "js.luangiai.lock-13-phan": {
+  "t": "13부, 궁마다 고법에 따라 따로 작성",
+  "h": "91db93ab"
  },
  "js.luangiai.lock-cta": {
   "t": "전체 풀이 열기 →",
@@ -10806,6 +10894,10 @@
  "js.luangiai.lock-title": {
   "t": "⊙ 12개 항목이 아직 잠겨 있습니다",
   "h": "19ab2722"
+ },
+ "js.luangiai.lock-title-13": {
+  "t": "⊙ 13부 풀이가 잠겨 있습니다",
+  "h": "477cbea2"
  },
  "js.luangiai.loi-khi-luan-giai": {
   "t": "풀이 중 오류:",
@@ -15155,6 +15247,10 @@
   "t": "선생님들",
   "h": "edb6a720"
  },
+ "js.shell.chu-trinh-sb": {
+  "t": "인생 주기",
+  "h": "38c0c6ce"
+ },
  "js.shell.cong-cu": {
   "t": "도구",
   "h": "6029ffef"
@@ -15210,6 +15306,10 @@
  "js.shell.la-so": {
   "t": "명반",
   "h": "685adfe6"
+ },
+ "js.shell.luan-giai-sb": {
+  "t": "풀이",
+  "h": "4e36b042"
  },
  "js.shell.ma-qr-zalo-oa-tu-vi": {
   "t": "명보 자미두수 Zalo OA QR 코드",
@@ -15739,9 +15839,17 @@
   "t": "선생님께 질문하려면",
   "h": "393b0153"
  },
+ "js.shellui.can-dang-nhap-de-hoi-thay": {
+  "t": "스승께 질문하려면 로그인이 필요합니다",
+  "h": "a3e85bc9"
+ },
  "js.shellui.cau": {
   "t": "</b>회",
   "h": "c4946182"
+ },
+ "js.shellui.cau-bang-luong-tang": {
+  "t": " 개</b>(지급된 크레딧으로)",
+  "h": "b97d613a"
  },
  "js.shellui.cau-hoi-48ar": {
   "t": "</b>회",
@@ -16071,6 +16179,10 @@
   "t": " 께서 이 명반에 대해 하실 말씀이 아직 많아요. 무료로 가입하면:",
   "h": "b5e24689"
  },
+ "js.shellui.con-nhieu-dieu-muon-noi-ve-tai-khoan": {
+  "t": " 님은 이 명반에 대해 할 말이 더 많습니다. 계정을 만들면:",
+  "h": "96262aa2"
+ },
  "js.shellui.con-nhieu-dieu-muon-to-tuong": {
   "t": " 께서 아직 풀어 드릴 이야기가 많이 남았어요",
   "h": "2a2c8332"
@@ -16195,6 +16307,10 @@
   "t": "체험 질문을 모두 사용했어요",
   "h": "f3c713d8"
  },
+ "js.shellui.da-het-luot-hoi-ban-co-the-xem": {
+  "t": "질문 횟수를 모두 사용했습니다. 다음을 볼 수 있습니다:",
+  "h": "6baf0d77"
+ },
  "js.shellui.da-het-luot-hoi-la-so": {
   "t": "질문 횟수를 모두 썼어요. 명반은 계속 무료로 볼 수 있어요 —",
   "h": "f2acf059"
@@ -16279,6 +16395,14 @@
   "t": "전송 중…",
   "h": "f04c8be3"
  },
+ "js.shellui.dang-ky-de-hoi-tiep": {
+  "t": "계속 질문하려면 가입",
+  "h": "a057c9d0"
+ },
+ "js.shellui.dang-ky-link": {
+  "t": "가입",
+  "h": "d07fbd12"
+ },
  "js.shellui.dang-ky-mien-phi": {
   "t": "무료로 가입하기 →",
   "h": "89d5985d"
@@ -16286,6 +16410,10 @@
  "js.shellui.dang-ky-mien-phi-t076": {
   "t": "무료 가입",
   "h": "71ddeeae"
+ },
+ "js.shellui.dang-ky-mui-ten": {
+  "t": "가입 →",
+  "h": "8a16fca1"
  },
  "js.shellui.dang-ky-nhan-them": {
   "t": "가입하고 더 받기",
@@ -16298,6 +16426,10 @@
  "js.shellui.dang-nhap": {
   "t": "로그인",
   "h": "1afd3f6b"
+ },
+ "js.shellui.dang-nhap-de-hoi": {
+  "t": "로그인 후 질문",
+  "h": "a9d200a9"
  },
  "js.shellui.dang-phan-tich": {
   "t": "<p><i>분석하는 중…</i></p>",
@@ -16362,6 +16494,10 @@
  "js.shellui.de-hoi-thay-xong-se-tu": {
   "t": "후 이용해 주세요 — 끝나면 자동으로 돌아와 풀이를 이어 가요. 명반은 계속 무료로 볼 수 있어요.",
   "h": "d47c354b"
+ },
+ "js.shellui.de-hoi-thay-xong-se-tu-quay-lai": {
+  "t": "후 스승께 질문하세요. 끝나면 자동으로 돌아와 풀이를 이어갑니다.",
+  "h": "c7438268"
  },
  "js.shellui.de-hoi-tiep": {
   "t": "후 이어서 물어보세요.",
@@ -16510,6 +16646,10 @@
  "js.shellui.dung": {
   "t": ", 용(用) **",
   "h": "847dd55f"
+ },
+ "js.shellui.dung-luong-de-hoi-thay": {
+  "t": "크레딧으로 언제든 스승께 질문",
+  "h": "1443053e"
  },
  "js.shellui.dung-roi-thay": {
   "t": "맞아요, 선생님",
@@ -17022,6 +17162,10 @@
  "js.shellui.hoi-thay": {
   "t": "선생님께 묻기",
   "h": "c9ffbbaf"
+ },
+ "js.shellui.hoi-thay-can-tai-khoan": {
+  "t": "스승께 질문하려면 계정이 필요합니다.",
+  "h": "062940e2"
  },
  "js.shellui.hoi-thay-qua-zalo-quet-ma": {
   "t": "<div><b>Zalo로 선생님께 묻기</b><small>Zalo로 QR 코드를 스캔하고 질문을 보내면 선생님이 바로 답해 드려요</small></div></div>",
@@ -32651,6 +32795,10 @@
   "t": "<span class=\"ic\" data-icon=\"bar-chart-3\"></span><span><b>십이궁 명반</b> — 주성, 보조성, 사화까지 모두</span>",
   "h": "b0b67e2b"
  },
+ "xlg.lap-la-so-mui-ten": {
+  "t": "명반 만들기 →",
+  "h": "88a696a9"
+ },
  "xlg.luan-giai-la-so-tu-vi": {
   "t": "생년월일시로 보는 자미두수 명반 풀이 — 명보",
   "h": "ee3ea368"
@@ -32667,6 +32815,10 @@
   "t": "명보",
   "h": "e4158660"
  },
+ "xlg.mo-ban-day-du-13-phan": {
+  "t": "13부 전체 풀이 열기:",
+  "h": "ccc401f9"
+ },
  "xlg.ngay": {
   "t": "일",
   "h": "368c4575"
@@ -32674,6 +32826,14 @@
  "xlg.nhap-ngay-gio-sinh-he-thong": {
   "t": "생년월일시를 입력하면 시스템이 별을 배치해 십이궁 명반을 세우고 고법에 따라 풀이합니다. 가입 없이 바로 미리 볼 수 있습니다.",
   "h": "7c5ecf1e"
+ },
+ "xlg.nhap-ngay-gio-sinh-he-thong-2": {
+  "t": "생년월일시를 입력하면 별을 배치해 12궁 명반을 만들고 고법에 따라 풀이합니다.",
+  "h": "ea0b56ed"
+ },
+ "xlg.nhap-ngay-gio-sinh-lap-la-so": {
+  "t": "생년월일시를 입력해 고법에 따른 자미두수 12궁 명반을 만드세요. 13부 전체 풀이를 열 때 크레딧이 차감됩니다.",
+  "h": "9ff735b2"
  },
  "xlg.nhap-ngay-gio-sinh-xem-truoc": {
   "t": "생년월일시를 입력하고 십이궁 자미두수 명반과 총론을 무료로 미리 보세요. 13부 전체판을 열 때만 결제합니다.",
