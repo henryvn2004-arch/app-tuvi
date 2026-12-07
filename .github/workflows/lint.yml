@@ -355,6 +355,11 @@ jobs:
       - name: Mục lục nhật ký khai đủ số mục có thật
         run: npm run check:nhatky
 
+      # Bản vendor bộ ghép luận giải (lib/composer, nguồn hororacle) mang 3 chỗ vá — chép lại từ hororacle sẽ ghi đè
+      # IM LẶNG. Dò bằng CHẠY THẬT (sạch vs đã rò Pchip), không chỉ grep. Xem lib/composer/SOURCE.md.
+      - name: Bộ ghép luận giải — vá vendor + đóng gói + xác định
+        run: npm run check:composer
+
       # Slug thanh toán phải bắt đầu bằng đúng tool_id — đường lùi
       # `hasRecentToolPayment` (lib/billing/credits.ts) khớp THEO TIỀN TỐ, sai
       # tiền tố thì đường lùi chết oan (trừ tiền xong vẫn 402 ⇒ bấm lại ⇒ trừ
