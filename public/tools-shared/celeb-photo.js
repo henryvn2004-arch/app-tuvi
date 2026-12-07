@@ -20,8 +20,10 @@
   /** Bucket Supabase Storage chứa ảnh đã kéo về. Công khai (ảnh vốn tự do). */
   var BUCKET = 'celeb-photos';
 
-  /** Bề rộng thumb. Thẻ hiện ảnh 56px, ×2 cho màn Retina, ×2 nữa cho dư địa. */
-  var THUMB_W = 240;
+  /** Bề rộng thumb. Thẻ hiện ảnh 56px, ×2 cho màn Retina, ×2 nữa cho dư địa.
+     ⚠️ PHẢI là cỡ CHUẨN của Wikimedia (20·40·60·120·250·330·500·960·…): cỡ lạ
+     (từng là 240) buộc họ render mới và siết 429 với client không phải trình duyệt. */
+  var THUMB_W = 250;
 
   /* Mỗi khoá T1 kéo về bao nhiêu ảnh.
 

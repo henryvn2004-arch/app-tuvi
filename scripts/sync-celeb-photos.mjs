@@ -67,7 +67,8 @@ const opt = (k, d) => {
 
 const DRY = has('dry');
 const LIMIT = Number(opt('limit', 0)) || Infinity;
-const SLEEP_MS = Number(opt('sleep', 120));
+const SLEEP_MS = Number(opt('sleep', 1000)); // nhịp nền; tự hạ khi gặp 429
+const BATCH = 50; // số file/request metadata (giới hạn API của Commons)
 const RETRY_ERR = has('retry-err'); // thử lại cả những dòng đã hỏng lần trước
 const ALL = has('all'); // bỏ trần WARM_PER_KEY
 const LOG_FILE = opt('log', join(tmpdir(), 'celeb-photos-sync.log'));
@@ -96,6 +97,8 @@ if (!SB_URL || !SB_KEY) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const stats = { n429: 0, n503: 0, netErr: 0, bytes: 0, waitMs: 0 };
+let pace = SLEEP_MS; // nghỉ giữa hai ảnh — nhân đôi khi 429, giảm dần khi yên
+let calm = 0;
 /** Lỗi TẠM của Wikimedia (429/503/mạng) — KHÔNG phải lỗi file, không ghi image_sync_err. */
 class TamLoi extends Error {}
 
@@ -103,16 +106,28 @@ class TamLoi extends Error {}
  * fetch tới Wikimedia, lùi luỹ thừa khi 429/503 (tôn trọng Retry-After).
  * Hết lượt thử vẫn tạm lỗi ⇒ ném TamLoi: dòng đó để nguyên, lượt sau làm lại.
  */
-async function wfetch(url, tries = 8) {
+async function wfetch(url, tries = 8, init = {}) {
   for (let a = 0; a < tries; a++) {
     let res;
     try {
-      res = await fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow' });
+      res = await fetch(url, {
+        ...init,
+        headers: { 'User-Agent': UA, ...(init.headers || {}) },
+        redirect: 'follow',
+      });
     } catch (e) {
       stats.netErr++;
       res = null;
     }
-    if (res && res.status !== 429 && res.status !== 503) return res;
+    if (res && res.status !== 429 && res.status !== 503) {
+      if (++calm >= 50) {
+        calm = 0;
+        pace = Math.max(SLEEP_MS, Math.round(pace * 0.8));
+      }
+      return res;
+    }
+    calm = 0;
+    pace = Math.min(pace * 2, 30000);
     if (res) res.status === 429 ? stats.n429++ : stats.n503++;
     const ra = res ? Number(res.headers.get('retry-after')) : NaN;
     const wait = Math.min(Number.isFinite(ra) && ra > 0 ? ra * 1000 : 2000 * 2 ** a, 5 * 60 * 1000);
@@ -164,28 +179,61 @@ async function sbUpload(key, buf, mime) {
   if (!res.ok) throw new Error(`storage ${res.status}: ${await res.text()}`);
 }
 
-/** Tác giả + license từ Commons. Bắt buộc khi mình TỰ PHÂN PHỐI ảnh CC BY-SA. */
-async function layGhiCong(file) {
-  const u =
-    'https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo' +
-    '&iiprop=extmetadata&iiextmetadatafilter=Artist|LicenseShortName|Credit' +
-    '&titles=' +
-    encodeURIComponent('File:' + String(file).replace(/ /g, '_'));
-  const res = await wfetch(u);
-  if (!res.ok) return { credit: null, license: null };
-  const j = await res.json();
-  const pages = j?.query?.pages || {};
-  const meta = Object.values(pages)[0]?.imageinfo?.[0]?.extmetadata || {};
-  // extmetadata trả HTML (thẻ <a>, <span>) — lột thẻ, giữ chữ.
-  const chu = (v) =>
-    v?.value
-      ? String(v.value)
-          .replace(/<[^>]*>/g, '')
-          .replace(/\s+/g, ' ')
-          .trim()
-          .slice(0, 300) || null
-      : null;
-  return { credit: chu(meta.Artist) || chu(meta.Credit), license: chu(meta.LicenseShortName) };
+const chu = (v) =>
+  v?.value
+    ? String(v.value)
+        .replace(/<[^>]*>/g, '') // extmetadata trả HTML — lột thẻ, giữ chữ
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 300) || null
+    : null;
+
+/**
+ * Metadata cho cả mẻ (≤50 file/request): `thumburl` (cỡ chuẩn, đã cache phía
+ * Wikimedia) + tác giả + license — CC BY-SA bắt buộc ghi công khi mình TỰ phân
+ * phối. Trả Map qid → { thumb, credit, license } hoặc null nếu file không còn.
+ */
+async function layMeta(rows) {
+  const tieuDe = new Map(
+    rows.map((r) => [r.qid, 'File:' + String(r.image_file).replace(/ /g, '_')])
+  );
+  const body = new URLSearchParams({
+    action: 'query',
+    format: 'json',
+    prop: 'imageinfo',
+    iiprop: 'url|extmetadata',
+    iiurlwidth: String(CP.THUMB_W),
+    iiextmetadatafilter: 'Artist|LicenseShortName|Credit',
+    titles: [...tieuDe.values()].join('|'),
+  });
+  const res = await wfetch('https://commons.wikimedia.org/w/api.php', 8, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body,
+  });
+  if (!res.ok) throw new TamLoi(`commons api ${res.status}`);
+  const q = (await res.json())?.query || {};
+  const chuyen = new Map();
+  for (const x of [...(q.normalized || []), ...(q.redirects || [])]) chuyen.set(x.from, x.to);
+  const theoTen = new Map(Object.values(q.pages || {}).map((p) => [p.title, p]));
+  const out = new Map();
+  for (const [qid, t] of tieuDe) {
+    let k = t;
+    for (let n = 0; n < 4 && chuyen.has(k); n++) k = chuyen.get(k);
+    const info = theoTen.get(k)?.imageinfo?.[0];
+    const thumb = info?.thumburl || info?.url;
+    if (!thumb) {
+      out.set(qid, null);
+      continue;
+    }
+    const m = info.extmetadata || {};
+    out.set(qid, {
+      thumb,
+      credit: chu(m.Artist) || chu(m.Credit),
+      license: chu(m.LicenseShortName),
+    });
+  }
+  return out;
 }
 
 const EXT_THEO_MIME = {
@@ -276,63 +324,79 @@ async function main() {
       console.error('  ⚠️ không ghi được nhật ký:', e.message);
     }
   };
-  for (const [i, r] of lam.entries()) {
+  let i = 0; // số dòng đã xử lý (kể cả tạm bỏ)
+  for (let off = 0; off < lam.length; off += BATCH) {
+    const lo = lam.slice(off, off + BATCH);
+    let meta;
     try {
-      const res = await wfetch(CP.commonsThumb(r.image_file, CP.THUMB_W));
-      if (!res.ok) throw new Error(`commons ${res.status}`);
-      const mime = (res.headers.get('content-type') || '').split(';')[0].trim();
-      const ext = EXT_THEO_MIME[mime];
-      // Không đoán đuôi file: mime lạ nghĩa là Commons trả về thứ không phải
-      // ảnh (trang lỗi, HTML). Đoán bừa là nhét rác vào bucket.
-      if (!ext) throw new Error(`mime lạ: ${mime || '(rỗng)'}`);
-      const buf = Buffer.from(await res.arrayBuffer());
-      stats.bytes += buf.length;
-      if (buf.length < 100) throw new Error(`ảnh rỗng (${buf.length}B)`);
-
-      const key = CP.storageKey(r.qid, ext);
-      await sbUpload(key, buf, mime);
-      const { credit, license } = await layGhiCong(r.image_file);
-      await sbPatch(r.qid, {
-        image_url: CP.storageUrl(SB_URL, key),
-        image_credit: credit,
-        image_license: license,
-        image_synced_at: new Date().toISOString(),
-        image_sync_err: null,
-      });
-      ok++;
+      meta = await layMeta(lo);
     } catch (e) {
-      if (e instanceof TamLoi || /^storage |^supabase /.test(e.message)) {
-        // Lỗi tạm (Wikimedia nghẽn, hạ tầng của mình): KHÔNG đổ lên file.
-        tam++;
-        console.error(`  ⚠️ tạm bỏ ${r.qid}: ${e.message.slice(0, 120)}`);
-        await sleep(SLEEP_MS);
-        continue;
-      }
-      hong++;
-      const loai = String(e.message)
-        .replace(/[0-9]{2,}B|\(.*\)/g, '')
-        .slice(0, 40);
-      loi[loai] = (loi[loai] || 0) + 1;
-      // Nuốt lỗi thì lượt sau húc lại đúng file đó — ghi lại để tiến được.
+      // Metadata mẻ này tạm hỏng: để nguyên cả mẻ, lượt sau làm lại.
+      tam += lo.length;
+      i += lo.length;
+      console.error(`  ⚠️ tạm bỏ mẻ ${off}: ${String(e.message).slice(0, 120)}`);
+      continue;
+    }
+    for (const r of lo) {
+      i++;
       try {
-        await sbPatch(r.qid, { image_sync_err: String(e.message).slice(0, 300) });
-      } catch (e2) {
-        console.error(`  ⚠️ không ghi nổi lỗi cho ${r.qid}:`, e2.message);
+        const m = meta.get(r.qid);
+        if (!m) throw new Error('file không còn trên Commons');
+        const res = await wfetch(m.thumb);
+        if (!res.ok) throw new Error(`commons ${res.status}`);
+        const mime = (res.headers.get('content-type') || '').split(';')[0].trim();
+        const ext = EXT_THEO_MIME[mime];
+        // Không đoán đuôi file: mime lạ nghĩa là Commons trả về thứ không phải
+        // ảnh (trang lỗi, HTML). Đoán bừa là nhét rác vào bucket.
+        if (!ext) throw new Error(`mime lạ: ${mime || '(rỗng)'}`);
+        const buf = Buffer.from(await res.arrayBuffer());
+        stats.bytes += buf.length;
+        if (buf.length < 100) throw new Error(`ảnh rỗng (${buf.length}B)`);
+
+        const key = CP.storageKey(r.qid, ext);
+        await sbUpload(key, buf, mime);
+        await sbPatch(r.qid, {
+          image_url: CP.storageUrl(SB_URL, key),
+          image_credit: m.credit,
+          image_license: m.license,
+          image_synced_at: new Date().toISOString(),
+          image_sync_err: null,
+        });
+        ok++;
+      } catch (e) {
+        if (e instanceof TamLoi || /^storage |^supabase /.test(e.message)) {
+          // Lỗi tạm (Wikimedia nghẽn, hạ tầng của mình): KHÔNG đổ lên file.
+          tam++;
+          console.error(`  ⚠️ tạm bỏ ${r.qid}: ${e.message.slice(0, 120)}`);
+          await sleep(pace);
+          continue;
+        }
+        hong++;
+        const loai = String(e.message)
+          .replace(/[0-9]{2,}B|\(.*\)/g, '')
+          .slice(0, 40);
+        loi[loai] = (loi[loai] || 0) + 1;
+        // Nuốt lỗi thì lượt sau húc lại đúng file đó — ghi lại để tiến được.
+        try {
+          await sbPatch(r.qid, { image_sync_err: String(e.message).slice(0, 300) });
+        } catch (e2) {
+          console.error(`  ⚠️ không ghi nổi lỗi cho ${r.qid}:`, e2.message);
+        }
       }
+      if (i % 100 === 0 || i === lam.length) {
+        console.log(`  ${i}/${lam.length} — ok ${ok}, hỏng ${hong}, tạm ${tam}, nhịp ${pace}ms`);
+      }
+      if (i % 1000 === 0 || i === lam.length) {
+        const ph = (Date.now() - t0) / 60000;
+        ghiLog(
+          `TIẾN ĐỘ ${i}/${lam.length} ok=${ok} hong=${hong} tam=${tam} ` +
+            `${(ok / ph).toFixed(1)} ảnh/phút, ${(stats.bytes / 1048576).toFixed(1)} MB, ` +
+            `429=${stats.n429} 503=${stats.n503} mạng=${stats.netErr} chờ=${(stats.waitMs / 1000).toFixed(0)}s ` +
+            `lỗi=${JSON.stringify(loi)}`
+        );
+      }
+      await sleep(pace);
     }
-    if ((i + 1) % 100 === 0 || i === lam.length - 1) {
-      console.log(`  ${i + 1}/${lam.length} — ok ${ok}, hỏng ${hong}, tạm ${tam}`);
-    }
-    if ((i + 1) % 1000 === 0 || i === lam.length - 1) {
-      const ph = (Date.now() - t0) / 60000;
-      ghiLog(
-        `TIẾN ĐỘ ${i + 1}/${lam.length} ok=${ok} hong=${hong} tam=${tam} ` +
-          `${(ok / ph).toFixed(1)} ảnh/phút, ${(stats.bytes / 1048576).toFixed(1)} MB, ` +
-          `429=${stats.n429} 503=${stats.n503} mạng=${stats.netErr} chờ=${(stats.waitMs / 1000).toFixed(0)}s ` +
-          `lỗi=${JSON.stringify(loi)}`
-      );
-    }
-    await sleep(SLEEP_MS);
   }
 
   console.log(
