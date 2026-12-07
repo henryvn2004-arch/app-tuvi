@@ -104,6 +104,7 @@
     "check:masters": "node scripts/check-masters-i18n.mjs",
     "check:assetv": "node scripts/check-asset-v.mjs",
     "check:composer": "node scripts/check-composer-vendor.mjs",
+    "check:kho": "node scripts/check-kho.mjs",
     "i18n:samples-zhcn": "node scripts/i18n/samples-zhcn.mjs",
     "gen:simple-samples": "node --experimental-strip-types --no-warnings --import ./scripts/ts-alias-hooks.mjs scripts/gen-simple-text-samples.mjs"
   },
