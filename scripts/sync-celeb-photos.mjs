@@ -117,6 +117,9 @@ async function wfetch(url, tries = 8) {
     const ra = res ? Number(res.headers.get('retry-after')) : NaN;
     const wait = Math.min(Number.isFinite(ra) && ra > 0 ? ra * 1000 : 2000 * 2 ** a, 5 * 60 * 1000);
     stats.waitMs += wait;
+    console.error(
+      `  ⏳ ${res ? res.status : 'mạng'} lần ${a + 1}, chờ ${Math.round(wait / 1000)}s: ${url.slice(0, 90)}`
+    );
     await sleep(wait);
   }
   throw new TamLoi('wikimedia tạm lỗi (429/503/mạng) — hết lượt thử');
