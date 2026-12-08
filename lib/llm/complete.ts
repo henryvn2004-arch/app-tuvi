@@ -475,15 +475,15 @@ async function providerOrder(override?: string, luanGiai?: boolean): Promise<str
   if (override && CANONICAL_ORDER.includes(override)) {
     return [override, ...CANONICAL_ORDER.filter((p) => p !== override)];
   }
-  let primary = 'gemini';
+  let primary = 'anthropic';
   try {
     const cfg = await getChatConfig();
-    primary = (luanGiai ? cfg.luanGiaiProvider : cfg.standaloneProvider) || 'gemini';
+    primary = (luanGiai ? cfg.luanGiaiProvider : cfg.standaloneProvider) || 'anthropic';
   } catch {
-    /* getChatConfig không throw; phòng hờ → gemini (Kimi không ổn định, không
+    /* getChatConfig không throw; phòng hờ → anthropic (Kimi không ổn định, không
      * làm fallback-của-fallback được — xem CANONICAL_ORDER phía trên). */
   }
-  if (!CANONICAL_ORDER.includes(primary)) primary = 'gemini';
+  if (!CANONICAL_ORDER.includes(primary)) primary = 'anthropic';
   return [primary, ...CANONICAL_ORDER.filter((p) => p !== primary)];
 }
 

@@ -1303,6 +1303,14 @@
   "t": "Chart →",
   "h": "2d56714d"
  },
+ "chutrinh.lap-la-so-truoc-tinh-luong": {
+  "t": "Build your chart now. Credits are charged when you open the full reading.",
+  "h": "04ae09a7"
+ },
+ "chutrinh.luan-giai-btn": {
+  "t": "<span class=\"bg-label\"><span class=\"ic\" data-icon=\"hourglass\"></span><b id=\"btnGoLabel\">Read →</b></span>",
+  "h": "1a6eccb7"
+ },
  "chutrinh.luan-giai-mien-phi": {
   "t": "<span class=\"bg-label\"><span class=\"ic\" data-icon=\"hourglass\"></span><b id=\"btnGoLabel\">Read →</b></span> <small>Free</small>",
   "h": "e4e89914"
@@ -3503,6 +3511,18 @@
   "t": "BaZi &amp; Qi Men",
   "h": "926e6ab4"
  },
+ "home.bat-tu-xem-tuoi-ngay-tot-tuong": {
+  "t": "Bazi, compatibility, auspicious dates, physiognomy, feng shui…",
+  "h": "4bac894d"
+ },
+ "home.cac-chang-dai-van-tu-nho": {
+  "t": "Each major-luck stage from youth to old age: when things flow, and when to hold back.",
+  "h": "f22b91fe"
+ },
+ "home.cac-cong-cu-le-gom-o-mot-cho": {
+  "t": "All the other tools are gathered in one place; open any directly, with its price shown.",
+  "h": "63be8ada"
+ },
  "home.cac-thay": {
   "t": "The Masters",
   "h": "edb6a720"
@@ -3522,6 +3542,10 @@
  "home.chu-trinh-cuoc-doi": {
   "t": "Life<br>Cycles",
   "h": "fb7add62"
+ },
+ "home.chu-trinh-cuoc-doi-2": {
+  "t": "Life Cycle",
+  "h": "38c0c6ce"
  },
  "home.chuan-hoa-da-truong-phai": {
   "t": "<span><span class=\"ic\" data-icon=\"settings\"></span>Standardized</span> <span><span class=\"ic\" data-icon=\"compass\"></span>Multi-school</span>",
@@ -3543,6 +3567,10 @@
   "t": "Real people",
   "h": "aff2ca01"
  },
+ "home.cong-cu": {
+  "t": "Tools",
+  "h": "6029ffef"
+ },
  "home.cong-cu-chinh": {
   "t": "Main tools",
   "h": "fac531f0"
@@ -3558,6 +3586,10 @@
  "home.dang-hoat-dong": {
   "t": "Active",
   "h": "9a616fcd"
+ },
+ "home.dang-nhap-de-hoi-thay": {
+  "t": "Sign in to ask the Master",
+  "h": "04961b81"
  },
  "home.dat-ten-day-con": {
   "t": "Naming &amp; Parenting",
@@ -3618,6 +3650,10 @@
  "home.du-lieu-that-con-nguoi-that": {
   "t": "<span><span class=\"ic\" data-icon=\"shield-check\"></span>Real data</span> <span><span class=\"ic\" data-icon=\"users\"></span>Real people</span> <span><span class=\"ic\" data-icon=\"bar-chart-3\"></span>Real value</span>",
   "h": "f0a66482"
+ },
+ "home.gia-hien-tren-moi-nut": {
+  "t": "Each chart is charged once; reopening it later costs nothing more.",
+  "h": "937cabc3"
  },
  "home.gia-tri-that": {
   "t": "Real value",
@@ -3691,6 +3727,10 @@
   "t": "Chart",
   "h": "685adfe6"
  },
+ "home.la-so-cua-rieng-ban-duoc-luan": {
+  "t": "Your own chart, interpreted by classical method",
+  "h": "14376a53"
+ },
  "home.la-so-da-doi-chieu": {
   "t": "Cross-checked charts",
   "h": "019936ff"
@@ -3727,9 +3767,29 @@
   "t": "Chart<br>Reading",
   "h": "a7be39ef"
  },
+ "home.luan-giai-la-so-13-phan": {
+  "t": "Chart Reading · 13 parts",
+  "h": "d1448ff3"
+ },
+ "home.luan-giai-la-so-cua-toi": {
+  "t": "Read my chart →",
+  "h": "e1183c74"
+ },
+ "home.luong": {
+  "t": "credits",
+  "h": "6614284e"
+ },
+ "home.luong-2": {
+  "t": "credits",
+  "h": "6614284e"
+ },
  "home.luot-hoi-hom-nay": {
   "t": "Questions today",
   "h": "565415a7"
+ },
+ "home.moi-cung-mot-phan-luan-rieng": {
+  "t": "A separate reading for each palace, with its patterns and four transformations, plus the full PDF.",
+  "h": "6c2571cb"
  },
  "home.moi-thay-phu-trach-mot-mon": {
   "t": "Each Master covers one field and puts their name to the tools in it. Whatever you ask, the Master responsible for it answers.",
@@ -3758,6 +3818,10 @@
  "home.nhan-tuong-xem-tuong-mat": {
   "t": "Eye Reading<br>Read the Eyes",
   "h": "3e8f9b9f"
+ },
+ "home.nhap-ngay-gio-sinh-nhom-minh-bao": {
+  "t": "Enter your birth date and time: the system places the stars to build your 12-palace chart, then the Minh Bảo team reads each palace in turn, with a downloadable PDF.",
+  "h": "c4bd6ddb"
  },
  "home.nhat-nguyen": {
   "t": "Nhat Nguyen",
@@ -3971,6 +4035,10 @@
   "t": "\"Zi Wei is a small lamp, lighting the way for those who know how to listen.\"",
   "h": "9c806662"
  },
+ "home.tu-vi-luan-giai-eyebrow": {
+  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>Zi Wei Reading",
+  "h": "92142d94"
+ },
  "home.tu-vi-minh-bao-cong-menh": {
   "t": "Minh Bao Zi Wei Dou Shu — Destiny Portal · 50 Classical Tools",
   "h": "4e8e12be"
@@ -4018,6 +4086,10 @@
  "home.xem-cach-he-thong-hoat-dong": {
   "t": "See how the system works →",
   "h": "4d01e2f2"
+ },
+ "home.xem-chu-trinh-cua-toi": {
+  "t": "See my life cycle →",
+  "h": "aec26e0d"
  },
  "home.xem-ho-so": {
   "t": "View record →",
@@ -4070,6 +4142,10 @@
  "js.auth.chao-mung-ban-da-nhan-luong": {
   "t": "Welcome! You've received <strong>credits</strong> — tap Ask the Master to try it out",
   "h": "3ebea363"
+ },
+ "js.auth.chao-mung-ban-da-nhan-luong-2": {
+  "t": "Welcome! You've received <strong>credits</strong> — tap Ask the Master to begin",
+  "h": "cde5a50b"
  },
  "js.auth.chua-luu-tai-khoan": {
   "t": "Account not saved",
@@ -10675,6 +10751,10 @@
   "t": "— press ↻ Retry on each part, then reload the page.",
   "h": "e7534682"
  },
+ "js.luangiai.ban-day-du-13-phan": {
+  "t": "The full reading has 13 parts, one per palace, by classical method, with a PDF to download or receive by email.",
+  "h": "8497d6f4"
+ },
  "js.luangiai.ban-vua-doc-1-phan-dau": {
   "t": "You have just read the first free part. The other 12 parts — one reading per palace by the classical method — are in the full version, with a downloadable PDF or one sent by email.",
   "h": "a83e4f9a"
@@ -10791,9 +10871,17 @@
   "t": "Cast the chart &amp; read it now →",
   "h": "7d7efd95"
  },
+ "js.luangiai.lap-la-so-truoc-tinh-luong": {
+  "t": "Build your chart now. Credits are charged when you open the full reading.",
+  "h": "04ae09a7"
+ },
  "js.luangiai.lock-12-cung": {
   "t": "The other 12 palaces — a separate reading for each, written by the classical method",
   "h": "c7949691"
+ },
+ "js.luangiai.lock-13-phan": {
+  "t": "13 parts, one per palace, written by classical method",
+  "h": "91db93ab"
  },
  "js.luangiai.lock-cta": {
   "t": "Open the full reading →",
@@ -10806,6 +10894,10 @@
  "js.luangiai.lock-title": {
   "t": "⊙ 12 more parts are locked",
   "h": "19ab2722"
+ },
+ "js.luangiai.lock-title-13": {
+  "t": "⊙ 13 reading parts locked",
+  "h": "477cbea2"
  },
  "js.luangiai.loi-khi-luan-giai": {
   "t": "Error while reading:",
@@ -15155,6 +15247,10 @@
   "t": "The Masters",
   "h": "edb6a720"
  },
+ "js.shell.chu-trinh-sb": {
+  "t": "Life Cycle",
+  "h": "38c0c6ce"
+ },
  "js.shell.cong-cu": {
   "t": "Tools",
   "h": "6029ffef"
@@ -15210,6 +15306,10 @@
  "js.shell.la-so": {
   "t": "Charts",
   "h": "685adfe6"
+ },
+ "js.shell.luan-giai-sb": {
+  "t": "Reading",
+  "h": "4e36b042"
  },
  "js.shell.ma-qr-zalo-oa-tu-vi": {
   "t": "Zalo OA QR code for Minh Bao Zi Wei Dou Shu",
@@ -15739,9 +15839,17 @@
   "t": "Needs",
   "h": "393b0153"
  },
+ "js.shellui.can-dang-nhap-de-hoi-thay": {
+  "t": "Sign in to ask the Master",
+  "h": "a3e85bc9"
+ },
  "js.shellui.cau": {
   "t": "</b> questions left",
   "h": "c4946182"
+ },
+ "js.shellui.cau-bang-luong-tang": {
+  "t": " questions</b> with the bonus credits",
+  "h": "b97d613a"
  },
  "js.shellui.cau-hoi-48ar": {
   "t": "</b> questions left",
@@ -16071,6 +16179,10 @@
   "t": " has more to say about this chart. Sign up free to:",
   "h": "b5e24689"
  },
+ "js.shellui.con-nhieu-dieu-muon-noi-ve-tai-khoan": {
+  "t": " has more to say about this chart. Create an account to:",
+  "h": "96262aa2"
+ },
  "js.shellui.con-nhieu-dieu-muon-to-tuong": {
   "t": " has more to explain",
   "h": "2a2c8332"
@@ -16195,6 +16307,10 @@
   "t": "Free trial questions used up",
   "h": "f3c713d8"
  },
+ "js.shellui.da-het-luot-hoi-ban-co-the-xem": {
+  "t": "No questions left — you can view",
+  "h": "6baf0d77"
+ },
  "js.shellui.da-het-luot-hoi-la-so": {
   "t": "Out of questions. Charts are still free to view — you can see",
   "h": "f2acf059"
@@ -16279,6 +16395,14 @@
   "t": "Sending…",
   "h": "f04c8be3"
  },
+ "js.shellui.dang-ky-de-hoi-tiep": {
+  "t": "Sign up to keep asking",
+  "h": "a057c9d0"
+ },
+ "js.shellui.dang-ky-link": {
+  "t": "Sign up",
+  "h": "d07fbd12"
+ },
  "js.shellui.dang-ky-mien-phi": {
   "t": "Sign up free →",
   "h": "89d5985d"
@@ -16286,6 +16410,10 @@
  "js.shellui.dang-ky-mien-phi-t076": {
   "t": "Sign up free",
   "h": "71ddeeae"
+ },
+ "js.shellui.dang-ky-mui-ten": {
+  "t": "Sign up →",
+  "h": "8a16fca1"
  },
  "js.shellui.dang-ky-nhan-them": {
   "t": "Sign up for more",
@@ -16298,6 +16426,10 @@
  "js.shellui.dang-nhap": {
   "t": "sign in",
   "h": "1afd3f6b"
+ },
+ "js.shellui.dang-nhap-de-hoi": {
+  "t": "Sign in to ask",
+  "h": "a9d200a9"
  },
  "js.shellui.dang-phan-tich": {
   "t": "<p><i>Analyzing…</i></p>",
@@ -16362,6 +16494,10 @@
  "js.shellui.de-hoi-thay-xong-se-tu": {
   "t": "to ask the Master — you'll come straight back afterwards and the reading will continue. Your chart is still free to view.",
   "h": "d47c354b"
+ },
+ "js.shellui.de-hoi-thay-xong-se-tu-quay-lai": {
+  "t": "to ask the Master — you'll return here and the reading will continue.",
+  "h": "c7438268"
  },
  "js.shellui.de-hoi-tiep": {
   "t": "to keep asking.",
@@ -16510,6 +16646,10 @@
  "js.shellui.dung": {
   "t": ", Useful God **",
   "h": "847dd55f"
+ },
+ "js.shellui.dung-luong-de-hoi-thay": {
+  "t": "Use credits to ask the Master any time",
+  "h": "1443053e"
  },
  "js.shellui.dung-roi-thay": {
   "t": "That's right, Master",
@@ -17022,6 +17162,10 @@
  "js.shellui.hoi-thay": {
   "t": "Ask the Master",
   "h": "c9ffbbaf"
+ },
+ "js.shellui.hoi-thay-can-tai-khoan": {
+  "t": "Asking the Master needs an account.",
+  "h": "062940e2"
  },
  "js.shellui.hoi-thay-qua-zalo-quet-ma": {
   "t": "<div><b>Ask the Master on Zalo</b><small>Scan with Zalo, send your question — the Master replies right away</small></div></div>",
@@ -32651,6 +32795,10 @@
   "t": "<span class=\"ic\" data-icon=\"bar-chart-3\"></span><span><b>12-palace chart</b> with all major stars, minor stars and Four Transformations</span>",
   "h": "b0b67e2b"
  },
+ "xlg.lap-la-so-mui-ten": {
+  "t": "Build my chart →",
+  "h": "88a696a9"
+ },
  "xlg.luan-giai-la-so-tu-vi": {
   "t": "Zi Wei Dou Shu chart reading by birth date and time — Minh Bao",
   "h": "ee3ea368"
@@ -32667,6 +32815,10 @@
   "t": "Minh Bao",
   "h": "e4158660"
  },
+ "xlg.mo-ban-day-du-13-phan": {
+  "t": "Open the full 13-part reading:",
+  "h": "ccc401f9"
+ },
  "xlg.ngay": {
   "t": "Day",
   "h": "368c4575"
@@ -32674,6 +32826,14 @@
  "xlg.nhap-ngay-gio-sinh-he-thong": {
   "t": "Enter your birth date and time; the system places the stars, builds your 12-palace chart and reads it by the classical method. Preview right away, no sign-up needed.",
   "h": "7c5ecf1e"
+ },
+ "xlg.nhap-ngay-gio-sinh-he-thong-2": {
+  "t": "Enter your birth date and time; the system places the stars, builds the 12-palace chart and reads it by classical method.",
+  "h": "ea0b56ed"
+ },
+ "xlg.nhap-ngay-gio-sinh-lap-la-so": {
+  "t": "Enter your birth date and time to build your 12-palace Zi Wei chart by classical method. Credits are charged when you open the full 13-part reading.",
+  "h": "9ff735b2"
  },
  "xlg.nhap-ngay-gio-sinh-xem-truoc": {
   "t": "Enter your birth date and time to preview your 12-palace Zi Wei chart and overview for free. Pay only when you open the full 13-part reading.",
