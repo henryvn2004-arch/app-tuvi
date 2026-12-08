@@ -1303,6 +1303,14 @@
   "t": "命盘 →",
   "h": "2d56714d"
  },
+ "chutrinh.lap-la-so-truoc-tinh-luong": {
+  "t": "先排出命盘;打开完整论断时才扣点。",
+  "h": "04ae09a7"
+ },
+ "chutrinh.luan-giai-btn": {
+  "t": "<span class=\"bg-label\"><span class=\"ic\" data-icon=\"hourglass\"></span><b id=\"btnGoLabel\">论断 →</b></span>",
+  "h": "1a6eccb7"
+ },
  "chutrinh.luan-giai-mien-phi": {
   "t": "<span class=\"bg-label\"><span class=\"ic\" data-icon=\"hourglass\"></span><b id=\"btnGoLabel\">解读 →</b></span> <small>免费</small>",
   "h": "e4e89914"
@@ -3503,6 +3511,18 @@
   "t": "八字与奇门",
   "h": "926e6ab4"
  },
+ "home.bat-tu-xem-tuoi-ngay-tot-tuong": {
+  "t": "八字、合婚、择日、相术、风水…",
+  "h": "4bac894d"
+ },
+ "home.cac-chang-dai-van-tu-nho": {
+  "t": "自幼至老的各段大运:何时顺遂,何时须守。",
+  "h": "f22b91fe"
+ },
+ "home.cac-cong-cu-le-gom-o-mot-cho": {
+  "t": "其余工具集中于此,可直接进入,价格清楚标示。",
+  "h": "63be8ada"
+ },
  "home.cac-thay": {
   "t": "老师们",
   "h": "edb6a720"
@@ -3522,6 +3542,10 @@
  "home.chu-trinh-cuoc-doi": {
   "t": "人生<br>周期",
   "h": "fb7add62"
+ },
+ "home.chu-trinh-cuoc-doi-2": {
+  "t": "人生周期",
+  "h": "38c0c6ce"
  },
  "home.chuan-hoa-da-truong-phai": {
   "t": "<span><span class=\"ic\" data-icon=\"settings\"></span>统一整理</span> <span><span class=\"ic\" data-icon=\"compass\"></span>多派并参</span>",
@@ -3543,6 +3567,10 @@
   "t": "真实的人",
   "h": "aff2ca01"
  },
+ "home.cong-cu": {
+  "t": "工具",
+  "h": "6029ffef"
+ },
  "home.cong-cu-chinh": {
   "t": "主要工具",
   "h": "fac531f0"
@@ -3558,6 +3586,10 @@
  "home.dang-hoat-dong": {
   "t": "进行中",
   "h": "9a616fcd"
+ },
+ "home.dang-nhap-de-hoi-thay": {
+  "t": "登录后向老师提问",
+  "h": "04961b81"
  },
  "home.dat-ten-day-con": {
   "t": "取名与教养孩子",
@@ -3618,6 +3650,10 @@
  "home.du-lieu-that-con-nguoi-that": {
   "t": "<span><span class=\"ic\" data-icon=\"shield-check\"></span>真实数据</span> <span><span class=\"ic\" data-icon=\"users\"></span>真实的人</span> <span><span class=\"ic\" data-icon=\"bar-chart-3\"></span>真实价值</span>",
   "h": "f0a66482"
+ },
+ "home.gia-hien-tren-moi-nut": {
+  "t": "每张命盘只计费一次,日后重看不再扣点。",
+  "h": "937cabc3"
  },
  "home.gia-tri-that": {
   "t": "真实价值",
@@ -3691,6 +3727,10 @@
   "t": "命盘",
   "h": "685adfe6"
  },
+ "home.la-so-cua-rieng-ban-duoc-luan": {
+  "t": "专属于你的命盘,依古法论断",
+  "h": "14376a53"
+ },
  "home.la-so-da-doi-chieu": {
   "t": "已对照的命盘",
   "h": "019936ff"
@@ -3727,9 +3767,29 @@
   "t": "命盘<br>解读",
   "h": "a7be39ef"
  },
+ "home.luan-giai-la-so-13-phan": {
+  "t": "命盘论断 · 13章",
+  "h": "d1448ff3"
+ },
+ "home.luan-giai-la-so-cua-toi": {
+  "t": "论断我的命盘 →",
+  "h": "e1183c74"
+ },
+ "home.luong": {
+  "t": "点数",
+  "h": "6614284e"
+ },
+ "home.luong-2": {
+  "t": "点数",
+  "h": "6614284e"
+ },
  "home.luot-hoi-hom-nay": {
   "t": "今日提问次数",
   "h": "565415a7"
+ },
+ "home.moi-cung-mot-phan-luan-rieng": {
+  "t": "每宫独立论断,附各宫格局与四化,并提供完整 PDF。",
+  "h": "6c2571cb"
  },
  "home.moi-thay-phu-trach-mot-mon": {
   "t": "每位老师各专一门，并为该门的工具署名。您问什么，就由负责那件事的老师回答。",
@@ -3758,6 +3818,10 @@
  "home.nhan-tuong-xem-tuong-mat": {
   "t": "眼相<br>看眼睛",
   "h": "3e8f9b9f"
+ },
+ "home.nhap-ngay-gio-sinh-nhom-minh-bao": {
+  "t": "输入出生日期与时辰,系统安星排出十二宫命盘,再由 Minh Bảo 团队逐宫论断,并附可下载的 PDF。",
+  "h": "c4bd6ddb"
  },
  "home.nhat-nguyen": {
   "t": "日元",
@@ -3971,6 +4035,10 @@
   "t": "「紫微是一盏小灯，为懂得倾听的人照亮前路。」",
   "h": "9c806662"
  },
+ "home.tu-vi-luan-giai-eyebrow": {
+  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>紫微斗数论断",
+  "h": "92142d94"
+ },
  "home.tu-vi-minh-bao-cong-menh": {
   "t": "明宝紫微斗数——命理入口 · 50 种古法工具",
   "h": "4e8e12be"
@@ -4018,6 +4086,10 @@
  "home.xem-cach-he-thong-hoat-dong": {
   "t": "了解系统如何运作 →",
   "h": "4d01e2f2"
+ },
+ "home.xem-chu-trinh-cua-toi": {
+  "t": "查看我的人生周期 →",
+  "h": "aec26e0d"
  },
  "home.xem-ho-so": {
   "t": "查看文件 →",
@@ -4070,6 +4142,10 @@
  "js.auth.chao-mung-ban-da-nhan-luong": {
   "t": "欢迎！您已获得<strong>两</strong>——点「问老师」即可试用",
   "h": "3ebea363"
+ },
+ "js.auth.chao-mung-ban-da-nhan-luong-2": {
+  "t": "欢迎!你已获得<strong>点数</strong>,点「向老师提问」即可开始",
+  "h": "cde5a50b"
  },
  "js.auth.chua-luu-tai-khoan": {
   "t": "尚未保存帐号",
@@ -10675,6 +10751,10 @@
   "t": "— 请在各部分按「↻ 重试」，再重新加载页面。",
   "h": "e7534682"
  },
+ "js.luangiai.ban-day-du-13-phan": {
+  "t": "完整版共 13 章,依古法每宫独立论断,并可下载 PDF 或寄至信箱。",
+  "h": "8497d6f4"
+ },
  "js.luangiai.ban-vua-doc-1-phan-dau": {
   "t": "您刚读完免费的第 1 部分。其余 12 部分——每一宫依古法各有一篇专属解读——都在完整版中，并可下载 PDF 或寄到电子信箱。",
   "h": "a83e4f9a"
@@ -10791,9 +10871,17 @@
   "t": "立即排盘并解读 →",
   "h": "7d7efd95"
  },
+ "js.luangiai.lap-la-so-truoc-tinh-luong": {
+  "t": "先排出命盘;打开完整论断时才扣点。",
+  "h": "04ae09a7"
+ },
  "js.luangiai.lock-12-cung": {
   "t": "其余 12 宫 — 每宫依古法独立解读",
   "h": "c7949691"
+ },
+ "js.luangiai.lock-13-phan": {
+  "t": "共 13 章,依古法每宫独立撰写",
+  "h": "91db93ab"
  },
  "js.luangiai.lock-cta": {
   "t": "打开完整解读 →",
@@ -10806,6 +10894,10 @@
  "js.luangiai.lock-title": {
   "t": "⊙ 还有 12 个部分锁定中",
   "h": "19ab2722"
+ },
+ "js.luangiai.lock-title-13": {
+  "t": "⊙ 13 章论断尚未解锁",
+  "h": "477cbea2"
  },
  "js.luangiai.loi-khi-luan-giai": {
   "t": "解读时发生错误：",
@@ -15155,6 +15247,10 @@
   "t": "老师们",
   "h": "edb6a720"
  },
+ "js.shell.chu-trinh-sb": {
+  "t": "人生周期",
+  "h": "38c0c6ce"
+ },
  "js.shell.cong-cu": {
   "t": "工具",
   "h": "6029ffef"
@@ -15210,6 +15306,10 @@
  "js.shell.la-so": {
   "t": "命盘",
   "h": "685adfe6"
+ },
+ "js.shell.luan-giai-sb": {
+  "t": "论断",
+  "h": "4e36b042"
  },
  "js.shell.ma-qr-zalo-oa-tu-vi": {
   "t": "明宝紫微斗数的 Zalo OA QR 码",
@@ -15739,9 +15839,17 @@
   "t": "需要",
   "h": "393b0153"
  },
+ "js.shellui.can-dang-nhap-de-hoi-thay": {
+  "t": "需登录才能向老师提问",
+  "h": "a3e85bc9"
+ },
  "js.shellui.cau": {
   "t": "</b> 则",
   "h": "c4946182"
+ },
+ "js.shellui.cau-bang-luong-tang": {
+  "t": " 个问题</b>(使用赠送点数)",
+  "h": "b97d613a"
  },
  "js.shellui.cau-hoi-48ar": {
   "t": "</b> 个问题",
@@ -16071,6 +16179,10 @@
   "t": " 对这张命盘还有很多话想说。免费注册即可：",
   "h": "b5e24689"
  },
+ "js.shellui.con-nhieu-dieu-muon-noi-ve-tai-khoan": {
+  "t": " 对这张命盘还有许多话要说。注册帐号即可:",
+  "h": "96262aa2"
+ },
  "js.shellui.con-nhieu-dieu-muon-to-tuong": {
   "t": " 还有许多地方想为您说清楚",
   "h": "2a2c8332"
@@ -16195,6 +16307,10 @@
   "t": "试用问题已用完",
   "h": "f3c713d8"
  },
+ "js.shellui.da-het-luot-hoi-ban-co-the-xem": {
+  "t": "提问次数已用完,你可以查看",
+  "h": "6baf0d77"
+ },
  "js.shellui.da-het-luot-hoi-la-so": {
   "t": "提问次数已用完。命盘仍可免费查看——您可以查看",
   "h": "f2acf059"
@@ -16279,6 +16395,14 @@
   "t": "发送中…",
   "h": "f04c8be3"
  },
+ "js.shellui.dang-ky-de-hoi-tiep": {
+  "t": "注册后继续提问",
+  "h": "a057c9d0"
+ },
+ "js.shellui.dang-ky-link": {
+  "t": "注册",
+  "h": "d07fbd12"
+ },
  "js.shellui.dang-ky-mien-phi": {
   "t": "免费注册 →",
   "h": "89d5985d"
@@ -16286,6 +16410,10 @@
  "js.shellui.dang-ky-mien-phi-t076": {
   "t": "免费注册",
   "h": "71ddeeae"
+ },
+ "js.shellui.dang-ky-mui-ten": {
+  "t": "注册 →",
+  "h": "8a16fca1"
  },
  "js.shellui.dang-ky-nhan-them": {
   "t": "注册以获得更多",
@@ -16298,6 +16426,10 @@
  "js.shellui.dang-nhap": {
   "t": "登录",
   "h": "1afd3f6b"
+ },
+ "js.shellui.dang-nhap-de-hoi": {
+  "t": "登录后提问",
+  "h": "a9d200a9"
  },
  "js.shellui.dang-phan-tich": {
   "t": "<p><i>分析中…</i></p>",
@@ -16362,6 +16494,10 @@
  "js.shellui.de-hoi-thay-xong-se-tu": {
   "t": "来问老师——完成后会自动回来继续解读。命盘仍可免费查看。",
   "h": "d47c354b"
+ },
+ "js.shellui.de-hoi-thay-xong-se-tu-quay-lai": {
+  "t": "后即可向老师提问,完成后会自动回到这里继续论断。",
+  "h": "c7438268"
  },
  "js.shellui.de-hoi-tiep": {
   "t": "以继续提问。",
@@ -16510,6 +16646,10 @@
  "js.shellui.dung": {
   "t": "，用神 **",
   "h": "847dd55f"
+ },
+ "js.shellui.dung-luong-de-hoi-thay": {
+  "t": "随时用点数向老师提问",
+  "h": "1443053e"
  },
  "js.shellui.dung-roi-thay": {
   "t": "没错，老师",
@@ -17022,6 +17162,10 @@
  "js.shellui.hoi-thay": {
   "t": "问老师",
   "h": "c9ffbbaf"
+ },
+ "js.shellui.hoi-thay-can-tai-khoan": {
+  "t": "向老师提问需要帐号。",
+  "h": "062940e2"
  },
  "js.shellui.hoi-thay-qua-zalo-quet-ma": {
   "t": "<div><b>透过 Zalo 请教老师</b><small>用 Zalo 扫码并发送问题，老师立即回复</small></div></div>",
@@ -32651,6 +32795,10 @@
   "t": "<span class=\"ic\" data-icon=\"bar-chart-3\"></span><span><b>十二宫命盘</b>——主星、辅星、四化俱全</span>",
   "h": "b0b67e2b"
  },
+ "xlg.lap-la-so-mui-ten": {
+  "t": "排出命盘 →",
+  "h": "88a696a9"
+ },
  "xlg.luan-giai-la-so-tu-vi": {
   "t": "依出生年月日时解读紫微斗数命盘 — 明宝",
   "h": "ee3ea368"
@@ -32667,6 +32815,10 @@
   "t": "明宝",
   "h": "e4158660"
  },
+ "xlg.mo-ban-day-du-13-phan": {
+  "t": "打开 13 章完整论断:",
+  "h": "ccc401f9"
+ },
  "xlg.ngay": {
   "t": "日",
   "h": "368c4575"
@@ -32674,6 +32826,14 @@
  "xlg.nhap-ngay-gio-sinh-he-thong": {
   "t": "输入出生年月日时，系统安星排出十二宫命盘并依古法解读。立即预览，无需注册。",
   "h": "7c5ecf1e"
+ },
+ "xlg.nhap-ngay-gio-sinh-he-thong-2": {
+  "t": "输入出生日期与时辰,系统安星排出十二宫命盘,并依古法论断。",
+  "h": "ea0b56ed"
+ },
+ "xlg.nhap-ngay-gio-sinh-lap-la-so": {
+  "t": "输入出生日期与时辰,依古法排出紫微斗数十二宫命盘;打开 13 章完整论断时才扣点。",
+  "h": "9ff735b2"
  },
  "xlg.nhap-ngay-gio-sinh-xem-truoc": {
   "t": "输入出生年月日时，免费预览十二宫紫微命盘与总论。只有打开 13 部分完整版时才需付费。",

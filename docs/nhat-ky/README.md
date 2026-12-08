@@ -1,6 +1,6 @@
 # Nhật ký phát triển — mục lục
 
-642 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
+644 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
 
 **Bảy file dưới đây KHÔNG được nạp tự động.** Cần thì tra:
 
@@ -31,6 +31,8 @@ Luật rút ra từ các mục này đã được cô đọng lên `CLAUDE.md`. 
 |---:|---|---|---|
 | 1 | 2026-12 | `2026-12.md` | 📚 Thư viện người nổi tiếng: THIẾT KẾ (chưa mã) — dữ liệu 78 MB → bảng `kho_ho_so`, giữ `asRecorded`/lịch vn (lệch 2.243 người nếu đổi), slug `<tên>-q<qid>` + 5.800 redirect, API v1 giữ sống; `docs/luat/thu-vien-nguoi-noi-tieng.md` |
 | 1 | 2026-12 | `2026-12.md` | 🧩 Pha B: Luận Giải phần 1-23 ghép rule-based từ hororacle (0 token; cổng khớp lá số, kill-switch `luan_giai.composer`); bẫy `Pchip` rò global làm kết quả phụ thuộc tiến trình; `check:composer` |
+| 1 | 2026-12 | `2026-12.md` | 🏠 Pha C: trang chủ chỉ bán Luận Giải + Chu Trình, công cụ gom một mục, sidebar, gỡ chữ "miễn phí/dùng thử" (khoá i18n đổi tên, 4 ngôn ngữ) |
+| 1 | 2026-12 | `2026-12.md` | 🔍 Pha B: kiểm toán đã tắt hết (không còn lịch LLM, pg_cron rỗng), `providerOrder` mặc định → anthropic |
 | 1 | 2026-12 | `2026-12.md` | ✂️ Pha A: `preview.enabled` (mặc định TẮT), gỡ lịch `cmo-digest`, provider mặc định → anthropic; `viral.free_gen_*` chỉ là trần, không phải nguồn free |
 | 1 | 2026-12 | `2026-12.md` | 📥 Kho giờ sinh ADB: import THẬT (+13.119 dòng, 5.489 thêm giờ, 4 đổi giờ, kho 285.902), ghép theo tiêu đề enwiki + ngày trùng khít, `--adb-only`; nợ 9.364 link wiki ngôn ngữ khác |
 | 1 | 2026-12 | `2026-12.md` | 🌏 Nơi sinh SG/MY/TH/ID → lịch âm `cn` (`LICH_THEO_NUOC`); vn≠cn 2.037 ngày/1900–2100; ⚠️ TH/Jakarta giờ chi lệch +1h so với đồng hồ |
