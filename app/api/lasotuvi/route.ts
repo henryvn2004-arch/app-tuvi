@@ -28,6 +28,9 @@ import { authUserFromRequest } from '@/lib/api/tool-helpers';
 import { previewEnabled, previewGateFor, previewIpHash } from '@/lib/billing/anon-preview';
 import { previewKey, previewCacheGet, previewCachePut } from '@/lib/llm/preview-cache';
 import { hasAnySlugAccess, paywallDisabled, hasToppedUp } from '@/lib/billing/credits';
+// Pha B: phần 1-23 ghép rule-based (0 token) — lib/composer/index.ts. Phần 24 + mọi ca lệch/lỗi → LLM như cũ.
+import { composeLuanGiaiPhan, composerEnabled } from '@/lib/composer';
+import { getConfigValue } from '@/lib/config/appConfig';
 
 // ─── LLM client (Gemini-primary + Anthropic-backup) ────────────
 // Trả shape Anthropic ({content, stop_reason, usage}) dù provider nào → vòng
@@ -250,9 +253,11 @@ async function runPost(request: NextRequest) {
 
   if (action === 'chat') return body.stream ? handleChatStream(body) : handleChat(body);
 
-  const { laSoText, phan, docs, hoTen, gioiTinh, slug, bundleSlug, namXem, anonId } = body as {
+  const { laSoText, phan, docs, hoTen, gioiTinh, slug, bundleSlug, namXem, anonId, birth } = body as {
     laSoText?: string; phan?: number; docs?: string; hoTen?: string; gioiTinh?: string;
     slug?: string; bundleSlug?: string; namXem?: number; anonId?: string;
+    // Giờ/nơi sinh (additive — client cũ không gửi ⇒ đường LLM). Xem lib/composer/index.ts ComposerBirthIn.
+    birth?: unknown;
   };
   if (!laSoText || !phan) return err('Thiếu dữ liệu', 400);
   const phanNum = Number(phan);
@@ -403,6 +408,17 @@ async function runPost(request: NextRequest) {
       // ở đầu `_runFreePreview`). KHÔNG đổi status/message cho client cũ chưa đọc `reason`.
       return ok({ error: 'Đã hết lượt xem trước miễn phí.', reason: gate.reason }, 402);
     }
+  }
+
+  // ── Bộ ghép rule-based (Pha B) ───────────────────────────────────────────
+  // ĐỨNG SAU mọi cổng (xem trước · sở hữu slug) nên paywall không đổi một chữ. Chỉ phần 1-23, chỉ tiếng
+  // Việt, chỉ khi client gửi `birth` VÀ lá số server dựng KHỚP `laSoText` client — còn lại rơi xuống LLM.
+  // Không ghi `llm_usage` (không có model) và không đụng `previewCachePut` (ghép lại rẻ hơn một dòng DB).
+  if (birth && locale === 'vi' && phanNum >= 1 && phanNum <= 23
+      && await composerEnabled(() => getConfigValue('luan_giai.composer', 'on'))) {
+    const c = composeLuanGiaiPhan({ phan: phanNum, laSoText, gioiTinh, namXem, birth });
+    if (c.ok) return ok({ luanGiai: c.text, phan, engine: 'composer' });
+    console.warn(`[lasotuvi] composer bỏ phần ${phanNum} → LLM (${c.reason})`);
   }
 
   let systemForLLM: string;
