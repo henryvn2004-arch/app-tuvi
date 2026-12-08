@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS kho_ho_so (
   m3         JSONB,      -- sự kiện M3 (top 10.000): mảng RawEvent, thường NULL
   wd         JSONB,      -- Wikidata không năm: { "P26": [[giáTrị, nhãn, sitelinks, kếtThúc]] }
   gio        SMALLINT CHECK (gio BETWEEN 0 AND 11),  -- giờ ước tính sẵn (canh 0..11); NULL = tính lúc render
+  noi        JSONB,      -- nơi sinh { iso: 'US', tz: 'America/Los_Angeles' } (hororacle dựng từ Wikidata); NULL = chưa có
   boc        JSONB,      -- bóc Haiku/P4 đã vá bản vi (~3,5k người): { nguon, su_kien, duDuLieu?, chon?, t0x? }
   nguon_ver  TEXT NOT NULL,                       -- commit hororacle sinh ra dòng này
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()

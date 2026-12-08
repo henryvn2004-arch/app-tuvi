@@ -22,6 +22,8 @@ const FROM = arg('--from', '/home/user/hororacle');
 const APPLY = process.argv.includes('--apply');
 const TU_SHARD = Number(arg('--tu-shard', 0)) || 0;
 const MAU = Number(arg('--mau', 3)) || 0;
+// --noi <tệp>: nơi sinh do hororacle dựng (JSON hoặc .gz): { qid: { iso, tz } } hoặc { qid: [iso, tz] }. Chưa có ⇒ cột `noi` để NULL.
+const NOI_FILE = arg('--noi', null);
 const SHARDS = 256;
 const BATCH = 500;
 const K = join(FROM, 'data', 'kho');
@@ -121,7 +123,18 @@ function dungBoc() {
 // ── chạy ───────────────────────────────────────────────────────────────────────
 const kho = APPLY ? await qidsTuDb() : dsQids();
 const boc = dungBoc();
-const stat = { rows: 0, t0: 0, m3: 0, wd: 0, gio: 0, boc: 0, bytes: 0, boQuaNgoaiKho: 0 };
+const noiRaw = NOI_FILE
+  ? NOI_FILE.endsWith('.gz')
+    ? gz(NOI_FILE)
+    : JSON.parse(readFileSync(NOI_FILE, 'utf8'))
+  : {};
+const noiOf = (qid) => {
+  const v = noiRaw[qid];
+  if (!v) return null;
+  const [iso, tz] = Array.isArray(v) ? v : [v.iso, v.tz];
+  return /^[A-Za-z]{2}$/.test(iso || '') ? { iso: iso.toUpperCase(), ...(tz ? { tz } : {}) } : null;
+};
+const stat = { rows: 0, t0: 0, m3: 0, wd: 0, gio: 0, noi: 0, boc: 0, bytes: 0, boQuaNgoaiKho: 0 };
 const mau = [];
 const U = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = process.env.SUPABASE_SERVICE_KEY;
@@ -173,12 +186,13 @@ for (let k = TU_SHARD; k < SHARDS; k++) {
       m3: m3[qid]?.length ? m3[qid] : null,
       wd: wd[qid] && Object.keys(wd[qid]).length ? wd[qid] : null,
       gio: Number.isInteger(gio[qid]) && gio[qid] >= 0 && gio[qid] <= 11 ? gio[qid] : null,
+      noi: noiOf(qid),
       boc: bs.get(qid) ?? null,
       nguon_ver: ver,
     };
-    if (!row.t0 && !row.m3 && !row.wd && row.gio === null && !row.boc) continue;
+    if (!row.t0 && !row.m3 && !row.wd && row.gio === null && !row.noi && !row.boc) continue;
     stat.rows++;
-    for (const c of ['t0', 'm3', 'wd', 'boc']) if (row[c]) stat[c]++;
+    for (const c of ['t0', 'm3', 'wd', 'noi', 'boc']) if (row[c]) stat[c]++;
     if (row.gio !== null) stat.gio++;
     stat.bytes += JSON.stringify(row).length;
     if (mau.length < MAU && row.t0 && row.wd) mau.push(row);
@@ -196,7 +210,14 @@ console.log(
       nguon_ver: ver,
       qid_trong_kho: kho.size,
       dong: stat.rows,
-      cot_co_du_lieu: { t0: stat.t0, m3: stat.m3, wd: stat.wd, gio: stat.gio, boc: stat.boc },
+      cot_co_du_lieu: {
+        t0: stat.t0,
+        m3: stat.m3,
+        wd: stat.wd,
+        gio: stat.gio,
+        noi: stat.noi,
+        boc: stat.boc,
+      },
       json_tho_MB: +(stat.bytes / 1e6).toFixed(1),
       bo_qua_ngoai_kho: stat.boQuaNgoaiKho,
     },
