@@ -138,42 +138,43 @@ button { font: inherit; cursor: pointer; }
 .sec-head h2, .sec-head h1 { font-size: 18px; margin: 0; font-weight: 800; color: var(--ink); flex: 1; }
 .sec-head .more { font-size: 13.5px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
 
-/* ── Tool grid ──────────────────────────────────────────────── */
-.tools-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
-.tool-card { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
-.tool-ic { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: #f4f2ec; overflow: hidden; }
-.tool-ic img { width: 100%; height: 100%; object-fit: cover; }
-.tool-card span { font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.btn-primary { display: inline-block; padding: 13px 30px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 700; font-size: 15px; }
+.btn-primary:hover { opacity: .92; }
 .t-gold { background: var(--gold-soft); color: #8a6a2f; }
 .t-blue { background: var(--blue-soft); color: #35618c; }
 .t-pink { background: var(--terracotta-soft); color: var(--terracotta); }
 .t-green { background: var(--green-soft); color: #4d7d78; }
 
+/* ── Tử Vi Luận Giải — màn hình đầu (2026-12-07) ── */
+.hero-luan { padding: 34px 0 10px; text-align: center; }
+.hl-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #8a6a2f; margin-bottom: 10px; }
+.hl-eyebrow .ic { width: 16px; height: 16px; display: inline-flex; }
+.hero-luan h1 { font-size: 36px; line-height: 1.2; font-weight: 800; margin: 0 0 10px; color: var(--ink); text-wrap: balance; }
+.hero-sub { font-size: 15px; line-height: 1.6; color: var(--ink-soft); margin: 0 auto 22px; max-width: 58ch; }
+.hl-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; max-width: 880px; margin: 0 auto; text-align: left; }
+.hl-card { display: flex; flex-direction: column; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px 22px 20px; min-height: 290px; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.hl-card:hover { border-color: var(--gold); box-shadow: 0 6px 18px rgba(15,42,61,.08); transform: translateY(-2px); }
+.hl-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.hl-main { background: var(--navy); border-color: var(--navy); color: #fff; }
+.hl-main .hl-desc, .hl-main .hl-price { color: rgba(255,255,255,.85); }
+.hl-ic { width: 64px; height: 64px; border-radius: 18px; overflow: hidden; background: #f4f2ec; }
+.hl-ic img { width: 100%; height: 100%; object-fit: cover; }
+.hl-card h2 { font-size: 22px; line-height: 1.25; margin: 6px 0 0; font-weight: 800; }
+.hl-desc { font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); margin: 0; flex: 1; }
+.hl-price { font-size: 15px; font-weight: 700; color: var(--ink); min-height: 22px; }
+.hl-lg { font-weight: 500; opacity: .8; }
+.hl-cta { align-self: flex-start; padding: 11px 22px; border-radius: 999px; background: var(--gold); color: #1d1608; font-weight: 700; font-size: 14.5px; }
+.hl-cta.alt { background: var(--navy); color: #fff; }
+.hl-note { font-size: 12.5px; color: var(--ink-faint); margin: 14px 0 0; }
+.tools-one { max-width: 100%; }
 @media (max-width: 680px) {
-  .tools-grid { grid-template-columns: repeat(4, 1fr); gap: 12px 8px; }
-  .tools-grid > .tool-card:nth-child(n+12):not(.tool-all) { display: none; }
-  .hero-tools { padding: 22px 0 4px; }
-  .hero-tools h1 { font-size: 26px; }
+  .hero-luan { padding: 22px 0 4px; }
+  .hero-luan h1 { font-size: 26px; }
   .hero-sub { font-size: 14px; margin-bottom: 16px; }
-  .hero-grid .tool-card { padding: 10px 4px 8px; border-radius: 14px; }
-  .tool-ic { width: 50px; height: 50px; border-radius: 14px; }
-  .tool-card span { font-size: 11.5px; }
+  .hl-grid { grid-template-columns: 1fr; }
+  .hl-card { min-height: 0; }
 }
-
-/* ── Công cụ — màn hình đầu (2026-11-25): thẻ to, chạm phát vào thẳng công cụ ── */
-.hero-tools { padding: 34px 0 6px; }
-.hero-tools h1 { font-size: 36px; line-height: 1.2; font-weight: 800; margin: 0 0 10px; text-align: center; color: var(--ink); text-wrap: balance; }
-.hero-sub { font-size: 15px; line-height: 1.6; color: var(--ink-soft); margin: 0 auto 22px; max-width: 58ch; text-align: center; }
-.hero-grid { gap: 12px; }
-.hero-grid .tool-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 8px 12px; transition: border-color .15s, box-shadow .15s, transform .15s; }
-.hero-grid .tool-card:hover { border-color: var(--gold); box-shadow: 0 6px 18px rgba(15,42,61,.08); transform: translateY(-2px); }
-.hero-grid .tool-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.tool-all .tool-ic { background: var(--navy); color: #fff; }
-.tool-all .tool-ic .ic { width: 26px; height: 26px; display: inline-flex; color: #fff; } /* `.tool-card span` (chữ đậm) cũng khớp thẻ span của icon ⇒ phải đặt màu ngay trên icon */
-.hero-more { text-align: center; margin: 20px 0 0; }
-.btn-primary { display: inline-block; padding: 13px 30px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 700; font-size: 15px; }
-.btn-primary:hover { opacity: .92; }
-@media (prefers-reduced-motion: reduce) { .hero-grid .tool-card { transition: none; } .hero-grid .tool-card:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hl-card { transition: none; } .hl-card:hover { transform: none; } }
 
 /* ── Hỏi thầy — ô hỏi ngay dưới công cụ (trang chủ chat, 2026-09-26) ──────────
    Nhìn vào là biết đây là chỗ HỎI: lời chào + ô hỏi + vài câu gợi ý, không
@@ -338,36 +339,33 @@ button { font: inherit; cursor: pointer; }
 <!-- ═══════════════ HEADER — dùng chung nav.js, KHÔNG tự dựng riêng ═══════════════ -->
 <div id="nav-ph" style="height:60px;background:#FBFAF6"></div>
 
-<!-- ═══════════════ HỎI THẦY — màn hình đầu ═══════════════ -->
-<!-- ═══════════════ CÔNG CỤ — màn hình đầu (2026-11-25) ═══════════════
-     Đích khách cần tới là công cụ: bấm thẻ nào là VÀO THẲNG công cụ đó trong app
-     (`/app/<tên>`, không đi qua trang trung gian). Link cũ `/app-*.html` đã đổi sang URL
-     chuẩn trong app để thanh bên sáng đúng mục. Nút "Tất cả công cụ" → `/app/cong-cu`.
-     Ô "Hỏi Thầy" (kể chuyện cho thầy) hạ xuống ngay bên dưới, không bị bỏ. -->
-<section class="hero-tools">
+<!-- ═══════════════ TỬ VI LUẬN GIẢI — màn hình đầu (2026-12-07, Pha C) ═══════════════
+     Chỉ bán MỘT thứ ở vùng nổi bật: Luận Giải Lá Số (13 phần) + Chu Trình Cuộc Đời.
+     Mọi công cụ khác gom về MỘT mục "Công cụ" (/app/cong-cu) ở dưới — URL cũ giữ nguyên.
+     Giá KHÔNG chép số: `data-tvp-price*` do tool-prices.js điền (USD chính, Lượng trong ngoặc).
+     Không còn xem trước miễn phí (preview.enabled=false): không hứa "xem thử/miễn phí". -->
+<section class="hero-luan">
   <div class="wrap">
-    <h1 data-i18n="home.chon-cong-cu-ban-can" class="serif">Chọn công cụ bạn cần</h1>
-    <p data-i18n="home.bam-vao-cong-cu-de-xem" class="hero-sub">Bấm vào công cụ là vào xem ngay: lá số Tử Vi, Bát Tự, xem tuổi, ngày tốt, tướng số, phong thủy.</p>
-    <div class="tools-grid hero-grid">
-      <a class="tool-card" href="/app/luan-giai"><div class="tool-ic"><img width="56" height="56" src="/mascot/tool-icons/luan-giai.webp" alt="" decoding="async"></div><span data-i18n="home.luan-giai-la-so">Luận Giải<br>Lá Số</span></a>
-      <a class="tool-card" href="/app/chu-trinh-cuoc-doi"><div class="tool-ic"><img width="56" height="56" src="/mascot/tool-icons/chu-trinh-cuoc-doi.webp" alt="" decoding="async"></div><span data-i18n="home.chu-trinh-cuoc-doi">Chu Trình<br>Cuộc Đời</span></a>
-      <a class="tool-card" href="/app/bat-tu"><div class="tool-ic"><img width="56" height="56" src="/mascot/tool-icons/tu-binh-bat-tu.webp" alt="" decoding="async"></div><span data-i18n="home.tu-binh-bat-tu">Tử Bình<br>Bát Tự</span></a>
-      <a class="tool-card" href="/app/than-so-hoc"><div class="tool-ic"><img width="56" height="56" src="/mascot/tool-icons/than-so-hoc.webp" alt="" decoding="async"></div><span data-i18n="home.than-so-hoc">Thần Số<br>Học</span></a>
-      <a class="tool-card" href="/app/xem-tuoi"><div class="tool-ic"><img width="56" height="56" src="/mascot/tool-icons/xem-tuoi.webp" alt="" decoding="async"></div><span data-i18n="home.xem-tuoi-vo-chong">Xem Tuổi<br>Vợ Chồng</span></a>
-      <a class="tool-card" href="/app/gio-sinh"><div class="tool-ic"><img width="56" height="56" src="/mascot/tool-icons/gio-sinh.webp" alt="" decoding="async"></div><span data-i18n="home.xac-dinh-gio-sinh-632h">Xác Định<br>Giờ Sinh</span></a>
-      <a class="tool-card" href="/app/van-han-nam"><div class="tool-ic"><img width="56" height="56" src="/mascot/tool-icons/van-han-nam.webp" alt="" decoding="async"></div><span data-i18n="home.van-han-12-thang-toi">Vận Hạn<br>12 Tháng Tới</span></a>
-      <a class="tool-card" href="/app/ngay-tot"><div class="tool-ic"><img width="56" height="56" src="/mascot/tool-icons/ngay-tot.webp" alt="" decoding="async"></div><span data-i18n="home.xem-ngay-tot-xau">Xem Ngày<br>Tốt Xấu</span></a>
-      <a class="tool-card" href="/app/cong-so"><div class="tool-ic"><img width="56" height="56" src="/mascot/tool-icons/cong-so.webp" alt="" decoding="async"></div><span data-i18n="home.tu-vi-cong-so-hn">Tử Vi<br>Công Sở &amp; HN</span></a>
-      <a class="tool-card" href="/app/phong-thuy"><div class="tool-ic"><img width="56" height="56" src="/mascot/tool-icons/phong-thuy.webp" alt="" decoding="async"></div><span data-i18n="home.phong-thuy-ung-dung">Phong Thủy<br>Ứng Dụng</span></a>
-      <a class="tool-card" href="/app/xem-lam-an"><div class="tool-ic"><img width="56" height="56" src="/mascot/tool-icons/hop-tac-lam-an.webp" alt="" decoding="async"></div><span data-i18n="home.hop-tac-lam-an">Hợp Tác<br>Làm Ăn</span></a>
-      <a class="tool-card" href="/app/dien-tuong"><div class="tool-ic"><img width="56" height="56" src="/mascot/tool-icons/dien-tuong.webp" alt="" decoding="async"></div><span data-i18n="home.dien-tuong-xem-tuong-mat">Diện Tướng<br>Xem Tướng Mặt</span></a>
-      <a class="tool-card" href="/app/nhan-tuong"><div class="tool-ic"><img width="56" height="56" src="/mascot/tool-icons/nhan-tuong.webp" alt="" loading="lazy"></div><span data-i18n="home.nhan-tuong-xem-tuong-mat">Nhãn Tướng<br>Xem Tướng Mắt</span></a>
-      <a class="tool-card" href="/app/thu-tuong"><div class="tool-ic"><img width="56" height="56" src="/mascot/tool-icons/thu-tuong.webp" alt="" loading="lazy"></div><span data-i18n="home.thu-tuong-xem-chi-tay">Thủ Tướng<br>Xem Chỉ Tay</span></a>
-      <a class="tool-card" href="/app/thanh-tuong"><div class="tool-ic"><img width="56" height="56" src="/mascot/tool-icons/thanh-tuong.webp" alt="" loading="lazy"></div><span data-i18n="home.thanh-tuong-xem-giong-noi">Thanh Tướng<br>Xem Giọng Nói</span></a>
-      <a class="tool-card" href="/app/khi-sac"><div class="tool-ic"><img width="56" height="56" src="/mascot/tool-icons/khi-sac.webp" alt="" loading="lazy"></div><span data-i18n="home.khi-sac-van-khi-ngan-han">Khí Sắc<br>Vận Khí Ngắn Hạn</span></a>
-      <a class="tool-card tool-all" href="/app/cong-cu"><div class="tool-ic"><span class="ic" data-icon="layout-grid"></span></div><span data-i18n="home.tat-ca-cong-cu">Tất cả<br>công cụ</span></a>
+    <div data-i18n="home.tu-vi-luan-giai-eyebrow" class="hl-eyebrow"><span class="ic" data-icon="scroll-text"></span>Tử Vi Luận Giải</div>
+    <h1 data-i18n="home.la-so-cua-rieng-ban-duoc-luan" class="serif">Lá số của riêng bạn, luận giải theo cổ pháp</h1>
+    <p data-i18n="home.nhap-ngay-gio-sinh-nhom-minh-bao" class="hero-sub">Nhập ngày giờ sinh: hệ thống an sao lập lá số 12 cung, rồi nhóm Minh Bảo luận từng cung một, kèm bản PDF tải về.</p>
+    <div class="hl-grid">
+      <a class="hl-card hl-main" href="/app/luan-giai">
+        <div class="hl-ic"><img width="64" height="64" src="/mascot/tool-icons/luan-giai.webp" alt="" decoding="async"></div>
+        <h2 data-i18n="home.luan-giai-la-so-13-phan" class="serif">Luận Giải Lá Số · 13 phần</h2>
+        <p data-i18n="home.moi-cung-mot-phan-luan-rieng" class="hl-desc">Mỗi cung một phần luận riêng, cách cục và tứ hoá từng cung, kèm bản PDF đầy đủ.</p>
+        <div class="hl-price"><span class="vnd" data-tvp-price-vnd="laso"></span> <span class="hl-lg">(<span data-tvp-price="laso">…</span> <span data-i18n="home.luong">Lượng</span>)</span></div>
+        <span data-i18n="home.luan-giai-la-so-cua-toi" class="hl-cta">Luận giải lá số của tôi →</span>
+      </a>
+      <a class="hl-card" href="/app/chu-trinh-cuoc-doi">
+        <div class="hl-ic"><img width="64" height="64" src="/mascot/tool-icons/chu-trinh-cuoc-doi.webp" alt="" decoding="async"></div>
+        <h2 data-i18n="home.chu-trinh-cuoc-doi-2" class="serif">Chu Trình Cuộc Đời</h2>
+        <p data-i18n="home.cac-chang-dai-van-tu-nho" class="hl-desc">Các chặng đại vận từ nhỏ đến già: lúc nào thuận, lúc nào cần giữ mình.</p>
+        <div class="hl-price"><span class="vnd" data-tvp-price-vnd="chu-trinh-cuoc-doi"></span> <span class="hl-lg">(<span data-tvp-price="chu-trinh-cuoc-doi">…</span> <span data-i18n="home.luong-2">Lượng</span>)</span></div>
+        <span data-i18n="home.xem-chu-trinh-cua-toi" class="hl-cta alt">Xem chu trình của tôi →</span>
+      </a>
     </div>
-    <p class="hero-more"><a data-i18n="home.xem-tat-ca-cong-cu" class="btn-primary" href="/app/cong-cu">Xem tất cả công cụ →</a></p>
+    <p data-i18n="home.gia-hien-tren-moi-nut" class="hl-note">Mỗi lá số chỉ tính một lần; xem lại về sau không tốn thêm.</p>
   </div>
 </section>
 
@@ -386,7 +384,7 @@ button { font: inherit; cursor: pointer; }
       <label data-i18n="home.cau-hoi-cua-ban" for="askInput" class="sr-only">Câu hỏi của bạn</label>
       <textarea data-i18n-attr="placeholder:home.vi-du-nam-toi-toi-co" id="askInput" name="q" rows="2" maxlength="500" required placeholder="Ví dụ: Năm tới tôi có nên nghỉ việc ra làm riêng không?"></textarea>
       <div class="ask-row">
-        <span data-i18n="home.hoi-thu-mien-phi-khong-can" class="ask-note">Hỏi thử miễn phí, không cần đăng nhập</span>
+        <span data-i18n="home.dang-nhap-de-hoi-thay" class="ask-note">Đăng nhập để hỏi Thầy</span>
         <button data-i18n-attr="aria-label:home.gui-cau-hoi" type="submit" class="ask-send" id="askSend" aria-label="Gửi câu hỏi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </form>
@@ -541,6 +539,20 @@ button { font: inherit; cursor: pointer; }
   </div>
 </section>
 
+<!-- ═══════════════ CÔNG CỤ — MỘT mục duy nhất (2026-12-07): mọi công cụ khác gom ở /app/cong-cu ═══════════════ -->
+<section class="explore-sec">
+  <div class="wrap">
+    <div class="sec-head"><span class="ic" data-icon="layout-grid"></span><h2 data-i18n="home.cong-cu">Công cụ</h2></div>
+    <a class="explore-card tools-one" href="/app/cong-cu">
+      <div class="explore-body">
+        <h3 data-i18n="home.bat-tu-xem-tuoi-ngay-tot-tuong">Bát Tự, xem tuổi, ngày tốt, tướng số, phong thủy…</h3>
+        <p data-i18n="home.cac-cong-cu-le-gom-o-mot-cho">Các công cụ lẻ khác gom ở một chỗ, mỗi công cụ vào thẳng và có giá ghi rõ.</p>
+        <span data-i18n="home.xem-tat-ca-cong-cu" class="explore-cta outline">Xem tất cả công cụ →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
 <!-- ═══════════════ KHÁCH HÀNG NÓI GÌ ═══════════════ -->
 <div id="home-rv-host"></div>
 
@@ -589,9 +601,21 @@ button { font: inherit; cursor: pointer; }
 </div>
 
 <script src="/nav.js?v=50"></script>
+<script src="/tool-prices.js?v=12"></script>
 <script>window.TestimonialsNoAutoRun = true;</script>
 <script src="/testimonials.js?v=2"></script>
 <script>
+(function () {
+  // ── Giá USD (chính) cạnh số Lượng — nguồn DUY NHẤT ToolPrices.usdLabel; đọc hụt thì để trống ──
+  if (!window.ToolPrices) return;
+  window.ToolPrices.load().then(function () {
+    document.querySelectorAll('[data-tvp-price-vnd]').forEach(function (el) {
+      var c = window.ToolPrices.get(el.getAttribute('data-tvp-price-vnd'));
+      var lbl = c != null ? window.ToolPrices.usdLabel(c) : '';
+      el.textContent = lbl || '';
+    });
+  }).catch(function () {});
+})();
 (function () {
   // ── Hỏi thầy: chọn thầy theo chủ đề rồi mở rail của thầy đó ─────────
   // /api/thay-hoi chậm/hỏng thì vẫn đi, giao cho thầy Thái Hư — khách đã

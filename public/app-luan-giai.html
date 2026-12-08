@@ -429,14 +429,14 @@ window.SHELL_INTRO={key:'luan-giai'};</script>
 <script src="/tools-shared/nam-luan-select.js?v=1"></script>
 <script src="/tools-shared/cung-ngay-sinh.js?v=4"></script>
 <script src="/tools-shared/nguoi-than.js?v=2"></script>
-<script src="/auth.js?v=12"></script>
+<script src="/auth.js?v=13"></script>
 <script src="/tuvi-paywall.js?v=50"></script>
 <script src="/tools-shared/hook-charts.js?v=4"></script>
 <script src="/tools-shared/fbcard-topic.js?v=2"></script>
 <script src="/tools-shared/hook-facts.js?v=3"></script>
 <script src="/tools-shared/hook-layer.js?v=8"></script>
   <script src="/nav.js?v=50" data-icons-only></script>
-<script src="/shell.js?v=163"></script>
+<script src="/shell.js?v=164"></script>
 <script src="/tools-shared/shell-soft-nav.js?v=49"></script>
 <script src="/tools-shared/ai-loading-steps.js?v=11"></script>
 <script src="/tools-shared/phan-pool.js?v=1"></script>
@@ -492,7 +492,7 @@ function showNamxemStep(){
     ('<div class="frow"><div class="fg" style="width:90px"><label>' + _tvmbT('js.battu.nam-luan', 'Năm luận') + '</label><select id="cInpNamxem"></select></div></div>')+
     '<div class="cost-box" style="margin-top:10px"><div class="cb-l"><span class="cb-ic" data-icon="wallet"></span><div>'+
     ('<div class="cb-title">' + _tvmbT('js.luangiai.chi-phi-su-dung', 'Chi phí sử dụng') + '</div>')+
-    ('<div class="cb-amt">' + _tvmbT('js.luangiai.mien-phi-xem-tong-quan-1', 'Miễn phí — xem tổng quan &amp; 1 phần trước, tính tiền khi mở bản đầy đủ') + '</div>')+
+    ('<div class="cb-amt">' + _tvmbT('js.luangiai.lap-la-so-truoc-tinh-luong', 'Lập lá số ngay. Tính Lượng khi mở bản luận giải đầy đủ.') + '</div>')+
     '</div></div></div>'+
     '<button class="btn-go" type="button" id="namxemNext" style="width:auto;padding:9px 16px;font-size:13px;margin-top:8px">'+_tvmbT('js.luangiai.lap-la-so-luan-ngay','Lập lá số &amp; Luận giải ngay →')+'</button></div>';
   chat.appendChild(el); chat.scrollTop=chat.scrollHeight;
@@ -1613,7 +1613,7 @@ function _renderUnlockBlock(){
   _paintSecLocks(true);
   if(_lgLoggedIn()){
     host.innerHTML=('<button class="btn-go" id="btnUnlock" onclick="initiateLuanGiaiChuyenSau(\'wall\')">' + _tvmbT('js.luangiai.luan-giai-chuyen-sau', '✦ Luận giải chuyên sâu —') + ' <span data-tvp-price="laso">…</span> ' + _tvmbT('js.luangiai.luong', 'Lượng →') + '</button>')+
-      '<p>' + _tvmbT('js.luangiai.ban-vua-doc-1-phan-dau', 'Bạn vừa đọc 1 phần đầu miễn phí. 12 phần còn lại — mỗi cung một phần luận riêng theo cổ pháp — nằm trong bản đầy đủ, kèm bản PDF tải về hoặc gửi qua email.') + '</p>';
+      '<p>' + _tvmbT('js.luangiai.ban-day-du-13-phan', 'Bản đầy đủ gồm 13 phần — mỗi cung một phần luận riêng theo cổ pháp — kèm bản PDF tải về hoặc gửi qua email.') + '</p>';
     TuviPaywall.fillPriceSlots(host);
     // Vừa quay về từ lượt nạp Lượng thành công (đã đăng nhập nên KHÔNG còn đi
     // qua lockPreview nữa, nhánh này mới là nút thật) → tự chạy tiếp.
@@ -1623,8 +1623,8 @@ function _renderUnlockBlock(){
   host.innerHTML='';
   TuviPaywall.lockPreview({
     host:host,
-    title:_tvmbT('js.luangiai.lock-title','⊙ Còn 12 phần nữa đang khoá'),
-    items:[_tvmbT('js.luangiai.lock-pdf','Bản PDF đầy đủ — tải về hoặc gửi qua email trong vài phút'),_tvmbT('js.luangiai.lock-12-cung','12 cung còn lại — mỗi cung một phần luận riêng, viết theo cổ pháp'),_tvmbT('js.luangiai.gate-cach-cuc','Cách cục, tứ hoá và quy tắc của từng cung')],
+    title:_tvmbT('js.luangiai.lock-title-13','⊙ 13 phần luận giải đang khoá'),
+    items:[_tvmbT('js.luangiai.lock-pdf','Bản PDF đầy đủ — tải về hoặc gửi qua email trong vài phút'),_tvmbT('js.luangiai.lock-13-phan','13 phần — mỗi cung một phần luận riêng, viết theo cổ pháp'),_tvmbT('js.luangiai.gate-cach-cuc','Cách cục, tứ hoá và quy tắc của từng cung')],
     cta:_tvmbT('js.luangiai.lock-cta','Mở bản luận đầy đủ →'),
     slug:function(){return _pendingSlug;},
     onUnlock:function(){ return _startLuanGiaiAI(); },

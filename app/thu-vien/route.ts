@@ -306,9 +306,9 @@ export async function GET(): Promise<Response> {
 </div>
 <script src="/track.js?v=8" defer></script>
 <script src="/nav.js?v=50" data-icons-only></script>
-<script src="/auth.js?v=12"></script>
+<script src="/auth.js?v=13"></script>
 <script>window.SHELL_ACTIVE='thu-vien';</script>
-<script src="/shell.js?v=163"></script>
+<script src="/shell.js?v=164"></script>
 </body></html>`;
 
   return new NextResponse(html, {

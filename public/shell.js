@@ -508,12 +508,13 @@
   // Bỏ hẳn tabbar dưới đáy điện thoại: mọi đích của nó đều nằm ở đây.
   // `href` phải khớp đường dẫn mà `shell-soft-nav.js` dùng để tô mục đang mở.
   var SB_NAV = [
+    { id: 'luan-giai', label: T('js.shell.luan-giai-sb', 'Luận Giải'), href: '/app/luan-giai', icon: 'scroll-text' },
+    { id: 'chu-trinh-cuoc-doi', label: T('js.shell.chu-trinh-sb', 'Chu Trình Cuộc Đời'), href: '/app/chu-trinh-cuoc-doi', icon: 'hourglass' },
     { id: 'thay', label: T('js.shell.cac-thay', 'Các Thầy'), href: '/app/thay', icon: 'users' },
     { id: 'cong-cu', label: T('js.shell.cong-cu', 'Công cụ'), href: '/app/cong-cu', icon: 'layout-grid' },
     { id: 'so-la-so', label: T('js.shell.la-so', 'Lá số'), href: '/app/so-la-so', icon: 'folder' },
     { id: 'bao-cao', label: T('js.shell.bao-cao', 'Báo cáo'), href: '/app/bao-cao', icon: 'file-text' },
     { id: 'thu-vien', label: T('js.shell.thu-vien', 'Thư viện'), href: '/thu-vien', icon: 'book-open' },
-    { id: 'hoang-dao', label: T('js.shell.hom-nay', 'Hôm nay'), href: '/app/hoang-dao', icon: 'sunrise' },
   ];
   var SB_MORE = [
     { id: 'tro-chuyen', label: T('js.shell.tat-ca-luot-hoi-thay', 'Tất cả lượt Hỏi Thầy'), href: '/app/tro-chuyen', icon: 'message-circle' },
@@ -3393,8 +3394,8 @@
       // Khách chưa đăng nhập: nói rõ đây là lượt DÙNG THỬ, và lối đi tiếp là
       // ĐĂNG KÝ (kèm con số cụ thể) chứ không phải nạp tiền — người chưa từng
       // dùng thì mời nạp tiền là mời quá sớm.
-      txt = n === 0 ? T('js.shellui.da-het-cau-dung-thu', 'Đã hết câu dùng thử') : T('js.shellui.dung-thu-con', 'Dùng thử: còn <b>') + n + T('js.shellui.cau', '</b> câu');
-      act = ('<a class="rm-a" href="#" data-act="anon-signup">' + T('js.shellui.dang-ky-nhan-them', 'Đăng ký nhận thêm') + '</a>');
+      txt = n === 0 ? T('js.shellui.can-dang-nhap-de-hoi-thay', 'Cần đăng nhập để hỏi Thầy') : T('js.shellui.dung-thu-con', 'Dùng thử: còn <b>') + n + T('js.shellui.cau', '</b> câu');
+      act = ('<a class="rm-a" href="#" data-act="anon-signup">' + T('js.shellui.dang-nhap-de-hoi', 'Đăng nhập để hỏi') + '</a>');
     } else if (n === 0) {
       txt = T('js.shellui.da-dung-het-luot-hoi', 'Đã dùng hết lượt hỏi');
       act = ('<a class="rm-a" href="/topup.html">' + T('js.shellui.nap-them', 'Nạp thêm') + '</a>');
@@ -3502,15 +3503,15 @@
         '<div class="stm-card">' +
           ('<button class="stm-x" aria-label="' + T('js.shellui.dong', 'Đóng') + '">✕</button>') +
           '<img class="stm-ava" src="' + authorAva() + '" alt="">' +
-          ('<div class="stm-t">' + T('js.shellui.het-phan-dung-thu-roi', 'Hết phần dùng thử rồi…') + '</div>') +
-          '<div class="stm-d">' + esc(thay) + T('js.shellui.con-nhieu-dieu-muon-noi-ve', ' còn nhiều điều muốn nói về lá số này. Đăng ký miễn phí để:') +
+          ('<div class="stm-t">' + T('js.shellui.dang-ky-de-hoi-tiep', 'Đăng ký để hỏi tiếp') + '</div>') +
+          '<div class="stm-d">' + esc(thay) + T('js.shellui.con-nhieu-dieu-muon-noi-ve-tai-khoan', ' còn nhiều điều muốn nói về lá số này. Đăng ký tài khoản để:') +
             '<ul class="stm-ul">' +
-              li(câu ? T('js.shellui.hoi-thay-them', 'Hỏi Thầy thêm <b>') + câu + T('js.shellui.cau-mien-phi', ' câu</b> miễn phí') + (pendingQ ? T('js.shellui.cau-vua-roi-duoc-tra-loi', ' — câu vừa rồi được trả lời ngay') : '')
-                     : T('js.shellui.duoc-tang-luot-hoi-thay-mien', 'Được tặng lượt hỏi Thầy miễn phí')) +
+              li(câu ? T('js.shellui.hoi-thay-them', 'Hỏi Thầy thêm <b>') + câu + T('js.shellui.cau-bang-luong-tang', ' câu</b> bằng Lượng tặng kèm') + (pendingQ ? T('js.shellui.cau-vua-roi-duoc-tra-loi', ' — câu vừa rồi được trả lời ngay') : '')
+                     : T('js.shellui.dung-luong-de-hoi-thay', 'Dùng Lượng để hỏi Thầy bất cứ lúc nào')) +
               li(T('js.shellui.luu-la-so-va-cuoc-tro', 'Lưu lá số và cuộc trò chuyện — đổi máy vẫn còn')) +
               li(T('js.shellui.moi-sang-nhan-van-ngay-rieng', 'Mỗi sáng nhận vận ngày riêng cho lá số của bạn')) +
             '</ul></div>' +
-          ('<button class="stm-btn" type="button" data-act="do-signup">' + T('js.shellui.dang-ky-mien-phi', 'Đăng ký miễn phí →') + '</button>') +
+          ('<button class="stm-btn" type="button" data-act="do-signup">' + T('js.shellui.dang-ky-mui-ten', 'Đăng ký →') + '</button>') +
           ('<button class="stm-later" type="button">' + T('js.shellui.de-sau', 'Để sau') + '</button>') +
         '</div>';
       document.body.appendChild(wrap);
@@ -4593,7 +4594,7 @@
   // lúc mở (y hệt cả 4 trang thật — không trang nào gọi lại setContext() sau
   // khi có kết quả), streamed text ở lại trong lịch sử chat làm "kết quả".
   function runTuongMatSSE(chat, toolId, opts) {
-    ensureScripts(['/auth.js?v=12', '/tuvi-paywall.js?v=50'], function (err) {
+    ensureScripts(['/auth.js?v=13', '/tuvi-paywall.js?v=50'], function (err) {
       if (err || typeof TuviPaywall === 'undefined') { inlineErrorBubble(chat, T('js.shellui.khong-nap-duoc-cong-thanh-toan', 'không nạp được cổng thanh toán.')); return; }
       Shell.setContext({ toolId: toolId, label: opts.label, placeholder: opts.placeholder, greeting: opts.greeting, chips: opts.chips });
       var bubble = inlPhotoBubble(chat, '<p>' + esc(opts.uploadHint) + '</p>', '', T('js.shellui.phan-tich', 'Phân tích →'), function (photo, bubbleEl, showErr) {
@@ -4666,7 +4667,7 @@
   // /api/tuong-mat, kết quả JSON. Trang thật gọi LẠI Shell.setContext() sau
   // khi có kết quả (label/greeting/chips theo đúng response) — replay y hệt.
   function runTuongMatJSON(chat, toolId, opts) {
-    ensureScripts(['/auth.js?v=12', '/tuvi-paywall.js?v=50'], function (err) {
+    ensureScripts(['/auth.js?v=13', '/tuvi-paywall.js?v=50'], function (err) {
       if (err || typeof TuviPaywall === 'undefined') { inlineErrorBubble(chat, T('js.shellui.khong-nap-duoc-cong-thanh-toan', 'không nạp được cổng thanh toán.')); return; }
       Shell.setContext({ toolId: toolId, label: opts.label, placeholder: opts.placeholder, greeting: opts.greeting, chips: opts.chips });
       var bubble = inlPhotoBubble(chat, '<p>' + esc(opts.uploadHint) + '</p>', opts.extraFieldsHtml || '', T('js.shellui.phan-tich', 'Phân tích →'), function (photo, bubbleEl, showErr) {
@@ -4787,7 +4788,7 @@
   // 'bat-trach' (bước 17), không chép công thức lần hai.
   var DOOR_DIR_OPTS = [['S', T('js.shellui.huong-nam', 'Nam')], ['N', T('js.shellui.huong-bac', 'Bắc')], ['E', T('js.shellui.huong-dong', 'Đông')], ['W', T('js.shellui.huong-tay', 'Tây')], ['SE', T('js.shellui.huong-dong-nam', 'Đông Nam')], ['SW', T('js.shellui.huong-tay-nam', 'Tây Nam')], ['NE', T('js.shellui.huong-dong-bac', 'Đông Bắc')], ['NW', T('js.shellui.huong-tay-bac', 'Tây Bắc')]];
   function runPhongThuyPhoto(chat, toolId, opts) {
-    ensureScripts(['/auth.js?v=12', '/tuvi-paywall.js?v=50', '/tools-shared/bat-trach.js?v=3'], function (err) {
+    ensureScripts(['/auth.js?v=13', '/tuvi-paywall.js?v=50', '/tools-shared/bat-trach.js?v=3'], function (err) {
       if (err || typeof TuviPaywall === 'undefined' || typeof BatTrachTool === 'undefined') { inlineErrorBubble(chat, T('js.shellui.khong-nap-duoc-cong-thanh-toan', 'không nạp được cổng thanh toán.')); return; }
       Shell.setContext({ toolId: toolId, label: opts.label, placeholder: opts.placeholder, greeting: opts.greeting, chips: opts.chips });
       var extraOpts = opts.extraOptions.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('');
@@ -4898,7 +4899,7 @@
   // được 3/6 trục Cốt/Nhục/Thế — không phải suy diễn, chính trang thật cũng
   // chỉ đo được ngần đó khi người dùng chọn nhánh ảnh thay vì ký sống).
   function runButTuong(chat, toolId) {
-    ensureScripts(['/auth.js?v=12', '/tuvi-paywall.js?v=50', '/tools-shared/but-tuong.js'], function (err) {
+    ensureScripts(['/auth.js?v=13', '/tuvi-paywall.js?v=50', '/tools-shared/but-tuong.js'], function (err) {
       if (err || typeof TuviPaywall === 'undefined' || typeof BuTuongTool === 'undefined') { inlineErrorBubble(chat, T('js.shellui.khong-nap-duoc-cong-thanh-toan', 'không nạp được cổng thanh toán.')); return; }
       Shell.setContext({
         toolId: toolId, label: T('js.shellui.but-tuong', 'Bút Tướng'), placeholder: T('js.shellui.hoi-thay-ve-but-tuong', 'Hỏi thầy về bút tướng…'),
@@ -4947,7 +4948,7 @@
   // ── Trả phí KHÔNG cần ảnh (mau-sac-hop-menh/trang-phuc-theo-ngay) — vẫn
   // qua requireCredits(), chỉ khác chỗ input là field chứ không phải ảnh.
   function runMauSacHopMenh(chat, toolId) {
-    ensureScripts(['/auth.js?v=12', '/tuvi-paywall.js?v=50', '/tools-shared/bat-trach.js?v=3'], function (err) {
+    ensureScripts(['/auth.js?v=13', '/tuvi-paywall.js?v=50', '/tools-shared/bat-trach.js?v=3'], function (err) {
       if (err || typeof TuviPaywall === 'undefined' || typeof BatTrachTool === 'undefined') { inlineErrorBubble(chat, T('js.shellui.khong-nap-duoc-cong-thanh-toan', 'không nạp được cổng thanh toán.')); return; }
       Shell.setContext({
         toolId: toolId, label: T('js.paywall.mau-sac-hop-menh', 'Màu Sắc Hợp Mệnh'), placeholder: T('js.shellui.hoi-thay-ve-mau-sac-hop', 'Hỏi thầy về màu sắc hợp mệnh…'),
@@ -5013,7 +5014,7 @@
     return { text: T('js.shellui.menh-khac-ngay-ngay-trung-binh', 'Mệnh khắc Ngày — ngày trung bình, cẩn thận') };
   }
   function runTrangPhucTheoNgay(chat, toolId) {
-    ensureScripts(['/auth.js?v=12', '/tuvi-paywall.js?v=50'], function (err) {
+    ensureScripts(['/auth.js?v=13', '/tuvi-paywall.js?v=50'], function (err) {
       if (err || typeof TuviPaywall === 'undefined') { inlineErrorBubble(chat, T('js.shellui.khong-nap-duoc-cong-thanh-toan', 'không nạp được cổng thanh toán.')); return; }
       Shell.setContext({
         toolId: toolId, label: T('js.paywall.trang-phuc-theo-ngay', 'Trang Phục Theo Ngày'), placeholder: T('js.shellui.hoi-thay-ve-trang-phuc-theo', 'Hỏi thầy về trang phục theo ngày…'),
@@ -5923,7 +5924,7 @@
             var _ts = location.search;
             localStorage.setItem('auth_return_to', location.pathname + (/[?&]auto=1\b/.test(_ts) ? _ts : (_ts ? _ts + '&auto=1' : '?auto=1')));
           } catch (e) { /* ignore */ }
-          typing.innerHTML = ('<p>' + T('js.shellui.het-phan-dung-thu', 'Hết phần dùng thử.') + ' <a href="#" id="railSignupLink" style="color:var(--blue);font-weight:600">' + T('js.shellui.dang-ky-mien-phi-t076', 'Đăng ký miễn phí') + '</a> ' + T('js.shellui.de-hoi-tiep-cau-vua-roi', 'để hỏi tiếp — câu vừa rồi sẽ được trả lời ngay sau khi đăng ký.') + '</p>');
+          typing.innerHTML = ('<p>' + T('js.shellui.hoi-thay-can-tai-khoan', 'Hỏi Thầy cần có tài khoản.') + ' <a href="#" id="railSignupLink" style="color:var(--blue);font-weight:600">' + T('js.shellui.dang-ky-link', 'Đăng ký') + '</a> ' + T('js.shellui.de-hoi-tiep-cau-vua-roi', 'để hỏi tiếp — câu vừa rồi sẽ được trả lời ngay sau khi đăng ký.') + '</p>');
           var _sl = document.getElementById('railSignupLink');
           if (_sl) _sl.addEventListener('click', function (ev) { ev.preventDefault(); openAnonSignupModal(_tq); });
           openAnonSignupModal(_tq);
@@ -5940,7 +5941,7 @@
           var _back = location.pathname + (/[?&]auto=1\b/.test(_s) ? _s : (_s ? _s + '&auto=1' : '?auto=1'));
           localStorage.setItem('auth_return_to', _back);
         } catch (e) { /* ignore */ }
-        typing.innerHTML = ('<p>' + T('js.shellui.can', 'Cần') + ' <a href="#" id="railLoginLink" style="color:var(--blue);font-weight:600">' + T('js.shellui.dang-nhap', 'đăng nhập') + '</a> ' + T('js.shellui.de-hoi-thay-xong-se-tu', 'để hỏi Thầy — xong sẽ tự quay lại luận tiếp. Lá số vẫn xem miễn phí.') + '</p>');
+        typing.innerHTML = ('<p>' + T('js.shellui.can', 'Cần') + ' <a href="#" id="railLoginLink" style="color:var(--blue);font-weight:600">' + T('js.shellui.dang-nhap', 'đăng nhập') + '</a> ' + T('js.shellui.de-hoi-thay-xong-se-tu-quay-lai', 'để hỏi Thầy — xong sẽ tự quay lại luận tiếp.') + '</p>');
         var _openLogin = function () {
           if (window.Auth && Auth.require) {
             Auth.require(function () {
@@ -5963,7 +5964,7 @@
           var _pd = await res.clone().json();
           if (_pd) applyPaywallInfo({ balance: _pd.balance, price: _pd.price });
         } catch (e) { /* ignore */ }
-        typing.innerHTML = ('<p>' + T('js.shellui.da-het-luot-hoi-la-so', 'Đã hết lượt hỏi. Lá số vẫn xem miễn phí — bạn có thể xem') + ' <a href="') + esc(luanGiaiHref()) + ('" style="color:var(--blue);font-weight:600">' + T('js.shellui.ban-luan-giai-tron', 'bản Luận Giải trọn') + ' ') + LG_PHAN.length + (' ' + T('js.shellui.muc-byzo', 'mục') + '</a> ' + T('js.auth.hoac', 'hoặc') + ' <a href="/topup.html" style="color:var(--blue);font-weight:600">' + T('js.shellui.nap-them-lsj6', 'nạp thêm') + '</a> ' + T('js.shellui.de-hoi-tiep', 'để hỏi tiếp.') + '</p>');
+        typing.innerHTML = ('<p>' + T('js.shellui.da-het-luot-hoi-ban-co-the-xem', 'Đã hết lượt hỏi — bạn có thể xem') + ' <a href="') + esc(luanGiaiHref()) + ('" style="color:var(--blue);font-weight:600">' + T('js.shellui.ban-luan-giai-tron', 'bản Luận Giải trọn') + ' ') + LG_PHAN.length + (' ' + T('js.shellui.muc-byzo', 'mục') + '</a> ' + T('js.auth.hoac', 'hoặc') + ' <a href="/topup.html" style="color:var(--blue);font-weight:600">' + T('js.shellui.nap-them-lsj6', 'nạp thêm') + '</a> ' + T('js.shellui.de-hoi-tiep', 'để hỏi tiếp.') + '</p>');
         openTopupModal();
         streaming = false; setSend(true); messages.pop(); return;
       }
