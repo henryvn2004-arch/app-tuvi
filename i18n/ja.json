@@ -1303,6 +1303,14 @@
   "t": "命盤 →",
   "h": "2d56714d"
  },
+ "chutrinh.lap-la-so-truoc-tinh-luong": {
+  "t": "まず命盤を作成します。完全版の鑑定を開くときにクレジットが差し引かれます。",
+  "h": "04ae09a7"
+ },
+ "chutrinh.luan-giai-btn": {
+  "t": "<span class=\"bg-label\"><span class=\"ic\" data-icon=\"hourglass\"></span><b id=\"btnGoLabel\">鑑定する →</b></span>",
+  "h": "1a6eccb7"
+ },
  "chutrinh.luan-giai-mien-phi": {
   "t": "<span class=\"bg-label\"><span class=\"ic\" data-icon=\"hourglass\"></span><b id=\"btnGoLabel\">鑑定する →</b></span> <small>無料</small>",
   "h": "e4e89914"
@@ -3503,6 +3511,18 @@
   "t": "四柱推命・奇門遁甲",
   "h": "926e6ab4"
  },
+ "home.bat-tu-xem-tuoi-ngay-tot-tuong": {
+  "t": "八字、相性、吉日、人相、風水…",
+  "h": "4bac894d"
+ },
+ "home.cac-chang-dai-van-tu-nho": {
+  "t": "幼少から老年までの大運の各段階:追い風の時期と慎むべき時期。",
+  "h": "f22b91fe"
+ },
+ "home.cac-cong-cu-le-gom-o-mot-cho": {
+  "t": "その他のツールはここにまとめています。それぞれ直接開け、料金も明記されています。",
+  "h": "63be8ada"
+ },
  "home.cac-thay": {
   "t": "先生の一覧",
   "h": "edb6a720"
@@ -3522,6 +3542,10 @@
  "home.chu-trinh-cuoc-doi": {
   "t": "人生の<br>サイクル",
   "h": "fb7add62"
+ },
+ "home.chu-trinh-cuoc-doi-2": {
+  "t": "人生の流れ",
+  "h": "38c0c6ce"
  },
  "home.chuan-hoa-da-truong-phai": {
   "t": "<span><span class=\"ic\" data-icon=\"settings\"></span>標準化</span> <span><span class=\"ic\" data-icon=\"compass\"></span>多流派</span>",
@@ -3543,6 +3567,10 @@
   "t": "実在の人々",
   "h": "aff2ca01"
  },
+ "home.cong-cu": {
+  "t": "ツール",
+  "h": "6029ffef"
+ },
  "home.cong-cu-chinh": {
   "t": "主なツール",
   "h": "fac531f0"
@@ -3558,6 +3586,10 @@
  "home.dang-hoat-dong": {
   "t": "稼働中",
   "h": "9a616fcd"
+ },
+ "home.dang-nhap-de-hoi-thay": {
+  "t": "ログインして先生に質問",
+  "h": "04961b81"
  },
  "home.dat-ten-day-con": {
   "t": "命名・子育て",
@@ -3618,6 +3650,10 @@
  "home.du-lieu-that-con-nguoi-that": {
   "t": "<span><span class=\"ic\" data-icon=\"shield-check\"></span>本物のデータ</span> <span><span class=\"ic\" data-icon=\"users\"></span>実在の人々</span> <span><span class=\"ic\" data-icon=\"bar-chart-3\"></span>本物の価値</span>",
   "h": "f0a66482"
+ },
+ "home.gia-hien-tren-moi-nut": {
+  "t": "命盤ごとの課金は一度だけ。後から見直しても追加費用はかかりません。",
+  "h": "937cabc3"
  },
  "home.gia-tri-that": {
   "t": "本物の価値",
@@ -3691,6 +3727,10 @@
   "t": "命盤",
   "h": "685adfe6"
  },
+ "home.la-so-cua-rieng-ban-duoc-luan": {
+  "t": "あなただけの命盤を、古法に基づいて読み解く",
+  "h": "14376a53"
+ },
  "home.la-so-da-doi-chieu": {
   "t": "照合済みの命盤",
   "h": "019936ff"
@@ -3727,9 +3767,29 @@
   "t": "命盤<br>鑑定",
   "h": "a7be39ef"
  },
+ "home.luan-giai-la-so-13-phan": {
+  "t": "命盤鑑定 · 13章",
+  "h": "d1448ff3"
+ },
+ "home.luan-giai-la-so-cua-toi": {
+  "t": "私の命盤を鑑定する →",
+  "h": "e1183c74"
+ },
+ "home.luong": {
+  "t": "クレジット",
+  "h": "6614284e"
+ },
+ "home.luong-2": {
+  "t": "クレジット",
+  "h": "6614284e"
+ },
  "home.luot-hoi-hom-nay": {
   "t": "今日の質問数",
   "h": "565415a7"
+ },
+ "home.moi-cung-mot-phan-luan-rieng": {
+  "t": "宮ごとに独立した鑑定、各宮の格局と四化、完全版PDF付き。",
+  "h": "6c2571cb"
  },
  "home.moi-thay-phu-trach-mot-mon": {
   "t": "先生は一人ひとり専門分野を受け持ち、その分野のツールを監修しています。ご質問には、その分野の担当の先生がお答えします。",
@@ -3758,6 +3818,10 @@
  "home.nhan-tuong-xem-tuong-mat": {
   "t": "眼相<br>目を見る",
   "h": "3e8f9b9f"
+ },
+ "home.nhap-ngay-gio-sinh-nhom-minh-bao": {
+  "t": "生年月日と時刻を入力すると、星を配置して12宮の命盤を作成し、Minh Bảoチームが宮ごとに読み解きます。PDFもダウンロードできます。",
+  "h": "c4bd6ddb"
  },
  "home.nhat-nguyen": {
   "t": "日元",
@@ -3971,6 +4035,10 @@
   "t": "「紫微斗数は小さな灯火。耳を傾ける人の足もとを照らします。」",
   "h": "9c806662"
  },
+ "home.tu-vi-luan-giai-eyebrow": {
+  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>紫微斗数 鑑定",
+  "h": "92142d94"
+ },
  "home.tu-vi-minh-bao-cong-menh": {
   "t": "明宝紫微斗数 — 命理ポータル・古法ツール50種",
   "h": "4e8e12be"
@@ -4018,6 +4086,10 @@
  "home.xem-cach-he-thong-hoat-dong": {
   "t": "仕組みを見る →",
   "h": "4d01e2f2"
+ },
+ "home.xem-chu-trinh-cua-toi": {
+  "t": "私の人生の流れを見る →",
+  "h": "aec26e0d"
  },
  "home.xem-ho-so": {
   "t": "記録を見る →",
@@ -4070,6 +4142,10 @@
  "js.auth.chao-mung-ban-da-nhan-luong": {
   "t": "ようこそ！<strong>両</strong>をプレゼントしました。「先生に聞く」でお試しください",
   "h": "3ebea363"
+ },
+ "js.auth.chao-mung-ban-da-nhan-luong-2": {
+  "t": "ようこそ!<strong>クレジット</strong>が付与されました。「先生に質問」をタップして始めましょう",
+  "h": "cde5a50b"
  },
  "js.auth.chua-luu-tai-khoan": {
   "t": "アカウント未保存",
@@ -10675,6 +10751,10 @@
   "t": "— 各セクションの「↻ 再試行」を押してから、ページを再読み込みしてください。",
   "h": "e7534682"
  },
+ "js.luangiai.ban-day-du-13-phan": {
+  "t": "完全版は13章構成で、宮ごとに古法で鑑定します。PDFのダウンロードやメール送付にも対応。",
+  "h": "8497d6f4"
+ },
  "js.luangiai.ban-vua-doc-1-phan-dau": {
   "t": "最初の1セクションを無料でお読みいただきました。残り12セクション（古法にもとづく宮ごとの鑑定）はフル版でご覧いただけます。PDFのダウンロードやメール送信にも対応しています。",
   "h": "a83e4f9a"
@@ -10791,9 +10871,17 @@
   "t": "命盤を作成して今すぐ鑑定 →",
   "h": "7d7efd95"
  },
+ "js.luangiai.lap-la-so-truoc-tinh-luong": {
+  "t": "まず命盤を作成します。完全版の鑑定を開くときにクレジットが差し引かれます。",
+  "h": "04ae09a7"
+ },
  "js.luangiai.lock-12-cung": {
   "t": "残り12宮 — 宮ごとに古法に基づく個別の鑑定",
   "h": "c7949691"
+ },
+ "js.luangiai.lock-13-phan": {
+  "t": "13章。宮ごとに古法で執筆",
+  "h": "91db93ab"
  },
  "js.luangiai.lock-cta": {
   "t": "完全版の鑑定を開く →",
@@ -10806,6 +10894,10 @@
  "js.luangiai.lock-title": {
   "t": "⊙ あと12セクションがロック中",
   "h": "19ab2722"
+ },
+ "js.luangiai.lock-title-13": {
+  "t": "⊙ 13章の鑑定がロック中",
+  "h": "477cbea2"
  },
  "js.luangiai.loi-khi-luan-giai": {
   "t": "鑑定でエラーが発生しました：",
@@ -15155,6 +15247,10 @@
   "t": "先生の一覧",
   "h": "edb6a720"
  },
+ "js.shell.chu-trinh-sb": {
+  "t": "人生の流れ",
+  "h": "38c0c6ce"
+ },
  "js.shell.cong-cu": {
   "t": "ツール",
   "h": "6029ffef"
@@ -15210,6 +15306,10 @@
  "js.shell.la-so": {
   "t": "命盤",
   "h": "685adfe6"
+ },
+ "js.shell.luan-giai-sb": {
+  "t": "鑑定",
+  "h": "4e36b042"
  },
  "js.shell.ma-qr-zalo-oa-tu-vi": {
   "t": "明宝紫微斗数の Zalo OA QRコード",
@@ -15739,9 +15839,17 @@
   "t": "先生に聞くには",
   "h": "393b0153"
  },
+ "js.shellui.can-dang-nhap-de-hoi-thay": {
+  "t": "先生に質問するにはログインが必要です",
+  "h": "a3e85bc9"
+ },
  "js.shellui.cau": {
   "t": "</b>回",
   "h": "c4946182"
+ },
+ "js.shellui.cau-bang-luong-tang": {
+  "t": " 件</b>(付与クレジットで)",
+  "h": "b97d613a"
  },
  "js.shellui.cau-hoi-48ar": {
   "t": "</b>回質問できます",
@@ -16071,6 +16179,10 @@
   "t": " には、この命盤についてまだお伝えしたいことがたくさんあります。無料登録すると、次のことができます。",
   "h": "b5e24689"
  },
+ "js.shellui.con-nhieu-dieu-muon-noi-ve-tai-khoan": {
+  "t": " にはこの命盤についてまだお伝えしたいことがあります。アカウントを登録して:",
+  "h": "96262aa2"
+ },
  "js.shellui.con-nhieu-dieu-muon-to-tuong": {
   "t": " にはまだお伝えしたいことがたくさんあります",
   "h": "2a2c8332"
@@ -16195,6 +16307,10 @@
   "t": "お試しの質問回数を使い切りました",
   "h": "f3c713d8"
  },
+ "js.shellui.da-het-luot-hoi-ban-co-the-xem": {
+  "t": "質問回数がなくなりました。こちらをご覧ください:",
+  "h": "6baf0d77"
+ },
  "js.shellui.da-het-luot-hoi-la-so": {
   "t": "質問の回数を使い切りました。命盤は引き続き無料でご覧いただけます。続きは",
   "h": "f2acf059"
@@ -16279,6 +16395,14 @@
   "t": "送信しています…",
   "h": "f04c8be3"
  },
+ "js.shellui.dang-ky-de-hoi-tiep": {
+  "t": "続けるには登録",
+  "h": "a057c9d0"
+ },
+ "js.shellui.dang-ky-link": {
+  "t": "登録",
+  "h": "d07fbd12"
+ },
  "js.shellui.dang-ky-mien-phi": {
   "t": "無料で登録する →",
   "h": "89d5985d"
@@ -16286,6 +16410,10 @@
  "js.shellui.dang-ky-mien-phi-t076": {
   "t": "無料で登録",
   "h": "71ddeeae"
+ },
+ "js.shellui.dang-ky-mui-ten": {
+  "t": "登録 →",
+  "h": "8a16fca1"
  },
  "js.shellui.dang-ky-nhan-them": {
   "t": "登録してもっと使う",
@@ -16298,6 +16426,10 @@
  "js.shellui.dang-nhap": {
   "t": "ログイン",
   "h": "1afd3f6b"
+ },
+ "js.shellui.dang-nhap-de-hoi": {
+  "t": "ログインして質問",
+  "h": "a9d200a9"
  },
  "js.shellui.dang-phan-tich": {
   "t": "<p><i>分析しています…</i></p>",
@@ -16362,6 +16494,10 @@
  "js.shellui.de-hoi-thay-xong-se-tu": {
   "t": "が必要です。ログイン後は自動で戻り、続きを鑑定します。命盤は引き続き無料でご覧いただけます。",
   "h": "d47c354b"
+ },
+ "js.shellui.de-hoi-thay-xong-se-tu-quay-lai": {
+  "t": "して先生に質問してください。完了すると自動でここに戻り、鑑定を続けます。",
+  "h": "c7438268"
  },
  "js.shellui.de-hoi-tiep": {
   "t": "からどうぞ。",
@@ -16510,6 +16646,10 @@
  "js.shellui.dung": {
   "t": "、用：**",
   "h": "847dd55f"
+ },
+ "js.shellui.dung-luong-de-hoi-thay": {
+  "t": "クレジットでいつでも先生に質問できる",
+  "h": "1443053e"
  },
  "js.shellui.dung-roi-thay": {
   "t": "そのとおりです、先生",
@@ -17022,6 +17162,10 @@
  "js.shellui.hoi-thay": {
   "t": "先生に聞く",
   "h": "c9ffbbaf"
+ },
+ "js.shellui.hoi-thay-can-tai-khoan": {
+  "t": "先生への質問にはアカウントが必要です。",
+  "h": "062940e2"
  },
  "js.shellui.hoi-thay-qua-zalo-quet-ma": {
   "t": "<div><b>Zaloで先生に聞く</b><small>Zaloでコードを読み取って質問を送ると、先生がすぐにお答えします</small></div></div>",
@@ -32651,6 +32795,10 @@
   "t": "<span class=\"ic\" data-icon=\"bar-chart-3\"></span><span><b>十二宮の命盤</b>——主星・副星・四化をすべて表示</span>",
   "h": "b0b67e2b"
  },
+ "xlg.lap-la-so-mui-ten": {
+  "t": "命盤を作成 →",
+  "h": "88a696a9"
+ },
  "xlg.luan-giai-la-so-tu-vi": {
   "t": "生年月日時で読み解く紫微斗数の命盤 — 明宝",
   "h": "ee3ea368"
@@ -32667,6 +32815,10 @@
   "t": "明宝",
   "h": "e4158660"
  },
+ "xlg.mo-ban-day-du-13-phan": {
+  "t": "13章の完全版鑑定を開く:",
+  "h": "ccc401f9"
+ },
  "xlg.ngay": {
   "t": "日",
   "h": "368c4575"
@@ -32674,6 +32826,14 @@
  "xlg.nhap-ngay-gio-sinh-he-thong": {
   "t": "生年月日と時刻を入力すると、システムが星を配置して十二宮の命盤を作り、古法に沿って読み解きます。登録不要で、すぐにプレビューできます。",
   "h": "7c5ecf1e"
+ },
+ "xlg.nhap-ngay-gio-sinh-he-thong-2": {
+  "t": "生年月日と時刻を入力すると、星を配置して12宮の命盤を作り、古法で鑑定します。",
+  "h": "ea0b56ed"
+ },
+ "xlg.nhap-ngay-gio-sinh-lap-la-so": {
+  "t": "生年月日と時刻を入力して、古法に基づく紫微斗数の12宮命盤を作成。13章の完全版鑑定を開くときにクレジットが必要です。",
+  "h": "9ff735b2"
  },
  "xlg.nhap-ngay-gio-sinh-xem-truoc": {
   "t": "生年月日と時刻を入力して、十二宮の紫微斗数命盤と総論を無料でプレビュー。13章の完全版を開くときだけお支払いください。",

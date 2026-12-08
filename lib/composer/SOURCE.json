@@ -1,0 +1,117 @@
+{
+  "repo": "hororacle",
+  "commit": "79094a12f6756b3af685efaaa3c8a9de54baf7fa",
+  "note": "Chép nguyên văn bằng scripts/sync-composer.mjs. KHÔNG sửa tay — sửa ở hororacle rồi sync lại.",
+  "files": {
+    "vendor/composer/chuong.d.mts": {
+      "path": "composer/chuong.d.mts",
+      "sha256": "dbd81ae17b73fe6beb9cacea2ecb80f30e82dd4a373245ac9e7d7b40a8d0859b",
+      "bytes": 202
+    },
+    "vendor/composer/chuong.mjs": {
+      "path": "composer/chuong.mjs",
+      "sha256": "dd7c628f6753e0e363535b906a4ee6c35057344dd3b282540ba6a389e4b05f2c",
+      "bytes": 2743
+    },
+    "vendor/composer/compose.mjs": {
+      "path": "composer/compose.mjs",
+      "sha256": "0c8fcdcb2ebcaeed8c225110a4852e8987d86a847895bb970f11e8cc24bfc872",
+      "bytes": 50125
+    },
+    "vendor/composer/engine.mjs": {
+      "path": "composer/engine.mjs",
+      "sha256": "4d4bb6dda1e76e07fbdd426e1ae71c73a51c2184952b054983100036c8ad4dfb",
+      "bytes": 1425
+    },
+    "vendor/composer/index.d.mts": {
+      "path": "composer/index.d.mts",
+      "sha256": "ad19badf93bf32ba2e4e2c37befc17250496701067fd5dd11e5009e2fad31dc1",
+      "bytes": 4109
+    },
+    "vendor/composer/index.mjs": {
+      "path": "composer/index.mjs",
+      "sha256": "547d3aeddb974f4cda0c7eb0c638f72b3d0298ebce5da93ac201cea15790cf97",
+      "bytes": 1263
+    },
+    "vendor/composer/lint.mjs": {
+      "path": "composer/lint.mjs",
+      "sha256": "b86a0cf1720ab4f414370b71661d83fdb1a5b83a6620ea79ebfc6228a67daa03",
+      "bytes": 13883
+    },
+    "vendor/composer/locale/en.mjs": {
+      "path": "composer/locale/en.mjs",
+      "sha256": "b99654dd1117e82dc644fff3bb3a658f3d5cee07b4fff3f6154070e91f056a45",
+      "bytes": 4592
+    },
+    "vendor/composer/locale/es.mjs": {
+      "path": "composer/locale/es.mjs",
+      "sha256": "2251a5a2a80651eff277f6713402dae7ae97c7cc83cd0675529154ce82eea798",
+      "bytes": 4244
+    },
+    "vendor/composer/locale/index.mjs": {
+      "path": "composer/locale/index.mjs",
+      "sha256": "7831165bd0adf252c761175323e7bcac77eb2c5efc6eda26452e020a7f679c18",
+      "bytes": 889
+    },
+    "vendor/composer/locale/ja.mjs": {
+      "path": "composer/locale/ja.mjs",
+      "sha256": "fbea56c6d635c31e83f25ba62aaa01578a1fb89335f6d4cc5780f3bb4b56fe03",
+      "bytes": 3595
+    },
+    "vendor/composer/locale/ko.mjs": {
+      "path": "composer/locale/ko.mjs",
+      "sha256": "1d1cae2bc78aa23919b56b87f053a58e6ee09e401a1995bd3aaa69dc3e63e227",
+      "bytes": 3482
+    },
+    "vendor/composer/locale/vi.mjs": {
+      "path": "composer/locale/vi.mjs",
+      "sha256": "08b4947105a3307e9cc3d9f2c2ab88fc552ddc2799a97ee484ab8cfc559eba1e",
+      "bytes": 6510
+    },
+    "vendor/composer/locale/zh-hant.mjs": {
+      "path": "composer/locale/zh-hant.mjs",
+      "sha256": "06d1741f7921cd62392519b3c31c0a32dad749917f4cf1132531f0b236c714f7",
+      "bytes": 3389
+    },
+    "vendor/composer/ngan-sach.mjs": {
+      "path": "composer/ngan-sach.mjs",
+      "sha256": "dc3e262ec45b60430a6e90078b492afcceb423243a0a4d43f54833ca2ba6dbda",
+      "bytes": 13332
+    },
+    "vendor/composer/thuat-ngu.mjs": {
+      "path": "composer/thuat-ngu.mjs",
+      "sha256": "64fb1f1055e2f31d3213c7467cddd38b109ebc6148bb27cee64396289364d816",
+      "bytes": 3142
+    },
+    "vendor/composer/xac-dinh-gio.d.mts": {
+      "path": "composer/xac-dinh-gio.d.mts",
+      "sha256": "e6d64290cc031e2ebece6a40a26b2d203119da9ba41ea852dbf240b90582a46f",
+      "bytes": 597
+    },
+    "vendor/composer/xac-dinh-gio.mjs": {
+      "path": "composer/xac-dinh-gio.mjs",
+      "sha256": "7d2977d96fa983c9c645e1047431a1ad05e124c74afb133ddd762b228b9f179b",
+      "bytes": 10201
+    },
+    "vendor/lib/engine-core.mjs": {
+      "path": "lib/engine-core.mjs",
+      "sha256": "3096ba187ddfff7b521227c8837671f600f5537272702fc28022a7adf8acb2c3",
+      "bytes": 7464
+    },
+    "vendor/lib/engine-core.d.mts": {
+      "path": "lib/engine-core.d.mts",
+      "sha256": "390c8889905c1e1293db5c644e81556c32ebfa160337d4683a1bfe5048b713e3",
+      "bytes": 2654
+    },
+    "data/vi/thu-vien.json": {
+      "path": "library/vi/thu-vien.json",
+      "sha256": "62d7fb93e7809ceebd06b23a30ac999285a6be38d0b98b11d7284ebb51f1eace",
+      "bytes": 6616398
+    },
+    "data/sources/cach_cuc_all.json": {
+      "path": "library/sources/cach_cuc_all.json",
+      "sha256": "199491078d92f4e413afc8401229ec1540b0bf64ce968650143d22657fdd8955",
+      "bytes": 432019
+    }
+  }
+}
