@@ -20,6 +20,8 @@ export interface KhoHang {
   rodden: string | null;
   gender: 'nam' | 'nu' | null;
   fame_score: number | null;
+  /** Phút, dương = đông UTC (ADB) — nguồn múi giờ DUY NHẤT của chiến lược 'tz-off' (lib/kho/lich.mjs). */
+  birth_tz_off: number | null;
   image_file: string | null;
   wiki_url: string | null;
 }
@@ -29,12 +31,10 @@ export interface KhoHoSoDb {
   m3: unknown[] | null;
   wd: Record<string, [string, string, number, number][]> | null;
   gio: number | null;
-  /** Nơi sinh (ISO + múi IANA) — hororacle dựng từ Wikidata; null = chưa nạp ⇒ người có giờ bị từ chối (lich.mjs). */
-  noi: { iso: string; tz?: string } | null;
   boc: { nguon: { lang?: string; title?: string } | null; su_kien: unknown[]; t0x?: unknown[]; duDuLieu?: boolean; chon?: number; from: string } | null;
 }
 
-const COLS = 'qid,name,occupation,country,birth_date,birth_time,rodden,gender,fame_score,image_file,wiki_url';
+const COLS = 'qid,name,occupation,country,birth_date,birth_time,rodden,gender,fame_score,birth_tz_off,image_file,wiki_url';
 
 async function rest<T>(table: string, query: Record<string, string>): Promise<T[]> {
   if (!URL_ || !KEY) throw new KhoDbLoi('thiếu SUPABASE_URL / SUPABASE_SERVICE_KEY');
@@ -53,7 +53,7 @@ export async function docNguoi(slug: string): Promise<{ hang: KhoHang; hoSo: Kho
   if (!qid) return null;
   const [hang, hoSo] = await Promise.all([
     rest<KhoHang>('celeb_births', { select: COLS, qid: `eq.${qid}`, blocked: 'eq.false', limit: '1' }),
-    rest<KhoHoSoDb>('kho_ho_so', { select: 'qid,t0,m3,wd,gio,noi,boc', qid: `eq.${qid}`, limit: '1' }),
+    rest<KhoHoSoDb>('kho_ho_so', { select: 'qid,t0,m3,wd,gio,boc', qid: `eq.${qid}`, limit: '1' }),
   ]);
   if (!hang[0]) return null;
   return { hang: hang[0], hoSo: hoSo[0] ?? null };

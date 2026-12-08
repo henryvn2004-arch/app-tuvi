@@ -13,7 +13,7 @@
 | # | Quyết định | Khuyến nghị |
 |---|---|---|
 | D1 | Dữ liệu ~78 MB chỉ hororacle có | **Nạp vào Supabase** bảng `kho_ho_so` (1 dòng/người, ~230 MB JSON thô **[đo]**). Chỉ `ds.tsv.gz` + `list.tsv.gz` + bảng đổi slug (~11,5 MB) vào bundle. |
-| D2 | Quy ước lịch | **CHƯA CHỐT (2026-12-08)** — Henry từng chọn "lịch theo nơi sinh", rồi chỉ huy hororacle báo chưa chốt đổi. `lib/kho/lich.mjs` là chiến lược THAY ĐƯỢC (`muoi-nuoc` mặc định · `as-recorded` · `noi-sinh`), xem khung đầu §4. |
+| D2 | Quy ước lịch | **CHƯA CHỐT (2026-12-08)** — Henry từng chọn "lịch theo nơi sinh", rồi chỉ huy hororacle báo chưa chốt đổi. `lib/kho/lich.mjs` là chiến lược THAY ĐƯỢC (`muoi-nuoc` mặc định · `as-recorded` · `tz-off`), xem khung đầu §4. |
 | D3 | URL | Slug chuẩn `<tên-ascii>-q<qid>`; **tầng quyết định mục**: có giờ sinh → `/nghiem-chung/…`, không giờ → `/xac-dinh-gio-sinh/…`. Mọi slug cũ (5.800 cái) và mục sai → 308. |
 | D4 | Ngôn ngữ khác | Chỉ `vi`. `/<locale>/nghiem-chung/*` (ja 60 bản dịch **[đo]**) → 308 về bản vi. **Cần Henry gật.** |
 | D5 | API `/api/v1/nghiem-chung/<slug>` | **Giữ nguyên, không đụng** (+ giữ `store.ts`, `data/nghiem-chung/ho-so/*.json.gz` 26 MB, `nc_ho_so`). Chỉ dọn khi hororacle ngừng gọi (việc của hororacle, xem §1). |
@@ -129,9 +129,9 @@ Fallback nếu DB lỗi: trang trả **503 `Retry-After`, không cache** (horora
 ## 4. Quy ước lịch
 
 > ### ⏸ CHƯA CHỐT 2026-12-08 — quy ước lịch là chiến lược thay được (`CHIEN_LUOC_MAC_DINH` ở `lib/kho/lich.mjs`, hiện `muoi-nuoc` = như #1336)
-> Ba chiến lược đã cài và kiểm bằng `check:kho`: **`muoi-nuoc`** (10 nước lịch riêng → quyDoi, còn lại asRecorded) · **`as-recorded`** (như hororacle) · **`noi-sinh`** (mô tả dưới đây). Tin chỉ huy 2026-12-08 báo Henry chọn `noi-sinh` rồi đính chính là chưa chốt; khi có chốt chỉ đổi một hằng số.
+> Ba chiến lược đã cài và kiểm bằng `check:kho`: **`muoi-nuoc`** (10 nước lịch riêng → quyDoi, còn lại asRecorded) · **`as-recorded`** (như hororacle) · **`tz-off`** (chỉ huy hororacle, 2026-12-08: múi giờ DUY NHẤT = `celeb_births.birth_tz_off` của ADB; `country` là QUỐC TỊCH chứ không phải nơi sinh — Angelina Jolie = Campuchia — và IANA theo vùng sai cục bộ, Clinton ADB→Hợi, America/Chicago→Tuất). `tz-off`: chỉ Rodden AA/A (33.188) có `birth_time`+`birth_tz_off` dùng giờ ghi nhận → đổi sang giờ VN (ngày an sao = ngày VN, có thể lùi/tiến 1 ngày, vd Gates 22:00 28/10/1955 UTC−8 → 13:00 29/10 VN → Mùi); B/C/DD/XX (3.929) và người không giờ như estimated. **Chiến lược `noi-sinh` (country/IANA/quyDoi) đã GỠ.** Khi có chốt chỉ đổi một hằng số.
 >
-> **Chiến lược `noi-sinh` (nếu được chốt):**
+> **Mô tả `noi-sinh` dưới đây là PHƯƠNG ÁN ĐÃ BỊ BỎ (lưu số đo):**
 > - **Người có giờ sinh (37.117, tầng verified):** lập ĐÚNG như form app-tuvi: giờ đồng hồ + NƠI SINH, `NoiSinh.quyDoi` quy về giờ VN (UTC+7) hoặc giờ + lịch cn/kr/jp. **Mỹ/Âu cũng quy đổi** (Los Angeles 10:00 ngày 5 → 01:00 ngày 6 theo giờ VN; sinh ở VN đi đường `toVnHour` của form). **Bỏ `asRecorded`** cho nhóm này.
 > - **Người không giờ (253.565, estimated):** GIỮ NGUYÊN như hororacle (`asRecorded`, lịch vn) — canh do engine chọn, không có giờ đồng hồ để quy đổi; `kho_ho_so.gio` đã tính sẵn vẫn đúng, **không phải tính lại**.
 > - Một nguồn duy nhất `lib/kho/lich.mjs` (`chartInput` / `birthChoComposer`) cho lá số vẽ, 23 chương, bảng 12 giờ.

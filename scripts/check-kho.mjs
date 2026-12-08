@@ -3,8 +3,8 @@
  * BỘ DÒ: thư viện người nổi tiếng (lib/kho) giữ MỘT quy ước lịch + đọc DB đúng luật.
  *   1. `asRecorded` chỉ được xuất hiện trong lib/kho/lich.mjs — nơi khác tự đặt là lá số vẽ / bước chọn giờ / 23 chương
  *      đi ba đường lịch khác nhau (im lặng: trang vẫn dựng, chỉ là bài luận nói về một lá số khác).
- *   2. Hành vi lich.mjs bằng CHẠY THẬT cho cả 3 chiến lược ('muoi-nuoc' mặc định · 'as-recorded' · 'noi-sinh'): mặc định
- *      giữ nguyên tới khi Henry chốt; 'noi-sinh' thiếu nơi sinh ⇒ TỪ CHỐI; LA 10:00 = 01:00 ngày sau theo giờ VN.
+ *   2. Hành vi lich.mjs bằng CHẠY THẬT cho cả 3 chiến lược ('muoi-nuoc' mặc định · 'as-recorded' · 'tz-off'): mặc định
+ *      giữ nguyên tới khi Henry chốt; 'tz-off' = giờ ghi nhận − birth_tz_off + múi VN lịch sử (vector Gates/Clinton/Trump), Rodden B/C/DD/XX không dùng giờ.
  *   3. lib/kho/doc.ts: mọi fetch tới Supabase có `cache: 'no-store'`; công tắc `kho.trang` mặc định TẮT.
  *   4. Nếu có checkout hororacle (HORORACLE_DIR, mặc định ~/hororacle): slug.mjs / wd.mjs / doi-chieu.ts giống từng byte.
  * Red-team: thêm `asRecorded` vào lib/kho/gio.mjs ⇒ phải đỏ; bỏ `country` khỏi chartInput ⇒ mục 2 đỏ.
@@ -95,57 +95,65 @@ eq(
   'as-recorded: JP vẫn asRecorded'
 );
 eq(lichThuVien(nguoi('Nhật Bản'), 'as-recorded'), 'vn', 'as-recorded: lịch vn');
-// 'noi-sinh': có giờ ⇒ quyDoi theo noi (cả Mỹ/Âu); không giờ ⇒ asRecorded; thiếu noi ⇒ TỪ CHỐI
-const ns = (iso, tz, extra = {}) => nguoi('x', { noi: { iso, tz }, ...extra });
-eq(
-  chartInput(ns('US', 'America/Los_Angeles'), 10, 0, 'noi-sinh').country,
-  'US',
-  'noi-sinh: Mỹ quyDoi'
-);
-eq(
-  chartInput(ns('US', 'America/Los_Angeles'), 10, 0, 'noi-sinh').asRecorded,
-  undefined,
-  'noi-sinh: Mỹ KHÔNG asRecorded'
-);
-eq(chartInput(ns('VN'), 10, 0, 'noi-sinh').country, 'VN', 'noi-sinh: VN toVnHour');
-eq(
-  noiSinhChoEngine({ iso: 'zz', tz: 'Africa/Accra' }).country,
-  'XX',
-  'noi-sinh: ngoài danh sách → XX + múi'
-);
-eq(
-  chartInput(ns('JP', 'Asia/Tokyo', { birth_time: null }), 10, 0, 'noi-sinh').asRecorded,
-  true,
-  'noi-sinh: không giờ asRecorded'
-);
-for (const [ten, r] of [
-  ['không noi', nguoi('x')],
-  ['US thiếu múi', ns('US', undefined)],
-  ['XX thiếu múi', ns('ZZ', undefined)],
-]) {
-  try {
-    chartInput(r, 10, 0, 'noi-sinh');
-    bad(`${ten}: phải ném KhoThieuNoiSinh`);
-  } catch (e) {
-    if (!(e instanceof KhoThieuNoiSinh)) bad(`${ten}: ném sai loại lỗi (${e && e.message})`);
-  }
-}
-// lá số thật: Los Angeles 10:00 5/5/1950 ⇒ 01:00 ngày 6 (giờ VN) — đúng như form
-const la = eng.computeChart(chartInput(ns('US', 'America/Los_Angeles'), 10, 0, 'noi-sinh'));
-const tay = eng.computeChart({
-  y: 1950,
-  m: 5,
-  d: 6,
-  hour: 1,
-  minute: 0,
+// 'tz-off': Rodden AA/A + birth_time + birth_tz_off ⇒ giờ + NGÀY VN (asRecorded); B/C/DD/XX & không giờ ⇒ như estimated
+const tz = (extra) => ({
+  birth_date: '1955-10-28',
   gender: 'nam',
-  asRecorded: true,
+  country: 'Hoa Kỳ',
+  birth_time: '22:00:00',
+  birth_tz_off: -480,
+  rodden: 'AA',
+  ...extra,
 });
+const gv = (r) => {
+  const c = chartInput(r, 0, 0, 'tz-off');
+  return `${c.y}-${c.m}-${c.d} ${c.hour}:${c.minute}${c.asRecorded ? ' rec' : ''}`;
+};
+eq(gv(tz({})), '1955-10-29 13:0 rec', 'tz-off: Gates 22:00 28/10/1955 UTC−8 → 13:00 29/10 VN');
 eq(
-  JSON.stringify(la.amLich) + la.gioChi,
-  JSON.stringify(tay.amLich) + tay.gioChi,
-  'noi-sinh: LA 10:00 = 01:00 ngày sau (VN)'
+  gv(tz({ birth_date: '1946-08-19', birth_time: '08:51:00', birth_tz_off: -360 })),
+  '1946-8-19 21:51 rec',
+  'tz-off: Clinton 08:51 UTC−6 → 21:51 VN (Hợi, không phải Tuất)'
 );
+eq(
+  gv(tz({ birth_date: '1946-06-14', birth_time: '10:54:00', birth_tz_off: -240 })),
+  '1946-6-14 21:54 rec',
+  'tz-off: Trump 10:54 UTC−4 → 21:54 VN'
+);
+eq(
+  gv(tz({ birth_tz_off: 420, birth_time: '12:00:00' })),
+  '1955-10-28 12:0 rec',
+  'tz-off: sinh ở VN (UTC+7) giữ nguyên giờ'
+);
+const gioChi = (r) => eng.computeChart(chartInput(r, 0, 0, 'tz-off')).gioChi;
+eq(gioChi(tz({})), 'Mùi', 'tz-off: Gates lá số giờ Mùi');
+eq(
+  gioChi(tz({ birth_date: '1946-08-19', birth_time: '08:51:00', birth_tz_off: -360 })),
+  'Hợi',
+  'tz-off: Clinton giờ Hợi'
+);
+// B/C/DD/XX hoặc thiếu tz_off/không giờ ⇒ KHÔNG dùng giờ ghi nhận: giờ truyền vào (canh engine chọn), ngày như ghi
+for (const [ten, r] of [
+  ['Rodden B', tz({ rodden: 'B' })],
+  ['Rodden DD', tz({ rodden: 'DD' })],
+  ['thiếu tz_off', tz({ birth_tz_off: null })],
+  ['không giờ', tz({ birth_time: null })],
+])
+  eq(
+    gv(r).replace(/^1955-10-28 \d+:0/, 'X'),
+    'X rec',
+    `tz-off: ${ten} → như estimated (ngày ghi nhận, hour truyền vào)`
+  );
+eq(
+  chartInput(tz({ rodden: 'B' }), 6, 0, 'tz-off').hour,
+  6,
+  'tz-off: Rodden B dùng hour truyền vào'
+);
+eq(chartInput(tz({ rodden: 'a' }), 6, 0, 'tz-off').hour, 13, 'tz-off: rodden chữ thường vẫn là A');
+eq(birthChoComposer(tz({}), 0, 0, 'tz-off').day, 29, 'composer nhận NGÀY VN');
+eq(birthChoComposer(tz({}), 0, 0, 'tz-off').hour, 13, 'composer nhận GIỜ VN');
+eq(lichThuVien(tz({}), 'tz-off'), 'vn', 'tz-off: lịch vn');
+eq(engineTheoQuyUoc(eng, tz({}), 'tz-off'), eng, 'tz-off: engine nguyên');
 try {
   chartInput(nguoi('Nhật Bản'), 10, 0, 'khong-co');
   bad('chiến lược lạ phải ném lỗi');

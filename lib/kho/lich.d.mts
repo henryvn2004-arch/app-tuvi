@@ -1,11 +1,6 @@
 import type { ChartInput, Engine } from '../composer/vendor/lib/engine-core.mjs';
 
-export declare class KhoThieuNoiSinh extends Error {}
-export interface NoiSinhKho {
-  iso: string;
-  tz?: string;
-}
-export type ChienLuoc = 'muoi-nuoc' | 'as-recorded' | 'noi-sinh';
+export type ChienLuoc = 'muoi-nuoc' | 'as-recorded' | 'tz-off';
 export declare const CHIEN_LUOC: readonly ChienLuoc[];
 export declare const CHIEN_LUOC_MAC_DINH: ChienLuoc;
 export declare const maLichNuoc: (country: string | null | undefined) => string | null;
@@ -14,12 +9,17 @@ export interface NguoiSinh {
   birth_date: string;
   gender: 'nam' | 'nu' | null;
   birth_time?: string | null;
-  noi?: NoiSinhKho | null;
+  /** Phút, dương = đông UTC (ADB). */
+  birth_tz_off?: number | null;
+  rodden?: string | null;
 }
-export declare const coGioSinh: (r: Pick<NguoiSinh, 'birth_time'>) => boolean;
-export declare function noiSinhChoEngine(noi: NoiSinhKho | null | undefined): {
-  country: string;
-  tz?: string;
+export declare const dungGioGhiNhan: (r: NguoiSinh) => boolean;
+export declare function gioVnTuTzOff(r: NguoiSinh & { birth_time: string; birth_tz_off: number }): {
+  y: number;
+  m: number;
+  d: number;
+  hour: number;
+  minute: number;
 };
 export declare function lichThuVien(r: NguoiSinh, chienLuoc?: ChienLuoc): 'vn' | 'cn' | 'kr' | 'jp';
 export declare function chartInput(
@@ -46,6 +46,5 @@ export declare function birthChoComposer(
   minute: number;
   gender: 'nam' | 'nu';
   country?: string;
-  tz?: string;
   asRecorded?: boolean;
 };
