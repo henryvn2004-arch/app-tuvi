@@ -25,7 +25,7 @@ import { logLlmUsage } from '@/lib/agent/usage';
 import { withToolOutcome } from '@/lib/ops/tool-outcome';
 import { refundIfSystemFailure } from '@/lib/ops/refund';
 import { authUserFromRequest } from '@/lib/api/tool-helpers';
-import { previewGate, previewIpHash } from '@/lib/billing/anon-preview';
+import { previewEnabled, previewGateFor, previewIpHash } from '@/lib/billing/anon-preview';
 import { previewKey, previewCacheGet, previewCachePut } from '@/lib/llm/preview-cache';
 import { hasAnySlugAccess, paywallDisabled, hasToppedUp } from '@/lib/billing/credits';
 
@@ -373,6 +373,8 @@ async function runPost(request: NextRequest) {
   // là thứ chặn người cố tình. Xem _patches/migration-anon-preview.sql.
   let previewCacheKey = '';
   if (isPreview && !paywallDisabled()) {
+    // Xem trước đã TẮT (Henry 2026-12-07): chặn cả đường cache — cache trúng cũng là đọc miễn phí.
+    if (!(await previewEnabled())) return ok({ error: 'Phần này cần thanh toán.', reason: 'disabled' }, 402);
     previewCacheKey = previewKey({ laSoText, phan: phanNum, namXem, hoTen, gioiTinh, locale });
     const hit = await previewCacheGet(previewCacheKey);
     if (hit) return ok({ luanGiai: hit, phan, cached: true });
@@ -386,7 +388,7 @@ async function runPost(request: NextRequest) {
     // vì mọi user mới đăng ký đã có `signup_bonus` ngay từ đầu — xem
     // `hasToppedUp` (lib/billing/credits.ts).
     const toppedUp = 'error' in auth ? false : await hasToppedUp(auth.user.id);
-    const gate = toppedUp ? { allowed: true as const, reason: 'ok' as const } : await previewGate(pKey, previewIpHash(request), previewToolId, request.headers.get('user-agent'));
+    const gate = await previewGateFor(toppedUp, pKey, previewIpHash(request), previewToolId, request.headers.get('user-agent'));
     if (!gate.allowed) {
       // 402 chứ không 429: với client đây KHÔNG phải "thử lại sau" mà là "hết
       // phần miễn phí, tới lúc trả tiền" — và trang phải dựng đúng tấm tường đó

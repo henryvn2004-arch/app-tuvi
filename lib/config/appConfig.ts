@@ -103,8 +103,9 @@ export const DEFAULTS: ChatConfig = {
   // xem-tuoi, van-han-nam, day-con, huong-nghiep-tre): Gemini Flash primary.
   // Giá trị dưới đây chỉ là fallback-khi-Supabase-không-đọc-được — DB LIVE
   // `chat.standalone_provider` mới là thứ quyết định thật lúc chạy.
-  standaloneProvider: 'gemini',
-  luanGiaiProvider: 'gemini',
+  // 2026-12-07 Henry chốt: Sonnet đứng ĐẦU, Gemini là lưới đỡ (Kimi vẫn cuối).
+  standaloneProvider: 'anthropic',
+  luanGiaiProvider: 'anthropic',
   // 🔴 CHỐT HENRY 2026-08-24 (vá cùng ngày, sau lượt Opus-primary ở trên):
   // "Toàn bộ chat rail dùng gemini flash hết. Ko có opus luôn. Vì phần chat
   // nó user dùng nhiều. Mà opus api thì mắc lắm" — rail chat (lượt hỏi-đáp
@@ -118,15 +119,15 @@ export const DEFAULTS: ChatConfig = {
   // LIVE `chat.provider_routes` mới là thứ quyết định thật lúc chạy (đổi qua
   // Admin, KHÔNG cần deploy).
   providerRoutes: {
-    _default: 'gemini',
-    laso: 'gemini',
-    'cong-so': 'gemini',
-    'day-con': 'gemini',
-    'huong-nghiep-tre': 'gemini',
-    'than-so-hoc': 'gemini',
-    'tu-binh': 'gemini',
-    'xem-tuoi': 'gemini',
-    'xem-lam-an': 'gemini',
+    _default: 'anthropic',
+    laso: 'anthropic',
+    'cong-so': 'anthropic',
+    'day-con': 'anthropic',
+    'huong-nghiep-tre': 'anthropic',
+    'than-so-hoc': 'anthropic',
+    'tu-binh': 'anthropic',
+    'xem-tuoi': 'anthropic',
+    'xem-lam-an': 'anthropic',
   },
   companion: COMPANION_DEFAULTS,
 };

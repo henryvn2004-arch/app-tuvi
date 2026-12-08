@@ -24,6 +24,7 @@
 
 import { createHash } from 'crypto';
 import { looksLikeBot } from '@/lib/bot-ua';
+import { getConfigValue } from '@/lib/config/appConfig';
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY;
@@ -103,4 +104,32 @@ export async function previewGate(
     console.error('[previewGate] lỗi:', (e as Error)?.message);
     return FAIL_CLOSED;
   }
+}
+
+/**
+ * CÔNG TẮC TỔNG của MỌI đường xem-trước miễn phí (Henry chốt 2026-12-07: mọi lượt chạy
+ * đều trừ Lượng, không còn xem trước/dùng thử/hook miễn phí).
+ *
+ * `app_config['preview.enabled']`: THIẾU KHOÁ = TẮT (fail-closed, cùng hướng với cả file
+ * này). Bật lại chỉ cần `true`, không deploy. Đọc ở MỌI nơi gọi cầu dao — kể cả khách đã
+ * từng nạp tiền (`toppedUp`), vốn trước đây được bỏ qua cầu dao.
+ */
+export async function previewEnabled(): Promise<boolean> {
+  return (await getConfigValue<boolean>('preview.enabled', false)) === true;
+}
+
+/**
+ * Cửa DUY NHẤT cho 5 route xem-trước: công tắc tổng → bỏ qua cầu dao với khách đã nạp →
+ * cầu dao thật. Khách đã nạp cũng bị chặn khi công tắc tắt (không còn phần xem trước nào).
+ */
+export async function previewGateFor(
+  toppedUp: boolean,
+  key: string,
+  ipHash: string | null,
+  toolId: string,
+  ua?: string | null,
+): Promise<PreviewGateResult> {
+  if (!(await previewEnabled())) return { allowed: false, reason: 'disabled', left: 0 };
+  if (toppedUp) return { allowed: true, reason: 'ok', left: 0 };
+  return previewGate(key, ipHash, toolId, ua);
 }
