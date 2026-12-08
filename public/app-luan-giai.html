@@ -440,6 +440,7 @@ window.SHELL_INTRO={key:'luan-giai'};</script>
 <script src="/tools-shared/shell-soft-nav.js?v=49"></script>
 <script src="/tools-shared/ai-loading-steps.js?v=11"></script>
 <script src="/tools-shared/phan-pool.js?v=1"></script>
+<script src="/tools-shared/luan-giai-birth.js?v=1"></script>
 <script src="/tools-shared/i18n.js?v=10"></script>
 <script src="/tools-shared/report-delivery.js?v=4"></script>
 <script>
@@ -707,6 +708,7 @@ async function doLuan(){
     ls._duong={d:+dd,m:+mm,y:+yyyy,h:(hh==null||hh==='')?null:+hh,p:+pp||0,lich:fdIn.lich,gt:gioitinh};
     _astrolabe=ls; _hoTen=name; _ngay=dd; _thang=mm; _nam=yyyy; _gioitinh=gioitinh; _namXem=namxem;
     _laSoText=formatLaSoV2(ls,conv); ls._laSoText=_laSoText;
+    _birthIn=window.LuanGiaiBirth?LuanGiaiBirth.fromForm(fdIn):null; // server ghép luận (lib/composer) khi khớp lá số
     renderLuan(ls,fd,namxem);
     mountHook(ls);
     document.getElementById('miniChart').innerHTML=renderGrid(ls,fd);
@@ -1229,7 +1231,7 @@ function toggleMini(){
 // theo quyết định GIỮ DUPLICATE thay vì tách module dùng chung (mỗi tool
 // RAG/phần khác nhau, tách sớm rủi ro hơn lợi).
 // ══════════════════════════════════════════════════════════════════════
-var _astrolabe=null, _hoTen='', _ngay=0, _thang=0, _nam=0, _gioitinh='nam', _namXem=0, _laSoText=null;
+var _astrolabe=null, _hoTen='', _ngay=0, _thang=0, _nam=0, _gioitinh='nam', _namXem=0, _laSoText=null, _birthIn=null;
 var _pendingSlug=null, _luanGiaiStore={};
 // Lượt POST /api/save-laso gần nhất — PDF dựng ở server (trình duyệt nhúng Zalo/FB) chờ nó xong mới đọc laso_public.
 var _savePromise=null;
@@ -1863,7 +1865,7 @@ async function _runPhanLuanGiai(p,preview){
     // Client tự khai nên KHÔNG phải danh tính — server chỉ dùng nó khi request
     // không có token, và vẫn còn hai lớp IP/ngày + toàn-hệ-thống/ngày phía sau.
     var _anonId=TuviPaywall.previewAnonId();
-    var resp=await fetch('/api/lasotuvi',{method:'POST',headers:_lgHeaders,body:JSON.stringify({hoTen:_hoTen,ngay:_ngay,thang:_thang,nam:_nam,gioiTinh:_gioitinh,namXem:_namXem,laSoText:_laSoText,phan:p,docs:docs,slug:_partSlug(p),bundleSlug:_pendingSlug,anonId:_anonId})});
+    var resp=await fetch('/api/lasotuvi',{method:'POST',headers:_lgHeaders,body:JSON.stringify({hoTen:_hoTen,ngay:_ngay,thang:_thang,nam:_nam,gioiTinh:_gioitinh,namXem:_namXem,laSoText:_laSoText,birth:_birthIn,phan:p,docs:docs,slug:_partSlug(p),bundleSlug:_pendingSlug,anonId:_anonId})});
     var data=await resp.json();
     if(data.error||!data.luanGiai){
       doneWait();
