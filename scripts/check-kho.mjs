@@ -3,8 +3,8 @@
  * BỘ DÒ: thư viện người nổi tiếng (lib/kho) giữ MỘT quy ước lịch + đọc DB đúng luật.
  *   1. `asRecorded` chỉ được xuất hiện trong lib/kho/lich.mjs — nơi khác tự đặt là lá số vẽ / bước chọn giờ / 23 chương
  *      đi ba đường lịch khác nhau (im lặng: trang vẫn dựng, chỉ là bài luận nói về một lá số khác).
- *   2. Hành vi lich.mjs bằng CHẠY THẬT: CÓ GIỜ ⇒ quyDoi theo nơi sinh (cả Mỹ/Âu), thiếu nơi sinh ⇒ TỪ CHỐI;
- *      KHÔNG GIỜ ⇒ asRecorded; lá số Los Angeles 10:00 = 01:00 ngày sau theo giờ VN.
+ *   2. Hành vi lich.mjs bằng CHẠY THẬT cho cả 3 chiến lược ('muoi-nuoc' mặc định · 'as-recorded' · 'noi-sinh'): mặc định
+ *      giữ nguyên tới khi Henry chốt; 'noi-sinh' thiếu nơi sinh ⇒ TỪ CHỐI; LA 10:00 = 01:00 ngày sau theo giờ VN.
  *   3. lib/kho/doc.ts: mọi fetch tới Supabase có `cache: 'no-store'`; công tắc `kho.trang` mặc định TẮT.
  *   4. Nếu có checkout hororacle (HORORACLE_DIR, mặc định ~/hororacle): slug.mjs / wd.mjs / doi-chieu.ts giống từng byte.
  * Red-team: thêm `asRecorded` vào lib/kho/gio.mjs ⇒ phải đỏ; bỏ `country` khỏi chartInput ⇒ mục 2 đỏ.
@@ -30,9 +30,16 @@ for (const f of fs.readdirSync(path.join(R, 'lib/kho'))) {
     bad(`lib/kho/${f}: dùng asRecorded ngoài lich.mjs — gọi chartInput()/birthChoComposer()`);
 }
 
-// 2) hành vi lich.mjs (chạy thật) — quy ước Henry 2026-12-08: CÓ GIỜ ⇒ quyDoi theo nơi sinh (cả Mỹ/Âu); KHÔNG GIỜ ⇒ asRecorded
-const { chartInput, lichThuVien, birthChoComposer, noiSinhChoEngine, KhoThieuNoiSinh } =
-  await import(join(R, 'lib/kho/lich.mjs'));
+// 2) hành vi lich.mjs (chạy thật) — quy ước là CHIẾN LƯỢC thay được; mặc định 'muoi-nuoc' (Henry chưa chốt)
+const L = await import(join(R, 'lib/kho/lich.mjs'));
+const {
+  chartInput,
+  lichThuVien,
+  birthChoComposer,
+  noiSinhChoEngine,
+  engineTheoQuyUoc,
+  KhoThieuNoiSinh,
+} = L;
 const { createEngine } = await import(join(R, 'lib/composer/vendor/lib/engine-core.mjs'));
 const eng = createEngine({
   'pchip.js': join(R, 'public/tools-shared/pchip.js'),
@@ -43,59 +50,88 @@ const eng = createEngine({
   'am-duong.js': join(R, 'public/tools-shared/am-duong.js'),
 });
 const eq = (a, b, m) => a === b || bad(`${m}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`);
-const co = (iso, tz, extra = {}) => ({
+const nguoi = (country, extra = {}) => ({
   birth_date: '1950-05-05',
   gender: 'nam',
+  country,
   birth_time: '10:00:00',
-  noi: { iso, tz },
   ...extra,
 });
-// có giờ: quyDoi (country) cho MỌI nước, VN đi đường toVnHour
-eq(chartInput(co('US', 'America/Los_Angeles'), 10).country, 'US', 'Mỹ đi quyDoi');
-eq(chartInput(co('US', 'America/Los_Angeles'), 10).tz, 'America/Los_Angeles', 'Mỹ giữ múi');
-eq(chartInput(co('US', 'America/Los_Angeles'), 10).asRecorded, undefined, 'Mỹ KHÔNG asRecorded');
-eq(chartInput(co('VN'), 10).country, 'VN', 'VN đường toVnHour');
-eq(chartInput(co('JP', 'Asia/Tokyo'), 10).country, 'JP', 'JP');
-eq(chartInput(co('RU', 'Asia/Vladivostok'), 10).tz, 'Asia/Vladivostok', 'RU nhiều múi giữ múi');
+eq(L.CHIEN_LUOC_MAC_DINH, 'muoi-nuoc', 'mặc định phải là muoi-nuoc tới khi Henry chốt');
+// 'muoi-nuoc' (mặc định): 10 nước lịch riêng → quyDoi; mọi nước khác → asRecorded
+for (const [ten, lich] of [
+  ['Nhật Bản', 'jp'],
+  ['Hàn Quốc', 'kr'],
+  ['Trung Quốc', 'cn'],
+  ['Thái Lan', 'cn'],
+  ['Indonesia', 'cn'],
+  ['Singapore', 'cn'],
+])
+  eq(lichThuVien(nguoi(ten)), lich, `lịch ${ten}`);
+for (const ten of ['Hoa Kỳ', 'Pháp', 'Việt Nam', 'Ấn Độ', null, ''])
+  eq(lichThuVien(nguoi(ten)), 'vn', `lịch ${ten} phải là vn`);
+eq(chartInput(nguoi('Hoa Kỳ'), 10).asRecorded, true, 'Mỹ asRecorded (muoi-nuoc)');
+eq(chartInput(nguoi('Hoa Kỳ'), 10).country, undefined, 'Mỹ KHÔNG country (muoi-nuoc)');
+eq(chartInput(nguoi('Nhật Bản'), 10).country, 'JP', 'JP country');
+eq(birthChoComposer(nguoi('Pháp'), 3).asRecorded, true, 'composer Pháp asRecorded');
+eq(birthChoComposer(nguoi('Hàn Quốc'), 3).country, 'KR', 'composer KR');
+eq(engineTheoQuyUoc(eng, nguoi('Hoa Kỳ')), eng, 'nước khác: engine nguyên');
+for (const [ten, d, h] of [
+  ['Thái Lan', '1985-02-19', 12],
+  ['Nhật Bản', '1948-07-01', 2],
+  ['Hàn Quốc', '1970-01-01', 22],
+]) {
+  const r = nguoi(ten, { birth_date: d });
+  const a = engineTheoQuyUoc(eng, r).computeChart({
+    ...chartInput(nguoi('Pháp', { birth_date: d }), h),
+  });
+  const b = eng.computeChart(chartInput(r, h));
+  eq(JSON.stringify(a.amLich) + a.gioChi, JSON.stringify(b.amLich) + b.gioChi, `engine bọc ${ten}`);
+}
+// 'as-recorded': mọi người asRecorded
+eq(
+  chartInput(nguoi('Nhật Bản'), 10, 0, 'as-recorded').asRecorded,
+  true,
+  'as-recorded: JP vẫn asRecorded'
+);
+eq(lichThuVien(nguoi('Nhật Bản'), 'as-recorded'), 'vn', 'as-recorded: lịch vn');
+// 'noi-sinh': có giờ ⇒ quyDoi theo noi (cả Mỹ/Âu); không giờ ⇒ asRecorded; thiếu noi ⇒ TỪ CHỐI
+const ns = (iso, tz, extra = {}) => nguoi('x', { noi: { iso, tz }, ...extra });
+eq(
+  chartInput(ns('US', 'America/Los_Angeles'), 10, 0, 'noi-sinh').country,
+  'US',
+  'noi-sinh: Mỹ quyDoi'
+);
+eq(
+  chartInput(ns('US', 'America/Los_Angeles'), 10, 0, 'noi-sinh').asRecorded,
+  undefined,
+  'noi-sinh: Mỹ KHÔNG asRecorded'
+);
+eq(chartInput(ns('VN'), 10, 0, 'noi-sinh').country, 'VN', 'noi-sinh: VN toVnHour');
 eq(
   noiSinhChoEngine({ iso: 'zz', tz: 'Africa/Accra' }).country,
   'XX',
-  'nước ngoài danh sách → XX + múi'
+  'noi-sinh: ngoài danh sách → XX + múi'
 );
-eq(lichThuVien(co('JP', 'Asia/Tokyo')), 'jp', 'lịch JP');
-eq(lichThuVien(co('FR', 'Europe/Paris')), 'vn', 'lịch Pháp = vn');
-// thiếu nơi sinh / nhiều múi mà thiếu múi ⇒ TỪ CHỐI (không đoán)
+eq(
+  chartInput(ns('JP', 'Asia/Tokyo', { birth_time: null }), 10, 0, 'noi-sinh').asRecorded,
+  true,
+  'noi-sinh: không giờ asRecorded'
+);
 for (const [ten, r] of [
-  ['không noi', co('US', 'x', { noi: null })],
-  ['US thiếu múi', co('US', undefined)],
-  ['XX thiếu múi', co('ZZ', undefined)],
+  ['không noi', nguoi('x')],
+  ['US thiếu múi', ns('US', undefined)],
+  ['XX thiếu múi', ns('ZZ', undefined)],
 ]) {
   try {
-    chartInput(r, 10);
+    chartInput(r, 10, 0, 'noi-sinh');
     bad(`${ten}: phải ném KhoThieuNoiSinh`);
   } catch (e) {
     if (!(e instanceof KhoThieuNoiSinh)) bad(`${ten}: ném sai loại lỗi (${e && e.message})`);
   }
 }
-// không giờ: giữ asRecorded (như hororacle), bất kể nước, kể cả thiếu noi
-const kg = { birth_date: '1950-05-05', gender: 'nam', birth_time: null };
-eq(chartInput(kg, 10).asRecorded, true, 'estimated asRecorded');
-eq(
-  chartInput({ ...kg, noi: { iso: 'JP', tz: 'Asia/Tokyo' } }, 10).country,
-  undefined,
-  'estimated KHÔNG country'
-);
-eq(lichThuVien(kg), 'vn', 'estimated lịch vn');
-// composer nhận cùng tham số với chart
-eq(birthChoComposer(co('US', 'America/Los_Angeles'), 10).country, 'US', 'composer Mỹ country');
-eq(
-  birthChoComposer(co('US', 'America/Los_Angeles'), 10).asRecorded,
-  undefined,
-  'composer Mỹ KHÔNG asRecorded'
-);
-eq(birthChoComposer(kg, 10).asRecorded, true, 'composer estimated asRecorded');
 // lá số thật: Los Angeles 10:00 5/5/1950 ⇒ 01:00 ngày 6 (giờ VN) — đúng như form
-const la = eng.computeChart(chartInput(co('US', 'America/Los_Angeles'), 10));
+const la = eng.computeChart(chartInput(ns('US', 'America/Los_Angeles'), 10, 0, 'noi-sinh'));
 const tay = eng.computeChart({
   y: 1950,
   m: 5,
@@ -108,8 +144,14 @@ const tay = eng.computeChart({
 eq(
   JSON.stringify(la.amLich) + la.gioChi,
   JSON.stringify(tay.amLich) + tay.gioChi,
-  'LA 10:00 = 01:00 ngày sau (VN)'
+  'noi-sinh: LA 10:00 = 01:00 ngày sau (VN)'
 );
+try {
+  chartInput(nguoi('Nhật Bản'), 10, 0, 'khong-co');
+  bad('chiến lược lạ phải ném lỗi');
+} catch {
+  /* đúng: ném */
+}
 
 // 3) doc.ts
 const doc = read('lib/kho/doc.ts');

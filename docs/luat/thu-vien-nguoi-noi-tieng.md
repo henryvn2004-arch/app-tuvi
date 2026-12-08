@@ -13,7 +13,7 @@
 | # | Quyết định | Khuyến nghị |
 |---|---|---|
 | D1 | Dữ liệu ~78 MB chỉ hororacle có | **Nạp vào Supabase** bảng `kho_ho_so` (1 dòng/người, ~230 MB JSON thô **[đo]**). Chỉ `ds.tsv.gz` + `list.tsv.gz` + bảng đổi slug (~11,5 MB) vào bundle. |
-| D2 | Quy ước lịch | **ĐÃ ĐỔI (Henry, 2026-12-08)** — xem khung đầu §4: người CÓ giờ lập như form app-tuvi (giờ đồng hồ + nơi sinh, `quyDoi`); người KHÔNG giờ giữ nguyên (`asRecorded`). Phần đề xuất `asRecorded` toàn thư viện bên dưới giữ để lưu lại số đo, KHÔNG còn hiệu lực. |
+| D2 | Quy ước lịch | **CHƯA CHỐT (2026-12-08)** — Henry từng chọn "lịch theo nơi sinh", rồi chỉ huy hororacle báo chưa chốt đổi. `lib/kho/lich.mjs` là chiến lược THAY ĐƯỢC (`muoi-nuoc` mặc định · `as-recorded` · `noi-sinh`), xem khung đầu §4. |
 | D3 | URL | Slug chuẩn `<tên-ascii>-q<qid>`; **tầng quyết định mục**: có giờ sinh → `/nghiem-chung/…`, không giờ → `/xac-dinh-gio-sinh/…`. Mọi slug cũ (5.800 cái) và mục sai → 308. |
 | D4 | Ngôn ngữ khác | Chỉ `vi`. `/<locale>/nghiem-chung/*` (ja 60 bản dịch **[đo]**) → 308 về bản vi. **Cần Henry gật.** |
 | D5 | API `/api/v1/nghiem-chung/<slug>` | **Giữ nguyên, không đụng** (+ giữ `store.ts`, `data/nghiem-chung/ho-so/*.json.gz` 26 MB, `nc_ho_so`). Chỉ dọn khi hororacle ngừng gọi (việc của hororacle, xem §1). |
@@ -128,15 +128,18 @@ Fallback nếu DB lỗi: trang trả **503 `Retry-After`, không cache** (horora
 
 ## 4. Quy ước lịch
 
-> ### ✅ CHỐT 2026-12-08 (Henry) — thay đề xuất bên dưới
+> ### ⏸ CHƯA CHỐT 2026-12-08 — quy ước lịch là chiến lược thay được (`CHIEN_LUOC_MAC_DINH` ở `lib/kho/lich.mjs`, hiện `muoi-nuoc` = như #1336)
+> Ba chiến lược đã cài và kiểm bằng `check:kho`: **`muoi-nuoc`** (10 nước lịch riêng → quyDoi, còn lại asRecorded) · **`as-recorded`** (như hororacle) · **`noi-sinh`** (mô tả dưới đây). Tin chỉ huy 2026-12-08 báo Henry chọn `noi-sinh` rồi đính chính là chưa chốt; khi có chốt chỉ đổi một hằng số.
+>
+> **Chiến lược `noi-sinh` (nếu được chốt):**
 > - **Người có giờ sinh (37.117, tầng verified):** lập ĐÚNG như form app-tuvi: giờ đồng hồ + NƠI SINH, `NoiSinh.quyDoi` quy về giờ VN (UTC+7) hoặc giờ + lịch cn/kr/jp. **Mỹ/Âu cũng quy đổi** (Los Angeles 10:00 ngày 5 → 01:00 ngày 6 theo giờ VN; sinh ở VN đi đường `toVnHour` của form). **Bỏ `asRecorded`** cho nhóm này.
 > - **Người không giờ (253.565, estimated):** GIỮ NGUYÊN như hororacle (`asRecorded`, lịch vn) — canh do engine chọn, không có giờ đồng hồ để quy đổi; `kho_ho_so.gio` đã tính sẵn vẫn đúng, **không phải tính lại**.
 > - Một nguồn duy nhất `lib/kho/lich.mjs` (`chartInput` / `birthChoComposer`) cho lá số vẽ, 23 chương, bảng 12 giờ.
 > - **Nơi sinh** = `kho_ho_so.noi {iso, tz}` do hororacle dựng từ Wikidata (chưa có). Thiếu `noi` ⇒ người có giờ bị TỪ CHỐI (`KhoThieuNoiSinh` ⇒ 503), không đoán từ tên nước: tên nước trong `celeb_births` không khớp `NoiSinh.NUOC` ("Vương quốc Liên hiệp Anh…" ≠ "Anh") và nước nhiều múi đoán múi là sai lá số. Công tắc `kho.trang` TẮT tới khi nạp xong.
 > - **Hệ quả đã đo (xấp xỉ, múi mặc định của nước, giờ = canh ghi trong `ds`):** trong 31.109 người verified quy được ra nước, **31.023 (99,7%) đổi lá số** so với hororacle (US 12.762 · FR 7.481 · NO 1.731 · GB 1.487 · IT 1.481 · BR 1.199 · DE 1.063 · BE 674); 3.716 người chưa quy được vì tên nước lạ (Liên Xô cũ…). Tức hororacle.com/vi/library và tuviminhbao.com sẽ vẽ lá số KHÁC nhau cho gần như mọi người có giờ, TRỪ khi hororacle chạy lại library theo cùng quy ước (đang làm). Phần "khớp đời thật" đã kiểm dưới `asRecorded` không còn là bằng chứng cho lá số mới.
-> - Số đo cũ "2.243 người" bên dưới chỉ đo 10 nước lịch riêng — không còn là phạm vi quyết định.
+> - Số đo "2.243 người" bên dưới là của chiến lược `muoi-nuoc`.
 
-### (Lưu — đề xuất cũ, KHÔNG còn hiệu lực)
+### Đề xuất ban đầu (khuyến nghị `as-recorded`) và số đo `muoi-nuoc`
 
 Hiện trạng **[đo từ mã]**: hororacle đọc mọi hồ sơ thư viện bằng `computeChart({…, asRecorded:true})` (giờ đồng hồ như ghi, lịch vn, bỏ qua `country/tz`) và `xacDinhGio` chấm 12 giờ cũng bằng `asRecorded` (`composer/xac-dinh-gio.mjs:171`). Trang Nghiệm Chứng cũ của app-tuvi gọi `luanGiaiTool({ngay_duong, gio_sinh})` (không `country`) — **cùng quy ước**.
 Phía còn lại của app-tuvi (công cụ lập lá số) chọn lịch theo nơi sinh (`LICH_THEO_NUOC`: CN/TW/HK/MO/SG/MY/TH/ID→cn, KR→kr, JP→jp).
