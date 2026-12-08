@@ -3,14 +3,16 @@
  * BỘ DÒ: thư viện người nổi tiếng (lib/kho) giữ MỘT quy ước lịch + đọc DB đúng luật.
  *   1. `asRecorded` chỉ được xuất hiện trong lib/kho/lich.mjs — nơi khác tự đặt là lá số vẽ / bước chọn giờ / 23 chương
  *      đi ba đường lịch khác nhau (im lặng: trang vẫn dựng, chỉ là bài luận nói về một lá số khác).
- *   2. Hành vi lich.mjs bằng CHẠY THẬT cho cả 3 chiến lược ('muoi-nuoc' mặc định · 'as-recorded' · 'tz-off'): mặc định
- *      giữ nguyên tới khi Henry chốt; 'tz-off' = giờ ghi nhận − birth_tz_off + múi VN lịch sử (vector Gates/Clinton/Trump), Rodden B/C/DD/XX không dùng giờ.
+ *   2. Lá số dựng TỪ bản ghi giờ an sao của hororacle (gio-an-sao.tsv.gz): 6 vector cứng (Gates/Clinton/Trump/Adams + 2 dòng
+ *      `doan`) ra đúng Mệnh/cục/Thân/canh của file; composer dựng từ (ngay_an_sao, gio_idx) cùng Mệnh/cục/Thân; thiếu/sai bản ghi ⇒ TỪ CHỐI;
+ *      có checkout hororacle ⇒ thêm 800 dòng ngẫu nhiên cố định seed (400 adb + 400 doan) khớp engine.
  *   3. lib/kho/doc.ts: mọi fetch tới Supabase có `cache: 'no-store'`; công tắc `kho.trang` mặc định TẮT.
  *   4. Nếu có checkout hororacle (HORORACLE_DIR, mặc định ~/hororacle): slug.mjs / wd.mjs / doi-chieu.ts giống từng byte.
- * Red-team: thêm `asRecorded` vào lib/kho/gio.mjs ⇒ phải đỏ; bỏ `country` khỏi chartInput ⇒ mục 2 đỏ.
+ * Red-team: thêm `asRecorded` vào lib/kho/gio.mjs ⇒ phải đỏ; đổi ngày an sao ⇒ mục 2 đỏ.
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { join } from 'node:path';
 
 const R = process.cwd();
@@ -30,17 +32,11 @@ for (const f of fs.readdirSync(path.join(R, 'lib/kho'))) {
     bad(`lib/kho/${f}: dùng asRecorded ngoài lich.mjs — gọi chartInput()/birthChoComposer()`);
 }
 
-// 2) hành vi lich.mjs (chạy thật) — quy ước là CHIẾN LƯỢC thay được; mặc định 'muoi-nuoc' (Henry chưa chốt)
+// 2) hành vi lich.mjs (chạy thật) — lá số dựng TỪ bản ghi giờ an sao của hororacle (docs/giao-app-tuvi.md), không tự suy
 const L = await import(join(R, 'lib/kho/lich.mjs'));
-const {
-  chartInput,
-  lichThuVien,
-  birthChoComposer,
-  noiSinhChoEngine,
-  engineTheoQuyUoc,
-  KhoThieuNoiSinh,
-} = L;
+const { chartInput, birthChoComposer, gioAnSao, mucCua, KhoThieuAnSao } = L;
 const { createEngine } = await import(join(R, 'lib/composer/vendor/lib/engine-core.mjs'));
+const { compose, loadEngine } = await import(join(R, 'lib/composer/vendor/composer/index.mjs'));
 const eng = createEngine({
   'pchip.js': join(R, 'public/tools-shared/pchip.js'),
   'tuvi-ansao-engine.js': join(R, 'public/tuvi-ansao-engine.js'),
@@ -50,115 +46,135 @@ const eng = createEngine({
   'am-duong.js': join(R, 'public/tools-shared/am-duong.js'),
 });
 const eq = (a, b, m) => a === b || bad(`${m}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`);
-const nguoi = (country, extra = {}) => ({
-  birth_date: '1950-05-05',
-  gender: 'nam',
-  country,
-  birth_time: '10:00:00',
-  ...extra,
-});
-eq(L.CHIEN_LUOC_MAC_DINH, 'muoi-nuoc', 'mặc định phải là muoi-nuoc tới khi Henry chốt');
-// 'muoi-nuoc' (mặc định): 10 nước lịch riêng → quyDoi; mọi nước khác → asRecorded
-for (const [ten, lich] of [
-  ['Nhật Bản', 'jp'],
-  ['Hàn Quốc', 'kr'],
-  ['Trung Quốc', 'cn'],
-  ['Thái Lan', 'cn'],
-  ['Indonesia', 'cn'],
-  ['Singapore', 'cn'],
-])
-  eq(lichThuVien(nguoi(ten)), lich, `lịch ${ten}`);
-for (const ten of ['Hoa Kỳ', 'Pháp', 'Việt Nam', 'Ấn Độ', null, ''])
-  eq(lichThuVien(nguoi(ten)), 'vn', `lịch ${ten} phải là vn`);
-eq(chartInput(nguoi('Hoa Kỳ'), 10).asRecorded, true, 'Mỹ asRecorded (muoi-nuoc)');
-eq(chartInput(nguoi('Hoa Kỳ'), 10).country, undefined, 'Mỹ KHÔNG country (muoi-nuoc)');
-eq(chartInput(nguoi('Nhật Bản'), 10).country, 'JP', 'JP country');
-eq(birthChoComposer(nguoi('Pháp'), 3).asRecorded, true, 'composer Pháp asRecorded');
-eq(birthChoComposer(nguoi('Hàn Quốc'), 3).country, 'KR', 'composer KR');
-eq(engineTheoQuyUoc(eng, nguoi('Hoa Kỳ')), eng, 'nước khác: engine nguyên');
-for (const [ten, d, h] of [
-  ['Thái Lan', '1985-02-19', 12],
-  ['Nhật Bản', '1948-07-01', 2],
-  ['Hàn Quốc', '1970-01-01', 22],
-]) {
-  const r = nguoi(ten, { birth_date: d });
-  const a = engineTheoQuyUoc(eng, r).computeChart({
-    ...chartInput(nguoi('Pháp', { birth_date: d }), h),
-  });
-  const b = eng.computeChart(chartInput(r, h));
-  eq(JSON.stringify(a.amLich) + a.gioChi, JSON.stringify(b.amLich) + b.gioChi, `engine bọc ${ten}`);
-}
-// 'as-recorded': mọi người asRecorded
-eq(
-  chartInput(nguoi('Nhật Bản'), 10, 0, 'as-recorded').asRecorded,
-  true,
-  'as-recorded: JP vẫn asRecorded'
-);
-eq(lichThuVien(nguoi('Nhật Bản'), 'as-recorded'), 'vn', 'as-recorded: lịch vn');
-// 'tz-off': Rodden AA/A + birth_time + birth_tz_off ⇒ giờ + NGÀY VN (asRecorded); B/C/DD/XX & không giờ ⇒ như estimated
-const tz = (extra) => ({
-  birth_date: '1955-10-28',
-  gender: 'nam',
-  country: 'Hoa Kỳ',
-  birth_time: '22:00:00',
-  birth_tz_off: -480,
-  rodden: 'AA',
-  ...extra,
-});
-const gv = (r) => {
-  const c = chartInput(r, 0, 0, 'tz-off');
-  return `${c.y}-${c.m}-${c.d} ${c.hour}:${c.minute}${c.asRecorded ? ' rec' : ''}`;
+const CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+// Vector cứng (bản sao các dòng của data/kho/gio-an-sao.tsv.gz, hororacle dab56bef) — chạy cả khi CI không có checkout hororacle.
+// [qid, nguon, ngay_an_sao, gio_vn, gio_idx, menh, cuc, than]
+const VEC = [
+  [
+    'Q5284 Gates 22:00 28/10/1955 UTC−8',
+    'adb',
+    '1955-10-29',
+    '13:00',
+    7,
+    'Mão',
+    'Thổ Ngũ Cục',
+    'Tỵ',
+  ],
+  ['Q1124 Clinton 08:51 UTC−6', 'adb', '1946-08-19', '21:51', 11, 'Dậu', 'Hỏa Lục Cục', 'Mùi'],
+  ['Q22686 Trump 10:54 UTC−4', 'adb', '1946-06-14', '21:54', 11, 'Mùi', 'Kim Tứ Cục', 'Tỵ'],
+  ['Q42 Adams 11:10 UTC+0', 'adb', '1952-03-11', '19:10', 10, 'Tỵ', 'Hỏa Lục Cục', 'Sửu'],
+  ['Q7747 (hạng DD có giờ ADB → doan)', 'doan', '1952-10-07', '', 5, 'Thìn', 'Hỏa Lục Cục', 'Dần'],
+  ['Q1124553 (không giờ → doan)', 'doan', '1924-09-03', '', 10, 'Hợi', 'Hỏa Lục Cục', 'Mùi'],
+];
+const anOf = (v) => ({ nguon: v[1], ngay_an_sao: v[2], gio_vn: v[3] || null, gio_idx: v[4] });
+const laso = (a, g = 'nam') => {
+  const c = eng.computeChart(chartInput(a, g));
+  const th = c.ls.palaces.find((p) => p.isThan);
+  return {
+    menh: c.ls.palaces.find((p) => p.isMenh).diaChi,
+    cuc: String(c.ls.cuc),
+    than: th ? th.diaChi : '',
+    gio: c.gioChi,
+  };
 };
-eq(gv(tz({})), '1955-10-29 13:0 rec', 'tz-off: Gates 22:00 28/10/1955 UTC−8 → 13:00 29/10 VN');
+for (const v of VEC) {
+  const g = laso(anOf(v));
+  eq(g.menh, v[5], `${v[0]}: Mệnh`);
+  eq(g.cuc, v[6], `${v[0]}: cục`);
+  eq(g.than, v[7], `${v[0]}: Thân`);
+  eq(g.gio, CHI[v[4]], `${v[0]}: canh = gio_idx`);
+}
+eq(mucCua({ nguon: 'adb' }), 'nghiem-chung', 'adb ⇒ /nghiem-chung');
 eq(
-  gv(tz({ birth_date: '1946-08-19', birth_time: '08:51:00', birth_tz_off: -360 })),
-  '1946-8-19 21:51 rec',
-  'tz-off: Clinton 08:51 UTC−6 → 21:51 VN (Hợi, không phải Tuất)'
+  mucCua({ nguon: 'doan' }),
+  'xac-dinh-gio-sinh',
+  'doan (kể cả B/C/DD/XX có giờ) ⇒ /xac-dinh-gio-sinh'
 );
 eq(
-  gv(tz({ birth_date: '1946-06-14', birth_time: '10:54:00', birth_tz_off: -240 })),
-  '1946-6-14 21:54 rec',
-  'tz-off: Trump 10:54 UTC−4 → 21:54 VN'
+  JSON.stringify(gioAnSao(anOf(VEC[0]))),
+  '{"y":1955,"m":10,"d":29,"hour":13,"minute":0}',
+  'adb: ngày + giờ VN'
 );
 eq(
-  gv(tz({ birth_tz_off: 420, birth_time: '12:00:00' })),
-  '1955-10-28 12:0 rec',
-  'tz-off: sinh ở VN (UTC+7) giữ nguyên giờ'
+  JSON.stringify(gioAnSao({ nguon: 'doan', ngay_an_sao: '1990-01-01', gio_idx: 0 })),
+  '{"y":1990,"m":1,"d":1,"hour":0,"minute":0}',
+  'doan: Tý ⇒ 0h'
 );
-const gioChi = (r) => eng.computeChart(chartInput(r, 0, 0, 'tz-off')).gioChi;
-eq(gioChi(tz({})), 'Mùi', 'tz-off: Gates lá số giờ Mùi');
+eq(gioAnSao({ nguon: 'doan', ngay_an_sao: '1990-01-01', gio_idx: 5 }).hour, 10, 'doan: gio_idx*2');
+eq(chartInput(anOf(VEC[0]), 'nu').gender, 'nu', 'giới tính nữ');
 eq(
-  gioChi(tz({ birth_date: '1946-08-19', birth_time: '08:51:00', birth_tz_off: -360 })),
-  'Hợi',
-  'tz-off: Clinton giờ Hợi'
+  chartInput(anOf(VEC[0]), null).asRecorded,
+  true,
+  'asRecorded (múi giờ đã đổi ở file, không đổi lần hai)'
 );
-// B/C/DD/XX hoặc thiếu tz_off/không giờ ⇒ KHÔNG dùng giờ ghi nhận: giờ truyền vào (canh engine chọn), ngày như ghi
-for (const [ten, r] of [
-  ['Rodden B', tz({ rodden: 'B' })],
-  ['Rodden DD', tz({ rodden: 'DD' })],
-  ['thiếu tz_off', tz({ birth_tz_off: null })],
-  ['không giờ', tz({ birth_time: null })],
-])
-  eq(
-    gv(r).replace(/^1955-10-28 \d+:0/, 'X'),
-    'X rec',
-    `tz-off: ${ten} → như estimated (ngày ghi nhận, hour truyền vào)`
-  );
-eq(
-  chartInput(tz({ rodden: 'B' }), 6, 0, 'tz-off').hour,
-  6,
-  'tz-off: Rodden B dùng hour truyền vào'
-);
-eq(chartInput(tz({ rodden: 'a' }), 6, 0, 'tz-off').hour, 13, 'tz-off: rodden chữ thường vẫn là A');
-eq(birthChoComposer(tz({}), 0, 0, 'tz-off').day, 29, 'composer nhận NGÀY VN');
-eq(birthChoComposer(tz({}), 0, 0, 'tz-off').hour, 13, 'composer nhận GIỜ VN');
-eq(lichThuVien(tz({}), 'tz-off'), 'vn', 'tz-off: lịch vn');
-eq(engineTheoQuyUoc(eng, tz({}), 'tz-off'), eng, 'tz-off: engine nguyên');
-try {
-  chartInput(nguoi('Nhật Bản'), 10, 0, 'khong-co');
-  bad('chiến lược lạ phải ném lỗi');
-} catch {
-  /* đúng: ném */
+// thiếu/sai bản ghi ⇒ TỪ CHỐI, không tự suy từ birth_time
+for (const [ten, a] of [
+  ['null', null],
+  ['thiếu ngày', { nguon: 'doan', gio_idx: 3 }],
+  ['gio_idx lạ', { nguon: 'doan', ngay_an_sao: '1990-01-01', gio_idx: 12 }],
+  ['adb thiếu gio_vn', { nguon: 'adb', ngay_an_sao: '1990-01-01', gio_idx: 3 }],
+  ['nguon lạ', { nguon: 'x', ngay_an_sao: '1990-01-01', gio_idx: 3 }],
+]) {
+  try {
+    gioAnSao(a);
+    bad(`${ten}: phải ném KhoThieuAnSao`);
+  } catch (e) {
+    if (!(e instanceof KhoThieuAnSao)) bad(`${ten}: ném sai loại lỗi (${e && e.message})`);
+  }
+}
+// Composer dựng từ (ngay_an_sao, gio_idx) phải ra ĐÚNG menh/cuc/than của file — cùng bản ghi với lá số vẽ
+const ce = loadEngine(eng, { sourcesDir: join(R, 'lib/composer/data/sources') });
+const lib = JSON.parse(fs.readFileSync(path.join(R, 'lib/composer/data/vi/thu-vien.json'), 'utf8'));
+const soComposer = (a) => {
+  const m = compose(birthChoComposer(a, 'nam'), {
+    library: lib,
+    namXem: 2026,
+    engine: ce,
+    locale: 'vi',
+  }).meta;
+  return { cuc: String(m.cuc), menh: m.menh?.cung_chi ?? '', than: m.than?.chi ?? '' };
+};
+for (const v of VEC) {
+  const m = soComposer(anOf(v));
+  eq(m.cuc, v[6], `${v[0]}: composer cục`);
+  if (!String(m.menh).includes(v[5])) bad(`${v[0]}: composer Mệnh «${m.menh}» không chứa ${v[5]}`);
+  if (v[7] && !String(m.than).includes(v[7]))
+    bad(`${v[0]}: composer Thân «${m.than}» không chứa ${v[7]}`);
+}
+// Nếu có checkout hororacle: đối chiếu một mẫu CỐ ĐỊNH SEED của cả file (cả hai loại, cả dòng đổi/không đổi) với engine
+const HOR = process.env.HORORACLE_DIR || '/home/user/hororacle';
+const TSV = path.join(HOR, 'data/kho/gio-an-sao.tsv.gz');
+let mau = 0;
+if (fs.existsSync(TSV)) {
+  const rows = zlib
+    .gunzipSync(fs.readFileSync(TSV))
+    .toString('utf8')
+    .split('\n')
+    .filter(Boolean)
+    .slice(1)
+    .map((l) => l.split('\t'));
+  let seed = 20261208;
+  const rnd = () => (seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff) / 0x7fffffff;
+  const adb = rows.filter((r) => r[1] === 'adb');
+  const doan = rows.filter((r) => r[1] === 'doan');
+  const pick = [
+    ...Array.from({ length: 400 }, () => adb[Math.floor(rnd() * adb.length)]),
+    ...Array.from({ length: 400 }, () => doan[Math.floor(rnd() * doan.length)]),
+  ];
+  for (const r of pick) {
+    const a = { nguon: r[1], ngay_an_sao: r[6], gio_vn: r[7] || null, gio_idx: Number(r[8]) };
+    const g = laso(a);
+    mau++;
+    if (g.menh !== r[9] || g.cuc !== r[10] || g.than !== r[11] || g.gio !== CHI[a.gio_idx])
+      bad(`${r[0]}: engine ≠ file (${JSON.stringify(g)} vs ${r.slice(8, 12)})`);
+  }
+  const ds = pick.slice(0, 12).concat(pick.slice(-12));
+  for (const r of ds) {
+    const a = { nguon: r[1], ngay_an_sao: r[6], gio_vn: r[7] || null, gio_idx: Number(r[8]) };
+    const m = soComposer(a);
+    if (m.cuc !== r[10] || m.menh !== r[9] || m.than !== r[11])
+      bad(`${r[0]}: composer ${JSON.stringify(m)} ≠ file ${r.slice(9, 12)}`);
+  }
 }
 
 // 3) doc.ts

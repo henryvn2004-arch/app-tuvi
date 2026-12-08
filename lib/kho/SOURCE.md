@@ -10,6 +10,6 @@ chép lại; KHÔNG sửa tay ngoài các chỗ vá dưới đây. Thiết kế:
 | `kho-wd.mjs` `.d.mts` | `wd.mjs` `.d.mts` (byte-giống) |
 | `doi-chieu.ts` | `doi-chieu.ts` (byte-giống; thuần, không import) |
 
-KHÔNG chép (viết lại cho app-tuvi): `lich.mjs` (quy ước lịch — chiến lược thay được: muoi-nuoc (mặc định) · as-recorded · tz-off), `doc.ts` (đọc DB thay đọc tệp).
+KHÔNG chép (viết lại cho app-tuvi): `lich.mjs` (lá số dựng TỪ bản ghi giờ an sao hororacle giao — `data/kho/gio-an-sao.tsv.gz`, `docs/giao-app-tuvi.md`; không tự suy từ birth_time/country), `doc.ts` (đọc DB thay đọc tệp).
 Engine lệch hororacle ⇒ `kho_ho_so.gio` (giờ ước tính sẵn) có thể không còn là đỉnh của bảng 12 giờ chấm lại lúc render:
 đổi engine thì nhắn `@parent` để sinh lại `gio`.

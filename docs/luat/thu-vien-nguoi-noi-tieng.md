@@ -13,7 +13,7 @@
 | # | Quyết định | Khuyến nghị |
 |---|---|---|
 | D1 | Dữ liệu ~78 MB chỉ hororacle có | **Nạp vào Supabase** bảng `kho_ho_so` (1 dòng/người, ~230 MB JSON thô **[đo]**). Chỉ `ds.tsv.gz` + `list.tsv.gz` + bảng đổi slug (~11,5 MB) vào bundle. |
-| D2 | Quy ước lịch | **CHƯA CHỐT (2026-12-08)** — Henry từng chọn "lịch theo nơi sinh", rồi chỉ huy hororacle báo chưa chốt đổi. `lib/kho/lich.mjs` là chiến lược THAY ĐƯỢC (`muoi-nuoc` mặc định · `as-recorded` · `tz-off`), xem khung đầu §4. |
+| D2 | Quy ước lịch | **CHỐT theo hororacle (2026-12-08)** — lá số dựng TỪ bản ghi giờ an sao hororacle giao (`data/kho/gio-an-sao.tsv.gz`, nạp vào `kho_ho_so`): Rodden AA/A đổi giờ ghi nhận → giờ+ngày VN; còn lại engine đoán giờ. Xem khung đầu §4. |
 | D3 | URL | Slug chuẩn `<tên-ascii>-q<qid>`; **tầng quyết định mục**: có giờ sinh → `/nghiem-chung/…`, không giờ → `/xac-dinh-gio-sinh/…`. Mọi slug cũ (5.800 cái) và mục sai → 308. |
 | D4 | Ngôn ngữ khác | Chỉ `vi`. `/<locale>/nghiem-chung/*` (ja 60 bản dịch **[đo]**) → 308 về bản vi. **Cần Henry gật.** |
 | D5 | API `/api/v1/nghiem-chung/<slug>` | **Giữ nguyên, không đụng** (+ giữ `store.ts`, `data/nghiem-chung/ho-so/*.json.gz` 26 MB, `nc_ho_so`). Chỉ dọn khi hororacle ngừng gọi (việc của hororacle, xem §1). |
@@ -128,18 +128,17 @@ Fallback nếu DB lỗi: trang trả **503 `Retry-After`, không cache** (horora
 
 ## 4. Quy ước lịch
 
-> ### ⏸ CHƯA CHỐT 2026-12-08 — quy ước lịch là chiến lược thay được (`CHIEN_LUOC_MAC_DINH` ở `lib/kho/lich.mjs`, hiện `muoi-nuoc` = như #1336)
-> Ba chiến lược đã cài và kiểm bằng `check:kho`: **`muoi-nuoc`** (10 nước lịch riêng → quyDoi, còn lại asRecorded) · **`as-recorded`** (như hororacle) · **`tz-off`** (chỉ huy hororacle, 2026-12-08: múi giờ DUY NHẤT = `celeb_births.birth_tz_off` của ADB; `country` là QUỐC TỊCH chứ không phải nơi sinh — Angelina Jolie = Campuchia — và IANA theo vùng sai cục bộ, Clinton ADB→Hợi, America/Chicago→Tuất). `tz-off`: chỉ Rodden AA/A (33.188) có `birth_time`+`birth_tz_off` dùng giờ ghi nhận → đổi sang giờ VN (ngày an sao = ngày VN, có thể lùi/tiến 1 ngày, vd Gates 22:00 28/10/1955 UTC−8 → 13:00 29/10 VN → Mùi); B/C/DD/XX (3.929) và người không giờ như estimated. **Chiến lược `noi-sinh` (country/IANA/quyDoi) đã GỠ.** Khi có chốt chỉ đổi một hằng số.
->
-> **Mô tả `noi-sinh` dưới đây là PHƯƠNG ÁN ĐÃ BỊ BỎ (lưu số đo):**
-> - **Người có giờ sinh (37.117, tầng verified):** lập ĐÚNG như form app-tuvi: giờ đồng hồ + NƠI SINH, `NoiSinh.quyDoi` quy về giờ VN (UTC+7) hoặc giờ + lịch cn/kr/jp. **Mỹ/Âu cũng quy đổi** (Los Angeles 10:00 ngày 5 → 01:00 ngày 6 theo giờ VN; sinh ở VN đi đường `toVnHour` của form). **Bỏ `asRecorded`** cho nhóm này.
-> - **Người không giờ (253.565, estimated):** GIỮ NGUYÊN như hororacle (`asRecorded`, lịch vn) — canh do engine chọn, không có giờ đồng hồ để quy đổi; `kho_ho_so.gio` đã tính sẵn vẫn đúng, **không phải tính lại**.
-> - Một nguồn duy nhất `lib/kho/lich.mjs` (`chartInput` / `birthChoComposer`) cho lá số vẽ, 23 chương, bảng 12 giờ.
-> - **Nơi sinh** = `kho_ho_so.noi {iso, tz}` do hororacle dựng từ Wikidata (chưa có). Thiếu `noi` ⇒ người có giờ bị TỪ CHỐI (`KhoThieuNoiSinh` ⇒ 503), không đoán từ tên nước: tên nước trong `celeb_births` không khớp `NoiSinh.NUOC` ("Vương quốc Liên hiệp Anh…" ≠ "Anh") và nước nhiều múi đoán múi là sai lá số. Công tắc `kho.trang` TẮT tới khi nạp xong.
-> - **Hệ quả đã đo (xấp xỉ, múi mặc định của nước, giờ = canh ghi trong `ds`):** trong 31.109 người verified quy được ra nước, **31.023 (99,7%) đổi lá số** so với hororacle (US 12.762 · FR 7.481 · NO 1.731 · GB 1.487 · IT 1.481 · BR 1.199 · DE 1.063 · BE 674); 3.716 người chưa quy được vì tên nước lạ (Liên Xô cũ…). Tức hororacle.com/vi/library và tuviminhbao.com sẽ vẽ lá số KHÁC nhau cho gần như mọi người có giờ, TRỪ khi hororacle chạy lại library theo cùng quy ước (đang làm). Phần "khớp đời thật" đã kiểm dưới `asRecorded` không còn là bằng chứng cho lá số mới.
-> - Số đo "2.243 người" bên dưới là của chiến lược `muoi-nuoc`.
+> ### ✅ CHỐT 2026-12-08 — theo hororacle `docs/giao-app-tuvi.md` (file giao `data/kho/gio-an-sao.tsv.gz`, hororacle PR #102, 290.682 dòng)
+> Thay mọi phương án trước (`muoi-nuoc`, `tz-off`, `noi-sinh`, `as-recorded` toàn thư viện) — đã GỠ khỏi mã.
+> 1. Giờ ADB là giờ ĐỊA PHƯƠNG kèm `birth_tz_off`; lá số an theo GIỜ VIỆT NAM LỊCH SỬ của cùng thời điểm (`utc = ngày giờ − birth_tz_off`, đọc trên đồng hồ VN của ngày đó). Cả giờ lẫn NGÀY có thể đổi.
+> 2. Chỉ Rodden **AA/A** có giờ + `birth_tz_off` dùng giờ ghi nhận (`nguon = adb`, 33.188). **B/C/DD/XX** (3.929, kể cả khi ADB ghi giờ) và người không giờ (253.565) = `doan`: engine đoán giờ, ngày an sao = `birth_date`, giờ = canh `gio_idx` (Tý → 0h, còn lại `gio_idx`×2). **Không dùng `birth_time` của dòng `doan`.**
+> 3. `country` là QUỐC TỊCH, không phải nơi sinh (Angelina Jolie = Campuchia): không suy múi giờ/lịch từ nó.
+> 4. Trang: `adb` ⇒ `/nghiem-chung`; `doan` ⇒ `/xac-dinh-gio-sinh`. Khoá/cache theo `ngay_an_sao` (lệch ±1 ngày so với `birth_date`). Giờ sinh `adb` hiển thị là giờ địa phương (`birth_time`), kèm `gio_vn` khi nói giờ an sao.
+> 5. Mã: `lib/kho/lich.mjs` là nguồn DUY NHẤT (`chartInput`, `birthChoComposer`, `gioAnSao`, `mucCua`); thiếu/sai bản ghi ⇒ `KhoThieuAnSao` ⇒ 503, KHÔNG tự suy từ `birth_time`. Engine đọc bản ghi như ghi (`asRecorded`) vì múi giờ đã đổi ở file.
+> 6. **Đo (dry-run `nap-db.mjs` khớp đúng số của hororacle):** 290.682 dòng · adb 33.188 / doan 257.494 · đổi lá số so với quy ước cũ 36.626 · đổi canh 36.625 · đổi ngày an sao 12.321. `check:kho`: vector Gates (22:00 28/10/1955 UTC−8 → 13:00 29/10 VN, Mùi, Mão/Thổ Ngũ Cục/Tỵ), Clinton, Trump, Adams, 2 dòng `doan`; 800 dòng ngẫu nhiên cố định seed khớp engine; composer cùng Mệnh/cục/Thân.
+> 7. Hệ quả: tuviminhbao.com và hororacle chỉ khớp sau khi hororacle áp cùng quy ước (đang làm); phần "khớp đời thật" cũ kiểm dưới quy ước trước.
 
-### Đề xuất ban đầu (khuyến nghị `as-recorded`) và số đo `muoi-nuoc`
+### (Lưu — đề xuất ban đầu khuyến nghị `as-recorded`, đã bị thay; giữ để biết số đo cũ)
 
 Hiện trạng **[đo từ mã]**: hororacle đọc mọi hồ sơ thư viện bằng `computeChart({…, asRecorded:true})` (giờ đồng hồ như ghi, lịch vn, bỏ qua `country/tz`) và `xacDinhGio` chấm 12 giờ cũng bằng `asRecorded` (`composer/xac-dinh-gio.mjs:171`). Trang Nghiệm Chứng cũ của app-tuvi gọi `luanGiaiTool({ngay_duong, gio_sinh})` (không `country`) — **cùng quy ước**.
 Phía còn lại của app-tuvi (công cụ lập lá số) chọn lịch theo nơi sinh (`LICH_THEO_NUOC`: CN/TW/HK/MO/SG/MY/TH/ID→cn, KR→kr, JP→jp).
