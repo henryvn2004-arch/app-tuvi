@@ -60,6 +60,16 @@ const nextConfig = {
       './public/tools-shared/noi-sinh.js',
       './public/tools-shared/am-duong.js',
     ],
+    // Trang Luận Giải Tử Vi (23 chương một lượt) — cùng bộ ghép, cùng dữ liệu.
+    '/api/luan-giai-tuvi': [
+      './lib/composer/data/**',
+      './public/tuvi-ansao-engine.js',
+      './public/tuvi-laso-format.js',
+      './public/tools-shared/pchip.js',
+      './public/tools-shared/vn-timezone.js',
+      './public/tools-shared/noi-sinh.js',
+      './public/tools-shared/am-duong.js',
+    ],
     '/api/luan-giai/email-pdf': PDF_FONT_FILES,
     // Cùng lý do: các route dưới cũng dựng PDF (resend-pdf · gửi PDF vào kênh chat
     // từ web và từ webhook 4 kênh) — lib/pdf/paid-reports.ts.
@@ -83,6 +93,7 @@ const nextConfig = {
       { source: '/app/bao-cao',         destination: '/app-bao-cao.html'     },
       { source: '/app/la-so',           destination: '/app-luan-giai.html'   },
       { source: '/app/luan-giai',       destination: '/app-luan-giai.html'   },
+      { source: '/app/luan-giai-tuvi',  destination: '/app-luan-giai-tuvi.html' },
       // Trang đích quảng cáo (Google Search) — nhận ngày sinh rồi chuyển sang /app/luan-giai.
       { source: '/xem/luan-giai',       destination: '/xem-luan-giai.html'   },
       { source: '/app/chu-trinh-cuoc-doi', destination: '/app-chu-trinh-cuoc-doi.html' },

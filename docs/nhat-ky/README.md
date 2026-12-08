@@ -1,6 +1,6 @@
 # Nhật ký phát triển — mục lục
 
-644 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
+645 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
 
 **Bảy file dưới đây KHÔNG được nạp tự động.** Cần thì tra:
 
@@ -12,7 +12,7 @@ sed -n '120,190p' docs/nhat-ky/2026-08.md    # đọc đúng đoạn, đừng ca
 
 | file | số mục | dung lượng |
 |---|---:|---:|
-| `2026-12.md` | 13 | 41,020 B |
+| `2026-12.md` | 13 | 43,274 B |
 | `2026-11.md` | 88 | 303,311 B |
 | `2026-10.md` | 16 | 39,635 B |
 | `2026-09.md` | 360 | 1,241,867 B |
@@ -29,6 +29,7 @@ Luật rút ra từ các mục này đã được cô đọng lên `CLAUDE.md`. 
 
 | # | tháng | file | mục |
 |---:|---|---|---|
+| 1 | 2026-12 | `2026-12.md` | 📜 Trang MỚI Luận Giải Tử Vi `/app/luan-giai-tuvi` (tool `luan-giai-tuvi`): 23 chương từ composer, thanh toán chốt TRƯỚC ghép (slug = sha256 lá số, `hasAnySlugAccess` chính xác — không dùng đường lùi 20 phút), thiếu khối ⇒ ẩn + hoàn Lượng; migration `enabled=false` |
 | 1 | 2026-12 | `2026-12.md` | 📚 Thư viện người nổi tiếng: THIẾT KẾ (chưa mã) — dữ liệu 78 MB → bảng `kho_ho_so`, giữ `asRecorded`/lịch vn (lệch 2.243 người nếu đổi), slug `<tên>-q<qid>` + 5.800 redirect, API v1 giữ sống; `docs/luat/thu-vien-nguoi-noi-tieng.md` |
 | 1 | 2026-12 | `2026-12.md` | 🧩 Pha B: Luận Giải phần 1-23 ghép rule-based từ hororacle (0 token; cổng khớp lá số, kill-switch `luan_giai.composer`); bẫy `Pchip` rò global làm kết quả phụ thuộc tiến trình; `check:composer` |
 | 1 | 2026-12 | `2026-12.md` | 🏠 Pha C: trang chủ chỉ bán Luận Giải + Chu Trình, công cụ gom một mục, sidebar, gỡ chữ "miễn phí/dùng thử" (khoá i18n đổi tên, 4 ngôn ngữ) |
