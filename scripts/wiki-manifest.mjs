@@ -227,7 +227,7 @@ mkdirSync(join(OUT, '..'), { recursive: true });
 writeFileSync(OUT, gzipSync(out.join('\n') + '\n'));
 console.log(`\nManifest: ${OUT} (${out.length} dòng)`);
 
-// ── 5. hiệu chuẩn byte → ký tự trên một mẫu (extracts, chữ thuần) ────────────────────
+// ── 5. hiệu chuẩn byte → ký tự trên một mẫu (extracts, chữ thuần; toàn văn chỉ trả MỘT bài/lượt) ────────────────────
 const pct = (a, p) => a[Math.min(a.length - 1, Math.floor((p / 100) * a.length))];
 const sorted = [...stat.bestLens].sort((a, b) => a - b);
 const ratio = {}; // lang → trung vị (ký tự chữ thuần / byte wikitext)
@@ -248,10 +248,10 @@ const ratio = {}; // lang → trung vị (ký tự chữ thuần / byte wikitext
   for (const x of sample) (by[x.lang] ||= []).push(x);
   for (const [lang, list] of Object.entries(by)) {
     const rs = [];
-    for (const g of chunk(list, 20)) {
+    for (const g of chunk(list, 1)) {
       try {
         const j = await getJson(
-          `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=extracts&explaintext=1&exlimit=20&redirects=1` +
+          `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=extracts&explaintext=1&exlimit=1&redirects=1` +
             `&titles=${encodeURIComponent(g.map((x) => x.title).join('|'))}`
         );
         const norm = new Map((j.query?.normalized || []).map((x) => [x.from, x.to]));
