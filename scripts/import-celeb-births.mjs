@@ -885,8 +885,8 @@ async function main() {
     // 2) SPARQL theo qid
     const wc = cacheJson('widen-wd.json', () => ({}));
     const needQ = [...recsByQid.keys()].filter((q) => !(q in wc.data));
-    for (let i = 0; i < needQ.length; i += 300) {
-      const chunk = needQ.slice(i, i + 300);
+    for (let i = 0; i < needQ.length; i += 100) {
+      const chunk = needQ.slice(i, i + 100);
       try {
         const b = await sparql(QUERY_BY_QID(chunk));
         const per = Object.fromEntries(chunk.map((q) => [q, []]));
