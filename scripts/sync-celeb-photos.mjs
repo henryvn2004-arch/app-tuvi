@@ -65,7 +65,8 @@ const DRY = has('dry');
 const LIMIT = Number(opt('limit', 0)) || Infinity;
 const SLEEP_MS = Number(opt('sleep', 120));
 const RETRY_ERR = has('retry-err'); // thử lại cả những dòng đã hỏng lần trước
-const UA = 'tuviminhbao.com celeb-photos sync (henryvn2004@gmail.com)';
+// Liên hệ (nếu muốn ghi vào UA) đặt qua biến môi trường IMPORT_UA — đừng hard-code email vào mã.
+const UA = process.env.IMPORT_UA || 'tuviminhbao.com celeb-photos sync';
 const SB_URL = process.env.SUPABASE_URL;
 const SB_KEY = process.env.SUPABASE_SERVICE_KEY;
 

@@ -10,7 +10,8 @@ import { join } from 'node:path';
 import { banKeLaSo } from '@/lib/nghiem-chung/engine-ref';
 
 const ROOT = process.cwd();
-const UA = 'TuviMinhBaoResearch/1.0 (https://www.tuviminhbao.com; henryvn2004@gmail.com)';
+// Liên hệ (nếu muốn ghi vào UA) đặt qua biến môi trường IMPORT_UA — đừng hard-code email vào mã.
+const UA = process.env.IMPORT_UA || 'TuviMinhBaoResearch/1.0 (https://www.tuviminhbao.com)';
 const MAX_CHARS = 22000;
 
 export interface Celeb {

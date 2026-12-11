@@ -66,7 +66,8 @@ const ENDPOINT =
   opt('endpoint', 'wdqs') === 'qlever'
     ? 'https://qlever.dev/api/wikidata'
     : 'https://query.wikidata.org/sparql';
-const UA = 'tuviminhbao.com celeb-density research (henryvn2004@gmail.com)';
+// Liên hệ (nếu muốn ghi vào UA) đặt qua biến môi trường IMPORT_UA — đừng hard-code email vào mã.
+const UA = process.env.IMPORT_UA || 'tuviminhbao.com celeb-density research';
 
 // ── Engine của repo: nguồn DUY NHẤT cho khoá an sao ──────────
 const g = globalThis;
