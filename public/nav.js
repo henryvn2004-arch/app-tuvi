@@ -454,7 +454,7 @@
   // Thay vì đẻ bảng icon thứ hai trong shell.js (28 icon, tên khác hẳn, thiếu
   // 11/15 icon cần dùng — đúng cái "hai bảng trôi khỏi nhau" đã cảnh báo),
   // mấy trang đó nạp CHÍNH file này kèm `data-icons-only`:
-  //     <script src="/nav.js?v=50" data-icons-only></script>
+  //     <script src="/nav.js?v=51" data-icons-only></script>
   // Lúc đó nav.js CHỈ cấp ICONS/iconHtml/mountIcons/EMOJI_TO_ICON + CSS icon,
   // rồi dừng — KHÔNG dựng thanh nav, KHÔNG chèn GA4, KHÔNG chèn conversion.js,
   // KHÔNG chèn auth.js. Một nguồn icon duy nhất cho cả site.
@@ -701,7 +701,7 @@
       + '<div class="ft-divider"></div>'
       + '<div class="ft-col"><div class="ft-col-title">' + T('js.nav.cong-cu-col', 'Công Cụ') + '<i></i></div>'
       + ftItem('/app', 'message-circle', T('js.nav.hoi-thay', 'Hỏi Thầy'))
-      + ftItem('/app/luan-giai', 'scroll-text', T('js.nav.lap-la-so', 'Lập Lá Số'))
+      + ftItem('/app/luan-giai-tuvi', 'scroll-text', T('js.nav.lap-la-so', 'Lập Lá Số'))
       + ftItem('/cong-cu', 'layout-grid', T('js.nav.tat-ca-cong-cu-t5z9', 'Tất Cả Công Cụ'))
       + '</div>'
       + '<div class="ft-col"><div class="ft-col-title">' + T('js.nav.tra-cuu-col', 'Tra Cứu') + '<i></i></div>'

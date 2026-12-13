@@ -508,7 +508,7 @@
   // Bỏ hẳn tabbar dưới đáy điện thoại: mọi đích của nó đều nằm ở đây.
   // `href` phải khớp đường dẫn mà `shell-soft-nav.js` dùng để tô mục đang mở.
   var SB_NAV = [
-    { id: 'luan-giai', label: T('js.shell.luan-giai-sb', 'Luận Giải'), href: '/app/luan-giai', icon: 'scroll-text' },
+    { id: 'luan-giai-tuvi', label: T('js.shell.luan-giai-sb', 'Luận Giải'), href: '/app/luan-giai-tuvi', icon: 'scroll-text' },
     { id: 'chu-trinh-cuoc-doi', label: T('js.shell.chu-trinh-sb', 'Chu Trình Cuộc Đời'), href: '/app/chu-trinh-cuoc-doi', icon: 'hourglass' },
     { id: 'thay', label: T('js.shell.cac-thay', 'Các Thầy'), href: '/app/thay', icon: 'users' },
     { id: 'cong-cu', label: T('js.shell.cong-cu', 'Công cụ'), href: '/app/cong-cu', icon: 'layout-grid' },
@@ -3448,7 +3448,7 @@
         T('js.shellui.muc-cho-la-so-nay', ' mục cho lá số này</b><span>') + creditUsd(_rc.lasoPrice) + ' (' + _rc.lasoPrice + T('js.shellui.luong', ' Lượng)') + T('js.shellui.chua-mo', ' · chưa mở</span></span>') +
         '<span class="rr-go">Xem →</span>';
       go = function () {
-        try { track('cta_click', { tool_id: 'laso', meta: { from: 'rail_report_bar' } }); } catch (e) { /* ignore */ }
+        try { track('cta_click', { tool_id: 'luan-giai-tuvi', meta: { from: 'rail_report_bar' } }); } catch (e) { /* ignore */ }
         location.href = luanGiaiHref();
       };
     }
@@ -3467,16 +3467,16 @@
   // trang tự dùng lá số đã nhớ thay vì lập nhầm theo ngày dương.
   function luanGiaiHref() {
     var b = ctx && ctx.birth;
-    if (!b || b.isLunar || !b.day || !b.month || !b.year) return H('/app/luan-giai');
+    if (!b || b.isLunar || !b.day || !b.month || !b.year) return H('/app/luan-giai-tuvi');
     var q = ['ngay=' + b.day, 'thang=' + b.month, 'nam=' + b.year, 'gioitinh=' + (b.gender === 'nu' ? 'nu' : 'nam')];
     if (b.hourBranch != null && b.hourBranch >= 0) q.push('gio=' + (b.hourBranch * 2));
     if (b.name) q.push('ten=' + encodeURIComponent(b.name));
     q.push('auto=1');
-    return H('/app/luan-giai') + '?' + q.join('&');
+    return H('/app/luan-giai-tuvi') + '?' + q.join('&');
   }
   // Trang TỰ viết báo cáo (có ReportDelivery) — thanh "chưa mở" không mời
   // sang chính nó; trạng thái ở đó lấy từ sự kiện `tvmb:report`.
-  var REPORT_PAGES = { 'luan-giai': 1, 'chu-trinh-cuoc-doi': 1, 'van-han-nam': 1 };
+  var REPORT_PAGES = { 'luan-giai': 1, 'luan-giai-tuvi': 1, 'chu-trinh-cuoc-doi': 1, 'van-han-nam': 1 };
 
   // Đọc lại ví từ event `done` của server — nguồn chính xác nhất, và không tốn
   // thêm một lượt mạng nào.
@@ -3577,7 +3577,7 @@
   function openTopupModal() {
     if (document.querySelector('.sh-topup-modal')) return;
     var nm = _viewerName(), thay = authorLabel();
-    var hasLaso = !!(ctx && ctx.birth) && ACTIVE !== 'luan-giai' && _rc.lasoPrice != null;
+    var hasLaso = !!(ctx && ctx.birth) && ACTIVE !== 'luan-giai' && ACTIVE !== 'luan-giai-tuvi' && _rc.lasoPrice != null;
     var preview = LG_PHAN.slice(1, 6).join(' · ');
     var wrap = document.createElement('div');
     wrap.className = 'sh-topup-modal';
@@ -5452,7 +5452,7 @@
     // sang đây vì shell.js là script thường, không import được TS).
     _AVATAR_ALIAS: {
       'bat-tu': 'tu-binh', 'chon-ngay': 'chon-ngay-tot', 'dat-ten': 'dat-ten-con',
-      'luan-giai': 'laso', 'sinh-con': 'xem-tuoi-sinh-con', 'thanh-tuong-pro': 'thanh-tuong',
+      'luan-giai': 'laso', 'luan-giai-tuvi': 'luan-giai-tuvi', 'sinh-con': 'xem-tuoi-sinh-con', 'thanh-tuong-pro': 'thanh-tuong',
     },
     avatarUrl: function (key) { return '/tool-avatars/' + (this._AVATAR_ALIAS[key] || key) + '.webp'; },
     introOnce: function (key, opts) {

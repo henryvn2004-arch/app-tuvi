@@ -175,7 +175,7 @@ ${locale === 'vi' ? '' : `<meta property="og:locale" content="${OG_LOCALE[locale
 <div id="nav-ph" style="height:60px;background:#FBFAF6"></div>
 <div class="bc">${bcHTML}</div>
 <div class="page">${opts.body}</div>
-<script src="/nav.js?v=50" defer></script>
+<script src="/nav.js?v=51" defer></script>
 </body></html>`;
   return locale === 'vi'
     ? page
