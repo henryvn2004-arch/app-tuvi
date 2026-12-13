@@ -90,3 +90,8 @@ scripts/fixtures/tietkhi-ref-*.json
 # Bản vendor bộ ghép luận giải (hororacle) — chép nguyên, KHÔNG format lại (xem lib/composer/SOURCE.md)
 lib/composer/vendor/
 lib/composer/data/
+# Chép nguyên từ hororacle (lib/kho/SOURCE.md) — check:kho so từng byte, format lại là lệch
+lib/kho/slug.*
+lib/kho/gio.*
+lib/kho/wd.*
+lib/kho/doi-chieu.ts

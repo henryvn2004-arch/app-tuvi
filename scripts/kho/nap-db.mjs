@@ -4,6 +4,7 @@
 //   node scripts/kho/nap-db.mjs [--from /đường/dẫn/hororacle] [--dry-run | --apply] [--tu-shard N] [--mau 3]
 //
 // MẶC ĐỊNH LÀ DRY-RUN: đọc tệp, đếm, in 3 dòng mẫu + kích thước ước, KHÔNG gọi mạng, KHÔNG ghi gì.
+// Giờ an sao đọc từ data/kho/gio-an-sao.tsv.gz của hororacle (kiểm 15 cột/giá trị; sai ⇒ dừng, không nạp nửa chừng).
 // `--apply` mới ghi (cần SUPABASE_URL + SUPABASE_SERVICE_KEY; chỉ chạy khi chỉ huy cho phép — docs/luat/thu-vien-nguoi-noi-tieng.md §3).
 //
 // IDEMPOTENT: upsert `on_conflict=qid` + `resolution=merge-duplicates`; chạy lại bao nhiêu lần cũng ra cùng kết quả.
@@ -118,10 +119,77 @@ function dungBoc() {
   return out;
 }
 
+// ── giờ an sao (hororacle docs/giao-app-tuvi.md): TSV gzip, 15 cột, lá số dựng TỪ ĐÂY ───────────────────────
+const COT = [
+  'qid',
+  'nguon',
+  'rodden',
+  'birth_date',
+  'birth_time',
+  'birth_tz_off',
+  'ngay_an_sao',
+  'gio_vn',
+  'gio_idx',
+  'menh',
+  'cuc',
+  'than',
+  'menh_cu',
+  'cuc_cu',
+  'than_cu',
+];
+function docAnSao() {
+  const f = join(K, 'gio-an-sao.tsv.gz');
+  if (!existsSync(f))
+    throw new Error(`thiếu ${f} — hororacle phải giao data/kho/gio-an-sao.tsv.gz`);
+  const lines = gunzipSync(readFileSync(f)).toString('utf8').split('\n').filter(Boolean);
+  const head = lines.shift().split('\t');
+  if (head.join() !== COT.join()) throw new Error(`header lạ: ${head.join(',')}`);
+  const out = new Map();
+  const loi = [];
+  for (const l of lines) {
+    const v = l.split('\t');
+    const r = Object.fromEntries(COT.map((c, i) => [c, v[i] ?? '']));
+    r.gio_idx = Number(r.gio_idx);
+    const sai =
+      !/^Q\d+$/.test(r.qid) ||
+      !['adb', 'doan'].includes(r.nguon) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(r.ngay_an_sao) ||
+      !Number.isInteger(r.gio_idx) ||
+      r.gio_idx < 0 ||
+      r.gio_idx > 11 ||
+      (r.nguon === 'adb' && !/^\d{1,2}:\d{2}$/.test(r.gio_vn)) ||
+      !r.menh ||
+      !r.cuc;
+    if (sai) loi.push(l.slice(0, 120));
+    else if (out.has(r.qid)) loi.push('trùng qid: ' + r.qid);
+    else out.set(r.qid, r);
+  }
+  if (loi.length)
+    throw new Error(`${loi.length} dòng gio-an-sao sai, ví dụ: ${loi.slice(0, 3).join(' | ')}`);
+  return out;
+}
+const nhanh = (h) => (h === 23 ? 0 : Math.floor((h + 1) / 2)); // hourBranch của hororacle (0 Tý … 11 Hợi; 23h → Tý)
+
 // ── chạy ───────────────────────────────────────────────────────────────────────
 const kho = APPLY ? await qidsTuDb() : dsQids();
 const boc = dungBoc();
-const stat = { rows: 0, t0: 0, m3: 0, wd: 0, gio: 0, boc: 0, bytes: 0, boQuaNgoaiKho: 0 };
+const an = docAnSao();
+for (const q of an.keys()) if (!kho.has(q)) throw new Error(`gio-an-sao có qid ngoài kho: ${q}`);
+const stat = {
+  rows: 0,
+  t0: 0,
+  m3: 0,
+  wd: 0,
+  anSao: 0,
+  adb: 0,
+  doan: 0,
+  doiLaSo: 0,
+  doiCanh: 0,
+  doiNgay: 0,
+  boc: 0,
+  bytes: 0,
+  boQuaNgoaiKho: 0,
+};
 const mau = [];
 const U = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = process.env.SUPABASE_SERVICE_KEY;
@@ -152,13 +220,12 @@ for (let k = TU_SHARD; k < SHARDS; k++) {
   const t0 = sh('t0', k);
   const m3 = sh('m3', k);
   const wd = sh('wd', k);
-  const gio = sh('gio', k);
   const bs = bocTheoShard.get(k) ?? new Map();
   const qids = new Set([
     ...Object.keys(t0),
     ...Object.keys(m3),
     ...Object.keys(wd),
-    ...Object.keys(gio),
+    ...[...an.keys()].filter((q) => qnum(q) % SHARDS === k),
     ...bs.keys(),
   ]);
   const batch = [];
@@ -172,14 +239,28 @@ for (let k = TU_SHARD; k < SHARDS; k++) {
       t0: t0[qid]?.length ? t0[qid] : null,
       m3: m3[qid]?.length ? m3[qid] : null,
       wd: wd[qid] && Object.keys(wd[qid]).length ? wd[qid] : null,
-      gio: Number.isInteger(gio[qid]) && gio[qid] >= 0 && gio[qid] <= 11 ? gio[qid] : null,
+      nguon: an.get(qid)?.nguon ?? null,
+      ngay_an_sao: an.get(qid)?.ngay_an_sao ?? null,
+      gio_vn: an.get(qid)?.gio_vn || null,
+      gio_idx: an.get(qid)?.gio_idx ?? null,
+      menh: an.get(qid)?.menh ?? null,
+      cuc: an.get(qid)?.cuc ?? null,
+      than: an.get(qid)?.than || null,
       boc: bs.get(qid) ?? null,
       nguon_ver: ver,
     };
-    if (!row.t0 && !row.m3 && !row.wd && row.gio === null && !row.boc) continue;
+    if (!row.t0 && !row.m3 && !row.wd && row.gio_idx === null && !row.boc) continue;
     stat.rows++;
     for (const c of ['t0', 'm3', 'wd', 'boc']) if (row[c]) stat[c]++;
-    if (row.gio !== null) stat.gio++;
+    const a = an.get(qid);
+    if (a) {
+      stat.anSao++;
+      stat[a.nguon]++;
+      if (a.menh !== a.menh_cu || a.cuc !== a.cuc_cu || a.than !== a.than_cu) stat.doiLaSo++;
+      if (a.ngay_an_sao !== a.birth_date) stat.doiNgay++;
+      const cu = a.birth_time ? nhanh(Number(a.birth_time.slice(0, 2))) : a.gio_idx;
+      if (cu !== a.gio_idx) stat.doiCanh++;
+    }
     stat.bytes += JSON.stringify(row).length;
     if (mau.length < MAU && row.t0 && row.wd) mau.push(row);
     batch.push(row);
@@ -196,7 +277,19 @@ console.log(
       nguon_ver: ver,
       qid_trong_kho: kho.size,
       dong: stat.rows,
-      cot_co_du_lieu: { t0: stat.t0, m3: stat.m3, wd: stat.wd, gio: stat.gio, boc: stat.boc },
+      cot_co_du_lieu: {
+        t0: stat.t0,
+        m3: stat.m3,
+        wd: stat.wd,
+        gio_an_sao: stat.anSao,
+        boc: stat.boc,
+      },
+      nguon: { adb: stat.adb, doan: stat.doan },
+      so_voi_quy_uoc_cu: {
+        doi_la_so: stat.doiLaSo,
+        doi_canh: stat.doiCanh,
+        doi_ngay_an_sao: stat.doiNgay,
+      },
       json_tho_MB: +(stat.bytes / 1e6).toFixed(1),
       bo_qua_ngoai_kho: stat.boQuaNgoaiKho,
     },
