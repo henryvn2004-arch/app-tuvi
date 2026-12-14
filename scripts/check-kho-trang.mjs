@@ -6,6 +6,7 @@
  *   1. đủ 23 chương, mỗi chương có đoạn văn; Mệnh/cục/Thân của bài = cột `menh/cuc/than` của file giờ an sao;
  *   2. adb: hiện giờ địa phương VÀ giờ VN, /nghiem-chung; doan: KHÔNG hiện birth_time (09:30), /xac-dinh-gio-sinh;
  *   3. tên có ký tự đặc biệt (<script>, ", &) bị escape ở mọi chỗ (HTML, meta, JSON-LD); JSON-LD parse được và không có `</script>` thô;
+ *   5. hub/sitemap/bảng slug cũ nhất quán (hub.tsv.gz): phân trang kẹp, tìm không dấu, escape, noindex tìm kiếm, mỗi slug một mục, slug-cu ↔ hub cùng mục.
  *   4. người ít sự kiện + không giờ ghi nhận ⇒ noindex; người adb ⇒ index; canonical đúng mục + slug.
  * Red-team: gỡ `esc()` khỏi tên ở trang-nguoi.ts ⇒ mục 3 đỏ; đổi `mucCua` ⇒ mục 2 đỏ.
  */
@@ -86,6 +87,79 @@ const ldRaw = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(h
 ok(!ldRaw.includes('</'), 'escape: JSON-LD chứa "</" thô');
 ok(JSON.parse(ldRaw)['@graph'][0].name === hang.name, 'escape: JSON-LD làm hỏng tên');
 ok(/<title>[^<]*&lt;script&gt;/.test(html), 'escape: <title> không escape');
+
+// ── hub + sitemap + bảng slug cũ (data/kho/hub.tsv.gz sinh bằng scripts/kho/dung-hub.mjs) ──
+{
+  const { timHub, trangHubHtml, demHub, slugIndex, traSlug, bo, MOI_TRANG, SITEMAP_MOI_TEP } =
+    await import(path.join(R, 'lib/kho/hub.ts'));
+  const { KHO_SLUG } = await import(path.join(R, 'lib/kho/slug.mjs'));
+  const nc = demHub('nghiem-chung');
+  const xd = demHub('xac-dinh-gio-sinh');
+  ok(nc > 30000 && xd > 250000, `hub: số người bất thường (nghiem-chung ${nc}, xac-dinh ${xd})`);
+  const a = timHub('nghiem-chung', '', 1);
+  ok(a.dong.length === MOI_TRANG && a.tong === nc, 'hub: trang 1 sai số dòng/tổng');
+  ok(
+    a.dong.every((d) => KHO_SLUG.test(d.slug)),
+    'hub: có slug sai khuôn'
+  );
+  ok(
+    timHub('nghiem-chung', '', 99999999).trang === a.soTrang,
+    'hub: trang quá lớn phải kẹp về trang cuối'
+  );
+  ok(timHub('nghiem-chung', '', -5).trang === 1, 'hub: trang âm phải về 1');
+  const q = timHub('xac-dinh-gio-sinh', 'nguyen', 1);
+  ok(
+    q.tong > 50 && q.dong.every((d) => bo(d.ten).includes('nguyen')),
+    'hub: tìm "nguyen" không ra người'
+  );
+  ok(timHub('xac-dinh-gio-sinh', 'Nguyễn', 1).tong === q.tong, 'hub: tìm có dấu ≠ không dấu');
+  ok(timHub('nghiem-chung', 'zzzzqqqq-khong-co', 1).dong.length === 0, 'hub: từ khoá lạ phải rỗng');
+  // mỗi slug chỉ thuộc MỘT mục; index ⊆ mục của nó; tệp sitemap ≤ trần
+  const sn = new Set(slugIndex('nghiem-chung'));
+  const sx = slugIndex('xac-dinh-gio-sinh');
+  ok(
+    sx.every((x) => !sn.has(x)),
+    'sitemap: một slug nằm ở cả hai mục'
+  );
+  ok(
+    Math.ceil(sx.length / SITEMAP_MOI_TEP) <= 2 && Math.ceil(sn.size / SITEMAP_MOI_TEP) === 1,
+    'sitemap: số tệp ngoài dự kiến (1 + 2)'
+  );
+  // HTML: q độc hại bị escape; q ⇒ noindex; trang gốc ⇒ index + canonical đúng
+  const bad = trangHubHtml(
+    'nghiem-chung',
+    '"><script>alert(1)</script>',
+    timHub('nghiem-chung', 'x', 1)
+  ).html;
+  ok(!bad.includes('<script>alert(1)'), 'hub: q lọt ra HTML chưa escape');
+  ok(bad.includes('content="noindex, follow"'), 'hub: trang tìm kiếm phải noindex');
+  const goc = trangHubHtml('nghiem-chung', '', a).html;
+  ok(
+    goc.includes('<link rel="canonical" href="https://www.tuviminhbao.com/nghiem-chung">') &&
+      goc.includes('content="index, follow'),
+    'hub: trang gốc canonical/index sai'
+  );
+  ok(
+    trangHubHtml('nghiem-chung', '', timHub('nghiem-chung', '', 3)).html.includes(
+      'rel="canonical" href="https://www.tuviminhbao.com/nghiem-chung?trang=3"'
+    ),
+    'hub: canonical trang 3 sai'
+  );
+  // bảng slug cũ phải khớp hub: slug mới có trong hub VÀ cùng mục (nếu không, 308 đẩy sang một mục rồi mục kia 308 lại ⇒ vòng)
+  const sc = path.join(R, 'data/kho/slug-cu.json');
+  if (fs.existsSync(sc)) {
+    let lech = 0;
+    for (const [cu, [moi, m]] of Object.entries(JSON.parse(fs.readFileSync(sc, 'utf8')))) {
+      const t = traSlug(moi);
+      if (!t || t.muc !== m) {
+        lech++;
+        if (lech <= 3)
+          bad(`slug-cu «${cu}» → «${moi}» (${m}) không khớp hub (${t ? t.muc : 'không có'})`);
+      }
+    }
+    ok(lech === 0, `slug-cu ↔ hub: ${lech} dòng lệch`);
+  }
+}
 
 if (fail) {
   console.error(`\n${fail} lỗi.`);

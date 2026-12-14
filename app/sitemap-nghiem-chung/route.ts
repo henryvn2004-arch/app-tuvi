@@ -11,11 +11,15 @@ import { BASE_URL, urlEntry, xmlUrlset, xmlResponse } from '@/lib/seo/sitemap-so
 import { danhMuc } from '@/lib/nghiem-chung/store';
 import { dbDanhMucDich } from '@/lib/nghiem-chung/i18n/db';
 import type { NcLocale } from '@/lib/nghiem-chung/i18n/prose';
+import { khoSitemap } from '@/lib/kho/trang-route';
 import { DEFAULT_LOCALE, isLocale, localeFromHeaders, localePrefix } from '@/lib/i18n/locales';
 
 export async function GET(req: NextRequest) {
   const q = req.nextUrl.searchParams.get('lang');
   const locale = localeFromHeaders(req.headers) !== DEFAULT_LOCALE ? localeFromHeaders(req.headers) : isLocale(q) ? q : DEFAULT_LOCALE;
+  // Thư viện người nổi tiếng (kho): cờ app_config['kho.trang'] — thiếu khoá = TẮT ⇒ sitemap cũ bên dưới nguyên văn.
+  const kho = await khoSitemap('nghiem-chung', locale, req.nextUrl.searchParams.get('p'));
+  if (kho) return kho;
   const goc = (await danhMuc()).filter((x) => x.indexed && !x.gioDoan);
   const co = locale === DEFAULT_LOCALE ? null : new Set((await dbDanhMucDich(locale as NcLocale)).map((x) => x.slug));
   const urls = goc

@@ -10,6 +10,8 @@ import { docNguoi, khoTrangBat, KhoDbLoi } from './doc';
 import { buoc1, buoc2 } from './chuyen.mjs';
 import { dungMoHinh } from './mo-hinh';
 import { trangNguoiHtml } from './trang-nguoi';
+import { slugIndex, SITEMAP_MOI_TEP, timHub, trangHubHtml } from './hub';
+import { BASE_URL, urlEntry, xmlUrlset, xmlResponse } from '@/lib/seo/sitemap-source';
 
 export type Muc = 'nghiem-chung' | 'xac-dinh-gio-sinh';
 
@@ -49,4 +51,48 @@ export async function khoPhucVu(slug: string, muc: Muc, locale: string): Promise
     console.error(`[kho] ${slug}: ${e instanceof KhoDbLoi ? 'DB' : (e as Error).name}: ${(e as Error).message}`);
     return tamHong();
   }
+}
+
+/** Hub `/nghiem-chung` · `/xac-dinh-gio-sinh` từ kho. `null` khi cờ `kho.trang` TẮT (route chạy đường cũ). */
+export async function khoHub(muc: Muc, locale: string, q: string | null, trang: string | null): Promise<Response | null> {
+  if (!(await khoTrangBat())) return null;
+  if (locale !== 'vi') return chuyen(`/${muc}`);
+  const tu = (q ?? '').slice(0, 80);
+  const n = Number(trang);
+  try {
+    const kq = timHub(muc, tu, Number.isFinite(n) ? n : 1);
+    return new NextResponse(trangHubHtml(muc, tu, kq).html, {
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'public, s-maxage=604800, stale-while-revalidate=2592000',
+      },
+    });
+  } catch (e) {
+    console.error(`[kho] hub ${muc}: ${(e as Error).message}`);
+    return tamHong();
+  }
+}
+
+/**
+ * Sitemap của kho: người ĐƯỢC index của mục, mỗi tệp tối đa 45.000 URL (`?p=2`… cho phần sau). `null` khi cờ TẮT (sitemap cũ).
+ * Ngôn ngữ ≠ vi: urlset rỗng (D4 — chỉ có bản vi, URL ngôn ngữ khác đã 308).
+ */
+export async function khoSitemap(muc: Muc, locale: string, p: string | null): Promise<Response | null> {
+  if (!(await khoTrangBat())) return null;
+  const rong = xmlResponse(xmlUrlset([]));
+  if (locale !== 'vi') return rong;
+  const trang = Math.max(1, Math.floor(Number(p)) || 1);
+  const slugs = slugIndex(muc).slice((trang - 1) * SITEMAP_MOI_TEP, trang * SITEMAP_MOI_TEP);
+  return slugs.length || trang === 1 ? xmlResponse(xmlUrlset(slugs.map((s) => urlEntry(`${BASE_URL}/${muc}/${s}`)))) : rong;
+}
+
+/** Các tệp sitemap con THÊM của kho (phần `?p=2`…) cho `/sitemap.xml`; `null` khi cờ TẮT (sitemap index giữ nguyên bản cũ). */
+export async function khoSitemapThem(): Promise<string[] | null> {
+  if (!(await khoTrangBat())) return null;
+  const out: string[] = [];
+  for (const muc of ['nghiem-chung', 'xac-dinh-gio-sinh'] as const) {
+    const tep = Math.ceil(slugIndex(muc).length / SITEMAP_MOI_TEP);
+    for (let p = 2; p <= tep; p++) out.push(`/sitemap-${muc}.xml?p=${p}`);
+  }
+  return out;
 }

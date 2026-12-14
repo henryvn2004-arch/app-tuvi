@@ -26,7 +26,7 @@ const nextConfig = {
   // đúng lỗi đã cắn (xem docs/nhat-ky/2026-09.md, "PDF câm dấu").
   outputFileTracingIncludes: {
     // Hồ sơ Nghiệm Chứng (gz) + manifest đọc bằng fs lúc chạy — lib/nghiem-chung/store.ts.
-    '/nghiem-chung': ['./data/nghiem-chung/manifest.json'],
+    '/nghiem-chung': ['./data/nghiem-chung/manifest.json', './data/kho/hub.tsv.gz'],
     // Thư viện người nổi tiếng (lib/kho): bảng slug cũ + thư viện bộ ghép + 6 file engine đọc bằng fs lúc chạy (cờ kho.trang).
     '/nghiem-chung/[slug]': [
       './data/nghiem-chung/**',
@@ -41,8 +41,8 @@ const nextConfig = {
       './public/tools-shared/am-duong.js',
       './public/tools-shared/celeb-photo.js',
     ],
-    '/sitemap-nghiem-chung': ['./data/nghiem-chung/manifest.json'],
-    '/xac-dinh-gio-sinh': ['./data/nghiem-chung/manifest.json'],
+    '/sitemap-nghiem-chung': ['./data/nghiem-chung/manifest.json', './data/kho/hub.tsv.gz'],
+    '/xac-dinh-gio-sinh': ['./data/nghiem-chung/manifest.json', './data/kho/hub.tsv.gz'],
     '/xac-dinh-gio-sinh/[slug]': [
       './data/nghiem-chung/**',
       './public/laso-chart.js',
@@ -56,7 +56,9 @@ const nextConfig = {
       './public/tools-shared/am-duong.js',
       './public/tools-shared/celeb-photo.js',
     ],
-    '/sitemap-xac-dinh-gio-sinh': ['./data/nghiem-chung/manifest.json'],
+    '/sitemap-xac-dinh-gio-sinh': ['./data/nghiem-chung/manifest.json', './data/kho/hub.tsv.gz'],
+    // /sitemap.xml (index) đếm số tệp sitemap của kho từ hub.tsv.gz khi cờ kho.trang BẬT.
+    '/api/sitemap': ['./data/kho/hub.tsv.gz'],
     // /<locale>/ngay-tot/** (W33b): từ điển khung `i18n/*.json` (+ vi.json cho khoá nhúng nav) và văn dài `ngay-tot.js` đọc bằng fs lúc chạy.
     '/ngay-tot-i18n/[locale]/[[...path]]': [
       './i18n/*.json',
