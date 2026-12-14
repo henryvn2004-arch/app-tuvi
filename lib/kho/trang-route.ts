@@ -10,7 +10,7 @@ import { docNguoi, khoTrangBat, KhoDbLoi } from './doc';
 import { buoc1, buoc2 } from './chuyen.mjs';
 import { dungMoHinh } from './mo-hinh';
 import { trangNguoiHtml } from './trang-nguoi';
-import { slugIndex, SITEMAP_MOI_TEP, timHub, trangHubHtml } from './hub';
+import { duongTepSitemap, slugIndex, SITEMAP_MOI_TEP, timHub, trangHubHtml } from './hub';
 import { BASE_URL, urlEntry, xmlUrlset, xmlResponse } from '@/lib/seo/sitemap-source';
 
 export type Muc = 'nghiem-chung' | 'xac-dinh-gio-sinh';
@@ -100,7 +100,7 @@ export async function khoSitemapThem(): Promise<string[] | null> {
   const out: string[] = [];
   for (const muc of ['nghiem-chung', 'xac-dinh-gio-sinh'] as const) {
     const tep = Math.ceil(slugIndex(muc).length / SITEMAP_MOI_TEP);
-    for (let p = 2; p <= tep; p++) out.push(`/sitemap-${muc}-${p}.xml`);
+    for (let p = 2; p <= tep; p++) out.push(duongTepSitemap(muc, p));
   }
   return out;
 }

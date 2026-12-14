@@ -149,7 +149,7 @@ ok(/<title>[^<]*&lt;script&gt;/.test(html), 'escape: <title> không escape');
 
 // ── hub + sitemap + bảng slug cũ (data/kho/hub.tsv.gz sinh bằng scripts/kho/dung-hub.mjs) ──
 {
-  const { timHub, trangHubHtml, demHub, slugIndex, traSlug, bo, MOI_TRANG, SITEMAP_MOI_TEP } =
+  const { timHub, trangHubHtml, demHub, slugIndex, traSlug, bo, MOI_TRANG, SITEMAP_MOI_TEP, duongTepSitemap } =
     await import(path.join(R, 'lib/kho/hub.ts'));
   const { KHO_SLUG } = await import(path.join(R, 'lib/kho/slug.mjs'));
   const nc = demHub('nghiem-chung');
@@ -201,7 +201,7 @@ ok(/<title>[^<]*&lt;script&gt;/.test(html), 'escape: <title> không escape');
     for (const muc of ['nghiem-chung', 'xac-dinh-gio-sinh']) {
       const tep = Math.ceil(slugIndex(muc).length / SITEMAP_MOI_TEP);
       for (let n = 2; n <= Math.max(tep, 2); n++)
-        ok(dich(`/sitemap-${muc}-${n}.xml`) === `/sitemap-${muc}?p=${n}`, `sitemap: /sitemap-${muc}-${n}.xml không rewrite về ?p=${n} (trong next.config.mjs)`);
+        ok(dich(duongTepSitemap(muc, n)) === `/sitemap-${muc}?p=${n}`, `sitemap: ${duongTepSitemap(muc, n)} (URL sitemap index liệt kê) không rewrite về ?p=${n} trong next.config.mjs`);
       ok(dich(`/sitemap-${muc}-abc.xml`) === null, `sitemap: /sitemap-${muc}-abc.xml bị rewrite nuốt (phải chỉ nhận chữ số)`);
     }
   }
