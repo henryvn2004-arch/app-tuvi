@@ -95,3 +95,5 @@ lib/kho/slug.*
 lib/kho/gio.*
 lib/kho/wd.*
 lib/kho/doi-chieu.ts
+# SINH bằng scripts/kho/dung-slug-cu.mjs (một dòng JSON) — kiểm bằng check:kho
+data/kho/slug-cu.json

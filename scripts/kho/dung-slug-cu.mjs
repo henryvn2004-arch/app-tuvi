@@ -10,8 +10,8 @@
 // ⇒ lấy tên ở `data/celebs/index.json`. Mục đích = từ `data/kho/gio-an-sao.tsv.gz` (`nguon`): adb → nghiem-chung, doan → xac-dinh-gio-sinh.
 // Ra `data/kho/slug-cu.json`: { "<slugCũ>": ["<slugMới>", "n" | "x"] }  (n = /nghiem-chung, x = /xac-dinh-gio-sinh).
 // MẶC ĐỊNH chỉ in số đếm; `--ghi` mới ghi tệp. Thiếu `--db` thì tệp THIẾU nhóm 2 — script nói rõ và `--ghi` không đi kèm `--db` bị từ chối.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { KHO_SLUG, khoSlug } from '../../lib/kho/slug.mjs';
 
@@ -118,6 +118,7 @@ if (loi.length) {
   process.exit(1);
 }
 if (GHI) {
+  mkdirSync(dirname(OUT), { recursive: true });
   writeFileSync(OUT, JSON.stringify(out) + '\n');
   console.log(`đã ghi ${OUT} (${existsSync(OUT) ? readFileSync(OUT).length : 0} B)`);
 }
