@@ -27,6 +27,7 @@ import { danhMuc } from '@/lib/nghiem-chung/store';
 import { dbDanhMucDich } from '@/lib/nghiem-chung/i18n/db';
 import type { NcLocale } from '@/lib/nghiem-chung/i18n/prose';
 import { localesCoLuanI18n } from '@/lib/laso/luan-i18n';
+import { khoSitemapThem } from '@/lib/kho/trang-route';
 
 const CHILDREN = [
   '/sitemap-trang.xml',
@@ -68,7 +69,8 @@ export async function GET() {
   const i18n = I18N_LOCALES.filter((l) => translated.has(l)).map((l) => `/sitemap-i18n-${l}.xml`);
   // Lá số người dùng có bản luận dịch (i18n W33a) — chỉ ngôn ngữ đã có ít nhất một bản; lỗi kho ⇒ [].
   const laso = (await localesCoLuanI18n()).map((l) => `/sitemap-la-so.xml?lang=${l}`);
-  return xmlResponse(
-    xmlSitemapIndex([...CHILDREN, ...i18n, ...(await ncLocaleSitemaps()), ...laso].map((p) => BASE_URL + p))
-  );
+  // Thư viện người nổi tiếng (kho), cờ `kho.trang` BẬT: chỉ có bản vi (không còn sitemap hồ sơ theo ngôn ngữ) + các tệp `?p=2`… của kho.
+  const them = await khoSitemapThem();
+  const nc = them ? them : await ncLocaleSitemaps();
+  return xmlResponse(xmlSitemapIndex([...CHILDREN, ...i18n, ...nc, ...laso].map((p) => BASE_URL + p)));
 }
