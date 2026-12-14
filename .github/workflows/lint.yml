@@ -364,6 +364,10 @@ jobs:
       - name: Thư viện người nổi tiếng — quy ước lịch + lớp đọc
         run: npm run check:kho
 
+      # Trang người của thư viện dựng đủ 23 chương từ 2 hàng thật (adb + doan), đúng Mệnh/cục/Thân của file giờ an sao, escape an toàn.
+      - name: Thư viện người nổi tiếng — trang người (chạy thật)
+        run: npm run check:khotrang
+
       # Slug thanh toán phải bắt đầu bằng đúng tool_id — đường lùi
       # `hasRecentToolPayment` (lib/billing/credits.ts) khớp THEO TIỀN TỐ, sai
       # tiền tố thì đường lùi chết oan (trừ tiền xong vẫn 402 ⇒ bấm lại ⇒ trừ

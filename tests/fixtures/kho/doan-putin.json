@@ -1,2 +1,67 @@
-{"hang":{"qid":"Q7747","name":"Vladimir Putin","occupation":"chính trị gia","country":"Nga","wiki_url":"https://en.wikipedia.org/wiki/Vladimir_Putin","image_file":null,"image_url":null,"birth_date":"1952-10-07","birth_time":"09:30:00","rodden":"DD","gender":"nam","fame_score":99},
-"hoSo":{"qid":"Q7747","t0":[{"ghi":"Kết hôn với Lyudmila Putina","muc":2,"nam":1983,"loai":"ket_hon","huong":"tot","nguon":"wikidata:P26","ghi_en":"Married Lyudmila Putina"},{"ghi":"Con Mariya chào đời","muc":2,"nam":1985,"loai":"sinh_con","huong":"tot","nguon":"wikidata:P40","ghi_en":"Child Mariya born"},{"ghi":"Nhậm chức Thủ tướng Nga","muc":3,"nam":1999,"loai":"nham_chuc","huong":"tot","nguon":"wikidata:P39","ghi_en":"Became Prime Minister of Russia"},{"ghi":"Hôn nhân kết thúc","muc":2,"nam":2014,"loai":"ly_hon","huong":"","nguon":"wikidata:P26+P582","ghi_en":"Marriage ended"}],"m3":null,"wd":{"P106":[["Q82955","chính khách",154,0]]},"nguon":"doan","ngay_an_sao":"1952-10-07","gio_vn":null,"gio_idx":5,"menh":"Thìn","cuc":"Hỏa Lục Cục","than":"Dần","boc":null}}
+{
+  "hang": {
+    "qid": "Q7747",
+    "name": "Vladimir Putin",
+    "occupation": "chính trị gia",
+    "country": "Nga",
+    "wiki_url": "https://en.wikipedia.org/wiki/Vladimir_Putin",
+    "image_file": null,
+    "image_url": null,
+    "birth_date": "1952-10-07",
+    "birth_time": "09:30:00",
+    "rodden": "DD",
+    "gender": "nam",
+    "fame_score": 99
+  },
+  "hoSo": {
+    "qid": "Q7747",
+    "t0": [
+      {
+        "ghi": "Kết hôn với Lyudmila Putina",
+        "muc": 2,
+        "nam": 1983,
+        "loai": "ket_hon",
+        "huong": "tot",
+        "nguon": "wikidata:P26",
+        "ghi_en": "Married Lyudmila Putina"
+      },
+      {
+        "ghi": "Con Mariya chào đời",
+        "muc": 2,
+        "nam": 1985,
+        "loai": "sinh_con",
+        "huong": "tot",
+        "nguon": "wikidata:P40",
+        "ghi_en": "Child Mariya born"
+      },
+      {
+        "ghi": "Nhậm chức Thủ tướng Nga",
+        "muc": 3,
+        "nam": 1999,
+        "loai": "nham_chuc",
+        "huong": "tot",
+        "nguon": "wikidata:P39",
+        "ghi_en": "Became Prime Minister of Russia"
+      },
+      {
+        "ghi": "Hôn nhân kết thúc",
+        "muc": 2,
+        "nam": 2014,
+        "loai": "ly_hon",
+        "huong": "",
+        "nguon": "wikidata:P26+P582",
+        "ghi_en": "Marriage ended"
+      }
+    ],
+    "m3": null,
+    "wd": { "P106": [["Q82955", "chính khách", 154, 0]] },
+    "nguon": "doan",
+    "ngay_an_sao": "1952-10-07",
+    "gio_vn": null,
+    "gio_idx": 5,
+    "menh": "Thìn",
+    "cuc": "Hỏa Lục Cục",
+    "than": "Dần",
+    "boc": null
+  }
+}
