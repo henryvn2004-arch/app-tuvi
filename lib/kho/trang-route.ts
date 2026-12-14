@@ -54,13 +54,21 @@ export async function khoPhucVu(slug: string, muc: Muc, locale: string): Promise
 }
 
 /** Hub `/nghiem-chung` · `/xac-dinh-gio-sinh` từ kho. `null` khi cờ `kho.trang` TẮT (route chạy đường cũ). */
-export async function khoHub(muc: Muc, locale: string, q: string | null, trang: string | null): Promise<Response | null> {
+export async function khoHub(
+  muc: Muc,
+  locale: string,
+  q: string | null,
+  trang: string | null,
+  nghe: string | null = null,
+  nuoc: string | null = null
+): Promise<Response | null> {
   if (!(await khoTrangBat())) return null;
   if (locale !== 'vi') return chuyen(`/${muc}`);
   const tu = (q ?? '').slice(0, 80);
   const n = Number(trang);
   try {
-    const kq = timHub(muc, tu, Number.isFinite(n) ? n : 1);
+    // nghe/nuoc: mã lạ ⇒ timHub bỏ lọc (trang hub gốc, không lỗi); chuỗi dài bất thường cắt trước khi so.
+    const kq = timHub(muc, tu, Number.isFinite(n) ? n : 1, { nghe: (nghe ?? '').slice(0, 60), nuoc: (nuoc ?? '').slice(0, 60) });
     return new NextResponse(trangHubHtml(muc, tu, kq).html, {
       headers: {
         'Content-Type': 'text/html; charset=utf-8',

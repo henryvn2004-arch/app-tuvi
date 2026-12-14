@@ -204,6 +204,185 @@ ok(/<title>[^<]*&lt;script&gt;/.test(html), 'escape: <title> không escape');
     ),
     'hub: canonical trang 3 sai'
   );
+  // ── lọc nghề + nước (cột 8-9 của hub.tsv.gz + data/kho/loc.json, sinh bằng scripts/kho/dung-loc.mjs) ──
+  {
+    const { chuanLoc, locHub } = await import(path.join(R, 'lib/kho/hub.ts'));
+    const { maNghe } = await import(path.join(R, 'scripts/kho/loc-nhom.mjs'));
+    const { gunzipSync } = await import('node:zlib');
+    const loc = locHub();
+    const maN = new Set(loc.nghe.map((x) => x.m));
+    const maQ = new Set(loc.nuoc.map((x) => x.m));
+    ok(
+      maN.size === loc.nghe.length && maQ.size === loc.nuoc.length,
+      'lọc: mã nhóm trùng nhau trong loc.json'
+    );
+    ok(maN.has('khac') && maQ.has('khac'), 'lọc: thiếu nhóm khac');
+    ok(
+      loc.nghe.length >= 25 && loc.nuoc.length >= 35,
+      `lọc: số nhóm bất thường (${loc.nghe.length} nghề, ${loc.nuoc.length} nước)`
+    );
+    // tệp hub: mỗi dòng đủ 9 cột, mã nằm trong loc.json, mã nghề == phân loại LẠI từ nhãn nghề (cột 5) ⇒ tệp và bảng luật không trôi nhau
+    const dong = gunzipSync(fs.readFileSync(path.join(R, 'data/kho/hub.tsv.gz')))
+      .toString('utf8')
+      .split('\n')
+      .filter(Boolean);
+    let thieuCot = 0,
+      laNghe = 0,
+      laNuoc = 0,
+      lech = 0;
+    const dn = new Map(),
+      dq = new Map();
+    for (const l of dong) {
+      const f = l.split('\t');
+      if (f.length < 9) {
+        thieuCot++;
+        continue;
+      }
+      if (!maN.has(f[7])) laNghe++;
+      if (!maQ.has(f[8])) laNuoc++;
+      if (maNghe(f[4]) !== f[7]) lech++;
+      const k = f[1];
+      dn.set(f[7] + k, (dn.get(f[7] + k) ?? 0) + 1);
+      dq.set(f[8] + k, (dq.get(f[8] + k) ?? 0) + 1);
+    }
+    ok(
+      thieuCot === 0,
+      `lọc: ${thieuCot} dòng hub thiếu cột 8-9 (chạy scripts/kho/dung-loc.mjs --ghi sau dung-hub.mjs)`
+    );
+    ok(laNghe === 0 && laNuoc === 0, `lọc: mã ngoài loc.json (nghề ${laNghe}, nước ${laNuoc})`);
+    ok(
+      lech === 0,
+      `lọc: ${lech} dòng có mã nghề ≠ phân loại lại từ nhãn (bảng luật loc-nhom.mjs và hub.tsv.gz trôi nhau)`
+    );
+    ok(
+      loc.nghe.every(
+        (x) => (dn.get(x.m + 'n') ?? 0) === x.n[0] && (dn.get(x.m + 'x') ?? 0) === x.n[1]
+      ) &&
+        loc.nuoc.every(
+          (x) => (dq.get(x.m + 'n') ?? 0) === x.n[0] && (dq.get(x.m + 'x') ?? 0) === x.n[1]
+        ),
+      'lọc: số người trong loc.json ≠ số đếm lại từ hub.tsv.gz'
+    );
+    // lọc đúng: mọi người trả về đúng nhóm/nước (so brute-force), tổng khớp loc.json; kết hợp = giao
+    const tv = new Map(
+      dong.map((l) => {
+        const f = l.split('\t');
+        return [f[0], f];
+      })
+    );
+    const lay = (muc, o) => {
+      const r = [];
+      for (let t = 1, st = 1; t <= st; t++) {
+        const k = timHub(muc, o.q ?? '', t, o);
+        st = k.soTrang;
+        r.push(...k.dong);
+        if (t >= 3) break;
+      }
+      return r;
+    };
+    const bd = timHub('nghiem-chung', '', 1, { nghe: 'bong-da' });
+    ok(
+      bd.tong === loc.nghe.find((x) => x.m === 'bong-da').n[0] && bd.tong > 100,
+      `lọc: nghe=bong-da trả ${bd.tong} ≠ loc.json`
+    );
+    ok(
+      lay('nghiem-chung', { nghe: 'bong-da' }).every((d) => tv.get(d.slug)[7] === 'bong-da'),
+      'lọc: nghe=bong-da lẫn nhóm khác'
+    );
+    const hk = timHub('xac-dinh-gio-sinh', '', 1, { nuoc: 'hoa-ky' });
+    ok(
+      hk.tong === loc.nuoc.find((x) => x.m === 'hoa-ky').n[1] &&
+        lay('xac-dinh-gio-sinh', { nuoc: 'hoa-ky' }).every((d) => tv.get(d.slug)[8] === 'hoa-ky'),
+      'lọc: nuoc=hoa-ky sai'
+    );
+    const gx = timHub('xac-dinh-gio-sinh', 'a', 1, { nghe: 'dien-vien', nuoc: 'hoa-ky' });
+    const gxTay = dong
+      .map((l) => l.split('\t'))
+      .filter(
+        (f) => f[1] === 'x' && f[7] === 'dien-vien' && f[8] === 'hoa-ky' && bo(f[3]).includes('a')
+      ).length;
+    ok(gx.tong === gxTay && gx.tong > 100, `lọc: nghe+nuoc+q trả ${gx.tong} ≠ đếm tay ${gxTay}`);
+    ok(
+      gx.tong < timHub('xac-dinh-gio-sinh', 'a', 1, { nghe: 'dien-vien' }).tong &&
+        gx.tong < hk.tong,
+      'lọc: kết hợp phải thu hẹp hơn từng bộ lọc riêng'
+    );
+    // mã lạ ⇒ bỏ lọc, không lỗi; lọc không đổi phân trang gốc
+    for (const rac of [
+      'zzz',
+      '',
+      '__proto__',
+      'constructor',
+      '"><script>alert(1)</script>',
+      'a'.repeat(5000),
+      'BONG-DA',
+    ]) {
+      const r = timHub('nghiem-chung', '', 1, { nghe: rac, nuoc: rac });
+      ok(
+        r.tong === nc && r.nghe === '' && r.nuoc === '',
+        `lọc: mã lạ «${rac.slice(0, 20)}» không bị bỏ lọc (${r.tong}/${nc})`
+      );
+    }
+    ok(
+      chuanLoc('bong-da', 'zzz').nghe === 'bong-da' && chuanLoc('bong-da', 'zzz').nuoc === '',
+      'lọc: chuanLoc phải giữ mã đúng, bỏ mã sai'
+    );
+    // HTML: noindex + canonical về hub gốc khi có ?nghe/?nuoc (kể cả trang 2); mã đã chọn được chọn sẵn; link phân trang giữ bộ lọc; không có ?nghe= trong sitemap
+    const lo = trangHubHtml(
+      'nghiem-chung',
+      '',
+      timHub('nghiem-chung', '', 2, { nghe: 'bong-da', nuoc: 'phap' })
+    ).html;
+    ok(
+      lo.includes('content="noindex, follow"') &&
+        lo.includes('<link rel="canonical" href="https://www.tuviminhbao.com/nghiem-chung">'),
+      'lọc: trang lọc phải noindex + canonical về hub gốc'
+    );
+    ok(
+      /<option value="bong-da" selected>/.test(lo) && /<option value="phap" selected>/.test(lo),
+      'lọc: mã đã chọn không được chọn sẵn trong form'
+    );
+    ok(
+      lo.includes('href="/nghiem-chung?nghe=bong-da&amp;nuoc=phap&amp;trang=3"'),
+      'lọc: link phân trang mất bộ lọc'
+    );
+    ok(
+      /<form class="hub-q" method="get"/.test(lo) &&
+        lo.includes('name="nghe"') &&
+        lo.includes('name="nuoc"'),
+      'lọc: form GET thiếu select nghe/nuoc'
+    );
+    const gocHtml = trangHubHtml('nghiem-chung', '', timHub('nghiem-chung', '', 1)).html;
+    ok(
+      gocHtml.includes('content="index, follow') && !gocHtml.includes(' selected>'),
+      'lọc: hub gốc vẫn phải index và không chọn sẵn mã nào'
+    );
+    const lac = trangHubHtml(
+      'nghiem-chung',
+      '',
+      timHub('nghiem-chung', '', 1, {
+        nghe: '"><script>alert(7)</script>',
+        nuoc: '<img src=x onerror=alert(8)>',
+      })
+    ).html;
+    ok(
+      !lac.includes('<script>alert(7)') &&
+        !lac.includes('<img src=x') &&
+        lac.includes('content="index, follow'),
+      'lọc: mã lạ lọt ra HTML hoặc làm đổi robots'
+    );
+    const lacQ = trangHubHtml(
+      'xac-dinh-gio-sinh',
+      '"><img src=x onerror=alert(9)>',
+      timHub('xac-dinh-gio-sinh', 'x', 1, { nghe: 'bong-da' })
+    ).html;
+    ok(!lacQ.includes('<img src=x onerror'), 'lọc: q lọt ra HTML khi đi cùng bộ lọc');
+    ok(
+      slugIndex('nghiem-chung').every((x) => !x.includes('?')),
+      'sitemap: có URL chứa query'
+    );
+  }
+
   // bảng slug cũ phải khớp hub: slug mới có trong hub VÀ cùng mục (nếu không, 308 đẩy sang một mục rồi mục kia 308 lại ⇒ vòng)
   const sc = path.join(R, 'data/kho/slug-cu.json');
   if (fs.existsSync(sc)) {

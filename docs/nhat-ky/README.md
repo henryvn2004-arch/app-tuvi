@@ -1,6 +1,6 @@
 # Nhật ký phát triển — mục lục
 
-649 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
+650 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
 
 **Bảy file dưới đây KHÔNG được nạp tự động.** Cần thì tra:
 
@@ -12,7 +12,7 @@ sed -n '120,190p' docs/nhat-ky/2026-08.md    # đọc đúng đoạn, đừng ca
 
 | file | số mục | dung lượng |
 |---|---:|---:|
-| `2026-12.md` | 20 | 63,798 B |
+| `2026-12.md` | 21 | 63,798 B |
 | `2026-11.md` | 88 | 303,311 B |
 | `2026-10.md` | 16 | 39,635 B |
 | `2026-09.md` | 360 | 1,241,867 B |
@@ -29,6 +29,7 @@ Luật rút ra từ các mục này đã được cô đọng lên `CLAUDE.md`. 
 
 | # | tháng | file | mục |
 |---:|---|---|---|
+| 1 | 2026-12 | `2026-12.md` | 🔎 Hub kho: lọc NGHỀ (30 nhóm) + NƯỚC (40) `?nghe=&nuoc=` kết hợp `?q`/`?trang`, HTML thuần; lọc ⇒ noindex + canonical về hub gốc, sitemap không đổi; `hub.tsv.gz` +2 cột + `loc.json` (`dung-loc.mjs`, chỉ SELECT); đo ≤7 ms, +11 MB heap |
 | 1 | 2026-12 | `2026-12.md` | 🕐 Thư viện người nổi tiếng: bảng 12 canh giờ cho hạng `doan` (engine `xacDinhGio` trên sự kiện đã lưu; giờ chọn = `gio_idx`, lệch ⇒ ẩn; đo thật 80% hiện) + hộp "Hỏi Thầy" cuối trang (chỉ link `/app` + `/app/luan-giai-tuvi`, không LLM/giá) |
 | 1 | 2026-12 | `2026-12.md` | 🧹 Dọn CTA phụ `/app/luan-giai` → `/app/luan-giai-tuvi` (tools/*.html, conversion.js, handoff, email cross-sell, la-so/[slug]…); GIỮ combo `laso`, nghiem-chung, đích Ads, link chia sẻ |
 | 1 | 2026-12 | `2026-12.md` | 📡 IndexNow cho kho người nổi tiếng: nhánh trong cron `indexnow` đọc `hub.tsv.gz` (86.294 URL index=1), đợt 3.000/ngày, sổ `k1`, công tắc `indexnow.kho` mặc định TẮT + chờ cờ `kho.trang`; `check:khoindexnow` |
