@@ -7,6 +7,7 @@ import { createRequire } from 'module';
 import { join } from 'path';
 import { NextRequest } from 'next/server';
 import { POST } from '@/app/api/luan-giai-tuvi/route';
+import { handleLuanGiaiTuvi, defaultDeps, type LuanGiaiTuviDeps } from '@/lib/composer/luan-giai-tuvi-handler';
 import { luanGiaiTuviSlug } from '@/lib/composer/luan-giai-tuvi-slug';
 import { computeLaso, formatLaSoV2 } from '@/lib/engine/laso';
 
@@ -150,4 +151,78 @@ test('ĐÃ TRẢ nhưng thiếu birth/ngoài bảng âm lịch ⇒ cũng hoàn, 
     expect((await res.json()).chapters).toBeUndefined();
     expect(net.addCredits).toHaveLength(1);
   }
+});
+
+// ── Nhánh KHÔNG tới được bằng dữ liệu thật: tiêm `compose` / công tắc vào handler (mặc định = bản thật) ──
+function callWith(deps: Partial<LuanGiaiTuviDeps>, body: Record<string, unknown> = good()) {
+  return handleLuanGiaiTuvi(
+    new NextRequest('http://localhost/api/luan-giai-tuvi', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer good' },
+      body: JSON.stringify(body),
+    }),
+    { ...defaultDeps, ...deps },
+  );
+}
+const stub = (r: ReturnType<LuanGiaiTuviDeps['compose']>) => (() => r) as LuanGiaiTuviDeps['compose'];
+
+test('compose báo thiếu khối (thong_ke.thieu>0 ⇒ ok:false) ⇒ ẩn bài + HOÀN 190 qua add_credits', async () => {
+  net.owned.add(luanGiaiTuviSlug(TEXT, G, NAM_XEM));
+  const res = await callWith({ compose: stub({ ok: false, reason: 'thieu-khoi:3' }) });
+  expect(res.status).toBe(500);
+  expect((await res.json()).chapters).toBeUndefined();
+  expect(net.addCredits).toEqual([{ p_user_id: 'u1', p_amount: 190 }]);
+});
+
+test('compose báo chương rỗng ⇒ ẩn + hoàn', async () => {
+  net.owned.add(luanGiaiTuviSlug(TEXT, G, NAM_XEM));
+  const res = await callWith({ compose: stub({ ok: false, reason: 'chuong-rong:7' }) });
+  expect(res.status).toBe(500);
+  expect(net.addCredits).toHaveLength(1);
+});
+
+test('compose NÉM lỗi ⇒ ẩn + hoàn (không để lọt 500 trần không hoàn)', async () => {
+  net.owned.add(luanGiaiTuviSlug(TEXT, G, NAM_XEM));
+  const res = await callWith({
+    compose: () => {
+      throw new Error('boom');
+    },
+  });
+  expect(res.status).toBe(500);
+  expect((await res.json()).chapters).toBeUndefined();
+  expect(net.addCredits).toEqual([{ p_user_id: 'u1', p_amount: 190 }]);
+});
+
+test('công tắc luan_giai.composer=off ⇒ 503 + hoàn, KHÔNG gọi compose', async () => {
+  net.owned.add(luanGiaiTuviSlug(TEXT, G, NAM_XEM));
+  let composed = 0;
+  const res = await callWith({
+    composerOn: async () => false,
+    compose: (() => {
+      composed++;
+      return { ok: false, reason: 'x' };
+    }) as LuanGiaiTuviDeps['compose'],
+  });
+  expect(res.status).toBe(503);
+  expect((await res.json()).error).toMatch(/tạm dừng/);
+  expect(composed).toBe(0);
+  expect(net.addCredits).toEqual([{ p_user_id: 'u1', p_amount: 190 }]);
+});
+
+test('công tắc off nhưng CHƯA TRẢ ⇒ vẫn 402 (thanh toán chốt trước công tắc), không hoàn gì', async () => {
+  const res = await callWith({ composerOn: async () => false });
+  expect(res.status).toBe(402);
+  expect(net.addCredits).toHaveLength(0);
+});
+
+test('đọc công tắc ném lỗi ⇒ cứ chạy bình thường (người đã trả không kẹt vì config lỗi)', async () => {
+  net.owned.add(luanGiaiTuviSlug(TEXT, G, NAM_XEM));
+  const res = await callWith({
+    composerOn: async () => {
+      throw new Error('config down');
+    },
+  });
+  expect(res.status).toBe(200);
+  expect((await res.json()).chapters).toHaveLength(23);
+  expect(net.addCredits).toHaveLength(0);
 });
