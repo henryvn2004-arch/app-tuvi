@@ -126,13 +126,13 @@ ok(/<title>[^<]*&lt;script&gt;/.test(html), 'escape: <title> không escape');
     'sitemap: số tệp ngoài dự kiến (1 + 2)'
   );
   // HTML: q độc hại bị escape; q ⇒ noindex; trang gốc ⇒ index + canonical đúng
-  const bad = trangHubHtml(
+  const htmlXau = trangHubHtml(
     'nghiem-chung',
     '"><script>alert(1)</script>',
     timHub('nghiem-chung', 'x', 1)
   ).html;
-  ok(!bad.includes('<script>alert(1)'), 'hub: q lọt ra HTML chưa escape');
-  ok(bad.includes('content="noindex, follow"'), 'hub: trang tìm kiếm phải noindex');
+  ok(!htmlXau.includes('<script>alert(1)'), 'hub: q lọt ra HTML chưa escape');
+  ok(htmlXau.includes('content="noindex, follow"'), 'hub: trang tìm kiếm phải noindex');
   const goc = trangHubHtml('nghiem-chung', '', a).html;
   ok(
     goc.includes('<link rel="canonical" href="https://www.tuviminhbao.com/nghiem-chung">') &&
