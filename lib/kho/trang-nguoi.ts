@@ -3,6 +3,7 @@
 // Bố cục theo hororacle /library/<slug>: đầu trang → lá số → 23 chương, mỗi chương cung / đại vận kèm khối "Đời thật" → nguồn → CTA.
 // Henry chốt: KHÔNG banner, KHÔNG rào đón, KHÔNG nhãn khớp/trượt; mọi người đều có 23 chương + đối chiếu.
 import { lasoChartHtml } from '../engine/laso';
+import { bieuDoDaiVanHtml, CSS_BIEU_DO } from './dai-van-chart';
 import { celebPhoto } from '../celeb/photo';
 import { chuDeChuong, chiTiengViet, deChu, phanHienSan, theoDaiVan, wikiUrl, type Chieu, type SuKien } from './doi-chieu';
 import type { Chuong } from './soan';
@@ -112,7 +113,7 @@ ${sau}
 </section>`;
 }
 
-const CSS = `*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+export const CSS_TRANG = `*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--navy:#0F2A3D;--navy-2:#1b4262;--gold:#7C6942;--gold-b:#C8A96A;--text:#1a1a1a;--mid:#444;--lt:#6b6b6b;--border:#D8D4CB;--blt:#E8E4DA;--bg:#FFFFFF;--soft:#F7F5EF;--ok:#2F7D4F;--ok-bg:#E7F3EC;--bad:#A8352B;--bad-bg:#F9E5E2;--serif:'Noto Serif',Georgia,serif}
 body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:var(--navy)}
@@ -187,7 +188,8 @@ export function trangNguoiHtml(m: MoHinh, tuyChon: { lasoHtml?: string } = {}): 
       const dvNo = Number(/^dai-van-(\d+)$/.exec(c.key)?.[1]);
       let sau = '';
       const dv = dvNo ? theoDv.get(dvNo) : undefined;
-      if (dv && coDoiChieu) sau = khoiDoiThat({ cung: dv.dv.cung, events: dv.events, chieu: dv.dv.hang === 'na' ? null : dv.dv.hang, loai: 'dai-van' });
+      if (c.key === 'tong-quan-dai-van') sau = bieuDoDaiVanHtml(m.daiVan, m.namMat == null ? new Date().getFullYear() : undefined);
+      else if (dv && coDoiChieu) sau = khoiDoiThat({ cung: dv.dv.cung, events: dv.events, chieu: dv.dv.hang === 'na' ? null : dv.dv.hang, loai: 'dai-van' });
       else {
         const theme = chuDeChuong(c.cung);
         if (theme) {
@@ -253,7 +255,8 @@ ${anh ? `<meta property="og:image" content="${esc(anh)}">\n` : ''}<meta name="tw
 <link rel="stylesheet" href="/laso-chart.css?v=7">
 <script type="application/ld+json">${schema}</script>
 <style>
-${CSS}
+${CSS_TRANG}
+${CSS_BIEU_DO}
 </style>
 <script src="/auth.js?v=13"></script>
 </head><body>
