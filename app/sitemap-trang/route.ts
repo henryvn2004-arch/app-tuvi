@@ -12,7 +12,8 @@ const STATIC_PAGES = [
     '/',
     '/nghien-cuu',            // master articles listing
     '/tac-gia',               // author listing
-    '/app/luan-giai',         // core product page (301 từ /luan-giai.html cũ, 2026-09-14)
+    '/app/luan-giai-tuvi',    // trang nổi bật (từ 2026-12-13)
+    '/app/luan-giai',         // công cụ Lập Lá Số cũ (tool laso; 301 từ /luan-giai.html cũ, 2026-09-14)
     '/tu-vi',                 // SEO pages index
     '/tu-dien',               // từ điển index
     '/thu-vien',              // thư viện — cổng tra cứu tổng

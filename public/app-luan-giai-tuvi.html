@@ -152,14 +152,25 @@ window.SHELL_INTRO={key:'luan-giai-tuvi'};</script>
 <script src="/tools-shared/nam-luan-select.js?v=1"></script>
 <script src="/auth.js?v=13"></script>
 <script src="/tuvi-paywall.js?v=50"></script>
-<script src="/nav.js?v=50" data-icons-only></script>
-<script src="/shell.js?v=164"></script>
-<script src="/tools-shared/shell-soft-nav.js?v=49"></script>
+<script src="/nav.js?v=51" data-icons-only></script>
+<script src="/shell.js?v=165"></script>
+<script src="/tools-shared/shell-soft-nav.js?v=50"></script>
 <script src="/tools-shared/luan-giai-birth.js?v=1"></script>
 <script src="/tools-shared/i18n.js?v=10"></script>
 <script>
 TuviForm.render('tuviFormHost', {mode:'compact', gioitinh:'nam'});
 NamLuanSelect.mount('inpNamxem');
+// Điền sẵn form (KHÔNG tự chạy — trang này trả tiền trước, bấm nút mới tính): ngày sinh từ form trang chủ / trang đích
+// quảng cáo (`app_pending_birth`), rồi tới query/lá số đã nhớ (cùng đường `Shell.prefillForm` các trang lá số khác dùng).
+(function(){
+  var done=false;
+  try{
+    var raw=sessionStorage.getItem('app_pending_birth'); sessionStorage.removeItem('app_pending_birth');
+    var pend=raw?JSON.parse(raw):null;
+    if(pend&&pend.fd&&pend.fd.ngay&&pend.fd.thang&&pend.fd.nam){ TuviForm.setData(pend.fd); done=true; }
+  }catch(e){ if(window.console) console.error('[luan-giai-tuvi] app_pending_birth',e); }
+  if(!done){ try{ if(window.Shell&&Shell.prefillForm) Shell.prefillForm(); }catch(e){ if(window.console) console.error('[luan-giai-tuvi] prefillForm',e); } }
+})();
 TuviPaywall.init({product:'luan-giai-tuvi', title:'Luận Giải Tử Vi'});
 
 // Giá: client KHÔNG chép số — mọi ô giá đọc từ tool_pricing qua ToolPrices (đọc hụt thì để «…» và paywall từ chối chạy).

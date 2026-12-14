@@ -552,10 +552,10 @@
 <script src="/tools-shared/cach-cuc.js?v=1"></script>
 <script src="/tools-shared/to-hop.js?v=1"></script>
 <script src="/auth.js?v=13"></script>
-  <script src="/nav.js?v=50" data-icons-only></script>
-<script src="/tools-shared/tool-icons.js?v=1"></script>
-<script src="/shell.js?v=164"></script>
-<script src="/tools-shared/shell-soft-nav.js?v=49"></script>
+  <script src="/nav.js?v=51" data-icons-only></script>
+<script src="/tools-shared/tool-icons.js?v=2"></script>
+<script src="/shell.js?v=165"></script>
+<script src="/tools-shared/shell-soft-nav.js?v=50"></script>
 <script>
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 // Nhãn công cụ từ DB (tool_pricing.label) theo ngôn ngữ trang — I18n.db dịch chỉ khi nhãn DB còn trùng câu gốc (W27). Chỉ hiển thị.
@@ -611,12 +611,12 @@ function shellKeyOf(row) {
    `after` = chỉ gợi khi đã dùng tool đó; thiếu `after` = gợi được bất cứ lúc nào.
    Mục nào trỏ tới công cụ đang TẮT sẽ tự rơi ra khi đối chiếu danh mục. */
 var FLOW = [
-  { key: 'luan-giai', why: _tvmbT('js.home.lap-la-so-mot-lan-24', 'Lập lá số một lần — 24 phần luận giải, và gần như mọi công cụ khác đều đọc từ đây.') },
-  { key: 'van-han-nam', after: 'luan-giai', why: _tvmbT('js.home.da-doc-la-so-tong-quan', 'Đã đọc lá số tổng quan rồi thì bước tiếp là 12 tháng sắp tới, từng tháng một.') },
-  { key: 'cong-so', after: 'luan-giai', why: _tvmbT('js.home.cung-la-so-do-doc-theo', 'Cùng lá số đó, đọc theo hướng nghề nghiệp: hợp kiểu làm việc nào, ghép đội ra sao.') },
-  { key: 'gio-sinh', after: 'luan-giai', why: _tvmbT('js.home.khong-chac-gio-sinh-sai-gio', 'Không chắc giờ sinh? Sai giờ là lệch gần hết lá số — đối chiếu lại một lượt cho yên tâm.') },
-  { key: 'chan-dung-vo-chong', after: 'luan-giai', why: _tvmbT('js.home.cung-phu-the-ta-nguoi-ban', 'Cung Phu Thê tả người bạn đời — công cụ này dựng hẳn chân dung đó thành tranh.') },
-  { key: 'bat-tu', after: 'luan-giai', why: _tvmbT('js.home.cung-ngay-sinh-doc-bang-mot', 'Cùng ngày sinh, đọc bằng một bộ môn khác (Tử Bình) để đối chiếu hai bên có nói giống nhau không.') },
+  { key: 'luan-giai-tuvi', why: _tvmbT('js.home.lap-la-so-mot-lan-24', 'Lập lá số một lần — 24 phần luận giải, và gần như mọi công cụ khác đều đọc từ đây.') },
+  { key: 'van-han-nam', after: 'luan-giai-tuvi', why: _tvmbT('js.home.da-doc-la-so-tong-quan', 'Đã đọc lá số tổng quan rồi thì bước tiếp là 12 tháng sắp tới, từng tháng một.') },
+  { key: 'cong-so', after: 'luan-giai-tuvi', why: _tvmbT('js.home.cung-la-so-do-doc-theo', 'Cùng lá số đó, đọc theo hướng nghề nghiệp: hợp kiểu làm việc nào, ghép đội ra sao.') },
+  { key: 'gio-sinh', after: 'luan-giai-tuvi', why: _tvmbT('js.home.khong-chac-gio-sinh-sai-gio', 'Không chắc giờ sinh? Sai giờ là lệch gần hết lá số — đối chiếu lại một lượt cho yên tâm.') },
+  { key: 'chan-dung-vo-chong', after: 'luan-giai-tuvi', why: _tvmbT('js.home.cung-phu-the-ta-nguoi-ban', 'Cung Phu Thê tả người bạn đời — công cụ này dựng hẳn chân dung đó thành tranh.') },
+  { key: 'bat-tu', after: 'luan-giai-tuvi', why: _tvmbT('js.home.cung-ngay-sinh-doc-bang-mot', 'Cùng ngày sinh, đọc bằng một bộ môn khác (Tử Bình) để đối chiếu hai bên có nói giống nhau không.') },
   { key: 'chan-dung-tien-kiep', why: _tvmbT('js.home.la-so-cua-ban-dat-vao', 'Lá số của bạn đặt vào một bối cảnh xưa — một bức chân dung và một câu chuyện để đọc.') },
   { key: 'duyen-no-tien-kiep', after: 'chan-dung-tien-kiep', why: _tvmbT('js.home.them-la-so-nguoi-thu-hai', 'Thêm lá số người thứ hai: kiếp trước hai người từng là gì của nhau.') },
   { key: 'day-con', why: _tvmbT('js.home.co-con-nho-doc-la-so', 'Có con nhỏ? Đọc lá số của bé theo hướng tính khí và cách dạy nào vào được.') },
@@ -654,7 +654,7 @@ function pickNext(d) {
 
   /* Chưa có lá số: mọi thứ khác đều chờ nó, nên đó là gợi ý số một. */
   if (!hasBirthLocal()) {
-    add('luan-giai', FLOW[0].why);
+    add('luan-giai-tuvi', FLOW[0].why);
     FREE_PICKS.forEach(function (k) { add(k, FREE_WHY); });
     return out;
   }
@@ -1455,7 +1455,7 @@ if (window.ToolPrices) ToolPrices.load().then(function (d) { if (d) renderBanner
     {label:_tvmbT('js.home.cc-tinh-duyen','Chuyện tình duyên, hôn nhân'),href:'/app/xem-tuoi',toolId:'xem-tuoi'},
     {label:_tvmbT('js.home.cc-cong-viec','Công việc, sự nghiệp'),href:'/app/cong-so',toolId:'cong-so'},
     {label:_tvmbT('js.home.cc-chon-ngay','Chọn ngày làm việc lớn'),href:'/app/chon-ngay',toolId:'chon-ngay-tot'},
-    {label:_tvmbT('js.home.cc-lap-la-so','Lập lá số xem vận riêng'),href:'/app/luan-giai',toolId:'laso'},
+    {label:_tvmbT('js.home.cc-lap-la-so','Lập lá số xem vận riêng'),href:'/app/luan-giai-tuvi',toolId:'luan-giai-tuvi'},
     _tvmbT('js.home.cc-hom-nay','Hôm nay nên làm gì, tránh gì?')
   ];
 
