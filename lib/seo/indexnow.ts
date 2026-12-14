@@ -11,7 +11,9 @@ import { BASE_URL } from '@/lib/seo/sitemap-source';
 import { danhMuc } from '@/lib/nghiem-chung/store';
 import { sb, coDb } from '@/lib/nghiem-chung/db';
 import { getConfigValue } from '@/lib/config/appConfig';
+import { khoTrangBat } from '@/lib/kho/doc';
 import { createHash } from 'node:crypto';
+import { HASH_KHO, docCauHinhKho, khoUrls } from '@/lib/kho/indexnow.mjs';
 
 export const INDEXNOW_KEY = '6d87e02a5a507ff35b37cb74c1178b2f';
 export const INDEXNOW_HOST = new URL(BASE_URL).host;
@@ -93,13 +95,45 @@ export async function nghiemChungCandidates(): Promise<Candidate[]> {
 export async function loadSent(): Promise<Map<string, string>> {
   const m = new Map<string, string>();
   for (let from = 0; ; from += 1000) {
-    const r = await sb(`/indexnow_sent?select=url,content_hash&order=url.asc&limit=1000&offset=${from}`);
+    // Hàng của kho người nổi tiếng (tới ~290k) đọc riêng ở loadSentKho — không kéo vào đường dịch.
+    const r = await sb(`/indexnow_sent?select=url,content_hash&content_hash=neq.${HASH_KHO}&order=url.asc&limit=1000&offset=${from}`);
     if (!r.ok) throw new Error(`đọc indexnow_sent: ${r.status} (đã chạy _patches/migration-i18n-seo.sql chưa?)`);
     const b = r.body as { url: string; content_hash: string }[];
     for (const x of b) m.set(x.url, x.content_hash);
     if (b.length < 1000) break;
   }
   return m;
+}
+
+/** URL kho đã gửi (hash `k1`). Đọc song song 5 trang/lượt; lỗi ⇒ ném (KHÔNG gửi — thiếu sổ mà gửi là gửi lại cả kho). */
+export async function loadSentKho(): Promise<Set<string>> {
+  const out = new Set<string>();
+  const TRANG = 1000;
+  for (let from = 0; ; from += 5 * TRANG) {
+    const rs = await Promise.all(
+      [0, 1, 2, 3, 4].map((i) =>
+        sb(`/indexnow_sent?select=url&content_hash=eq.${HASH_KHO}&order=url.asc&limit=${TRANG}&offset=${from + i * TRANG}`),
+      ),
+    );
+    let cuoi = false;
+    for (const r of rs) {
+      if (!r.ok) throw new Error(`đọc indexnow_sent (kho): ${r.status}`);
+      const b = r.body as { url: string }[];
+      for (const x of b) out.add(x.url);
+      if (b.length < TRANG) cuoi = true;
+    }
+    if (cuoi) return out;
+  }
+}
+
+/** Lô kho kế tiếp để đẩy. `[]` khi công tắc `indexnow.kho` TẮT/thiếu hoặc cờ `kho.trang` TẮT (URL mới chưa phục vụ). */
+export async function khoCandidates(): Promise<{ batch: Candidate[]; pending: number; total: number }> {
+  const cfg = docCauHinhKho(await getConfigValue<unknown>('indexnow.kho', null));
+  if (!cfg.enabled || !(await khoTrangBat())) return { batch: [], pending: 0, total: 0 };
+  const sent = await loadSentKho(); // chỉ đọc khi công tắc BẬT
+  const urls = khoUrls();
+  const pending = urls.filter((u) => !sent.has(u));
+  return { batch: pending.slice(0, cfg.maxPerRun).map((url) => ({ url, hash: HASH_KHO })), pending: pending.length, total: urls.length };
 }
 
 export async function markSent(items: Candidate[]): Promise<void> {

@@ -487,7 +487,7 @@ function parseIsrSlug(slug: string): IsrParams | null {
 // hứa sai sẽ lặp lại ở khắp nơi và không rút lại được. Giá chỉ nêu ở trang tool
 // / tool trong shell, nơi đọc thẳng `tool_pricing` nên đổi giá là tự đúng.
 function appLuanGiaiHref(p: IsrParams | null): string {
-  if (!p) return '/app/luan-giai';
+  if (!p) return '/app/luan-giai-tuvi';
   const q = new URLSearchParams({
     ngay: String(p.dd),
     thang: String(p.mm),
@@ -500,7 +500,7 @@ function appLuanGiaiHref(p: IsrParams | null): string {
   // esc() để `&` giữa các tham số thành `&amp;` — hàm này chỉ dùng trong thuộc
   // tính href, mà `&` trần trong HTML attribute là sai chuẩn (trình duyệt hiện
   // nay vẫn đọc đúng, nhưng trang này render ~438K lần và bị bộ máy SEO soi).
-  return esc(`/app/luan-giai?${q.toString()}`);
+  return esc(`/app/luan-giai-tuvi?${q.toString()}`);
 }
 
 // Y hệt `appLuanGiaiHref` nhưng cho MỘT tool bất kỳ (khối "Bước Tiếp Theo") —
