@@ -21,6 +21,7 @@
   var MAP = {
     // 16 icon đợt 1 (2026-09-17)
     laso: 'luan-giai',
+    'luan-giai-tuvi': 'luan-giai',
     'chu-trinh-cuoc-doi': 'chu-trinh-cuoc-doi',
     'tu-binh': 'tu-binh-bat-tu',
     'than-so-hoc': 'than-so-hoc',

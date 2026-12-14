@@ -97,6 +97,7 @@
     '/app/kieu-toc': 1,
     '/app/la-so': 1,
     '/app/luan-giai': 1,
+    '/app/luan-giai-tuvi': 1,
     '/app/mau-sac-hop-menh': 1,
     '/app/nguoi-khac': 1,
     '/app/nhan-tuong': 1,

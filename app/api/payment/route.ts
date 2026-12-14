@@ -3098,7 +3098,7 @@ async function handleRailStatus(request: NextRequest, sp: URLSearchParams): Prom
       anonTrialLeft: t.left,
       anonTrialCap: t.cap,
       railPrice: await getToolPrice('rail-message'),
-      lasoPrice: await getToolPrice('laso'),
+      lasoPrice: await getToolPrice('luan-giai-tuvi'),
       vndPerCredit: await vndPerCredit(),
       // W5: để shell.js (vùng W4) chuyển đồng hồ rail sang USD — additive.
       usdPerCredit: await usdPerCredit(),
@@ -3112,7 +3112,7 @@ async function handleRailStatus(request: NextRequest, sp: URLSearchParams): Prom
     const [balance, railPrice, lasoPrice, freeTurns, vndRate, usdRate] = await Promise.all([
       getBalance(user.id),
       getToolPrice('rail-message'),
-      getToolPrice('laso'),
+      getToolPrice('luan-giai-tuvi'),
       railFreeRemaining(user.id),
       vndPerCredit(),
       usdPerCredit(),
