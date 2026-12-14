@@ -12,7 +12,7 @@ import { khoHub } from '@/lib/kho/trang-route';
 export async function GET(req: NextRequest): Promise<Response> {
   // Thư viện người nổi tiếng (kho): cờ app_config['kho.trang'] — thiếu khoá = TẮT ⇒ chạy đường cũ bên dưới nguyên văn.
   const sp = req.nextUrl.searchParams;
-  const kho = await khoHub('nghiem-chung', localeFromHeaders(req.headers), sp.get('q'), sp.get('trang'));
+  const kho = await khoHub('nghiem-chung', localeFromHeaders(req.headers), sp.get('q'), sp.get('trang'), sp.get('nghe'), sp.get('nuoc'));
   if (kho) return kho;
   return trangHub(req, 'nghiem-chung', localeFromHeaders(req.headers));
 }
