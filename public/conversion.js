@@ -20,7 +20,7 @@ const CFG = {
 // SOCIAL PROOF DATA
 // ═══════════════════════════════════════════════════════════
 const ACTIONS = [
-  { action: 'vừa mở khóa luận giải lá số',           page: '/app/luan-giai' },
+  { action: 'vừa mở khóa luận giải lá số',           page: '/app/luan-giai-tuvi' },
   { action: 'vừa xem tuổi vợ chồng',                 page: '/app/xem-tuoi' },
   { action: 'vừa xem tuổi làm ăn',                   page: '/app/xem-lam-an' },
   { action: 'vừa phân tích diện tướng khuôn mặt',    page: '/app/dien-tuong' },
@@ -28,10 +28,10 @@ const ACTIONS = [
   { action: 'vừa luận giải thanh tướng giọng nói',   page: '/app/thanh-tuong' },
   { action: 'vừa xem khí sắc vận trình 1–3 tháng',  page: '/tools/khi-sac-ai.html' },
   { action: 'vừa xem thủ tướng chỉ tay',             page: '/app/thu-tuong' },
-  { action: 'vừa mở khóa phân tích đại vận',         page: '/app/luan-giai' },
+  { action: 'vừa mở khóa phân tích đại vận',         page: '/app/luan-giai-tuvi' },
   { action: 'vừa xem tuổi hợp tác kinh doanh',       page: '/app/xem-lam-an' },
   { action: 'vừa đọc khảo luận về mệnh Thuỷ',        page: '/van-dap' },
-  { action: 'vừa luận giải lá số vừa lập xong',      page: '/app/luan-giai' },
+  { action: 'vừa luận giải lá số vừa lập xong',      page: '/app/luan-giai-tuvi' },
 ];
 
 const NAMES = [
@@ -55,7 +55,7 @@ const POPUP_DATA = {
     headline: 'Mệnh lý không nên để mai sau mới biết',
     body: 'Hiểu được bản mệnh, đại vận, tướng pháp giúp bạn chủ động trong những quyết định quan trọng. <strong>50+ công cụ luận giải</strong> theo cổ pháp đang chờ bạn khám phá.',
     cta: 'Khám Phá Công Cụ Mệnh Lý →',
-    ctaHref: '/app/luan-giai',
+    ctaHref: '/app/luan-giai-tuvi',
     secondary: 'Để sau vậy',
     urgency: '<span class="ic-inline" data-icon="lock" data-icon-emoji="🔒" style="display:inline-flex;width:1em;height:1em;vertical-align:-2px">🔒</span> Theo cổ pháp · 紫微鬥數 · 子平八字 · 麻衣神相 · 八宅明鏡',
   },
@@ -105,7 +105,7 @@ const POPUP_DEFAULT = {
   headline: 'Khám phá thêm về mệnh lý của bạn',
   body: 'Tử Vi · Tử Bình · Tướng Số · Phong Thủy theo cổ pháp — phân tích toàn diện về tính cách, vận trình, tình duyên, tài lộc và những đại hạn quan trọng sắp tới.',
   cta: 'Xem Lá Số Cá Nhân →',
-  ctaHref: '/app/luan-giai',
+  ctaHref: '/app/luan-giai-tuvi',
   secondary: 'Để sau vậy',
   urgency: '<span class="ic-inline" data-icon="lock" data-icon-emoji="🔒" style="display:inline-flex;width:1em;height:1em;vertical-align:-2px">🔒</span> Phân tích cá nhân hoá · Theo cổ pháp · Bảo mật tuyệt đối',
 };
