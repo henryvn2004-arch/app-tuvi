@@ -232,6 +232,10 @@ const nextConfig = {
       { source: '/sitemap-noi-dung.xml', destination: '/sitemap-noi-dung'    },
       { source: '/sitemap-nghiem-chung.xml', destination: '/sitemap-nghiem-chung' },
       { source: '/sitemap-xac-dinh-gio-sinh.xml', destination: '/sitemap-xac-dinh-gio-sinh' },
+      // Tệp phần 2… của kho người nổi tiếng: Search Console từ chối nộp tay URL có `?p=` ("Couldn't fetch") ⇒ khai báo bằng đường dẫn SẠCH,
+      // rewrite về cùng route với `?p=N` (đường `?p=` cũ vẫn chạy). Chỉ chữ số — không nuốt `sitemap-xac-dinh-gio-sinh-abc.xml`.
+      { source: '/sitemap-nghiem-chung-:p(\\d+).xml', destination: '/sitemap-nghiem-chung?p=:p' },
+      { source: '/sitemap-xac-dinh-gio-sinh-:p(\\d+).xml', destination: '/sitemap-xac-dinh-gio-sinh?p=:p' },
       { source: '/sitemap-i18n-:locale.xml', destination: '/sitemap-i18n/:locale' },
       // llms.txt theo ngôn ngữ (W10). `llms-full-` đứng TRƯỚC: `:locale` của `llms-:locale` ăn được cả `full-ja`.
       { source: '/llms-full-:locale.txt', destination: '/llms-full/:locale' },

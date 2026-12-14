@@ -94,13 +94,13 @@ export async function khoSitemap(muc: Muc, locale: string, p: string | null): Pr
   return slugs.length || trang === 1 ? xmlResponse(xmlUrlset(slugs.map((s) => urlEntry(`${BASE_URL}/${muc}/${s}`)))) : rong;
 }
 
-/** Các tệp sitemap con THÊM của kho (phần `?p=2`…) cho `/sitemap.xml`; `null` khi cờ TẮT (sitemap index giữ nguyên bản cũ). */
+/** Các tệp sitemap con THÊM của kho (phần 2…, đường dẫn sạch `/sitemap-<mục>-2.xml` — GSC không nhận `?p=`) cho `/sitemap.xml`; `null` khi cờ TẮT (sitemap index giữ nguyên bản cũ). */
 export async function khoSitemapThem(): Promise<string[] | null> {
   if (!(await khoTrangBat())) return null;
   const out: string[] = [];
   for (const muc of ['nghiem-chung', 'xac-dinh-gio-sinh'] as const) {
     const tep = Math.ceil(slugIndex(muc).length / SITEMAP_MOI_TEP);
-    for (let p = 2; p <= tep; p++) out.push(`/sitemap-${muc}.xml?p=${p}`);
+    for (let p = 2; p <= tep; p++) out.push(`/sitemap-${muc}-${p}.xml`);
   }
   return out;
 }
