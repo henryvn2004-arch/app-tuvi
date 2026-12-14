@@ -65,7 +65,7 @@ const nextConfig = {
       './public/tools-shared/i18n-long/*/ngay-tot.js',
     ],
     // IndexNow + llms theo ngôn ngữ đọc i18n/*.json và manifest bằng fs lúc chạy (W10).
-    '/api/cron/indexnow': ['./i18n/*.json', './data/nghiem-chung/manifest.json'],
+    '/api/cron/indexnow': ['./i18n/*.json', './data/nghiem-chung/manifest.json', './data/kho/hub.tsv.gz'],
     '/llms/[locale]': ['./i18n/availability.json', './data/nghiem-chung/manifest.json'],
     '/llms-full/[locale]': ['./i18n/availability.json', './data/nghiem-chung/manifest.json'],
     // Từ điển đa ngôn ngữ đọc bằng fs lúc chạy — app/i18n-render (lib/i18n/dict.mjs).

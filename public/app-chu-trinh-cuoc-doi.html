@@ -160,7 +160,7 @@
       <div data-i18n="chutrinh.chu-trinh-cuoc-doi-9-dai" class="ws-title"><b>Chu Trình Cuộc Đời</b><span>9 đại vận và tiểu vận năm nay, theo điểm số cổ pháp</span></div>
       <div class="ws-actions">
         <button data-i18n="battu.sua-thong-tin" class="btn" id="btnEdit" onclick="showForm()" style="display:none">Sửa thông tin</button>
-        <a data-i18n="chutrinh.la-so" class="btn" id="btnLaSo" href="/app/luan-giai?auto=1" style="display:none">Lá Số →</a>
+        <a data-i18n="chutrinh.la-so" class="btn" id="btnLaSo" href="/app/luan-giai-tuvi" style="display:none">Lá Số →</a>
         <button data-i18n="battu.hoi" class="btn mobile-only" onclick="Shell.openRail()">✦ Hỏi</button>
       </div>
     </div>
@@ -622,7 +622,7 @@ function _lgLoggedIn(){ return !!(window.Auth&&window.Auth.isLoggedIn&&window.Au
 // tool nào đọc đúng một đại vận lẻ để mà giới thiệu.
 var PHAN_TOOL_LINKS={
   14:[
-    {path:'/app/luan-giai',label:_tvmbT('js.chutrinh.rel-luan-giai','Luận Giải Tử Vi'),note:_tvmbT('js.chutrinh.rel-luan-giai-note','Xem tổng quan lá số và luận riêng từng cung trong 12 cung')}
+    {path:'/app/luan-giai-tuvi',label:_tvmbT('js.chutrinh.rel-luan-giai','Luận Giải Tử Vi'),note:_tvmbT('js.chutrinh.rel-luan-giai-note','Xem tổng quan lá số và luận riêng từng cung trong 12 cung')}
   ],
   24:[
     {path:'/app/van-han-nam',label:_tvmbT('js.chutrinh.rel-van-han','Vận Hạn 12 Tháng Tới'),note:_tvmbT('js.chutrinh.rel-van-han-note','Xem chi tiết từng tháng trong 12 tháng tới, theo đúng khung tháng âm lịch')}

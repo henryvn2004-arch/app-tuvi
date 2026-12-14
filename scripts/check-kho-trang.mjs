@@ -72,6 +72,65 @@ for (const [ten, f] of [
   );
 }
 
+// ── bảng 12 giờ (hạng doan) + hộp Hỏi Thầy ──────────────────────────────────────
+{
+  const { bangGioDoan } = await import(path.join(R, 'lib/kho/bang-gio.ts'));
+  const b = fx('doan-borowski.json');
+  const m = dungMoHinh(b.hang, b.hoSo, 2026);
+  const html = trangNguoiHtml(m).html;
+  ok(m.an.nguon === 'doan' && m.bangGio, 'bảng giờ: người doan có sự kiện phải có bảng');
+  ok(
+    m.bangGio?.dong.length === 12 && m.bangGio.chon === b.hoSo.gio_idx,
+    'bảng giờ: phải đủ 12 dòng và giờ chọn = gio_idx của bản ghi'
+  );
+  ok((html.match(/<tr class="chosen">/g) || []).length === 1, 'bảng giờ: đúng MỘT dòng được chọn');
+  ok(
+    html.includes('id="gio-sinh"') && html.includes(`<td data-l="Giờ">${m.canh}<`),
+    'bảng giờ: thiếu khối/dòng giờ chọn'
+  );
+  // adb KHÔNG có bảng; doan thiếu dữ liệu hoặc không tái lập được giờ đã chọn ⇒ ẩn bảng (không đoán)
+  const adb = fx('adb-maiwenn.json');
+  ok(
+    !trangNguoiHtml(dungMoHinh(adb.hang, adb.hoSo, 2026)).html.includes('id="gio-sinh"'),
+    'bảng giờ: người adb không được có bảng'
+  );
+  const goc = {
+    qid: b.hoSo.qid,
+    ngay: b.hoSo.ngay_an_sao,
+    gender: 'nam',
+    events: [...b.hoSo.t0, ...(b.hoSo.m3 ?? [])],
+    wd: b.hoSo.wd ?? {},
+  };
+  ok(bangGioDoan({ ...goc, gioIdx: b.hoSo.gio_idx }), 'bảng giờ: đối chứng — bản gốc phải ra bảng');
+  ok(
+    bangGioDoan({ ...goc, gioIdx: (b.hoSo.gio_idx + 1) % 12 }) === null,
+    'bảng giờ: giờ đã chọn lệch đỉnh phải ẩn bảng'
+  );
+  ok(
+    bangGioDoan({ ...goc, events: [], wd: {}, gioIdx: b.hoSo.gio_idx }) === null,
+    'bảng giờ: không có gì để chấm phải ẩn bảng'
+  );
+  // Người doan CÓ birth_time ghi sẵn (hạng DD) nhưng bảng vẫn hiện: bảng/html không bao giờ lộ giờ khai sinh (đối chứng: phải CÓ bảng)
+  const lo = trangNguoiHtml(
+    dungMoHinh({ ...b.hang, birth_time: '09:31:00', rodden: 'DD' }, b.hoSo, 2026)
+  ).html;
+  ok(lo.includes('id="gio-sinh"'), 'bảng giờ: đối chứng — doan có birth_time vẫn phải ra bảng');
+  ok(!lo.includes('09:31'), 'bảng giờ: lộ birth_time của hạng doan');
+  // hộp Hỏi Thầy: chỉ là link sang trải nghiệm trả phí; không giá, không "AI", không hứa miễn phí
+  const cuoi = html.slice(html.indexOf('id="hoi-thay"'));
+  ok(
+    cuoi.includes('href="/app"') &&
+      cuoi.includes('href="/app/luan-giai-tuvi"') &&
+      cuoi.includes('Hỏi Thầy'),
+    'Hỏi Thầy: thiếu link /app hoặc /app/luan-giai-tuvi ở cuối trang'
+  );
+  ok(
+    !/data-tvp-price|miễn phí|\bAI\b|trí tuệ nhân tạo|Luận Đường|Trợ lý/i.test(cuoi),
+    'Hỏi Thầy: chữ cấm (giá/miễn phí/AI/tên cũ)'
+  );
+  ok(!/\bfetch\(|\/api\//.test(cuoi), 'Hỏi Thầy: trang công khai không được gọi API/LLM');
+}
+
 // escape: tên độc hại đi qua MỌI chỗ
 const f = fx('adb-maiwenn.json');
 const hang = {

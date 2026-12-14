@@ -364,6 +364,10 @@ jobs:
       - name: Thư viện người nổi tiếng — quy ước lịch + lớp đọc
         run: npm run check:kho
 
+      # IndexNow cho kho: chỉ URL index=1 của hub, theo đợt, công tắc indexnow.kho mặc định TẮT.
+      - name: Thư viện người nổi tiếng — IndexNow theo đợt
+        run: npm run check:khoindexnow
+
       # Trang người của thư viện dựng đủ 23 chương từ 2 hàng thật (adb + doan), đúng Mệnh/cục/Thân của file giờ an sao, escape an toàn.
       # Chạy mã TypeScript trực tiếp (--experimental-strip-types) cần Node ≥22; CI mặc định Node 20 ⇒ đổi tạm rồi trả lại.
       - uses: actions/setup-node@v7

@@ -175,7 +175,7 @@ export const JOBS: JobSpec[] = [
   { key: 'keyword-suggest', label: 'Quét từ khoá theo ngôn ngữ (Google Suggest + Naver)', source: 'vercel',
     everyMinutes: 7 * D, schedule: 'T3 hằng tuần, 10:20 VN', sink: 'keyword_ideas',
     path: '/api/cron/keyword-suggest', since: '2026-11-11' },
-  { key: 'indexnow', label: 'IndexNow (Bing + Naver): URL đã dịch mới/đổi', source: 'vercel',
+  { key: 'indexnow', label: 'IndexNow (Bing + Naver): URL đã dịch mới/đổi + kho người nổi tiếng (đợt, công tắc indexnow.kho)', source: 'vercel',
     everyMinutes: D, schedule: 'Hằng ngày, 10:40 VN', sink: 'indexnow_sent',
     path: '/api/cron/indexnow', since: '2026-11-11' },
   // ⏸ ĐÃ GỠ LỊCH 2026-11-11 (docs/nhat-ky/2026-11.md): cron-khao-luan, cron-master-write,
