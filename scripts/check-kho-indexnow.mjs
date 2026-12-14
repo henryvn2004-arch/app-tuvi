@@ -7,6 +7,7 @@
  *   3. chonLo: bỏ URL đã gửi, giữ thứ tự ưu tiên, đúng trần; chạy lại sau khi "đã gửi" ⇒ không đẩy lại (idempotent, resume).
  *   4. Cron/lib: hash kho `k1` loại khỏi loadSent (đường dịch không kéo 290k hàng); loadSentKho/khoCandidates đọc sổ no-store qua sb();
  *      khoCandidates chờ CẢ công tắc `indexnow.kho` LẪN cờ `kho.trang`; route không gọi submit() với lô > 10.000.
+ *   5. Cờ `kho.trang` BẬT ⇒ đường dịch (`nghiemChungCandidates`) rỗng — URL dịch của kho 308 về bản vi; TẮT ⇒ như cũ.
  * Red-team: đổi `f[2] !== '1'` thành `'0'` ⇒ mục 1 đỏ; bỏ `Math.min(…TRAN_GIAO_THUC)` ⇒ mục 2 đỏ.
  */
 import fs from 'node:fs';
@@ -16,6 +17,7 @@ import {
   khoUrls,
   docCauHinhKho,
   chonLo,
+  duongDichChoPhep,
   TRAN_GIAO_THUC,
   MAC_DINH_MOI_LUOT,
   HASH_KHO,
@@ -125,6 +127,25 @@ ok(route.includes('khoCandidates()') && route.includes('guiLo(k.batch)'), 'route
 ok(
   !/async function loadSentKho[\s\S]{0,400}fetch\(/.test(lib),
   'loadSentKho không được fetch trần (phải qua sb() no-store)'
+);
+
+// 5) đường dịch nhường cho kho: cờ BẬT ⇒ không sinh URL dịch; cờ TẮT ⇒ giữ hành vi cũ
+ok(
+  duongDichChoPhep(true) === false,
+  'cờ kho.trang BẬT thì đường dịch phải KHÔNG sinh URL nghiem-chung/xac-dinh-gio-sinh theo locale'
+);
+ok(duongDichChoPhep(false) === true, 'cờ TẮT thì đường dịch phải giữ hành vi cũ');
+const fn = lib.slice(
+  lib.indexOf('export async function nghiemChungCandidates'),
+  lib.indexOf('// ── Sổ đã gửi')
+);
+ok(
+  fn.length > 100 && fn.includes('duongDichChoPhep(await khoTrangBat())'),
+  'nghiemChungCandidates phải hỏi cờ kho.trang'
+);
+ok(
+  fn.indexOf('khoTrangBat') > 0 && fn.indexOf('khoTrangBat') < fn.indexOf('danhMuc()'),
+  'hỏi cờ phải đứng TRƯỚC khi đọc danh mục/DB'
 );
 
 if (fail) {

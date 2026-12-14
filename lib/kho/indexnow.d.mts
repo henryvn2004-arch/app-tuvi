@@ -5,3 +5,4 @@ export declare const MAC_DINH_MOI_LUOT: number;
 export declare function khoUrls(buf?: Buffer): string[];
 export declare function docCauHinhKho(raw: unknown): { enabled: boolean; maxPerRun: number };
 export declare function chonLo(urls: string[], daGui: Set<string>, max: number): string[];
+export declare const duongDichChoPhep: (khoBat: boolean) => boolean;
