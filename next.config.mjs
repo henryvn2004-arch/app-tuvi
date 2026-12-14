@@ -27,10 +27,35 @@ const nextConfig = {
   outputFileTracingIncludes: {
     // Hồ sơ Nghiệm Chứng (gz) + manifest đọc bằng fs lúc chạy — lib/nghiem-chung/store.ts.
     '/nghiem-chung': ['./data/nghiem-chung/manifest.json'],
-    '/nghiem-chung/[slug]': ['./data/nghiem-chung/**', './public/laso-chart.js'],
+    // Thư viện người nổi tiếng (lib/kho): bảng slug cũ + thư viện bộ ghép + 6 file engine đọc bằng fs lúc chạy (cờ kho.trang).
+    '/nghiem-chung/[slug]': [
+      './data/nghiem-chung/**',
+      './public/laso-chart.js',
+      './data/kho/slug-cu.json',
+      './lib/composer/data/**',
+      './public/tuvi-ansao-engine.js',
+      './public/tuvi-laso-format.js',
+      './public/tools-shared/pchip.js',
+      './public/tools-shared/vn-timezone.js',
+      './public/tools-shared/noi-sinh.js',
+      './public/tools-shared/am-duong.js',
+      './public/tools-shared/celeb-photo.js',
+    ],
     '/sitemap-nghiem-chung': ['./data/nghiem-chung/manifest.json'],
     '/xac-dinh-gio-sinh': ['./data/nghiem-chung/manifest.json'],
-    '/xac-dinh-gio-sinh/[slug]': ['./data/nghiem-chung/**', './public/laso-chart.js'],
+    '/xac-dinh-gio-sinh/[slug]': [
+      './data/nghiem-chung/**',
+      './public/laso-chart.js',
+      './data/kho/slug-cu.json',
+      './lib/composer/data/**',
+      './public/tuvi-ansao-engine.js',
+      './public/tuvi-laso-format.js',
+      './public/tools-shared/pchip.js',
+      './public/tools-shared/vn-timezone.js',
+      './public/tools-shared/noi-sinh.js',
+      './public/tools-shared/am-duong.js',
+      './public/tools-shared/celeb-photo.js',
+    ],
     '/sitemap-xac-dinh-gio-sinh': ['./data/nghiem-chung/manifest.json'],
     // /<locale>/ngay-tot/** (W33b): từ điển khung `i18n/*.json` (+ vi.json cho khoá nhúng nav) và văn dài `ngay-tot.js` đọc bằng fs lúc chạy.
     '/ngay-tot-i18n/[locale]/[[...path]]': [
