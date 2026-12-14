@@ -11,6 +11,7 @@ import { withCronLog } from '@/lib/cron/log';
 import {
   INDEXNOW_ENDPOINTS,
   keyFileOk,
+  khoCandidates,
   loadIndexNowConfig,
   loadSent,
   markSent,
@@ -24,6 +25,16 @@ const CRON_SECRET = process.env.CRON_SECRET || '';
 
 export async function GET(request: NextRequest) {
   return withCronLog('indexnow', 'vercel', () => handle(request));
+}
+
+/** Gửi một lô tới mọi cổng; CHỈ ghi sổ khi MỌI cổng nhận — một cổng hụt thì lượt sau gửi lại (IndexNow chịu được gửi trùng). */
+async function guiLo(batch: Candidate[]): Promise<{ ok: boolean; codes: number[]; error: string }> {
+  const urls = batch.map((c) => c.url);
+  const codes: number[] = [];
+  for (const ep of INDEXNOW_ENDPOINTS) codes.push(await submit(ep, urls));
+  const ok = codes.every((c) => c === 200 || c === 202);
+  if (ok) await markSent(batch);
+  return { ok, codes, error: ok ? '' : `IndexNow từ chối: ${INDEXNOW_ENDPOINTS.map((e, i) => `${new URL(e).host}=${codes[i]}`).join(' ')}` };
 }
 
 async function handle(request: NextRequest) {
@@ -43,20 +54,37 @@ async function handle(request: NextRequest) {
     const sent = await loadSent(); // lỗi ⇒ ném ⇒ KHÔNG gửi
     const pending = all.filter((c) => sent.get(c.url) !== c.hash);
     const batch = pending.slice(0, cfg.maxPerRun);
-    if (!batch.length) return NextResponse.json({ ok: true, count: 0, note: `không có URL mới/đổi (${all.length} URL theo dõi)` });
+    const notes: string[] = [];
+    let ok = true;
+    let count = 0;
+    let error = '';
 
-    const urls = batch.map((c) => c.url);
-    const codes: number[] = [];
-    for (const ep of INDEXNOW_ENDPOINTS) codes.push(await submit(ep, urls));
-    const accepted = codes.every((c) => c === 200 || c === 202);
-    // Chỉ ghi sổ khi MỌI endpoint nhận — một cổng hụt thì lượt sau gửi lại (IndexNow chịu được gửi trùng).
-    if (accepted) await markSent(batch);
-    return NextResponse.json({
-      ok: accepted,
-      ...(accepted ? {} : { error: `IndexNow từ chối: ${INDEXNOW_ENDPOINTS.map((e, i) => `${new URL(e).host}=${codes[i]}`).join(' ')}` }),
-      count: batch.length,
-      note: `${batch.length} URL gửi / ${pending.length} chờ / ${all.length} theo dõi · ${codes.join(',')}`,
-    });
+    if (batch.length) {
+      const r = await guiLo(batch);
+      ok = r.ok;
+      count += batch.length;
+      notes.push(`dịch: ${batch.length} gửi / ${pending.length} chờ / ${all.length} theo dõi · ${r.codes.join(',')}`);
+      if (!r.ok) error = r.error;
+    } else notes.push(`dịch: không có URL mới/đổi (${all.length} theo dõi)`);
+
+    // Kho người nổi tiếng: đợt nhỏ mỗi ngày, công tắc app_config['indexnow.kho'] (mặc định TẮT) + cờ kho.trang. Lỗi đọc sổ kho
+    // KHÔNG làm hỏng lượt dịch ở trên (đã gửi xong) — chỉ báo lỗi.
+    try {
+      const k = await khoCandidates();
+      if (k.batch.length) {
+        const r = await guiLo(k.batch);
+        ok = ok && r.ok;
+        count += k.batch.length;
+        notes.push(`kho: ${k.batch.length} gửi / ${k.pending} chờ / ${k.total} index được · ${r.codes.join(',')}`);
+        if (!r.ok) error = error || r.error;
+      } else if (k.total) notes.push(`kho: xong (${k.total} index được, 0 chờ)`);
+      else notes.push('kho: tắt');
+    } catch (e) {
+      console.error('[indexnow] kho', (e as Error).message);
+      ok = false;
+      error = error || `kho: ${(e as Error).message}`;
+    }
+    return NextResponse.json({ ok, ...(ok ? {} : { error }), count, note: notes.join(' | ') });
   } catch (e) {
     console.error('[indexnow]', (e as Error).message);
     return NextResponse.json({ ok: false, error: (e as Error).message });
