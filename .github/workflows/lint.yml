@@ -365,8 +365,15 @@ jobs:
         run: npm run check:kho
 
       # Trang người của thư viện dựng đủ 23 chương từ 2 hàng thật (adb + doan), đúng Mệnh/cục/Thân của file giờ an sao, escape an toàn.
+      # Chạy mã TypeScript trực tiếp (--experimental-strip-types) cần Node ≥22; CI mặc định Node 20 ⇒ đổi tạm rồi trả lại.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
       - name: Thư viện người nổi tiếng — trang người (chạy thật)
         run: npm run check:khotrang
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '20'
 
       # Slug thanh toán phải bắt đầu bằng đúng tool_id — đường lùi
       # `hasRecentToolPayment` (lib/billing/credits.ts) khớp THEO TIỀN TỐ, sai
