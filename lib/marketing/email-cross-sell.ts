@@ -41,7 +41,7 @@ interface CrossSellPair {
 
 const PAIRS: CrossSellPair[] = [
   { from: 'luan-giai', to: 'bat-tu', toPath: '/app/bat-tu' },
-  { from: 'bat-tu', to: 'luan-giai', toPath: '/app/luan-giai' },
+  { from: 'bat-tu', to: 'luan-giai', toPath: '/app/luan-giai-tuvi' },
   { from: 'bat-trach', to: 'chon-ngay', toPath: '/app/chon-ngay' },
   { from: 'chan-dung-tien-kiep', to: 'duyen-no-tien-kiep', toPath: '/app/duyen-no-tien-kiep' },
   { from: 'day-con', to: 'huong-nghiep-tre', toPath: '/app/huong-nghiep-tre' },

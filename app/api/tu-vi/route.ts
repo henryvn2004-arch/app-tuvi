@@ -88,11 +88,11 @@ function buildHTML(page: any, slug: string, relatedHtml = '', thay: ThayCard = {
   // đúng thứ họ vừa đọc. Đo 7 ngày (28/07): 35 khách đọc trang nội dung SEO,
   // đúng 1 người đi tiếp sang tool. Nay mỗi bài dẫn thẳng tới tool đúng chủ đề.
   // 'lam-dep' KHÔNG có tool trong shell (nhóm Làm Đẹp còn ở trang standalone)
-  // nên trỏ về catalog /cong-cu; thiếu map thì rơi về /app/luan-giai.
+  // nên trỏ về catalog /cong-cu; thiếu map thì rơi về /app/luan-giai-tuvi.
   const catTool: Record<string, { href: string; label: string }> = {
-    'tu-vi-nam-sinh':     { href: '/app/luan-giai',  label: 'Luận Giải Lá Số Của Bạn' },
+    'tu-vi-nam-sinh':     { href: '/app/luan-giai-tuvi',  label: 'Luận Giải Lá Số Của Bạn' },
     'y-nghia-sao':        { href: '/app/la-so',      label: 'Lập Lá Số Xem Sao Của Bạn' },
-    'van-han':            { href: '/app/luan-giai',  label: 'Xem Vận Hạn Lá Số Của Bạn' },
+    'van-han':            { href: '/app/luan-giai-tuvi',  label: 'Xem Vận Hạn Lá Số Của Bạn' },
     'tuong-hop-hon-nhan': { href: '/app/xem-tuoi',   label: 'Xem Tuổi Hai Người' },
     'tuong-hop-lam-an':   { href: '/app/xem-lam-an', label: 'Xem Tuổi Hợp Tác Làm Ăn' },
     'phong-thuy':         { href: '/app/phong-thuy', label: 'Xem Phong Thủy Nhà Bạn' },
@@ -101,7 +101,7 @@ function buildHTML(page: any, slug: string, relatedHtml = '', thay: ThayCard = {
     'dat-ten':            { href: '/app/dat-ten',    label: 'Đặt Tên Theo Mệnh' },
     'lam-dep':            { href: '/cong-cu',        label: 'Xem Công Cụ Theo Mệnh' },
   };
-  const tool = catTool[page.category] || { href: '/app/luan-giai', label: 'Luận Giải Lá Số Của Bạn' };
+  const tool = catTool[page.category] || { href: '/app/luan-giai-tuvi', label: 'Luận Giải Lá Số Của Bạn' };
   const hubUrl  = catHubUrl[page.category]  || BASE_URL+'/kien-thuc-tuvi';
   const hubName = catHubName[page.category] || 'Tử Vi';
   // Ô "Hỏi Thầy" (lib/seo/ask-box.ts): chat là cửa chính của app, bài SEO mở

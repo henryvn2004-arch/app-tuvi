@@ -193,7 +193,7 @@ ${ask.css}
   </div>` : ''}
   <div class="method-box">
     <p><b>Câu trả lời trên đây đối chiếu với dữ liệu cuộc đời thực đã kiểm chứng</b>, không chỉ dựa vào cổ pháp lý thuyết — quy trình Tử Vi Nghiệm Chứng dùng hơn 270.000 hồ sơ từ AstroDataBank và hơn 2.000 quy tắc đã qua thẩm định của 10+ chuyên gia.</p>
-    <a href="/app/luan-giai">Xem hệ thống đọc lá số của bạn thế nào →</a>
+    <a href="/app/luan-giai-tuvi">Xem hệ thống đọc lá số của bạn thế nào →</a>
   </div>
   <div class="article-nav"><a href="${backHref}">← Về ${escHtml(backLabel)}</a></div>
   ${related.length?`<div class="related-section"><div class="related-title">Bài Viết Liên Quan</div><ul class="related-list">${
