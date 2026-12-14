@@ -1,0 +1,85 @@
+{
+  "hang": {
+    "qid": "Q201985",
+    "name": "Maïwenn",
+    "occupation": "diễn viên điện ảnh",
+    "country": "Pháp",
+    "wiki_url": "https://en.wikipedia.org/wiki/Ma%C3%AFwenn",
+    "image_file": "Maïwenn Cannes 2011 2 cropped (cropped).jpg",
+    "image_url": null,
+    "birth_date": "1976-04-17",
+    "birth_time": "01:25:00",
+    "rodden": "AA",
+    "gender": "nu",
+    "fame_score": 36
+  },
+  "hoSo": {
+    "qid": "Q201985",
+    "t0": [
+      {
+        "ghi": "Em trai Jowan Le Besco chào đời",
+        "muc": 2,
+        "nam": 1981,
+        "loai": "anh_chi_em",
+        "huong": "tot",
+        "nguon": "wikidata:P3373",
+        "ghi_en": "Younger brother Jowan Le Besco born"
+      },
+      {
+        "ghi": "Kết hôn với Luc Besson",
+        "muc": 2,
+        "nam": 1993,
+        "loai": "ket_hon",
+        "huong": "tot",
+        "nguon": "wikidata:P26",
+        "ghi_en": "Married Luc Besson"
+      },
+      {
+        "ghi": "Con Shanna Besson chào đời",
+        "muc": 2,
+        "nam": 1993,
+        "loai": "sinh_con",
+        "huong": "tot",
+        "nguon": "wikidata:P40+P569",
+        "ghi_en": "Child Shanna Besson born"
+      },
+      {
+        "ghi": "Hôn nhân với Luc Besson kết thúc",
+        "muc": 2,
+        "nam": 1997,
+        "loai": "ly_hon",
+        "huong": "",
+        "nguon": "wikidata:P26+P582",
+        "ghi_en": "Marriage to Luc Besson ended"
+      },
+      {
+        "ghi": "Nhận Giải thưởng Ban Giám khảo Liên hoan phim Cannes",
+        "muc": 2,
+        "nam": 2011,
+        "loai": "dinh_su_nghiep",
+        "huong": "tot",
+        "nguon": "wikidata:P166",
+        "ghi_en": "Received Jury Prize"
+      }
+    ],
+    "m3": null,
+    "wd": {
+      "P26": [
+        ["Q484779", "Luc Besson", 82, 1],
+        ["Q762906", "JoeyStarr", 17, 0]
+      ],
+      "P40": [["Q23011126", "Shanna Besson", 2, 0]],
+      "P106": [["Q2526255", "đạo diễn phim", 108, 0]],
+      "P166": [["Q164200", "Giải thưởng Ban Giám khảo Liên hoan phim Cannes", 30, 0]],
+      "P22": [["Q16945271", "Patrick Le Besco", 1, 0]]
+    },
+    "nguon": "adb",
+    "ngay_an_sao": "1976-04-17",
+    "gio_vn": "06:25",
+    "gio_idx": 3,
+    "menh": "Sửu",
+    "cuc": "Thổ Ngũ Cục",
+    "than": "Mùi",
+    "boc": null
+  }
+}

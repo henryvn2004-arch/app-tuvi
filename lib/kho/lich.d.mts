@@ -34,3 +34,14 @@ export declare function birthChoComposer(
   gender: 'nam' | 'nu';
   asRecorded: true;
 };
+export declare function anSaoTu(
+  hoSo:
+    | {
+        nguon?: 'adb' | 'doan' | null;
+        ngay_an_sao?: string | null;
+        gio_vn?: string | null;
+        gio_idx?: number | null;
+      }
+    | null
+    | undefined
+): AnSao;

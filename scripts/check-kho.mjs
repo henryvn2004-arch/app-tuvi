@@ -274,4 +274,6 @@ if (fail) {
   console.error(`\n${fail} lỗi.`);
   process.exit(1);
 }
-console.log('✅ check:kho — một quy ước lịch, doc.ts no-store, công tắc mặc định TẮT.');
+console.log(
+  `✅ check:kho — một quy ước lịch (${mau} dòng file đối chiếu engine), doc.ts no-store, công tắc mặc định TẮT.`
+);
