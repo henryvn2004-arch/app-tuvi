@@ -65,6 +65,8 @@
       <button class="btn mobile-only" onclick="document.getElementById('shell-sidebar').classList.toggle('open');window.shellSyncBackdrop&&shellSyncBackdrop()" aria-label="Menu">☰</button>
       <div class="ws-title"><b>Luận Giải Tử Vi</b><span>Lập lá số 12 cung và đọc trọn 23 chương luận giải</span></div>
       <div class="ws-actions">
+        <button class="btn" id="btnPdf" onclick="lgtPdf()" style="display:none"><span class="ic" data-icon="download"></span> <span id="btnPdfLabel">Tải PDF</span></button>
+        <button class="btn" id="btnMail" onclick="lgtMail()" style="display:none"><span class="ic" data-icon="mail"></span> <span id="btnMailLabel">Gửi PDF qua email</span></button>
         <button class="btn" id="btnEdit" onclick="showForm()" style="display:none">Sửa thông tin</button>
         <button class="btn mobile-only" onclick="Shell.openRail()">✦ Hỏi Thầy</button>
       </div>
@@ -201,6 +203,7 @@ function showForm(){
   document.getElementById('birthPanel').style.display='';
   document.getElementById('lgtPanel').style.display='none';
   document.getElementById('btnEdit').style.display='none';
+  ['btnPdf','btnMail'].forEach(function(id){ document.getElementById(id).style.display='none'; });
 }
 
 async function doLuan(){
@@ -260,10 +263,64 @@ async function lgtOpen(){
     document.getElementById('lgtChart').innerHTML=renderGrid(_st.ls,_st.fd);
     if(window.mountIcons) window.mountIcons(document.getElementById('lgtChart'));
     lgtRender(d.chapters);
+    document.getElementById('btnPdf').style.display='';
+    lgtProbeMail();
   }catch(e){
     if(window.console) console.error(e);
     body.innerHTML='<div class="lgt-err">Mất kết nối khi dựng bản luận. Nếu Lượng bị trừ, hệ thống sẽ hoàn lại — hãy thử lại sau ít phút.</div>';
   }
+}
+
+// ── PDF / email PDF — phần của lượt ĐÃ MUA, KHÔNG tính thêm Lượng (server tự kiểm slug, soạn lại bằng composer) ──
+function lgtPayload(){
+  var f=_st.fdIn||{};
+  return {slug:_st.slug,laSoText:_st.laSoText,gioiTinh:_st.gioitinh,namXem:_st.namxem,birth:_st.birth,
+    hoTen:f.hoten||'',ngaySinh:[f.ngay,f.thang,f.nam].join('/')};
+}
+async function lgtAuthHeaders(){
+  var token=(window.Auth&&Auth.getFreshToken)?await Auth.getFreshToken():((window.Auth&&Auth.getSession&&Auth.getSession())||{}).access_token;
+  return {'Content-Type':'application/json','Authorization':'Bearer '+(token||'')};
+}
+function lgtBusy(id,labelId,on,textOn,textOff){
+  document.getElementById(id).disabled=on;
+  document.getElementById(labelId).textContent=on?textOn:textOff;
+}
+async function lgtErr(r){ var d=null; try{ d=await r.json(); }catch(e){ d=null; } return (d&&(d.error||d.message))||'Có lỗi, thử lại sau ít phút.'; }
+async function lgtPdf(){
+  if(!_st) return;
+  lgtBusy('btnPdf','btnPdfLabel',true,'Đang tạo PDF…','Tải PDF');
+  try{
+    var r=await fetch('/api/luan-giai-tuvi/pdf',{method:'POST',cache:'no-store',headers:await lgtAuthHeaders(),body:JSON.stringify(lgtPayload())});
+    if(!r.ok){ alert(await lgtErr(r)); return; }
+    var url=URL.createObjectURL(await r.blob());
+    var a=document.createElement('a'); a.href=url; a.download='luan-giai-tu-vi-minh-bao.pdf';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); },60000);
+  }catch(e){
+    if(window.console) console.error(e);
+    alert('Mất kết nối khi tạo PDF, thử lại nhé.');
+  }finally{ lgtBusy('btnPdf','btnPdfLabel',false,'','Tải PDF'); }
+}
+// Nút email chỉ hiện khi server báo công tắc đã mở (thiếu khoá = tắt) — không hứa thứ chưa chạy.
+async function lgtProbeMail(){
+  try{
+    var r=await fetch('/api/luan-giai-tuvi/email-pdf',{cache:'no-store'});
+    var d=await r.json();
+    if(d&&d.enabled) document.getElementById('btnMail').style.display='';
+  }catch(e){ if(window.console) console.error('[luan-giai-tuvi] probe email',e); }
+}
+async function lgtMail(){
+  if(!_st) return;
+  lgtBusy('btnMail','btnMailLabel',true,'Đang gửi…','Gửi PDF qua email');
+  try{
+    var r=await fetch('/api/luan-giai-tuvi/email-pdf',{method:'POST',cache:'no-store',headers:await lgtAuthHeaders(),body:JSON.stringify(lgtPayload())});
+    if(!r.ok){ alert(await lgtErr(r)); return; }
+    var d=await r.json();
+    alert(d&&d.duplicate?'Bản PDF này đã được gửi vào email của bạn trước đó — hãy kiểm tra cả hộp thư rác.':'Đã gửi PDF vào email của bạn.');
+  }catch(e){
+    if(window.console) console.error(e);
+    alert('Mất kết nối khi gửi email, thử lại nhé.');
+  }finally{ lgtBusy('btnMail','btnMailLabel',false,'','Gửi PDF qua email'); }
 }
 
 // ── Bố cục chương (port từ hororacle lib/celeb-reading.ts `layoutChapter`) ─────────────────────

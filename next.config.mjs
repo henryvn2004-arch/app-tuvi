@@ -97,6 +97,27 @@ const nextConfig = {
       './public/tools-shared/noi-sinh.js',
       './public/tools-shared/am-duong.js',
     ],
+    // PDF + email PDF của trang Luận Giải Tử Vi: soạn lại bằng composer (dữ liệu + engine) RỒI dựng PDF (2 file .ttf).
+    '/api/luan-giai-tuvi/pdf': [
+      './lib/composer/data/**',
+      './public/tuvi-ansao-engine.js',
+      './public/tuvi-laso-format.js',
+      './public/tools-shared/pchip.js',
+      './public/tools-shared/vn-timezone.js',
+      './public/tools-shared/noi-sinh.js',
+      './public/tools-shared/am-duong.js',
+      ...PDF_FONT_FILES,
+    ],
+    '/api/luan-giai-tuvi/email-pdf': [
+      './lib/composer/data/**',
+      './public/tuvi-ansao-engine.js',
+      './public/tuvi-laso-format.js',
+      './public/tools-shared/pchip.js',
+      './public/tools-shared/vn-timezone.js',
+      './public/tools-shared/noi-sinh.js',
+      './public/tools-shared/am-duong.js',
+      ...PDF_FONT_FILES,
+    ],
     '/api/luan-giai/email-pdf': PDF_FONT_FILES,
     // Cùng lý do: các route dưới cũng dựng PDF (resend-pdf · gửi PDF vào kênh chat
     // từ web và từ webhook 4 kênh) — lib/pdf/paid-reports.ts.
