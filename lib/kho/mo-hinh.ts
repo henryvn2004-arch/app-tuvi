@@ -7,6 +7,7 @@ import { mergeEvents, type RawEvent, type SuKien } from './doi-chieu';
 import { ngheTieuBieu, viecKhongNam, type WdClaims, type WdFact } from './wd.mjs';
 import { khoSlug } from './slug.mjs';
 import { engineKho, soanThuVien, type BaiLuan } from './soan';
+import { bangGioDoan, type BangGio } from './bang-gio';
 
 export const CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
 /** Người không giờ chỉ được index khi có đủ sự kiện (hororacle KHO_CONFIG.estimatedIndexMinEvents). */
@@ -42,6 +43,8 @@ export interface MoHinh {
   ngayAnSao: string;
   daiVan: DaiVanSo[];
   bai: BaiLuan;
+  /** Bảng 12 canh giờ (CHỈ hạng doan, và chỉ khi tái lập được giờ đã chọn) — null = không hiện. */
+  bangGio: BangGio | null;
   events: SuKien[];
   facts: Record<string, WdFact[]>;
   wiki: { lang: string; title: string } | null;
@@ -115,6 +118,10 @@ export function dungMoHinh(hang: KhoHang, hoSo: KhoHoSoDb | null, namXem: number
     ngayAnSao: an.ngay_an_sao,
     daiVan: daiVanCua(an, gender),
     bai: soanThuVien(an, gender, namXem),
+    bangGio:
+      an.nguon === 'doan'
+        ? bangGioDoan({ qid: hang.qid, ngay: an.ngay_an_sao, gender, gioIdx: an.gio_idx, events: [...t0, ...m3], wd })
+        : null,
     events,
     facts: viecKhongNam(wd, texts) as Record<string, WdFact[]>,
     wiki: boc?.nguon?.lang && boc.nguon.title ? { lang: boc.nguon.lang, title: boc.nguon.title } : null,

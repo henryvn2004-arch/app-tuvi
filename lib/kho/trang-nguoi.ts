@@ -113,6 +113,25 @@ ${sau}
 </section>`;
 }
 
+/** Khối "giờ sinh xác định thế nào" + bảng 12 canh giờ — CHỈ hạng doan có bảng (m.bangGio); không bao giờ in birth_time. */
+export function bangGioHtml(m: MoHinh): string {
+  const b = m.bangGio;
+  if (m.an.nguon !== 'doan' || !b) return '';
+  return `<section class="sec ans" id="gio-sinh" aria-labelledby="gio-sinh-h">
+    <h2 id="gio-sinh-h">${esc(m.ten)} sinh giờ nào? Tử Vi xác định ra sao</h2>
+    <p><strong>Giờ được chọn:</strong> ${esc(m.canh)}</p>
+    <p>${esc(b.giaiThich)}</p>
+    <h3>12 lá số của ${esc(m.ten)}: giờ nào khớp đời nhất?</h3>
+    <div class="tbl-wrap"><table class="tbl tbl-gio"><thead><tr><th>Giờ</th><th>Điểm</th><th>Lý do</th><th>Cung Mệnh</th></tr></thead><tbody>${b.dong
+      .map(
+        (d) =>
+          `<tr${d.i === b.chon ? ' class="chosen"' : ''}><td data-l="Giờ">${esc(d.chi)}${d.i === b.chon ? '<span class="chip chip-up">được chọn</span>' : ''}</td><td data-l="Điểm">${d.diem}</td><td data-l="Lý do">${esc(d.lyDo)}</td><td data-l="Cung Mệnh">${esc(d.menh)}</td></tr>`
+      )
+      .join('')}</tbody></table></div>
+    <p class="fine">Điểm 0–100 = mức lá số giờ đó khớp với cuộc đời thật. Giờ được xác định bằng chính phép đối chiếu này, nên đây không phải phép thử độc lập như hồ sơ có giờ sinh khai sinh.</p>
+  </section>`;
+}
+
 export const CSS_TRANG = `*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--navy:#0F2A3D;--navy-2:#1b4262;--gold:#7C6942;--gold-b:#C8A96A;--text:#1a1a1a;--mid:#444;--lt:#6b6b6b;--border:#D8D4CB;--blt:#E8E4DA;--bg:#FFFFFF;--soft:#F7F5EF;--ok:#2F7D4F;--ok-bg:#E7F3EC;--bad:#A8352B;--bad-bg:#F9E5E2;--serif:'Noto Serif',Georgia,serif}
 body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
@@ -149,6 +168,11 @@ h1{font-family:var(--serif);font-size:32px;line-height:1.25;color:var(--navy);fo
 .dc-y{font-weight:600;color:var(--navy)}.dc-t{color:var(--text)}.dc-tags{grid-column:2;display:flex;gap:6px;flex-wrap:wrap}.dc-hit{font-size:11.5px;color:var(--gold)}
 .dc-more summary{cursor:pointer;font-size:13px;color:var(--navy);margin:6px 0}.dc-facts{list-style:disc;padding-left:18px;margin-top:8px;font-size:13.5px;color:var(--mid)}
 .src{padding-left:20px;font-size:14px;color:var(--mid)}
+.ans p{color:var(--mid);margin-bottom:10px}.ans h3{font-family:var(--serif);font-size:17px;color:var(--navy);font-weight:600;margin:18px 0 8px}
+.tbl-gio tr.chosen td{background:var(--ok-bg);font-weight:600;color:var(--navy)}.tbl-gio .chip{margin-left:6px;font-weight:400}
+.fine{font-size:12.5px;color:var(--lt)}
+.ask{background:var(--soft);border:1px solid var(--blt);border-radius:14px;padding:22px 24px}.ask h2{margin-bottom:8px}.ask p{color:var(--mid)}
+.btn-2{background:#fff;color:var(--navy);border:1px solid var(--navy)}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 .btn{display:inline-block;text-decoration:none;font-weight:600;font-size:14.5px;border-radius:10px;padding:12px 20px;background:var(--navy);color:#fff}
 .disc{font-size:12.5px;color:var(--lt);margin-top:34px;border-top:1px solid var(--blt);padding-top:16px}
@@ -280,6 +304,7 @@ ${CSS_BIEU_DO}
     </div>
   </header>
 
+${bangGioHtml(m)}
   <section class="sec" id="la-so">
     <h2>Lá số của ${esc(m.ten)}</h2>
     ${laso ? `<div class="laso-wrap">${laso}</div>` : ''}
@@ -293,9 +318,18 @@ ${CSS_BIEU_DO}
   <section class="sec" id="nguon">
     <h2>Nguồn</h2>
     <ol class="src">${nguon.map((n, i) => `<li id="nguon-${i + 1}"><a href="${esc(n.url)}" rel="noopener nofollow" target="_blank">${esc(n.ten)}</a></li>`).join('')}</ol>
-    <div class="cta"><a class="btn" href="/app/luan-giai-tuvi">Lập lá số của bạn</a></div>
+  </section>
+
+  <section class="sec ask" id="hoi-thay" aria-labelledby="hoi-thay-h">
+    <h2 id="hoi-thay-h">Lá số của chính bạn nói gì?</h2>
+    <p>Hỏi Thầy đọc lá số của bạn theo cổ pháp: cung nào đang mạnh, đại vận hiện tại ra sao, năm nay nên chú ý điều gì. Hoặc lập trọn bản luận giải 23 chương như bản của ${esc(m.ten)} ở trên.</p>
+    <div class="cta">
+      <a class="btn" href="/app" data-kho-cta="hoi-thay">Hỏi Thầy</a>
+      <a class="btn btn-2" href="/app/luan-giai-tuvi" data-kho-cta="luan-giai-tuvi">Luận Giải Tử Vi · 23 chương</a>
+    </div>
   </section>
 </article>
+<script>document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('[data-kho-cta]');if(!a)return;try{window.Track&&window.Track.event('cta_click',{tool_id:a.getAttribute('data-kho-cta')==='hoi-thay'?'app-home':'luan-giai-tuvi',meta:{from:'kho-nguoi',box:'cuoi-trang',fam:${JSON.stringify(m.muc)},to:a.getAttribute('href')}})}catch(x){}})</script>
 </body></html>`;
   return { html, title, description };
 }
