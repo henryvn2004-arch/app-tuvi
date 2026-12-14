@@ -149,8 +149,17 @@ ok(/<title>[^<]*&lt;script&gt;/.test(html), 'escape: <title> không escape');
 
 // ── hub + sitemap + bảng slug cũ (data/kho/hub.tsv.gz sinh bằng scripts/kho/dung-hub.mjs) ──
 {
-  const { timHub, trangHubHtml, demHub, slugIndex, traSlug, bo, MOI_TRANG, SITEMAP_MOI_TEP, duongTepSitemap } =
-    await import(path.join(R, 'lib/kho/hub.ts'));
+  const {
+    timHub,
+    trangHubHtml,
+    demHub,
+    slugIndex,
+    traSlug,
+    bo,
+    MOI_TRANG,
+    SITEMAP_MOI_TEP,
+    duongTepSitemap,
+  } = await import(path.join(R, 'lib/kho/hub.ts'));
   const { KHO_SLUG } = await import(path.join(R, 'lib/kho/slug.mjs'));
   const nc = demHub('nghiem-chung');
   const xd = demHub('xac-dinh-gio-sinh');
@@ -190,19 +199,33 @@ ok(/<title>[^<]*&lt;script&gt;/.test(html), 'escape: <title> không escape');
     const { createRequire } = await import('node:module');
     const { match, compile } = createRequire(import.meta.url)('next/dist/compiled/path-to-regexp');
     const rw = await (await import(path.join(R, 'next.config.mjs'))).default.rewrites();
-    const tat = Array.isArray(rw) ? rw : [...(rw.beforeFiles || []), ...(rw.afterFiles || []), ...(rw.fallback || [])];
+    const tat = Array.isArray(rw)
+      ? rw
+      : [...(rw.beforeFiles || []), ...(rw.afterFiles || []), ...(rw.fallback || [])];
     const dich = (url) => {
       for (const r of tat) {
         const m = match(r.source)(url);
-        if (m) return compile(r.destination.split('?')[0])(m.params) + (r.destination.includes('?') ? '?' + r.destination.split('?')[1].replace(/:(\w+)/g, (_, k) => m.params[k]) : '');
+        if (m)
+          return (
+            compile(r.destination.split('?')[0])(m.params) +
+            (r.destination.includes('?')
+              ? '?' + r.destination.split('?')[1].replace(/:(\w+)/g, (_, k) => m.params[k])
+              : '')
+          );
       }
       return null;
     };
     for (const muc of ['nghiem-chung', 'xac-dinh-gio-sinh']) {
       const tep = Math.ceil(slugIndex(muc).length / SITEMAP_MOI_TEP);
       for (let n = 2; n <= Math.max(tep, 2); n++)
-        ok(dich(duongTepSitemap(muc, n)) === `/sitemap-${muc}?p=${n}`, `sitemap: ${duongTepSitemap(muc, n)} (URL sitemap index liệt kê) không rewrite về ?p=${n} trong next.config.mjs`);
-      ok(dich(`/sitemap-${muc}-abc.xml`) === null, `sitemap: /sitemap-${muc}-abc.xml bị rewrite nuốt (phải chỉ nhận chữ số)`);
+        ok(
+          dich(duongTepSitemap(muc, n)) === `/sitemap-${muc}?p=${n}`,
+          `sitemap: ${duongTepSitemap(muc, n)} (URL sitemap index liệt kê) không rewrite về ?p=${n} trong next.config.mjs`
+        );
+      ok(
+        dich(`/sitemap-${muc}-abc.xml`) === null,
+        `sitemap: /sitemap-${muc}-abc.xml bị rewrite nuốt (phải chỉ nhận chữ số)`
+      );
     }
   }
   // HTML: q độc hại bị escape; q ⇒ noindex; trang gốc ⇒ index + canonical đúng
