@@ -45,6 +45,8 @@ export interface MoHinh {
   events: SuKien[];
   facts: Record<string, WdFact[]>;
   wiki: { lang: string; title: string } | null;
+  /** Năm mất (từ sự kiện qua đời) hoặc null = coi như còn sống (đánh dấu đại vận hiện tại). */
+  namMat: number | null;
   nSuKien: number;
   indexable: boolean;
   anhFile: string | null;
@@ -116,6 +118,7 @@ export function dungMoHinh(hang: KhoHang, hoSo: KhoHoSoDb | null, namXem: number
     events,
     facts: viecKhongNam(wd, texts) as Record<string, WdFact[]>,
     wiki: boc?.nguon?.lang && boc.nguon.title ? { lang: boc.nguon.lang, title: boc.nguon.title } : null,
+    namMat: events.find((e) => e.loai === 'qua_doi')?.nam ?? null,
     nSuKien: t0.length,
     // Người có tên là qid trần thì không index (không có tiêu đề đáng xếp hạng).
     indexable:

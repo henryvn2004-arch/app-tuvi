@@ -3,6 +3,7 @@
 // Bố cục theo hororacle /library/<slug>: đầu trang → lá số → 23 chương, mỗi chương cung / đại vận kèm khối "Đời thật" → nguồn → CTA.
 // Henry chốt: KHÔNG banner, KHÔNG rào đón, KHÔNG nhãn khớp/trượt; mọi người đều có 23 chương + đối chiếu.
 import { lasoChartHtml } from '../engine/laso';
+import { bieuDoDaiVanHtml, CSS_BIEU_DO } from './dai-van-chart';
 import { celebPhoto } from '../celeb/photo';
 import { chuDeChuong, chiTiengViet, deChu, phanHienSan, theoDaiVan, wikiUrl, type Chieu, type SuKien } from './doi-chieu';
 import type { Chuong } from './soan';
@@ -187,7 +188,8 @@ export function trangNguoiHtml(m: MoHinh, tuyChon: { lasoHtml?: string } = {}): 
       const dvNo = Number(/^dai-van-(\d+)$/.exec(c.key)?.[1]);
       let sau = '';
       const dv = dvNo ? theoDv.get(dvNo) : undefined;
-      if (dv && coDoiChieu) sau = khoiDoiThat({ cung: dv.dv.cung, events: dv.events, chieu: dv.dv.hang === 'na' ? null : dv.dv.hang, loai: 'dai-van' });
+      if (c.key === 'tong-quan-dai-van') sau = bieuDoDaiVanHtml(m.daiVan, m.namMat == null ? new Date().getFullYear() : undefined);
+      else if (dv && coDoiChieu) sau = khoiDoiThat({ cung: dv.dv.cung, events: dv.events, chieu: dv.dv.hang === 'na' ? null : dv.dv.hang, loai: 'dai-van' });
       else {
         const theme = chuDeChuong(c.cung);
         if (theme) {
@@ -254,6 +256,7 @@ ${anh ? `<meta property="og:image" content="${esc(anh)}">\n` : ''}<meta name="tw
 <script type="application/ld+json">${schema}</script>
 <style>
 ${CSS}
+${CSS_BIEU_DO}
 </style>
 <script src="/auth.js?v=13"></script>
 </head><body>
