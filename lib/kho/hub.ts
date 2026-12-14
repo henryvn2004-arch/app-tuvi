@@ -11,6 +11,9 @@ export type MucHub = 'nghiem-chung' | 'xac-dinh-gio-sinh';
 export const MOI_TRANG = 30;
 /** Số URL tối đa trong một tệp sitemap (giao thức cho 50.000). */
 export const SITEMAP_MOI_TEP = 45000;
+
+/** Đường dẫn SẠCH của tệp sitemap phần `p` (≥2) của một mục — GSC từ chối nộp tay URL có `?p=`. Phải có rewrite tương ứng trong next.config.mjs (check:khotrang). */
+export const duongTepSitemap = (muc: string, p: number): string => `/sitemap-${muc}-${p}.xml`;
 const BASE = 'https://www.tuviminhbao.com';
 
 interface Hub {
