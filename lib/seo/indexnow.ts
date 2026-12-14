@@ -13,7 +13,7 @@ import { sb, coDb } from '@/lib/nghiem-chung/db';
 import { getConfigValue } from '@/lib/config/appConfig';
 import { khoTrangBat } from '@/lib/kho/doc';
 import { createHash } from 'node:crypto';
-import { HASH_KHO, docCauHinhKho, khoUrls } from '@/lib/kho/indexnow.mjs';
+import { HASH_KHO, docCauHinhKho, duongDichChoPhep, khoUrls } from '@/lib/kho/indexnow.mjs';
 
 export const INDEXNOW_KEY = '6d87e02a5a507ff35b37cb74c1178b2f';
 export const INDEXNOW_HOST = new URL(BASE_URL).host;
@@ -64,9 +64,11 @@ export function staticCandidates(): Candidate[] {
 
 /**
  * Bản dịch status=ok của hồ sơ ĐÃ MỞ INDEX ở bản gốc (cùng luật `sitemap-nghiem-chung`: hồ sơ
- * chưa mở index mang noindex, gửi IndexNow là tự mâu thuẫn). Hash = `updated_at`; mới nhất trước.
+ * chưa mở index mang noindex, gửi IndexNow là tự mâu thuẫn). Rỗng khi cờ `kho.trang` BẬT. Hash = `updated_at`; mới nhất trước.
  */
 export async function nghiemChungCandidates(): Promise<Candidate[]> {
+  // Cờ kho.trang BẬT ⇒ các URL dịch này 308 về bản vi: không đẩy (kho có đường riêng — khoCandidates).
+  if (!duongDichChoPhep(await khoTrangBat())) return [];
   if (!coDb()) return [];
   const goc = new Map((await danhMuc()).filter((x) => x.indexed).map((x) => [x.slug, x]));
   const rows: { slug: string; locale: Locale; updated_at: string }[] = [];
