@@ -1,6 +1,6 @@
 # Nhật ký phát triển — mục lục
 
-653 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
+654 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
 
 **Bảy file dưới đây KHÔNG được nạp tự động.** Cần thì tra:
 
@@ -12,7 +12,7 @@ sed -n '120,190p' docs/nhat-ky/2026-08.md    # đọc đúng đoạn, đừng ca
 
 | file | số mục | dung lượng |
 |---|---:|---:|
-| `2026-12.md` | 24 | 77,282 B |
+| `2026-12.md` | 25 | 77,282 B |
 | `2026-11.md` | 88 | 303,311 B |
 | `2026-10.md` | 16 | 39,635 B |
 | `2026-09.md` | 360 | 1,241,867 B |
@@ -29,6 +29,7 @@ Luật rút ra từ các mục này đã được cô đọng lên `CLAUDE.md`. 
 
 | # | tháng | file | mục |
 |---:|---|---|---|
+| 1 | 2026-12 | `2026-12.md` | 🏷️ Luận Giải Tử Vi: thêm dòng "lá số đã mua, mở lại không tính thêm" dưới ô giá (thử thật: mở lại không trừ lần hai, nhưng nút vẫn ghi "Tốn 190 Lượng" dễ hiểu nhầm) |
 | 1 | 2026-12 | `2026-12.md` | 📄 Luận Giải Tử Vi: PDF + gửi PDF qua email cho người ĐÃ MUA (soạn lại bằng composer, `hasAnySlugAccess` chính xác, không trừ tiền; email công tắc `luan_giai_tuvi.email_pdf` mặc định TẮT, chống trùng theo user+slug); `renderLuanGiaiPdf` thêm `title?`; `next.config` đóng font+composer cho 2 route mới |
 | 1 | 2026-12 | `2026-12.md` | 🧾 Luận Giải Tử Vi trả nợ #1335: handler tách `lib/composer/luan-giai-tuvi-handler.ts` (tiêm `compose`/công tắc) + test nhánh thiếu khối·chương rỗng·ném lỗi ⇒ ẩn+hoàn; công tắc `luan_giai.composer=off` ⇒ 503+hoàn; hook tông KHÔNG làm được (composer không phát nhãn); icon đã có, avatar chờ Henry |
 | 1 | 2026-12 | `2026-12.md` | 📡 IndexNow: cờ `kho.trang` BẬT ⇒ đường dịch bỏ URL `/<locale>/nghiem-chung·xac-dinh-gio-sinh` (308 về bản vi); TẮT giữ như cũ; `check:khoindexnow` thêm phép thử bật/tắt |
