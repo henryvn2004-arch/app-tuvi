@@ -177,6 +177,81 @@ if (fs.existsSync(TSV)) {
   }
 }
 
+// 2b) chuyen.mjs — redirect (slug cũ → mới, tầng, tên, locale)
+const C = await import(join(R, 'lib/kho/chuyen.mjs'));
+C.datBangSlugCu({
+  'angelina-jolie': ['angelina-jolie-q13909', 'n'],
+  'guy-forget': ['guy-forget-q560175', 'x'],
+});
+eq(
+  JSON.stringify(C.buoc1('angelina-jolie-q13909')),
+  '{"loai":"kho","qid":"Q13909"}',
+  'buoc1: slug kho'
+);
+eq(
+  JSON.stringify(C.buoc1('angelina-jolie')),
+  '{"loai":"chuyen","den":"/nghiem-chung/angelina-jolie-q13909"}',
+  'buoc1: slug cũ → mục + slug mới'
+);
+eq(
+  JSON.stringify(C.buoc1('guy-forget')),
+  '{"loai":"chuyen","den":"/xac-dinh-gio-sinh/guy-forget-q560175"}',
+  'buoc1: slug cũ xác định giờ'
+);
+eq(C.buoc1('khong-ton-tai').loai, 'khong', 'buoc1: slug lạ → 404');
+eq(C.buoc1('constructor').loai, 'khong', 'buoc1: không dính prototype');
+const rowAJ = { qid: 'Q13909', name: 'Angelina Jolie' };
+eq(
+  C.buoc2('angelina-jolie-q13909', 'nghiem-chung', rowAJ, { nguon: 'adb' }).loai,
+  'ok',
+  'buoc2: đúng mục, đúng tên'
+);
+eq(
+  C.buoc2('angelina-jolie-q13909', 'xac-dinh-gio-sinh', rowAJ, { nguon: 'adb' }).den,
+  '/nghiem-chung/angelina-jolie-q13909',
+  'buoc2: sai mục → mục đúng'
+);
+eq(
+  C.buoc2('angelina-jolie-q13909', 'nghiem-chung', rowAJ, { nguon: 'doan' }).den,
+  '/xac-dinh-gio-sinh/angelina-jolie-q13909',
+  'buoc2: B/C/DD/XX → xác định giờ'
+);
+eq(
+  C.buoc2('jolie-q13909', 'nghiem-chung', rowAJ, { nguon: 'adb' }).den,
+  '/nghiem-chung/angelina-jolie-q13909',
+  'buoc2: tên đổi → slug chuẩn'
+);
+eq(
+  C.duongKhongLocale('/ja/nghiem-chung/angelina-jolie'),
+  '/nghiem-chung/angelina-jolie',
+  'locale ja → bỏ tiền tố'
+);
+eq(C.duongKhongLocale('/en/xac-dinh-gio-sinh'), '/xac-dinh-gio-sinh', 'locale en hub');
+eq(C.duongKhongLocale('/zh-cn/nghiem-chung/x'), '/nghiem-chung/x', 'locale zh-cn');
+eq(C.duongKhongLocale('/nghiem-chung/x'), null, 'không tiền tố → null');
+eq(C.duongKhongLocale('/ja/ngay-tot'), null, 'mục khác không đụng');
+C.datBangSlugCu(undefined);
+// bảng slug cũ thật (nếu đã dựng bằng dung-slug-cu.mjs --db --ghi): mỗi slug cũ không trùng khuôn slug kho; slug mới đúng khuôn
+const SC = path.join(R, 'data/kho/slug-cu.json');
+if (fs.existsSync(SC)) {
+  const t = JSON.parse(fs.readFileSync(SC, 'utf8'));
+  const { KHO_SLUG } = await import(join(R, 'lib/kho/slug.mjs'));
+  let n = 0;
+  for (const [cu, [moi, m]] of Object.entries(t)) {
+    n++;
+    if (KHO_SLUG.test(cu)) bad(`slug-cu: slug cũ «${cu}» trùng khuôn slug kho`);
+    if (!KHO_SLUG.test(moi)) bad(`slug-cu: «${cu}» → slug mới «${moi}» sai khuôn`);
+    if (m !== 'n' && m !== 'x') bad(`slug-cu: «${cu}» mục lạ «${m}»`);
+  }
+  if (n < 5000)
+    bad(
+      `slug-cu.json chỉ có ${n} slug (cần ~5.800: 3.394 thư viện + 2.406 nc_ho_so) — dựng lại với --db`
+    );
+} else
+  console.log(
+    '⚠ data/kho/slug-cu.json CHƯA có — dựng bằng `node scripts/kho/dung-slug-cu.mjs --db --ghi` TRƯỚC khi bật kho.trang.'
+  );
+
 // 3) doc.ts
 const doc = read('lib/kho/doc.ts');
 if (!doc.includes("cache: 'no-store'")) bad("doc.ts: fetch thiếu cache: 'no-store'");
