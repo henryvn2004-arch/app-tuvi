@@ -68,7 +68,12 @@ for (const f of [
 }
 const nc = read('next.config.mjs');
 // Mọi route gọi composer đều phải đóng dữ liệu + engine vào hàm serverless (thiếu ⇒ composer chết IM LẶNG).
-for (const route of ['/api/lasotuvi', '/api/luan-giai-tuvi']) {
+for (const route of [
+  '/api/lasotuvi',
+  '/api/luan-giai-tuvi',
+  '/api/luan-giai-tuvi/pdf',
+  '/api/luan-giai-tuvi/email-pdf',
+]) {
   const m = new RegExp(`'${route.replace(/\//g, '\\/')}':\\s*\\[([\\s\\S]*?)\\]`).exec(nc);
   if (!m) {
     bad(

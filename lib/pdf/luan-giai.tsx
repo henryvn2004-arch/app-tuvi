@@ -102,6 +102,8 @@ export interface LuanGiaiPdfInput {
   ngaySinh: string; // đã format sẵn ở phía gọi, vd "12/03/1995 (Âm lịch: 21/2 Ất Hợi)"
   gioiTinh: string;
   phans: LuanGiaiPhan[];
+  /** Ghi đè tên trên bìa (vd trang "Luận Giải Tử Vi" mới dùng bìa `laso` nhưng đúng tên sản phẩm). Thiếu ⇒ tên theo `toolId`. */
+  title?: string;
 }
 
 // Tiêu đề + danh ngôn theo TỪNG TOOL — SAO CHÉP TỪ `BOOK_QUOTES` trong
@@ -126,7 +128,8 @@ function LuanGiaiDoc({ input }: { input: LuanGiaiPdfInput }) {
   const locale = input.locale || 'vi';
   const f = FRAME[locale];
   const metaL = TOOL_META_I18N[locale];
-  const meta = metaL[input.toolId] || metaL.laso;
+  const baseMeta = metaL[input.toolId] || metaL.laso;
+  const meta = input.title ? { ...baseMeta, title: input.title } : baseMeta;
   const ten = input.hoTen || f.anonymous;
   const phans = input.phans.map((p) => ({ title: phanTitle(locale, p.title), text: p.text }));
   const gioiTinh = genderLabel(locale, input.gioiTinh);

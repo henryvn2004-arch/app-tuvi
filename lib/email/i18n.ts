@@ -517,6 +517,16 @@ ${viewOnline}<p style="font-size:12px;color:#888">${esc(t.foot)} <a href="${site
   };
 }
 
+/** Thư PDF của trang "Luận Giải Tử Vi" (composer — CHỈ tiếng Việt, cùng phạm vi trang). Không qua bảng `S`. */
+export function renderLuanGiaiTuviMail(hoTen: string): Rendered {
+  const nameHtml = hoTen ? ` của <b>${esc(hoTen)}</b>` : '';
+  return {
+    subject: `Bản Luận Giải Tử Vi${hoTen ? ' · ' + hoTen : ''} (PDF)`,
+    html: `<p>Bản Luận Giải Tử Vi 23 chương${nameHtml} đã được đính kèm trong thư này dưới dạng PDF.</p>
+<p style="font-size:12px;color:#888">Bản này là phần của lượt luận giải bạn đã mở — không tính thêm Lượng. Mở lại bất cứ lúc nào tại <a href="${siteUrl('vi', '/app/luan-giai-tuvi')}">tuviminhbao.com/app/luan-giai-tuvi</a>.</p>`,
+  };
+}
+
 export function renderReminder(locale: Locale, balance: number, voucher: { percent: number; days: number } | null): Rendered {
   const t = S[locale].reminder;
   return {
