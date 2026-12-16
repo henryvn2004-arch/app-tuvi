@@ -10795,6 +10795,10 @@
   "t": "✓ 命盤を作成しました",
   "h": "0b838efd"
  },
+ "js.luangiai.da-lap-xong-mo-ban-day-du": {
+  "t": "** さんの命盤ができました。さらに詳しく質問するか、完全版の鑑定を開いて12宮・格局・四化をお読みください。",
+  "h": "90dbc299"
+ },
  "js.luangiai.da-luu-la-so-nay-vao": {
   "t": "✓ この命盤をあなたのアカウントに保存しました。",
   "h": "5a2ac1c6"
@@ -10862,6 +10866,10 @@
  "js.luangiai.la-so-cua": {
   "t": "命盤：",
   "h": "505f9cf1"
+ },
+ "js.luangiai.la-so-cua-da-lap-xong": {
+  "t": "**",
+  "h": "4717a35e"
  },
  "js.luangiai.lap-la-so-luan-giai-ngay": {
   "t": "命盤を作成して今すぐ鑑定 →",
@@ -19330,6 +19338,10 @@
  "js.shellui.sd-vanh-aria": {
   "t": "数字列の五行の分布図",
   "h": "b9e1de4e"
+ },
+ "js.shellui.se-tra-loi-khi-co-tai-khoan": {
+  "t": " がアカウント登録後にお答えします。登録すると:",
+  "h": "927d557b"
  },
  "js.shellui.sinh-con-bo": {
   "t": "出産 · 父 ",

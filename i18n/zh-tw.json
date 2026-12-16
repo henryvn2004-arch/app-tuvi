@@ -10795,6 +10795,10 @@
   "t": "✓ 命盤已排好",
   "h": "0b838efd"
  },
+ "js.luangiai.da-lap-xong-mo-ban-day-du": {
+  "t": "** 的命盤已排好。可以問我深入了解，或開啟完整論斷閱讀十二宮、格局與四化。",
+  "h": "90dbc299"
+ },
  "js.luangiai.da-luu-la-so-nay-vao": {
   "t": "✓ 已將這張命盤存入您的帳號。",
   "h": "5a2ac1c6"
@@ -10862,6 +10866,10 @@
  "js.luangiai.la-so-cua": {
   "t": "命盤：",
   "h": "505f9cf1"
+ },
+ "js.luangiai.la-so-cua-da-lap-xong": {
+  "t": "**",
+  "h": "4717a35e"
  },
  "js.luangiai.lap-la-so-luan-giai-ngay": {
   "t": "立即排命盤並解讀 →",
@@ -19330,6 +19338,10 @@
  "js.shellui.sd-vanh-aria": {
   "t": "數列的五行分布圖",
   "h": "b9e1de4e"
+ },
+ "js.shellui.se-tra-loi-khi-co-tai-khoan": {
+  "t": " 會在您註冊帳號後回答您。註冊即可:",
+  "h": "927d557b"
  },
  "js.shellui.sinh-con-bo": {
   "t": "生育 · 爸爸 ",

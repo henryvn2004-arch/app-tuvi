@@ -70,7 +70,10 @@ export async function fetchThayCard(id: string, timeoutMs = 1500): Promise<ThayC
     if (!row) return bare;
     return { id, name: row.display_name || null, mon: row.discipline || null, greeting: row.greeting || null };
   } catch (e) {
-    console.error('[ask-box] master_profiles', e);
+    // Quá `timeoutMs` là đường lùi ĐÃ TÍNH (ô hỏi vẫn dựng, chỉ thiếu tên) —
+    // warn, không error, để bảng runtime errors chỉ còn lỗi thật.
+    if (e instanceof Error && e.name === 'TimeoutError') console.warn('[ask-box] master_profiles quá hạn', timeoutMs, 'ms');
+    else console.error('[ask-box] master_profiles', e);
     return bare;
   }
 }

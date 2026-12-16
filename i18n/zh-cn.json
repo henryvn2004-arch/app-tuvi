@@ -10795,6 +10795,10 @@
   "t": "✓ 命盘已排好",
   "h": "0b838efd"
  },
+ "js.luangiai.da-lap-xong-mo-ban-day-du": {
+  "t": "** 的命盘已排好。可以问我深入了解，或打开完整论断阅读十二宫、格局与四化。",
+  "h": "90dbc299"
+ },
  "js.luangiai.da-luu-la-so-nay-vao": {
   "t": "✓ 已将这张命盘存入您的帐号。",
   "h": "5a2ac1c6"
@@ -10862,6 +10866,10 @@
  "js.luangiai.la-so-cua": {
   "t": "命盘：",
   "h": "505f9cf1"
+ },
+ "js.luangiai.la-so-cua-da-lap-xong": {
+  "t": "**",
+  "h": "4717a35e"
  },
  "js.luangiai.lap-la-so-luan-giai-ngay": {
   "t": "立即排命盘并解读 →",
@@ -19330,6 +19338,10 @@
  "js.shellui.sd-vanh-aria": {
   "t": "数列的五行分布图",
   "h": "b9e1de4e"
+ },
+ "js.shellui.se-tra-loi-khi-co-tai-khoan": {
+  "t": " 会在您注册帐号后回答您。注册即可:",
+  "h": "927d557b"
  },
  "js.shellui.sinh-con-bo": {
   "t": "生育 · 爸爸 ",
