@@ -5,6 +5,10 @@
 // Thứ tự BẮT BUỘC (luật tiền): đăng nhập → ràng slug vào lá số → kiểm ĐÃ THANH TOÁN đúng slug → MỚI đọc công tắc/ghép.
 // Đã thu tiền mà không dựng được bản đầy đủ (công tắc tắt · lệch lá số · thiếu khối thư viện · lỗi) ⇒ ẨN bài luận,
 // trả 5xx để `refundIfSystemFailure` hoàn Lượng qua RPC add_credits.
+//
+// CHƯƠNG 1 MIỄN PHÍ (`preview:true`, 2026-12): KHÔNG cần đăng nhập, KHÔNG chạm sổ tiền (không đọc/không trừ/không hoàn).
+// Server vẫn ghép đủ 23 chương (để biết bản đầy đủ dựng được) nhưng CHỈ gửi chương 1; chương 2–23 chỉ gửi số + tiêu đề
+// (mục lục) — chữ của chương khoá KHÔNG BAO GIỜ rời server (cùng ý `previewModel()` bên hororacle).
 import { NextRequest } from 'next/server';
 import { err, ok, parseBody } from '@/lib/cors';
 import { authUserFromRequest } from '@/lib/api/tool-helpers';
@@ -25,16 +29,55 @@ export const defaultDeps: LuanGiaiTuviDeps = {
   composerOn: () => composerEnabled(() => getConfigValue('luan_giai.composer', 'on')),
 };
 
-export async function handleLuanGiaiTuvi(request: NextRequest, deps: LuanGiaiTuviDeps = defaultDeps) {
-  const auth = await authUserFromRequest(request);
-  if ('error' in auth) return err(auth.error, auth.status);
+/** Số chương đọc miễn phí. Chương ≤ số này gửi nguyên văn ở lượt xem thử; còn lại chỉ gửi mục lục. */
+export const FREE_CHAPTERS = 1;
 
+/** Bản xem thử: đọc lá số → ghép → cắt. Không đăng nhập, không đụng tiền. */
+async function handlePreview(
+  input: { laSoText: string; gioiTinh: 'nam' | 'nu'; namXem: number; birth: unknown },
+  deps: LuanGiaiTuviDeps,
+) {
+  let on = true;
+  try {
+    on = await deps.composerOn();
+  } catch (e) {
+    console.error('[luan-giai-tuvi] preview: đọc công tắc composer hỏng, cứ chạy:', (e as Error).message);
+  }
+  if (!on) return err('Bản luận đang tạm dừng để bảo trì, bạn vui lòng quay lại sau ít phút.', 503);
+  let r: ComposeAllOutcome;
+  try {
+    r = deps.compose(input);
+  } catch (e) {
+    console.error('[luan-giai-tuvi] preview: bộ ghép ném lỗi:', (e as Error).message);
+    r = { ok: false, reason: 'exception' };
+  }
+  if (!r.ok) {
+    console.error(`[luan-giai-tuvi] preview: không dựng được bản đầy đủ (${r.reason})`);
+    return err('Chưa dựng được bản luận cho lá số này.', 500);
+  }
+  const free = r.chapters.filter((c) => c.n <= FREE_CHAPTERS);
+  // Mục lục chương khoá: CHỈ số + khoá + tiêu đề. Tuyệt đối không kèm `markdown`.
+  const locked = r.chapters.filter((c) => c.n > FREE_CHAPTERS).map((c) => ({ n: c.n, key: c.key, title: c.title }));
+  return ok({ success: true, engine: 'composer', preview: true, namXem: input.namXem, chapters: free, locked, ms: r.ms });
+}
+
+export async function handleLuanGiaiTuvi(request: NextRequest, deps: LuanGiaiTuviDeps = defaultDeps) {
   const body = await parseBody(request);
   const laSoText = typeof body.laSoText === 'string' ? body.laSoText : '';
   const gioiTinh = body.gioiTinh === 'nam' || body.gioiTinh === 'nu' ? body.gioiTinh : '';
   const namXem = Number(body.namXem);
   const slug = typeof body.slug === 'string' ? body.slug : '';
-  if (!laSoText || !gioiTinh || !Number.isInteger(namXem) || !body.birth) return err('Thiếu dữ liệu lá số.', 400);
+  const missing = !laSoText || !gioiTinh || !Number.isInteger(namXem) || !body.birth;
+
+  // Đường MIỄN PHÍ đi tách hẳn, TRƯỚC bước đăng nhập — không có nhánh nào của nó chạm sổ tiền.
+  if (body.preview === true) {
+    if (missing || !gioiTinh) return err('Thiếu dữ liệu lá số.', 400);
+    return handlePreview({ laSoText, gioiTinh, namXem, birth: body.birth }, deps);
+  }
+
+  const auth = await authUserFromRequest(request);
+  if ('error' in auth) return err(auth.error, auth.status);
+  if (missing) return err('Thiếu dữ liệu lá số.', 400);
 
   // Slug phải ĐÚNG slug của lá số này — không cho đem slug đã mua của lá số khác sang mở bản luận này.
   if (slug !== luanGiaiTuviSlug(laSoText, gioiTinh, namXem)) return err('Mã lượt dùng không khớp lá số.', 400);
