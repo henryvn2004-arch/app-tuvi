@@ -17,6 +17,8 @@ import { refundIfSystemFailure } from '@/lib/ops/refund';
 import { getConfigValue } from '@/lib/config/appConfig';
 import { composeLuanGiaiAll, composerEnabled, type ComposeAllOutcome } from '@/lib/composer';
 import { LUAN_GIAI_TUVI_TOOL_ID as TOOL_ID, luanGiaiTuviSlug } from '@/lib/composer/luan-giai-tuvi-slug';
+import { ltvOrderGrantsSlug } from '@/lib/billing/ltv-orders';
+import { orderTokenOf } from '@/lib/billing/ltv-http';
 
 export interface LuanGiaiTuviDeps {
   compose: typeof composeLuanGiaiAll;
@@ -75,6 +77,16 @@ export async function handleLuanGiaiTuvi(request: NextRequest, deps: LuanGiaiTuv
     return handlePreview({ laSoText, gioiTinh, namXem, birth: body.birth }, deps);
   }
 
+  // ĐƯỜNG MÃ ĐƠN (Đợt 4 — mua lẻ bằng email + PayPal, không tài khoản): mã mở lại ký HMAC, ràng ĐÚNG slug này, đơn
+  // phải đang `paid` (hoàn tiền ⇒ chết). Thứ tự giữ nguyên luật: ràng slug với lá số → chốt quyền → mới ghép. Đường này
+  // không trừ/hoàn Lượng (tiền đi PayPal); ghép hỏng ⇒ 5xx, mã vẫn còn để mở lại. Mã hụt ⇒ rơi về đường đăng nhập cũ.
+  const orderToken = orderTokenOf(request, body);
+  if (orderToken && !missing && slug === luanGiaiTuviSlug(laSoText, gioiTinh as 'nam' | 'nu', namXem)) {
+    if (await ltvOrderGrantsSlug(orderToken, slug)) {
+      return composePaid({ laSoText, gioiTinh: gioiTinh as 'nam' | 'nu', namXem, birth: body.birth }, deps, async (m, s) => err(m, s));
+    }
+  }
+
   const auth = await authUserFromRequest(request);
   if ('error' in auth) return err(auth.error, auth.status);
   if (missing) return err('Thiếu dữ liệu lá số.', 400);
@@ -96,6 +108,17 @@ export async function handleLuanGiaiTuvi(request: NextRequest, deps: LuanGiaiTuv
     return refundIfSystemFailure(res, { toolId: TOOL_ID, userId: auth.user.id, slug, isAnonymous: auth.user.isAnonymous });
   };
 
+  return composePaid({ laSoText, gioiTinh: gioiTinh as 'nam' | 'nu', namXem, birth: body.birth }, deps, failed);
+}
+
+/** Bước 2–3 (công tắc → ghép đủ 23 chương) của một lượt ĐÃ CHỐT QUYỀN. `failed` quyết có hoàn Lượng hay không. */
+async function composePaid(
+  input: { laSoText: string; gioiTinh: 'nam' | 'nu'; namXem: number; birth: unknown },
+  deps: LuanGiaiTuviDeps,
+  failed: (message: string, status?: number) => Promise<Response>,
+): Promise<Response> {
+  const { namXem } = input;
+
   // 2) Công tắc `luan_giai.composer='off'` (tắt khẩn). Route này KHÔNG có đường LLM lùi ⇒ thay vì chạy lách công tắc,
   //    báo lỗi rõ + hoàn Lượng. Đọc config hỏng ⇒ `composerEnabled` giữ trạng thái cũ (mặc định BẬT) — người đã trả
   //    tiền không được kẹt vì config lỗi; `composerOn` ném thì coi như BẬT.
@@ -113,7 +136,7 @@ export async function handleLuanGiaiTuvi(request: NextRequest, deps: LuanGiaiTuv
   // 3) Ghép đủ 23 chương. Thiếu/lệch/ném lỗi ⇒ KHÔNG hiện bản thiếu.
   let r: ComposeAllOutcome;
   try {
-    r = deps.compose({ laSoText, gioiTinh, namXem, birth: body.birth });
+    r = deps.compose(input);
   } catch (e) {
     console.error('[luan-giai-tuvi] bộ ghép ném lỗi:', (e as Error).message);
     r = { ok: false, reason: 'exception' };

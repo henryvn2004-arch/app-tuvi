@@ -118,6 +118,37 @@ const nextConfig = {
       './public/tools-shared/am-duong.js',
       ...PDF_FONT_FILES,
     ],
+    // Đợt 4 (mua lẻ PayPal): tạo đơn KIỂM trước bằng composer (không bán lá số không dựng được bản đủ); capture và
+    // webhook PayPal soạn lại + dựng PDF đính kèm thư xác nhận (lib/billing/ltv-delivery.ts).
+    '/api/luan-giai-tuvi/order': [
+      './lib/composer/data/**',
+      './public/tuvi-ansao-engine.js',
+      './public/tuvi-laso-format.js',
+      './public/tools-shared/pchip.js',
+      './public/tools-shared/vn-timezone.js',
+      './public/tools-shared/noi-sinh.js',
+      './public/tools-shared/am-duong.js',
+    ],
+    '/api/luan-giai-tuvi/order/capture': [
+      './lib/composer/data/**',
+      './public/tuvi-ansao-engine.js',
+      './public/tuvi-laso-format.js',
+      './public/tools-shared/pchip.js',
+      './public/tools-shared/vn-timezone.js',
+      './public/tools-shared/noi-sinh.js',
+      './public/tools-shared/am-duong.js',
+      ...PDF_FONT_FILES,
+    ],
+    '/api/paypal-webhook': [
+      './lib/composer/data/**',
+      './public/tuvi-ansao-engine.js',
+      './public/tuvi-laso-format.js',
+      './public/tools-shared/pchip.js',
+      './public/tools-shared/vn-timezone.js',
+      './public/tools-shared/noi-sinh.js',
+      './public/tools-shared/am-duong.js',
+      ...PDF_FONT_FILES,
+    ],
     '/api/luan-giai/email-pdf': PDF_FONT_FILES,
     // Cùng lý do: các route dưới cũng dựng PDF (resend-pdf · gửi PDF vào kênh chat
     // từ web và từ webhook 4 kênh) — lib/pdf/paid-reports.ts.

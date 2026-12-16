@@ -527,6 +527,34 @@ export function renderLuanGiaiTuviMail(hoTen: string): Rendered {
   };
 }
 
+/** Thư xác nhận đơn mua lẻ Luận Giải Tử Vi (khách không tài khoản, CHỈ tiếng Việt): link mở lại + PDF đính kèm nếu có. */
+export function renderLtvOrderMail(opts: { hoTen: string; reopenUrl: string; amountUsd: string; hasPdf: boolean }): Rendered {
+  const nameHtml = opts.hoTen ? ` của <b>${esc(opts.hoTen)}</b>` : '';
+  const pdfLine = opts.hasPdf
+    ? '<p>Bản PDF đầy đủ được đính kèm trong thư này.</p>'
+    : '<p>Bản PDF tải được ngay trên trang luận giải (nút "Tải PDF").</p>';
+  return {
+    subject: `Đã mở trọn bộ Luận Giải Tử Vi${opts.hoTen ? ' · ' + opts.hoTen : ''}`,
+    html: `<p>Cảm ơn bạn. Thanh toán ${esc(fmtUsd('vi', Number(opts.amountUsd)))} đã hoàn tất và bản Luận Giải Tử Vi 23 chương${nameHtml} đã được mở.</p>
+${pdfLine}
+${btn(opts.reopenUrl, 'Mở lại bản luận giải')}
+<p style="font-size:12px;color:#888">Giữ thư này để mở lại trên bất kỳ thiết bị nào, không cần tài khoản. Link gắn với đúng lá số đã mua; mở lại không tính thêm. Nếu cần link mới, dùng mục "Gửi lại link" trên trang luận giải.</p>`,
+  };
+}
+
+/** Thư "Gửi lại link" cho các đơn đã trả của một email. */
+export function renderLtvResendMail(links: { hoTen: string; url: string }[]): Rendered {
+  const items = links
+    .map((l) => `<li style="margin:6px 0"><a href="${l.url}">${esc(l.hoTen || 'Bản luận giải')}</a></li>`)
+    .join('');
+  return {
+    subject: 'Link mở lại bản Luận Giải Tử Vi của bạn',
+    html: `<p>Theo yêu cầu của bạn, đây là link mở lại ${links.length > 1 ? 'các bản' : 'bản'} Luận Giải Tử Vi đã mua bằng địa chỉ email này:</p>
+<ul>${items}</ul>
+<p style="font-size:12px;color:#888">Nếu bạn không yêu cầu thư này, có thể bỏ qua — không ai mở được bản luận nếu không có link trong hộp thư của bạn.</p>`,
+  };
+}
+
 export function renderReminder(locale: Locale, balance: number, voucher: { percent: number; days: number } | null): Rendered {
   const t = S[locale].reminder;
   return {
