@@ -27,7 +27,7 @@ begin;
 
 -- ── (0) Chụp trạng thái cũ để ROLLBACK đúng từng dòng (need_tags bị ghi đè ở khối c) ──
 create table if not exists public._bk_gon0token_app_config   as select key, value from public.app_config;
-create table if not exists public._bk_gon0token_tool_pricing as select tool_id, enabled, need_tags from public.tool_pricing;
+create table if not exists public._bk_gon0token_tool_pricing as select tool_id, enabled, need_tags, is_free, credits, credits_per_part, sale_credits from public.tool_pricing;
 create table if not exists public._bk_gon0token_tool_groups  as select key, enabled from public.tool_groups;
 alter table public._bk_gon0token_app_config   enable row level security;
 alter table public._bk_gon0token_tool_pricing enable row level security;
@@ -84,8 +84,10 @@ on conflict (key) do update set
   sort_order = excluded.sort_order, enabled = true, updated_at = now();
 
 -- Mọi tool còn BẬT (sau khối b ⇒ toàn tool tất định) trừ luan-giai-tuvi và dòng giá rail → nhóm mien-phi.
+-- Henry chốt 2026-12-16: công cụ tất định MIỄN PHÍ HẾT (không tốn token, tên nhóm nói "miễn phí").
 update public.tool_pricing
-   set need_tags = 'mien-phi', updated_at = now()
+   set need_tags = 'mien-phi', is_free = true, credits = 0,
+       credits_per_part = null, sale_credits = null, updated_at = now()   -- chia phần/khuyến mãi cũng về 0
  where enabled and tool_id not in ('luan-giai-tuvi', 'rail-message');
 
 -- luan-giai-tuvi đứng một mình ở 'ban-than'; các nhóm khác giờ rỗng ⇒ ẩn (không xoá — lùi lại bằng một câu).
@@ -108,7 +110,8 @@ commit;
 -- update app_config a set value = b.value from _bk_gon0token_app_config b where a.key = b.key;
 -- delete from app_config where key = 'llm.runtime' and key not in (select key from _bk_gon0token_app_config);
 --   ⚠️ xoá khoá llm.runtime vẫn = TẮT (fail-closed); muốn bật model phải đặt 'on'.
--- update tool_pricing t set enabled = b.enabled, need_tags = b.need_tags, updated_at = now()
+-- update tool_pricing t set enabled = b.enabled, need_tags = b.need_tags, is_free = b.is_free, credits = b.credits,
+--     credits_per_part = b.credits_per_part, sale_credits = b.sale_credits, updated_at = now()
 --   from _bk_gon0token_tool_pricing b where t.tool_id = b.tool_id;
 -- update tool_groups g set enabled = b.enabled, updated_at = now() from _bk_gon0token_tool_groups b where g.key = b.key;
 -- update tool_groups set enabled = false, updated_at = now() where key = 'mien-phi'
