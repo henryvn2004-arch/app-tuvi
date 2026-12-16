@@ -3,6 +3,7 @@ export const maxDuration = 30;
 import { NextRequest } from 'next/server';
 import { ok, options, parseBody } from '@/lib/cors';
 import { checkRouteRate, rateLimitedResponse, requestIp } from '@/lib/ops/rate-limit';
+import { llmRuntimeEnabled } from '@/lib/llm/runtime';
 
 const OPENAI_API_KEY    = process.env.OPENAI_API_KEY!;
 const SUPABASE_URL      = process.env.SUPABASE_URL!;
@@ -20,6 +21,8 @@ export async function POST(request: NextRequest) {
   const body = await parseBody(request) as { query?: unknown; matchCount?: unknown };
   const { query } = body;
   if (typeof query !== 'string' || !query) return ok({ docs: '' });
+  // Công tắc tổng llm.runtime: embeddings cũng là token. Trả rỗng (mọi caller đã chịu được docs rỗng) thay vì lỗi.
+  if (!(await llmRuntimeEnabled())) return ok({ docs: '' });
   // `match_count` đi thẳng vào RPC: chặn trần để một request không kéo cả bảng.
   const matchCount = Math.min(Math.max(Math.floor(Number(body.matchCount)) || 7, 1), MATCH_MAX);
 

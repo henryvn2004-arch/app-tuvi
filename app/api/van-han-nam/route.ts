@@ -26,6 +26,7 @@ import { withToolOutcome } from '@/lib/ops/tool-outcome';
 import { authUserFromRequest } from '@/lib/api/tool-helpers';
 import { hasAnySlugAccess, paywallDisabled } from '@/lib/billing/credits';
 import type { BirthParams } from '@/lib/contract/v1';
+import { llmGateResponse } from '@/lib/llm/runtime';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type AnyRec = Record<string, any>;
@@ -314,5 +315,8 @@ async function runPost(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  // Công tắc tổng llm.runtime (lib/llm/runtime.ts): tắt ⇒ 503 `tam_ngung` TRƯỚC mọi cổng tiền/quota/model.
+  const llmOff = await llmGateResponse();
+  if (llmOff) return llmOff;
   return withToolOutcome('van-han-nam', () => runPost(request));
 }

@@ -73,6 +73,7 @@ import { huongNghiepTreRailWrapper } from '@/lib/agent/huong-nghiep-tre-prompt';
 import { resolveAvatarId } from '@/lib/media/tool-avatar-prompt';
 import { langBlock } from '@/lib/llm/locale';
 import { khoiTenTheoNgonNgu } from '@/lib/engine/past-life-ten';
+import { assertLlmRuntime } from '@/lib/llm/runtime';
 
 const ANTHROPIC_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY!;
@@ -224,6 +225,9 @@ export async function runAgent(
   // → không đọc, không ghi hồ sơ (và `client.anon_id` KHÔNG phải danh tính).
   userId: string | null = null,
 ): Promise<AgentResult> {
+  // Công tắc tổng llm.runtime (lib/llm/runtime.ts): tắt ⇒ ném LlmDisabledError TRƯỚC mọi byte tới provider.
+  // Caller (/api/v1/chat, kênh chat) đã chặn sớm trước cổng tiền; đây là lưới cuối.
+  await assertLlmRuntime('runAgent');
   const meter: TurnMeter = {
     usage: { input_tokens: 0, cache_creation_input_tokens: 0, cache_read_input_tokens: 0, output_tokens: 0 },
     model: cfgIn.model,

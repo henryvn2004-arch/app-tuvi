@@ -275,6 +275,22 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // ── 2026-12 "Gọn 0 token": sản phẩm duy nhất là Luận Giải Tử Vi (bộ ghép rule-based, 0 token model) ──
+      // Luận Giải cũ (12 cung, LLM) + Chu Trình Cuộc Đời (đại vận, LLM) đều đã nằm TRỌN trong 23 chương của
+      // /app/luan-giai-tuvi ⇒ 308 (gộp hẳn, đổi tín hiệu index). Bản tiếng nước ngoài cũng về bản vi: thư viện
+      // composer chỉ có tiếng Việt. Redirects chạy TRƯỚC proxy.ts và rewrites ⇒ file HTML cũ còn trên đĩa (ẩn, không xoá).
+      { source: '/app/luan-giai', destination: '/app/luan-giai-tuvi', permanent: true },
+      { source: '/app/la-so', destination: '/app/luan-giai-tuvi', permanent: true },
+      { source: '/app/chu-trinh-cuoc-doi', destination: '/app/luan-giai-tuvi', permanent: true },
+      { source: '/:locale(en|ja|ko|zh-tw|zh-cn)/app/luan-giai', destination: '/app/luan-giai-tuvi', permanent: true },
+      { source: '/:locale(en|ja|ko|zh-tw|zh-cn)/app/la-so', destination: '/app/luan-giai-tuvi', permanent: true },
+      { source: '/:locale(en|ja|ko|zh-tw|zh-cn)/app/chu-trinh-cuoc-doi', destination: '/app/luan-giai-tuvi', permanent: true },
+      // Hỏi Thầy (chat, LLM) ẨN: /app và /app/tro-chuyen về Luận Giải Tử Vi. 307 (permanent:false) CỐ Ý — bật lại
+      // Hỏi Thầy chỉ cần gỡ mấy dòng này, trình duyệt/Google không nhớ redirect tạm. Rewrite /app → app-chat.html giữ nguyên.
+      { source: '/app', destination: '/app/luan-giai-tuvi', permanent: false },
+      { source: '/app/tro-chuyen', destination: '/app/luan-giai-tuvi', permanent: false },
+      { source: '/:locale(en|ja|ko|zh-tw|zh-cn)/app', destination: '/app/luan-giai-tuvi', permanent: false },
+      { source: '/:locale(en|ja|ko|zh-tw|zh-cn)/app/tro-chuyen', destination: '/app/luan-giai-tuvi', permanent: false },
       { source: '/app/xem-tuong', destination: '/app/dien-tuong', permanent: false },
       // Gộp cụm kim lâu về MỘT URL. Trang trụ /kim-lau chứa đủ công cụ + công
       // thức + bảng tra + hoá giải; để /tools/kim-lau.html sống song song là tự
@@ -288,7 +304,7 @@ const nextConfig = {
       // Redirects chạy TRƯỚC filesystem/`/public` (docs Next), nên rule này
       // chặn hẳn `public/luan-giai.html` — file đó xoá luôn trong cùng lượt
       // này, không để lại 4200+ dòng chết không ai đọc được.
-      { source: '/luan-giai.html', destination: '/app/luan-giai', permanent: true },
+      { source: '/luan-giai.html', destination: '/app/luan-giai-tuvi', permanent: true },
       // Retire 3 trang standalone giàu nội dung (xem-tuoi.html, xem-lam-an.html,
       // tu-binh.html) — Henry, 2026-09-19. Cùng khuôn với /luan-giai.html: 308,
       // chặn TRƯỚC filesystem nên an toàn xoá file .html cùng lượt. Redirect cả

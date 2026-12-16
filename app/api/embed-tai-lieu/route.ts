@@ -2,6 +2,7 @@
 export const maxDuration = 60;
 import { NextRequest } from 'next/server';
 import { ok, err, options } from '@/lib/cors';
+import { llmGateResponse } from '@/lib/llm/runtime';
 
 const SUPABASE_URL = process.env.SUPABASE_URL!;
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY!;
@@ -20,6 +21,9 @@ async function sbFetch(path: string, opts: RequestInit = {}) {
 export async function OPTIONS() { return options(); }
 
 export async function GET(request: NextRequest) {
+  // Công tắc tổng llm.runtime (lib/llm/runtime.ts): tắt ⇒ 503 `tam_ngung` TRƯỚC mọi cổng tiền/quota/model.
+  const llmOff = await llmGateResponse();
+  if (llmOff) return llmOff;
   const auth = request.headers.get('authorization');
   if (auth !== `Bearer ${process.env.CRON_SECRET}`) return err('Unauthorized', 401);
   if (!OPENAI_KEY) return err('OPENAI_API_KEY not set', 500);

@@ -24,6 +24,7 @@ import {
   zaloClearSession,
 } from '@/lib/channels/zalo';
 import { transcribeVoice } from '@/lib/channels/voice';
+import { LLM_OFF_CHANNEL_MSG, llmRuntimeEnabled } from '@/lib/llm/runtime';
 
 export const runtime = 'nodejs';
 export const maxDuration = 300;
@@ -90,6 +91,11 @@ async function handleEvent(ev: ZaloEvent, cfg: Awaited<ReturnType<typeof getChat
   // Tin THOẠI → chép lời rồi chạy như tin chữ. Câu nghe được hiện lên tin chờ
   // (`heard`, core.ts) để khách thấy ngay nếu thầy nghe nhầm ngày giờ sinh.
   const voice = name === 'user_send_audio';
+  // Công tắc tổng llm.runtime tắt ⇒ không chép lời (chép lời cũng là model); báo đường sang Luận Giải Tử Vi.
+  if (voice && !(await llmRuntimeEnabled())) {
+    await zaloIO.sendText(uid, LLM_OFF_CHANNEL_MSG);
+    return;
+  }
   if (voice) {
     const url = (ev.message?.attachments || []).find((a) => a.type === 'audio')?.payload?.url || '';
     const heard = await transcribeVoice(url, ZALO_PLATFORM);

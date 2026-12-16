@@ -50,6 +50,7 @@ import {
   userOwnsLaso,
 } from '@/lib/portraits/cache';
 import { requestLocale, withLang, type LangLocale } from '@/lib/llm/locale';
+import { llmGateResponse } from '@/lib/llm/runtime';
 
 
 
@@ -486,6 +487,9 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  // Công tắc tổng llm.runtime (lib/llm/runtime.ts): tắt ⇒ 503 `tam_ngung` TRƯỚC mọi cổng tiền/quota/model.
+  const llmOff = await llmGateResponse();
+  if (llmOff) return llmOff;
   // Rẽ nhánh NGAY tại cửa, trước cả `withToolOutcome`: lượt tính thử không sinh
   // gì để mà đo kết quả, và cũng không được dính vào sổ theo dõi hoàn tiền.
   const url = new URL(request.url);

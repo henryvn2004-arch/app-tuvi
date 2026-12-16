@@ -34,6 +34,7 @@ import {
   userOwnsLaso,
 } from '@/lib/portraits/cache';
 import { requestLocale, withLang, type LangLocale } from '@/lib/llm/locale';
+import { llmGateResponse } from '@/lib/llm/runtime';
 
 const TOOL_ID = 'day-con';
 
@@ -490,6 +491,9 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  // Công tắc tổng llm.runtime (lib/llm/runtime.ts): tắt ⇒ 503 `tam_ngung` TRƯỚC mọi cổng tiền/quota/model.
+  const llmOff = await llmGateResponse();
+  if (llmOff) return llmOff;
   const url = new URL(request.url);
   if (url.searchParams.get('preview') === '1') return runPreview(request);
   return withToolOutcome(TOOL_ID, () => runPost(request));

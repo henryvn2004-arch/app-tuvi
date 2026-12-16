@@ -59,6 +59,7 @@ import {
   listMemory, rememberFact, forgetFact, editFact,
   MEMORY_KIND_LABELS, MAX_MEMORY_ITEMS, MAX_MEMORY_LEN,
 } from '@/lib/memory/store';
+import { llmDisabledResponse, llmToolBlocked } from '@/lib/llm/runtime';
 
 const SUPABASE_URL  = process.env.SUPABASE_URL!;
 const SUPABASE_KEY  = process.env.SUPABASE_SERVICE_KEY!;
@@ -469,6 +470,11 @@ async function handleDeduct(request: NextRequest, body: Record<string, unknown>)
   const comboMembers = COMBO_MEMBERS[product] || null;
 
   if (!toolType) return err('Missing toolType', 400);
+
+  // Công tắc tổng llm.runtime (lib/llm/runtime.ts): tool dùng model mà công tắc tắt ⇒ từ chối TRƯỚC khi trừ ví.
+  // Đây là chốt tiền thật — route tool chạy SAU khi client đã trừ Lượng ở đây, chặn ở route là quá muộn.
+  // ⚠️ `getToolPrice` rơi về giá client khi tool `enabled=false`, nên tắt dòng tool_pricing KHÔNG thay được chốt này.
+  if (await llmToolBlocked(product, ...(comboMembers || []))) return llmDisabledResponse();
 
   // Combo: cần ĐỦ slug thật của TỪNG tool thành viên (client tự tính bằng
   // đúng công thức của trang tool đó — server không đoán/tái tạo). Thiếu một

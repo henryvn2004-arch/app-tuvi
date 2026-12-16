@@ -37,6 +37,7 @@ import { computeVanNgay } from '@/lib/engine/van-ngay';
 import { getCungMenh, guaOf } from '@/lib/engine/bat-trach';
 import { namAm, solarDateOf } from '@/lib/engine/laso';
 import { SUGGEST_TOOL_DEF, resolveToolSuggestion, type ToolSuggestion } from '@/lib/tools/suggest-tool';
+import { llmRuntimeEnabled } from '@/lib/llm/runtime';
 
 type Rec = Record<string, unknown>;
 
@@ -1096,6 +1097,7 @@ async function execTraCuu(input: Rec): Promise<string> {
   if (!OPENAI_API_KEY || !SUPABASE_URL || !SUPABASE_ANON_KEY) {
     return 'Tra cứu tri thức tạm thời không khả dụng (thiếu cấu hình).';
   }
+  if (!(await llmRuntimeEnabled())) return 'Tra cứu tri thức đang tạm ngưng.'; // công tắc tổng llm.runtime
   try {
     const embResp = await fetch('https://api.openai.com/v1/embeddings', {
       method: 'POST',

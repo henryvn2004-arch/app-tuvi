@@ -1,6 +1,6 @@
 # Nhật ký phát triển — mục lục
 
-655 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
+656 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
 
 **Bảy file dưới đây KHÔNG được nạp tự động.** Cần thì tra:
 
@@ -12,7 +12,7 @@ sed -n '120,190p' docs/nhat-ky/2026-08.md    # đọc đúng đoạn, đừng ca
 
 | file | số mục | dung lượng |
 |---|---:|---:|
-| `2026-12.md` | 26 | 77,282 B |
+| `2026-12.md` | 27 | 88,949 B |
 | `2026-11.md` | 88 | 303,311 B |
 | `2026-10.md` | 16 | 39,635 B |
 | `2026-09.md` | 360 | 1,241,867 B |
@@ -29,6 +29,7 @@ Luật rút ra từ các mục này đã được cô đọng lên `CLAUDE.md`. 
 
 | # | tháng | file | mục |
 |---:|---|---|---|
+| 1 | 2026-12 | `2026-12.md` | 🔌 Gọn 0 token: công tắc tổng `llm.runtime` (thiếu khoá = TẮT) chặn ở cổ chai LLM + sớm ở 16 route + cổng trừ Lượng; kênh chat trỏ sang Luận Giải Tử Vi; `/api/lasotuvi` composer-only (24 ⇒ 410); `/app/luan-giai`·`chu-trinh-cuoc-doi` 308, `/app`·`tro-chuyen` 307 → `/app/luan-giai-tuvi`; SQL `migration-gon-0-token.sql` chưa chạy |
 | 1 | 2026-12 | `2026-12.md` | 🗺️ Sitemap kho: tệp phần 2 dùng đường dẫn sạch `/sitemap-<mục>-<p>.xml` (GSC từ chối nộp tay `?p=`), rewrite về `?p=`, `duongTepSitemap` một nguồn, phép thử + red-team |
 | 1 | 2026-12 | `2026-12.md` | 🏷️ Luận Giải Tử Vi: thêm dòng "lá số đã mua, mở lại không tính thêm" dưới ô giá (thử thật: mở lại không trừ lần hai, nhưng nút vẫn ghi "Tốn 190 Lượng" dễ hiểu nhầm) |
 | 1 | 2026-12 | `2026-12.md` | 📄 Luận Giải Tử Vi: PDF + gửi PDF qua email cho người ĐÃ MUA (soạn lại bằng composer, `hasAnySlugAccess` chính xác, không trừ tiền; email công tắc `luan_giai_tuvi.email_pdf` mặc định TẮT, chống trùng theo user+slug); `renderLuanGiaiPdf` thêm `title?`; `next.config` đóng font+composer cho 2 route mới |

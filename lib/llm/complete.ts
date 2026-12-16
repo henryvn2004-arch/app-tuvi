@@ -28,6 +28,7 @@
 // ============================================================
 
 import { getChatConfig } from '@/lib/config/appConfig';
+import { assertLlmRuntime } from '@/lib/llm/runtime';
 import { toGeminiTools } from '@/lib/agent/providers/gemini';
 import { toKimiTools } from '@/lib/agent/providers/kimi';
 
@@ -513,6 +514,7 @@ export interface LlmTextFullResult {
  * thật (vd chan-dung-vo-chong qua lib/agent/usage.ts logLlmUsage).
  */
 export async function llmTextFull(o: LlmTextOpts): Promise<LlmTextFullResult> {
+  await assertLlmRuntime('llmTextFull'); // công tắc tổng llm.runtime (lib/llm/runtime.ts) — llmText cũng đi qua đây
   const maxTokens = o.maxTokens ?? 2000;
   const order = await providerOrder(o.provider, o.luanGiai);
   const t0 = Date.now();
@@ -552,6 +554,7 @@ export async function llmText(o: LlmTextOpts): Promise<string> {
  * Trả `text` rỗng khi đoạn ghi âm không có lời nghe được.
  */
 export async function llmTranscribeAudio(data: string, mediaType: string): Promise<LlmTextFullResult> {
+  await assertLlmRuntime('llmTranscribeAudio');
   const t0 = Date.now();
   const r = await geminiText(
     {
@@ -602,6 +605,7 @@ export async function llmStreamResponse(
   format: StreamFormat,
   extraHeaders?: Record<string, string>,
 ): Promise<Response> {
+  await assertLlmRuntime('llmStreamResponse');
   const maxTokens = o.maxTokens ?? 2000;
   // 🔴 VÁ 2026-08-24: trước đây gọi `providerOrder()` KHÔNG kèm `o.provider` —
   // override provider ở caller (vd tubinh/route.ts luồng 16 phần) bị ÂM THẦM
@@ -914,6 +918,7 @@ export async function callLLMTools(
   toolChoiceNone = false,
   maxTokens = 2250, // Nâng 50% (Henry chốt 2026-08-20, chống cắt ngang giữa lượt)
 ): Promise<any> {
+  await assertLlmRuntime('callLLMTools');
   const order = await providerOrder();
   let lastErr: unknown;
   for (const p of order) {

@@ -33,6 +33,7 @@ import { hasToppedUp } from '@/lib/billing/credits';
 import { parseLlmJson } from '@/lib/llm/json';
 import { requestLocale, withLang, localeKeySuffix } from '@/lib/llm/locale';
 import { HOOK_NARRATIVE_SYSTEM, HOOK_NARRATIVE_SCHEMA, buildHookNarrativePrompt, type HookFactInput } from '@/lib/agent/hook-prompt';
+import { llmGateResponse } from '@/lib/llm/runtime';
 
 const TONES = new Set(['good', 'bad', 'neutral']);
 const MIN_FACTS = 2;
@@ -124,6 +125,9 @@ export async function OPTIONS() {
 }
 
 export async function POST(request: NextRequest) {
+  // Công tắc tổng llm.runtime (lib/llm/runtime.ts): tắt ⇒ 503 `tam_ngung` TRƯỚC mọi cổng tiền/quota/model.
+  const llmOff = await llmGateResponse();
+  if (llmOff) return llmOff;
   const body = await parseBody(request);
   const toolId = clean(body.toolId, 40);
   const toolLabel = clean(body.toolLabel, 60) || toolId;
