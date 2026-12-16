@@ -26,6 +26,30 @@
 const SB_URL = process.env.SUPABASE_URL;
 const SB_KEY = process.env.SUPABASE_SERVICE_KEY;
 
+/**
+ * ĐỢT 2 (2026-12-16) — trang tập trung MỘT sản phẩm (Luận Giải Tử Vi), lối chat "Hỏi Thầy" đang ẩn
+ * (cùng `SB_CHAT_ENABLED` ở public/shell.js). Tắt cờ này ⇒ `seoAsk` không dựng ô hỏi/thanh dính nữa mà
+ * thay bằng MỘT khối "Lập lá số của bạn" (ô cuối; ô trên + thanh dính bỏ trống) trỏ `/app/luan-giai-tuvi` — kèm ngày sinh nếu trang có
+ * (`Shell._birthFromQuery` điền sẵn form). Mọi trang SEO gọi `seoAsk`/`askBoxHTML`/`askBarHTML` đổi theo một chỗ này. Bật lại = `true`.
+ */
+export const SEO_ASK_CHAT_ENABLED = false;
+
+const LAP_CSS = `
+.lls-box{margin:28px 0 8px;padding:20px 22px;border:1px solid #E6E3DC;border-radius:14px;background:#FBFAF7;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.lls-box .lls-tx{flex:1;min-width:220px}
+.lls-box b{display:block;font-family:'Noto Serif',Georgia,serif;font-size:17px;color:#0F2A3D;margin-bottom:4px}
+.lls-box p{margin:0;font-size:14px;line-height:1.6;color:#4A4A4A}
+.lls-box a{display:inline-flex;align-items:center;gap:6px;background:#0F2A3D;color:#F9F4EB;font-weight:600;font-size:14.5px;padding:12px 18px;border-radius:8px;text-decoration:none;white-space:nowrap}
+@media (hover:hover){.lls-box a:hover{background:#164B6D}}
+`;
+
+/** Khối "Lập lá số của bạn" — thay ô Hỏi Thầy khi lối chat tắt. HTML tĩnh, không JS. */
+export function lapLaSoEnd(birth?: AskBirth | null, fam = ''): string {
+  const p = new URLSearchParams({ ...birthParams(birth), utm_source: 'seo', utm_medium: 'internal', utm_campaign: fam || 'seo' });
+  return `<div class="lls-box" data-fam="${esc(fam)}"><div class="lls-tx"><b>Đọc lá số của chính bạn</b><p>Lá số 12 cung, luận trọn 23 chương theo cổ pháp: tổng quan, từng cung, chín đại vận và vận hạn năm nay. Chương 1 đọc miễn phí.</p></div><a href="/app/luan-giai-tuvi?${esc(p.toString())}">Lập lá số →</a></div>`;
+}
+
+
 /** Thầy đứng ô hỏi theo chuyên mục trang — khớp `master_profiles.tool_ids`/môn chuyên. */
 export const THAY_THEO_CHUYEN_MUC: Record<string, string> = {
   'tuong-hop-hon-nhan': 'ngoc-tinh',
@@ -243,6 +267,7 @@ export type AskBoxOpts = {
 };
 
 export function askBoxHTML(o: AskBoxOpts): string {
+  if (!SEO_ASK_CHAT_ENABLED) return o.box === 'end' ? lapLaSoEnd(o.birth, o.fam) : '';
   const who = o.thay.name ? `Thầy ${esc(o.thay.name)}` : 'Nhóm thầy Minh Bảo';
   const mon = o.thay.mon ? `<span class="ask-mon">${esc(o.thay.mon)}</span>` : '';
   // Lời chào của thầy thường là "đưa ngày giờ sinh ra đây" — trang đã có ngày
@@ -276,13 +301,14 @@ export function askBoxHTML(o: AskBoxOpts): string {
 
 /** Thanh dính đáy — hiện khi cả hai ô hỏi đều khuất (JS bật `.on`). */
 export function askBarHTML(thay: ThayCard, label: string, fam: string): string {
+  if (!SEO_ASK_CHAT_ENABLED) return '';
   return `<div class="ask-bar" id="ask-bar" data-fam="${esc(fam)}" data-box="bar" hidden>
   <a class="ask-bar-go" href="#ask-top"><img src="/authors/${esc(thay.id)}.jpg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>${esc(label)}</span><b aria-hidden="true">→</b></a>
   <button class="ask-bar-x" type="button" aria-label="Ẩn">✕</button>
 </div>`;
 }
 
-export const ASK_CSS = `
+export const ASK_CSS = (SEO_ASK_CHAT_ENABLED ? '' : LAP_CSS) + `
 .ask{margin:28px 0;padding:22px 22px 20px;border-radius:16px;background:linear-gradient(140deg,#0F2A3D 0%,#1b4262 100%);color:#fff;border:1px solid #C8A96A;box-shadow:0 10px 30px rgba(15,42,61,.22);font-family:'Be Vietnam Pro',Arial,sans-serif;font-weight:400;line-height:1.5}
 .ask-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .ask-ava{width:56px;height:56px;border-radius:50%;border:2px solid #C8A96A;object-fit:cover;background:#F9F4EB;flex:none}

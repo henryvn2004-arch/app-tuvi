@@ -248,6 +248,15 @@
   // trước lần vẽ đầu, để cột không giật 260px → 60px sau khi trang đã hiện.
   try { if (localStorage.getItem('sb_mini_v1') === '1') document.documentElement.classList.add('sb-mini'); } catch (e) { /* ignore */ }
 
+  // ── LỐI CHAT "HỎI THẦY" (Henry 2026-12-16: "ẩn hẳn") ──
+  // MỘT công tắc cho cả rail phải, chat-first/chat-intake, nút "✦ Hỏi", chip `[data-ask]`, lối Zalo (dẫn sang bot).
+  // Tắt = rail vẫn DỰNG (mã trang gọi Shell.* không vỡ) nhưng bị giấu bằng CSS `html:not(.chat-on)` ở `shell.css`
+  // (ẩn từ lần vẽ đầu ⇒ không CLS, `--rail-w` về 0 ⇒ cột giữa ăn hết bề rộng) và mọi lối GỌI model bị chặn ở
+  // `ask()`/`sendMsg()`. Bật lại: đổi thành true (JS gắn `html.chat-on`, CSS tự trả rail về).
+  var CHAT_ENABLED = false;
+  window.SHELL_CHAT_ENABLED = CHAT_ENABLED; // tuvi-form.js renderChat() đọc cờ này để mở form tĩnh thay hội thoại
+  if (CHAT_ENABLED) document.documentElement.classList.add('chat-on');
+
   // ── CHAT-FIRST (đảo vai Chat ↔ Workspace) ──
   // Bật per-tool bằng `window.SHELL_CHATFIRST = true` — CÙNG NẾP với
   // `SHELL_ACTIVE`/`SHELL_HISTORY`/`SHELL_INTRO` mà 53 trang đã khai sẵn.
@@ -260,13 +269,13 @@
   // BA ANH EM RUỘT, nên đảo vai = đổi `order` trong CSS, KHÔNG đụng DOM của
   // trang nào. Và `Shell.setContext()` — 51/53 trang đã gọi — rơi đúng vào
   // khoảnh khắc "dữ liệu deterministic đã tính xong", tức đúng lúc cần lật.
-  var CHATFIRST = !!window.SHELL_CHATFIRST;
+  var CHATFIRST = CHAT_ENABLED && !!window.SHELL_CHATFIRST;
   // Bước 5: hội thoại từng bước thay form tĩnh (thay vì chỉ lật vai SAU khi có
   // kết quả như CHATFIRST). Trang tự dựng câu hỏi ngay trong #chat lúc boot,
   // nên rail phải là mặt chính TỪ ĐẦU — không đợi tới setContext(). Cờ RIÊNG
   // với CHATFIRST vì mở rail sớm cho 11 trang form-tĩnh còn lại sẽ chôn form
   // thật của họ vào cột artifact hẹp trước khi có gì để lật.
-  var CHAT_INTAKE = !!window.SHELL_CHAT_INTAKE;
+  var CHAT_INTAKE = CHAT_ENABLED && !!window.SHELL_CHAT_INTAKE;
   // Màn chat trang chủ kiểu ChatGPT (`/app`, 2026-09-26): rail là CỘT CHÍNH
   // duy nhất (không `.ws`, không lớp phủ), câu đầu tiên đi qua Minh Bảo dẫn
   // đường (`navigate()`) để mời đúng thầy trước khi gọi model. Chỉ trang khai
@@ -507,21 +516,27 @@
   // `app_hist_v1_*` + `/api/tuvi-chats`). Tài khoản dồn xuống đáy, bấm mở menu.
   // Bỏ hẳn tabbar dưới đáy điện thoại: mọi đích của nó đều nằm ở đây.
   // `href` phải khớp đường dẫn mà `shell-soft-nav.js` dùng để tô mục đang mở.
+  // ĐỢT 2 (2026-12-16) — trang tập trung MỘT sản phẩm (Luận Giải Tử Vi). Lối chat "Hỏi Thầy" (nút Hỏi Thầy mới,
+  // "Gần đây", "Tất cả lượt Hỏi Thầy") và các mục phụ (Các Thầy · Báo cáo · Chu Trình Cuộc Đời — nay gộp vào Luận
+  // Giải · Nhiệm vụ · Mời bạn) chỉ bị ẨN khỏi thanh bên, KHÔNG xoá trang: URL cũ vẫn sống. Mở lại = bật cờ dưới đây
+  // (lối chat) hoặc bỏ `hidden:true` (từng mục).
+  var SB_CHAT_ENABLED = CHAT_ENABLED;
   var SB_NAV = [
     { id: 'luan-giai-tuvi', label: T('js.shell.luan-giai-sb', 'Luận Giải'), href: '/app/luan-giai-tuvi', icon: 'scroll-text' },
-    { id: 'chu-trinh-cuoc-doi', label: T('js.shell.chu-trinh-sb', 'Chu Trình Cuộc Đời'), href: '/app/chu-trinh-cuoc-doi', icon: 'hourglass' },
-    { id: 'thay', label: T('js.shell.cac-thay', 'Các Thầy'), href: '/app/thay', icon: 'users' },
-    { id: 'cong-cu', label: T('js.shell.cong-cu', 'Công cụ'), href: '/app/cong-cu', icon: 'layout-grid' },
-    { id: 'so-la-so', label: T('js.shell.la-so', 'Lá số'), href: '/app/so-la-so', icon: 'folder' },
-    { id: 'bao-cao', label: T('js.shell.bao-cao', 'Báo cáo'), href: '/app/bao-cao', icon: 'file-text' },
+    { id: 'chu-trinh-cuoc-doi', label: T('js.shell.chu-trinh-sb', 'Chu Trình Cuộc Đời'), href: '/app/chu-trinh-cuoc-doi', icon: 'hourglass', hidden: true },
+    { id: 'so-la-so', label: T('js.shell.la-so-cua-toi', 'Lá số của tôi'), href: '/app/so-la-so', icon: 'folder' },
     { id: 'thu-vien', label: T('js.shell.thu-vien', 'Thư viện'), href: '/thu-vien', icon: 'book-open' },
+    { id: 'cong-cu', label: T('js.shell.cong-cu', 'Công cụ'), href: '/app/cong-cu', icon: 'layout-grid' },
+    { id: 'thay', label: T('js.shell.cac-thay', 'Các Thầy'), href: '/app/thay', icon: 'users', hidden: true },
+    { id: 'bao-cao', label: T('js.shell.bao-cao', 'Báo cáo'), href: '/app/bao-cao', icon: 'file-text', hidden: true },
   ];
   var SB_MORE = [
-    { id: 'tro-chuyen', label: T('js.shell.tat-ca-luot-hoi-thay', 'Tất cả lượt Hỏi Thầy'), href: '/app/tro-chuyen', icon: 'message-circle' },
-    { id: 'nhiem-vu', label: T('js.shell.nhiem-vu-nhan-luong', 'Nhiệm vụ nhận Lượng'), href: '/app/ho-so#nhiemvu', icon: 'check-circle' },
-    { id: 'moi-ban', label: T('js.shell.moi-ban-be', 'Mời bạn bè'), href: '/app/ho-so#moiban', icon: 'gift' },
+    { id: 'tro-chuyen', label: T('js.shell.tat-ca-luot-hoi-thay', 'Tất cả lượt Hỏi Thầy'), href: '/app/tro-chuyen', icon: 'message-circle', hidden: !SB_CHAT_ENABLED },
+    { id: 'nhiem-vu', label: T('js.shell.nhiem-vu-nhan-luong', 'Nhiệm vụ nhận Lượng'), href: '/app/ho-so#nhiemvu', icon: 'check-circle', hidden: true },
+    { id: 'moi-ban', label: T('js.shell.moi-ban-be', 'Mời bạn bè'), href: '/app/ho-so#moiban', icon: 'gift', hidden: true },
     { id: 'nap-luong', label: T('js.shell.nap-luong', 'Nạp Lượng'), href: '/app/nap-luong', icon: 'wallet' },
   ];
+  function sbShown(it) { return !it.hidden; }
   var SB_RECENT_MAX = 20;
   var SB_MINI_KEY = 'sb_mini_v1';
   function sbItem(it, extra) {
@@ -536,18 +551,19 @@
       '<button class="sbn-ib" type="button" data-sbn="search" data-tip="' + esc(T('js.shell.tim-kiem-ctrl-k', 'Tìm kiếm (Ctrl K)')) + '" aria-label="' + esc(T('js.shell.tim-kiem', 'Tìm kiếm')) + '">' + svg('search') + '</button>' +
       '<button class="sbn-ib" type="button" data-sbn="collapse" data-tip="' + esc(T('js.shell.thu-gon-thanh-ben', 'Thu gọn thanh bên')) + '" aria-label="' + esc(T('js.shell.thu-gon-thanh-ben', 'Thu gọn thanh bên')) + '">' + svg('panel-left') + '</button>' +
       '</div><nav class="sbn-scroll" aria-label="' + esc(T('js.shell.dieu-huong', 'Điều hướng')) + '">' +
-      '<a class="sbn-item" href="' + H('/app') + '" data-sbn="new" data-tip="' + esc(T('js.shell.hoi-thay-moi', 'Hỏi Thầy mới')) + '" aria-label="' + esc(T('js.shell.hoi-thay-moi', 'Hỏi Thầy mới')) + '">' + svg('pen-line') + '<span class="sbn-tx">' + T('js.shell.hoi-thay-moi', 'Hỏi Thầy mới') + '</span></a>';
-    SB_NAV.forEach(function (it) { h += sbItem(it); });
+      (SB_CHAT_ENABLED ? '<a class="sbn-item" href="' + H('/app') + '" data-sbn="new" data-tip="' + esc(T('js.shell.hoi-thay-moi', 'Hỏi Thầy mới')) + '" aria-label="' + esc(T('js.shell.hoi-thay-moi', 'Hỏi Thầy mới')) + '">' + svg('pen-line') + '<span class="sbn-tx">' + T('js.shell.hoi-thay-moi', 'Hỏi Thầy mới') + '</span></a>' : '');
+    SB_NAV.filter(sbShown).forEach(function (it) { h += sbItem(it); });
     h += '<button class="sbn-item" type="button" data-sbn="more" aria-expanded="false">' + svg('more-horizontal') + '<span class="sbn-tx">' + T('js.shell.them', 'Thêm') + '</span></button>' +
       '<div class="sbn-more" hidden>';
-    SB_MORE.forEach(function (it) { h += sbItem(it); });
+    SB_MORE.filter(sbShown).forEach(function (it) { h += sbItem(it); });
     h += '</div>' +
-      '<div class="sbn-sec"><span>' + T('js.shell.gan-day', 'Gần đây') + '</span><a href="' + H('/app/tro-chuyen') + '">' + T('js.shell.xem-tat-ca', 'Xem tất cả') + '</a></div>' +
-      '<div class="sbn-recent" id="sbRecent"></div>' +
+      (SB_CHAT_ENABLED ?
+        '<div class="sbn-sec"><span>' + T('js.shell.gan-day', 'Gần đây') + '</span><a href="' + H('/app/tro-chuyen') + '">' + T('js.shell.xem-tat-ca', 'Xem tất cả') + '</a></div>' +
+        '<div class="sbn-recent" id="sbRecent"></div>' : '') +
       '</nav>' +
       // Thẻ QR Zalo tĩnh — chỉ máy tính (CSS ẩn trên cảm ứng/màn thấp/sb-mini).
       // `loading=lazy`: ảnh trong khối display:none không bị tải.
-      (zlSnoozed() ? '' :
+      (!CHAT_ENABLED || zlSnoozed() ? '' :
         '<div class="sbn-zalo" id="sbZalo">' +
           '<button type="button" class="zl-x" aria-label="' + esc(T('js.shell.an', 'Ẩn')) + '">✕</button>' +
           '<b>' + T('js.shell.hoi-thay-qua-zalo', 'Hỏi thầy qua Zalo') + '</b><small>' + T('js.shell.quet-ma-bang-zalo-nhan-cau', 'Quét mã bằng Zalo, nhắn câu hỏi — thầy trả lời ngay') + '</small>' +
@@ -679,6 +695,7 @@
     }).join('');
   }
   function renderSidebarRecent() {
+    if (!SB_CHAT_ENABLED) return; // Đợt 2: "Gần đây" (lượt Hỏi Thầy) đang ẩn ⇒ khỏi gọi /api/tuvi-chats
     var loc = sbRecentLocal();
     var cached = null;
     try { cached = JSON.parse(sessionStorage.getItem(SB_RECENT_SS) || 'null'); } catch (e) { /* ignore */ }
@@ -1139,7 +1156,7 @@
   function startFamilyForm(vai, v, q) {
     var chat = document.getElementById('chat');
     ensureScripts(['/tools-shared/vn-timezone.js?v=1', '/tools-shared/noi-sinh.js?v=3'], function (e1) {
-      ensureScripts(['/tuvi-form.js?v=16'], function (e2) {
+      ensureScripts(['/tuvi-form.js?v=17'], function (e2) {
         if (e1 || e2 || typeof TuviForm === 'undefined') {
           inlineErrorBubble(chat, T('js.shellui.chua-mo-duoc-form-ngay-sinh', 'chưa mở được form ngày sinh.'), '/app/so-la-so');
           return;
@@ -2552,7 +2569,7 @@
   function renderZaloBtn() {
     // `/app` (chat-home): khung giữa trống, thẻ/nút nổi đè lên ô gõ + gợi ý —
     // ở đó chỉ dùng dòng `#railZalo` ngay trên ô gõ (renderRail).
-    if (CHAT_HOME || document.getElementById('wsZaloBtn')) return;
+    if (!CHAT_ENABLED || CHAT_HOME || document.getElementById('wsZaloBtn')) return;
     var host = fabHost();
     var a = document.createElement('a');
     a.className = 'btn fbtn-zl'; a.id = 'wsZaloBtn';
@@ -3036,6 +3053,7 @@
     return null;
   }
   function moveAskToFab() {
+    if (!CHAT_ENABLED) return; // lối chat tắt: nút "✦ Hỏi" nằm yên trong .ws-actions, nơi CSS đang giấu nó
     var b = askBtnEl();
     var host = fabHost();
     if (b && b.parentNode !== host) host.appendChild(b);
@@ -5304,6 +5322,7 @@
     // Mở rail = lời mời đã được nhận → tắt orb. Nếu không tắt thì nó nhấp nháy
     // suốt cả lượt hỏi đáp, tức nài người ta làm đúng cái họ vừa làm.
     openRail: function () {
+      if (!CHAT_ENABLED) return;
       var r = document.getElementById('shell-rail'); if (r) { r.classList.add('open'); syncBackdrop(); armRailHistory(); }
       _railOpened = true; syncAskOrb();
     },
@@ -5321,8 +5340,8 @@
     // mất nội dung trang đích vừa ghi.
     _resyncTool: function () {
       ACTIVE = window.SHELL_ACTIVE || '';
-      CHATFIRST = !!window.SHELL_CHATFIRST;
-      CHAT_INTAKE = !!window.SHELL_CHAT_INTAKE;
+      CHATFIRST = CHAT_ENABLED && !!window.SHELL_CHATFIRST;
+      CHAT_INTAKE = CHAT_ENABLED && !!window.SHELL_CHAT_INTAKE;
       CHAT_HOME = !!window.SHELL_CHAT_HOME; _navDone = false; _ctxOpts = null;
       document.body.classList.toggle('chat-home', CHAT_HOME);
       if (!CHAT_HOME) document.body.classList.remove('chat-empty');
@@ -5422,7 +5441,18 @@
       b = { ngay: ngay, thang: thang, nam: nam, gioitinh: p.get('gioitinh') === 'nu' ? 'nu' : 'nam' };
       if (p.get('ten')) b.hoten = String(p.get('ten')).slice(0, 60);
       gio = parseInt(p.get('gio'), 10);
-      if (gio >= 0 && gio <= 23) { b.gioHour = gio; b.gioPhut = 0; }
+      if (gio >= 0 && gio <= 23) {
+        var phut = parseInt(p.get('phut'), 10);
+        b.gioHour = gio; b.gioPhut = phut >= 0 && phut <= 59 ? phut : 0;
+        // Nơi sinh ngoài VN (form trang chủ): `noisinh` = mã nước (NoiSinh.NUOC), `noisinhtz` = vùng (tuỳ chọn).
+        // TuviForm.setData chỉ khôi phục nơi sinh khi có `goc` (giờ GỐC tại nơi sinh) — chính là giờ trong link.
+        var ns = String(p.get('noisinh') || '').toUpperCase();
+        if (/^[A-Z]{2}$/.test(ns) && ns !== 'VN') {
+          b.noiSinh = ns;
+          if (p.get('noisinhtz')) b.noiSinhTz = String(p.get('noisinhtz')).slice(0, 64);
+          b.goc = { ngay: ngay, thang: thang, nam: nam, gioHour: b.gioHour, gioPhut: b.gioPhut };
+        }
+      }
       nx = parseInt(p.get('namxem'), 10);
       if (nx >= 2000 && nx <= 2100) b.namxem = nx;
       return b;
@@ -5549,6 +5579,7 @@
   window.Shell = Shell;
 
   function ask(text) {
+    if (!CHAT_ENABLED) return; // lối chat tắt: không mồi câu hỏi, không gọi model
     if (streaming || !ctx) return;
     var ta = document.getElementById('railInput');
     ta.value = text; sendMsg();
@@ -5667,7 +5698,7 @@
       setSend(true); renderSuggs();
     };
     ensureScripts(['/tools-shared/vn-timezone.js?v=1', '/tools-shared/noi-sinh.js?v=3'], function (e1) {
-      ensureScripts(['/tuvi-form.js?v=16'], function (e2) {
+      ensureScripts(['/tuvi-form.js?v=17'], function (e2) {
         if (e1 || e2 || typeof TuviForm === 'undefined') {
           release();
           inlineErrorBubble(chat, T('js.shellui.chua-mo-duoc-form-ngay-sinh', 'chưa mở được form ngày sinh.'), '/app/la-so');
@@ -5810,6 +5841,7 @@
   }
 
   async function sendMsg() {
+    if (!CHAT_ENABLED) return;
     if (streaming || !ctx) return;
     var input = document.getElementById('railInput');
     var text = input.value.trim();

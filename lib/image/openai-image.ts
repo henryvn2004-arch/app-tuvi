@@ -18,6 +18,8 @@
 //    gpt-image-2 hoặc nét vẽ mới không dùng được.
 // ============================================================
 
+import { assertLlmRuntime } from '@/lib/llm/runtime';
+
 const OPENAI_KEY = process.env.OPENAI_API_KEY || '';
 const OPENAI_IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL || 'gpt-image-2';
 const OPENAI_IMAGES_URL = 'https://api.openai.com/v1/images/generations';
@@ -61,6 +63,7 @@ export interface GeneratePortraitResult {
 
 /** Trả về base64 PNG (không kèm data: prefix) + usage token thật. Ném lỗi nếu API thất bại. */
 export async function generatePortraitImage(opts: GeneratePortraitOpts): Promise<GeneratePortraitResult> {
+  await assertLlmRuntime('generatePortraitImage'); // công tắc tổng llm.runtime — sinh ảnh cũng là model
   const _t0 = Date.now();
   if (!OPENAI_KEY) throw new Error('openai-image: thiếu OPENAI_API_KEY');
 

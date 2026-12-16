@@ -57,7 +57,7 @@ from (values
    'Ta là Cổ Nguyệt. Đưa ngày giờ sinh ra đây, ta lập lá số rồi cùng con soi cho kỹ gốc rễ.',
    array['laso','gio-sinh','nap-am','nguoi-khac'], 10),
 
-  ('tu-nguyen', 'Đại vận & Chu trình cuộc đời',
+  ('tu-nguyen', 'Đại vận & vận hạn',
    'Một câu, chốt luôn — không giải thích thêm.',
    'Tử Nguyên đây. Nói đại vận thì đừng vòng vo — đưa lá số, ta chốt một câu.',
    array['chu-trinh-cuoc-doi'], 20),

@@ -17,6 +17,7 @@ import {
   NHAN_TINH_CHAT_RULE,
   HOOK_CHUYEN_DOAN_RULE,
 } from '@/lib/agent/prompts';
+import { llmGateResponse } from '@/lib/llm/runtime';
 
 // ── System Prompts ─────────────────────────────────────────────────────────
 const SP_DIEN = `Bạn là chuyên gia nhân tướng học (面相學) theo truyền thống phương Đông, am hiểu Ma Y Thần Tướng (麻衣神相), Liễu Trang Thần Tướng (柳莊神相) và Thủy Kính Tập (水鏡集).
@@ -1552,5 +1553,8 @@ export async function OPTIONS() {
 // S1 (track COO) — bọc để tự ghi lượt chạy thành công/hỏng vào `events`.
 // Chỉ QUAN SÁT: ngoại lệ vẫn ném lại nguyên vẹn, Response trả về không đổi.
 export async function POST(request) {
+  // Công tắc tổng llm.runtime (lib/llm/runtime.ts): tắt ⇒ 503 `tam_ngung` TRƯỚC mọi cổng tiền/quota/model.
+  const llmOff = await llmGateResponse();
+  if (llmOff) return llmOff;
   return withToolOutcome('tuong-mat', () => runPost(request));
 }

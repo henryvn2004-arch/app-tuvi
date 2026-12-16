@@ -708,6 +708,13 @@ body.chat-home.chat-empty .rail-meter{order:6}
 .nav-sys img{width:18px;height:18px;border-radius:50%;object-fit:cover}
 /* Trang không có rail (Các Thầy, Sổ lá số…): trước đây vẫn chừa cột rail trống. */
 .shell:not(:has(> .rail)){grid-template-columns:var(--sb-w) 1fr}
+/* Lối chat "Hỏi Thầy" TẮT (Henry 2026-12-16 "ẩn hẳn"; công tắc `CHAT_ENABLED` ở shell.js — bật thì JS gắn
+   `html.chat-on`). Giấu bằng CSS chứ không bỏ DOM: mã trang vẫn gọi Shell và #chat mà không vỡ; ẩn từ lần vẽ đầu
+   nên không CLS. `--rail-w:0px` ⇒ cột rail còn 0, `.ws` ăn hết bề rộng, `.ws-fab` về sát mép phải. Chỉ giấu lối
+   DẪN vào chat (rail, nút "✦ Hỏi", chip `[data-ask]`, Zalo); nút Chia sẻ/Đăng Facebook/Tải PDF giữ nguyên. */
+html:not(.chat-on){--rail-w:0px}
+html:not(.chat-on) .rail,html:not(.chat-on) [data-ask],html:not(.chat-on) button[onclick*="openRail"],
+html:not(.chat-on) .sbn-zalo,html:not(.chat-on) .fbtn-zl,html:not(.chat-on) .zl-card,html:not(.chat-on) .rail-zalo{display:none!important}
 
 /* ── Khung kết quả kiểu artifact (Claude): nút Mở rộng / Đóng ở đầu `.ws`,
    thẻ kết quả trong chat. Chỉ desktop — điện thoại `.ws` là lớp dưới chat. */

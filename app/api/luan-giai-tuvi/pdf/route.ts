@@ -7,6 +7,7 @@ import { authUserFromRequest } from '@/lib/api/tool-helpers';
 import { renderLuanGiaiPdf } from '@/lib/pdf/luan-giai';
 import { pdfResponse } from '@/lib/pdf/signed-link';
 import { LUAN_GIAI_TUVI_PDF_FILENAME, prepareLuanGiaiTuviPdf } from '@/lib/composer/luan-giai-tuvi-pdf';
+import { orderTokenOf } from '@/lib/billing/ltv-http';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -17,9 +18,14 @@ export async function OPTIONS() {
 }
 
 export async function POST(request: NextRequest) {
-  const auth = await authUserFromRequest(request);
-  if ('error' in auth) return err(auth.error, auth.status);
-  const prep = await prepareLuanGiaiTuviPdf(auth.user.id, await parseBody(request));
+  const body = await parseBody(request);
+  // Đơn mua lẻ (Đợt 4): có mã mở lại thì không cần đăng nhập; mã phải ràng ĐÚNG slug + đơn đang `paid` (kiểm ở prepare).
+  const orderToken = orderTokenOf(request, body);
+  const auth = request.headers.get('authorization')?.replace('Bearer', '').trim() ? await authUserFromRequest(request) : null;
+  const userId = auth && !('error' in auth) ? auth.user.id : '';
+  if (!userId && !orderToken) return err(auth && 'error' in auth ? auth.error : 'Unauthorized', auth && 'error' in auth ? auth.status : 401);
+  const access = { userId, orderToken };
+  const prep = await prepareLuanGiaiTuviPdf(access, body);
   if (!prep.ok) return err(prep.error, prep.status);
   try {
     return pdfResponse(await renderLuanGiaiPdf(prep.input), LUAN_GIAI_TUVI_PDF_FILENAME);

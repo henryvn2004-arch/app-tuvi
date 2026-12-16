@@ -181,13 +181,13 @@ export function orgPublisher() {
 /** Khối "Nghiệm chứng" — neo về /phuong-phap, đặt cuối cả trang tổng lẫn trang cụm. */
 export function renderMethodBanner(): string {
   return `<div class="vd-method">
-  <p><b>Mỗi câu trả lời trên trang này đối chiếu với dữ liệu cuộc đời thực đã kiểm chứng</b>, không chỉ dựa vào cổ pháp lý thuyết — quy trình Tử Vi Nghiệm Chứng dùng hơn 270.000 hồ sơ từ AstroDataBank và hơn 2.000 quy tắc đã qua thẩm định của 10+ chuyên gia.</p>
+  <p><b>Mỗi câu trả lời trên trang này đối chiếu với dữ liệu cuộc đời thực đã kiểm chứng</b>, không chỉ dựa vào cổ pháp lý thuyết — quy trình Tử Vi Nghiệm Chứng dùng hơn 50.000 hồ sơ từ AstroDataBank và hơn 2.000 quy tắc đã qua thẩm định của 10+ chuyên gia.</p>
   <a href="/phuong-phap">Xem cách hệ thống hoạt động →</a>
 </div>`;
 }
 
 export function footerScripts(): string {
-  return `<script src="/track.js?v=8" defer></script><script src="/nav.js?v=51" defer></script>`;
+  return `<script src="/track.js?v=8" defer></script><script src="/nav.js?v=53" defer></script>`;
 }
 
 /**

@@ -285,7 +285,7 @@ ${CSS_BIEU_DO}
 <script src="/auth.js?v=13"></script>
 </head><body>
 <div id="nav-ph" style="height:60px;background:#FBFAF6"></div>
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=51" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=53" defer></script>
 <nav class="bc" aria-label="Breadcrumb"><a href="/">Trang chủ</a><span>›</span><a href="/${m.muc}">${esc(tenMuc)}</a><span>›</span><span>${esc(m.ten)}</span></nav>
 <article class="wrap">
   <header class="hero">
@@ -321,11 +321,10 @@ ${bangGioHtml(m)}
   </section>
 
   <section class="sec ask" id="hoi-thay" aria-labelledby="hoi-thay-h">
-    <h2 id="hoi-thay-h">Lá số của chính bạn nói gì?</h2>
-    <p>Hỏi Thầy đọc lá số của bạn theo cổ pháp: cung nào đang mạnh, đại vận hiện tại ra sao, năm nay nên chú ý điều gì. Hoặc lập trọn bản luận giải 23 chương như bản của ${esc(m.ten)} ở trên.</p>
+    <h2 id="hoi-thay-h">Đọc lá số của chính bạn</h2>
+    <p>Lập lá số theo cổ pháp và đọc trọn 23 chương luận giải, như bản của ${esc(m.ten)} ở trên: cung nào mạnh, đại vận hiện tại ra sao, năm nay nên chú ý điều gì. Chương 1 đọc miễn phí.</p>
     <div class="cta">
-      <a class="btn" href="/app" data-kho-cta="hoi-thay">Hỏi Thầy</a>
-      <a class="btn btn-2" href="/app/luan-giai-tuvi" data-kho-cta="luan-giai-tuvi">Luận Giải Tử Vi · 23 chương</a>
+      <a class="btn" href="/app/luan-giai-tuvi" data-kho-cta="luan-giai-tuvi">Lập lá số →</a>
     </div>
   </section>
 </article>

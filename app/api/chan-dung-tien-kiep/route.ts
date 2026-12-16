@@ -45,6 +45,7 @@ import {
 } from '@/lib/portraits/cache';
 import { requestLocale, withLang, type LangLocale } from '@/lib/llm/locale';
 import { khoiTenTheoNgonNgu } from '@/lib/engine/past-life-ten';
+import { llmGateResponse } from '@/lib/llm/runtime';
 
 
 
@@ -488,6 +489,9 @@ export async function GET(request: NextRequest) {
 // không phải một lượt chạy tool (không sinh gì, không trừ gì) — ghi nó vào sổ
 // lượt chạy là thổi mẫu số của tỉ lệ hỏng.
 export async function POST(request: NextRequest) {
+  // Công tắc tổng llm.runtime (lib/llm/runtime.ts): tắt ⇒ 503 `tam_ngung` TRƯỚC mọi cổng tiền/quota/model.
+  const llmOff = await llmGateResponse();
+  if (llmOff) return llmOff;
   const url = new URL(request.url);
   if (url.searchParams.get('preview') === '1') return runPreview(request);
   return withToolOutcome('chan-dung-tien-kiep', () => runPost(request));

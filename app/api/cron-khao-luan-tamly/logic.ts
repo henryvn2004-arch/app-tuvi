@@ -43,6 +43,7 @@ import { BRAND_FORMAT_RULES } from '@/lib/content/brand-rules';
 import { ARC_SEO_VAN_DAP, HOOK_RULES } from '@/lib/content/viral-core';
 import { initialPublishStatus } from '@/lib/content/publish-filter';
 import { getConfigValue } from '@/lib/config/appConfig';
+import { assertLlmRuntime } from '@/lib/llm/runtime';
 
 const SUPABASE_URL = process.env.SUPABASE_URL!;
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY!;
@@ -113,6 +114,7 @@ async function slugExists(slug: string) {
 }
 
 async function embedText(text: string) {
+  await assertLlmRuntime('embed:cron-khao-luan-tamly'); // công tắc tổng llm.runtime
   const res = await fetch('https://api.openai.com/v1/embeddings', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${OPENAI_KEY}` },

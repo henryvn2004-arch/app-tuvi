@@ -15,6 +15,7 @@ import { requestLocale, withLang } from '@/lib/llm/locale';
 import { authUserFromRequest, parseLlmJson } from '@/lib/api/tool-helpers';
 import { withToolOutcome } from '@/lib/ops/tool-outcome';
 import { guaOf } from '@/lib/engine/bat-trach';
+import { llmGateResponse } from '@/lib/llm/runtime';
 
 // ── LLM helper (Gemini-primary + Anthropic-backup qua lib/llm/complete) ──────
 // Nhận messages theo shape Anthropic (content = string | [{type:'image'|'text'}])
@@ -713,5 +714,8 @@ Trả về JSON thuần túy:
 // S1 (track COO) — bọc để tự ghi lượt chạy thành công/hỏng vào `events`.
 // Chỉ QUAN SÁT: ngoại lệ vẫn ném lại nguyên vẹn, Response trả về không đổi.
 export async function POST(request: NextRequest) {
+  // Công tắc tổng llm.runtime (lib/llm/runtime.ts): tắt ⇒ 503 `tam_ngung` TRƯỚC mọi cổng tiền/quota/model.
+  const llmOff = await llmGateResponse();
+  if (llmOff) return llmOff;
   return withToolOutcome('phong-thuy', () => runPost(request));
 }

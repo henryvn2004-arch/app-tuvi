@@ -12,11 +12,23 @@
 // Webhook đi cùng một cửa `settlePayPalTopup` với trình duyệt, và cửa đó chịu
 // được gọi trùng (xem `_patches/migration-paypal-webhook.sql`), nên hai đường
 // chạm cùng một đơn cùng lúc vẫn chỉ cộng Lượng MỘT lần.
+//
+// Đợt 4 (2026-12): đơn mua lẻ Luận Giải Tử Vi (`custom_id = ltv|<uuid>`) rẽ sang `handleLtv` → cửa chốt riêng
+// `settleLtvOrder` (lib/billing/ltv-orders.ts); thêm DENIED/REFUNDED cho riêng loại đơn đó. Đơn nạp Lượng không đổi.
 // ============================================================
 import { NextRequest } from 'next/server';
+import { waitUntil } from '@vercel/functions';
 import { settlePayPalTopup, verifyPayPalWebhook } from '@/lib/billing/paypal';
+import {
+  finalizeLtvPayPalOrder,
+  getLtvOrder,
+  markLtvDenied,
+  markLtvRefunded,
+  settleLtvOrder,
+} from '@/lib/billing/ltv-orders';
+import { deliverLtvOrder } from '@/lib/billing/ltv-delivery';
 
-export const maxDuration = 20;
+export const maxDuration = 60;
 
 /** Các sự kiện đáng chốt đơn. Mọi loại khác đều bỏ qua có chủ ý. */
 const HANDLED = new Set([
@@ -25,7 +37,73 @@ const HANDLED = new Set([
   // Tiền đã thu xong — chốt chặn cuối, phòng khi lượt capture của trình duyệt
   // thu được tiền rồi mới chết ở bước ghi sổ.
   'PAYMENT.CAPTURE.COMPLETED',
+  // Hai loại dưới CHỈ có tác dụng với đơn mua lẻ Luận Giải Tử Vi (`custom_id = ltv|<id>`); đơn nạp Lượng bỏ qua
+  // như trước. DENIED: ghi lại (khách còn thử nguồn tiền khác được). REFUNDED: thu hồi quyền mở bản luận.
+  'PAYMENT.CAPTURE.DENIED',
+  'PAYMENT.CAPTURE.REFUNDED',
 ]);
+
+/**
+ * Đơn mua lẻ Luận Giải Tử Vi mang `custom_id = ltv|<uuid dòng ltv_orders>` (lib/billing/ltv-orders.ts). Trả uuid đó,
+ * `''` nếu custom_id là của đơn khác (nạp Lượng: `topup-…|<userId>`), hoặc null nếu gói tin không có custom_id.
+ * Gói tin ĐÃ qua cửa chữ ký mới được đọc tới đây.
+ */
+function ltvRowIdOf(eventType: string, resource: Record<string, any>): string | null {
+  const raw =
+    eventType === 'CHECKOUT.ORDER.APPROVED' ? resource?.purchase_units?.[0]?.custom_id : resource?.custom_id;
+  if (raw == null || raw === '') return null;
+  const m = /^ltv\|([0-9a-f-]{36})$/i.exec(String(raw));
+  return m ? m[1].toLowerCase() : '';
+}
+
+/** Capture mà một refund trỏ về: link `up` = /v2/payments/captures/<id>. */
+function captureIdOfRefund(resource: Record<string, any>): string {
+  const up = (resource?.links as { rel: string; href: string }[] | undefined)?.find((l) => l.rel === 'up')?.href || '';
+  return up.split('/captures/')[1]?.split(/[/?]/)[0] || '';
+}
+
+/** Nhánh đơn mua lẻ Luận Giải Tử Vi. 5xx = trục trặc phía mình ⇒ PayPal gửi lại; còn lại 200 để PayPal thôi gửi. */
+async function handleLtv(eventType: string, rowId: string | null, resource: Record<string, any>): Promise<Response> {
+  if (eventType === 'PAYMENT.CAPTURE.REFUNDED') {
+    const captureId = captureIdOfRefund(resource);
+    const hit = captureId ? await markLtvRefunded(captureId) : false;
+    if (!hit) console.log('[paypal-webhook] REFUNDED không khớp đơn Luận Giải nào', captureId || '(không có capture id)');
+    return Response.json({ success: true, revoked: hit });
+  }
+  const order = rowId ? await getLtvOrder(rowId) : null;
+  if (!order) {
+    console.error('[paypal-webhook]', eventType, 'cho đơn Luận Giải không tồn tại', rowId);
+    return Response.json({ message: 'unknown ltv order' });
+  }
+  if (eventType === 'PAYMENT.CAPTURE.DENIED') {
+    await markLtvDenied(order.id);
+    return Response.json({ success: true });
+  }
+  let out;
+  if (eventType === 'PAYMENT.CAPTURE.COMPLETED') {
+    const ppOrder = resource?.supplementary_data?.related_ids?.order_id;
+    if (ppOrder && order.paypal_order_id && ppOrder !== order.paypal_order_id) {
+      console.error('[paypal-webhook] capture', resource?.id, 'không thuộc đơn PayPal của dòng', order.id);
+      return Response.json({ message: 'order mismatch' });
+    }
+    out = await settleLtvOrder({
+      orderId: order.id,
+      capture: { id: String(resource?.id || ''), status: String(resource?.status || ''), amount: resource?.amount },
+      origin: 'webhook',
+    });
+  } else {
+    out = await finalizeLtvPayPalOrder(order, 'webhook');
+  }
+  if (!out.ok) {
+    console.error('[paypal-webhook]', eventType, 'đơn Luận Giải', order.id, '→', out.code);
+    return Response.json({ message: out.code });
+  }
+  // Webhook là lưới đỡ: kể cả khi trình duyệt đã chốt trước ('already'), vẫn gọi giao hàng — mutex `email_log`
+  // theo id đơn bảo đảm chỉ MỘT thư, còn nếu lượt giao của trình duyệt đã chết giữa chừng thì lượt này gửi bù.
+  waitUntil(deliverLtvOrder(out.order));
+  console.log('[paypal-webhook]', eventType, 'đơn Luận Giải', order.id, out.state === 'settled' ? 'đã chốt' : 'đã chốt trước đó');
+  return Response.json({ success: true, state: out.state });
+}
 
 /** Moi order id ra khỏi resource — mỗi loại sự kiện để nó một chỗ khác nhau. */
 function orderIdOf(eventType: string, resource: Record<string, any>): string {
@@ -93,6 +171,21 @@ export async function POST(request: NextRequest) {
   // được bằng log thay vì bằng suy đoán.
   console.log('[paypal-webhook] nhận', eventType || '(không có event_type)');
   if (!HANDLED.has(eventType)) {
+    return Response.json({ message: 'ignored', eventType });
+  }
+
+  // Đơn mua lẻ Luận Giải Tử Vi đi nhánh riêng; mọi thứ khác GIỮ NGUYÊN đường nạp Lượng như trước.
+  const ltvRowId = ltvRowIdOf(eventType, event.resource || {});
+  if (ltvRowId || (ltvRowId === null && eventType === 'PAYMENT.CAPTURE.REFUNDED')) {
+    try {
+      return await handleLtv(eventType, ltvRowId, event.resource || {});
+    } catch (e) {
+      console.error('[paypal-webhook] lỗi nhánh Luận Giải', eventType, ltvRowId, e);
+      return Response.json({ error: 'ltv handler failed' }, { status: 500 });
+    }
+  }
+  if (eventType === 'PAYMENT.CAPTURE.DENIED' || eventType === 'PAYMENT.CAPTURE.REFUNDED') {
+    // Đơn nạp Lượng: hai loại này chưa bao giờ được xử lý ⇒ bỏ qua như cũ.
     return Response.json({ message: 'ignored', eventType });
   }
 

@@ -17,6 +17,7 @@ import { phanTich, railData as baziRailData } from '@/lib/bazi/phan-tich';
 import { computeTuBinh } from '@/lib/engine/tubinh';
 import { DOC_ARC_BUT_TUONG } from '@/lib/agent/prompts';
 import { requestLocale, withLang } from '@/lib/llm/locale';
+import { llmGateResponse } from '@/lib/llm/runtime';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 120;
@@ -180,5 +181,8 @@ export async function OPTIONS() {
 }
 
 export async function POST(request) {
+  // Công tắc tổng llm.runtime (lib/llm/runtime.ts): tắt ⇒ 503 `tam_ngung` TRƯỚC mọi cổng tiền/quota/model.
+  const llmOff = await llmGateResponse();
+  if (llmOff) return llmOff;
   return withToolOutcome('but-tuong', () => runPost(request));
 }

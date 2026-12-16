@@ -15,6 +15,7 @@ import { BRAND_FORMAT_RULES } from '@/lib/content/brand-rules';
 import { ARC_SEO_VAN_DAP, HOOK_RULES } from '@/lib/content/viral-core';
 import { initialPublishStatus } from '@/lib/content/publish-filter';
 import { KHAO_LUAN_CATEGORY_IDS } from '@/lib/content/khao-luan-categories';
+import { assertLlmRuntime } from '@/lib/llm/runtime';
 
 const SUPABASE_URL  = process.env.SUPABASE_URL!;
 const SUPABASE_KEY  = process.env.SUPABASE_SERVICE_KEY!;
@@ -59,6 +60,7 @@ async function slugExists(table: string, slug: string) {
 }
 
 async function embedText(text: string) {
+  await assertLlmRuntime('embed:cron-khao-luan'); // công tắc tổng llm.runtime
   const res = await fetch('https://api.openai.com/v1/embeddings', {
     method:'POST', headers:{'Content-Type':'application/json','Authorization':`Bearer ${OPENAI_KEY}`},
     body:JSON.stringify({model:'text-embedding-3-small', input:text.slice(0,8000)}),

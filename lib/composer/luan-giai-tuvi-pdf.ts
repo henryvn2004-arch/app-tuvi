@@ -10,6 +10,7 @@ import { hasAnySlugAccess, paywallDisabled } from '@/lib/billing/credits';
 import { composeLuanGiaiAll, type ComposedChapter } from '@/lib/composer';
 import { luanGiaiTuviSlug } from '@/lib/composer/luan-giai-tuvi-slug';
 import type { LuanGiaiPdfInput } from '@/lib/pdf/luan-giai';
+import { ltvOrderGrantsSlug } from '@/lib/billing/ltv-orders';
 
 export const LUAN_GIAI_TUVI_PDF_TITLE = 'Luận Giải Tử Vi';
 export const LUAN_GIAI_TUVI_PDF_FILENAME = 'luan-giai-tu-vi-minh-bao.pdf';
@@ -51,7 +52,11 @@ export function chaptersToPhans(chapters: ComposedChapter[]): { title: string; t
     .map((c) => ({ title: c.title, text: chapterToPlain(c.markdown) }));
 }
 
-export async function prepareLuanGiaiTuviPdf(userId: string, body: Record<string, unknown>): Promise<PrepareResult> {
+/** Quyền của người gọi: `userId` (đã đăng nhập, mua bằng Lượng) và/hoặc `orderToken` (đơn mua lẻ PayPal, Đợt 4).
+ *  Chuỗi trần = userId (giữ chữ ký cũ cho email-pdf). Một trong hai đủ quyền là được. */
+export type PdfAccess = string | { userId?: string; orderToken?: string };
+
+export async function prepareLuanGiaiTuviPdf(access: PdfAccess, body: Record<string, unknown>): Promise<PrepareResult> {
   const laSoText = typeof body.laSoText === 'string' ? body.laSoText : '';
   const gioiTinh = body.gioiTinh === 'nam' || body.gioiTinh === 'nu' ? body.gioiTinh : '';
   const namXem = Number(body.namXem);
@@ -60,7 +65,11 @@ export async function prepareLuanGiaiTuviPdf(userId: string, body: Record<string
   if (slug !== luanGiaiTuviSlug(laSoText, gioiTinh, namXem)) return { ok: false, status: 400, error: 'Mã lượt dùng không khớp lá số.' };
 
   // 1) CHỐT QUYỀN TRƯỚC khi soạn — khớp CHÍNH XÁC slug.
-  if (!paywallDisabled() && !(await hasAnySlugAccess(userId, [slug]))) {
+  const a = typeof access === 'string' ? { userId: access } : access;
+  const allowed =
+    (!!a.userId && (paywallDisabled() || (await hasAnySlugAccess(a.userId, [slug])))) ||
+    (!!a.orderToken && (await ltvOrderGrantsSlug(a.orderToken, slug))); // đơn mua lẻ: mã ràng ĐÚNG slug + đơn `paid`
+  if (!allowed) {
     return { ok: false, status: 402, error: 'Lượt dùng này chưa được thanh toán.' };
   }
 

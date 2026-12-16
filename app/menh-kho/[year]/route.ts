@@ -137,7 +137,7 @@ h1 em{font-style:italic;color:var(--gold)}
     <div class="rel-grid">${relLinks}</div>
   </div>
 </div>
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=51" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=53" defer></script>
 </body></html>`;
 
   return new NextResponse(html, {

@@ -11,9 +11,9 @@
 
 import { waitUntil } from '@vercel/functions';
 import { getPackage, quoteCustomUsd, quoteCustomVnd } from './packages';
-import { fireServerPurchase } from '../marketing/server-conversions';
-import { alertNewPayment } from '../admin/alert';
-import { sendInvoiceEmail } from '../email/invoice';
+// fireServerPurchase / alertNewPayment / sendInvoiceEmail nạp TRỄ (chỉ khi vừa cộng Lượng thật): `admin/alert` kéo theo
+// cả cây kênh chat + agent (mingyu-core chỉ có bản ESM) — nạp sẵn ở đầu file thì mọi module chỉ cần khoá/đơn PayPal
+// (đơn mua lẻ Luận Giải, webhook) gánh cả cây đó, và trình chạy test thuần Node không nạp nổi.
 
 // ⚠️ Mặc định là SANDBOX. Chỉ `PAYPAL_MODE=live` mới đập vào tiền thật — và
 // nhầm chiều nào cũng hỏng IM LẶNG: quên set thì khoá LIVE bắn vào sandbox
@@ -96,6 +96,126 @@ export function humanIssueMessage(issue: string): string {
     PAYPAL_ISSUE_MESSAGES[issue] ||
     'Thanh toán chưa hoàn tất. Bạn thử lại bằng thẻ hoặc nguồn tiền khác. Nếu vẫn không được, liên hệ hỗ trợ giúp chúng tôi.'
   );
+}
+
+// ── Đơn checkout dùng chung (tạo · đọc · capture) ─────────────
+// Thêm cho đơn mua lẻ "Luận Giải Tử Vi" (khách không cần tài khoản — lib/billing/ltv-orders.ts). CÙNG khoá, CÙNG
+// endpoint, CÙNG `getPayPalToken` với đường nạp Lượng: không có client PayPal thứ hai. `settlePayPalTopup` không đổi.
+
+/** Lỗi PayPal có kèm `issue` + `debug_id` (đã `console.error` lúc tạo) — nơi gọi dịch `issue` qua `humanIssueMessage`. */
+export class PayPalError extends Error {
+  constructor(
+    public status: number,
+    public issue: string,
+    public debugId: string,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+async function paypalFailure(label: string, res: Response): Promise<PayPalError> {
+  let issue = '';
+  let body = '';
+  try {
+    body = await res.text();
+    const e = JSON.parse(body) as { details?: { issue?: string }[] };
+    issue = e.details?.[0]?.issue || '';
+  } catch (e) {
+    console.error('[paypal]', label, 'thân lỗi không phải JSON', (e as Error).message);
+  }
+  const debugId = res.headers.get('paypal-debug-id') || '';
+  // `message` của PayPal là câu chung cho mọi lỗi 422 — lý do thật ở `issue`, `debug_id` là thứ hỗ trợ PayPal hỏi tới.
+  console.error(`[paypal] ${label} thất bại HTTP ${res.status} issue=${issue} debug_id=${debugId}`, body.slice(0, 800));
+  return new PayPalError(res.status, issue, debugId, `${label} failed (${res.status} ${issue})`);
+}
+
+export interface PayPalCapture {
+  id: string;
+  status: string;
+  amount?: { currency_code: string; value: string };
+  custom_id?: string;
+}
+
+/** Capture nằm trong một đơn (kết quả capture hoặc GET order), nếu có. */
+export function captureOf(order: unknown): PayPalCapture | null {
+  const o = order as { purchase_units?: { payments?: { captures?: PayPalCapture[] } }[] };
+  return o?.purchase_units?.[0]?.payments?.captures?.[0] || null;
+}
+
+/** Tạo đơn intent CAPTURE. Trả `{ id, approvalUrl }`. `requestId` ổn định ⇒ PayPal không tạo đơn trùng khi gọi lại. */
+export async function createPayPalCheckoutOrder(opts: {
+  requestId: string;
+  referenceId: string;
+  customId: string;
+  description: string;
+  amountUsd: string;
+  returnUrl: string;
+  cancelUrl: string;
+  /** 'card' ⇒ mở thẳng form thẻ (khách không cần tài khoản PayPal), cùng nghĩa `landing` của đường nạp. */
+  landing?: 'card' | 'paypal';
+}): Promise<{ id: string; approvalUrl: string }> {
+  const token = await getPayPalToken();
+  const res = await fetch(`${PAYPAL_BASE}/v2/checkout/orders`, {
+    method: 'POST',
+    cache: 'no-store',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      'PayPal-Request-Id': opts.requestId,
+    },
+    body: JSON.stringify({
+      intent: 'CAPTURE',
+      purchase_units: [
+        {
+          reference_id: opts.referenceId,
+          description: opts.description,
+          custom_id: opts.customId,
+          amount: { currency_code: PAYPAL_CURRENCY, value: opts.amountUsd },
+        },
+      ],
+      application_context: {
+        brand_name: 'Tu Vi Minh Bao',
+        landing_page: opts.landing === 'card' ? 'BILLING' : 'NO_PREFERENCE',
+        user_action: 'PAY_NOW',
+        shipping_preference: 'NO_SHIPPING',
+        return_url: opts.returnUrl,
+        cancel_url: opts.cancelUrl,
+      },
+    }),
+  });
+  if (!res.ok) throw await paypalFailure('tạo đơn', res);
+  const out = (await res.json()) as { id?: string; links?: { rel: string; href: string }[] };
+  const approvalUrl = out.links?.find((l) => l.rel === 'approve' || l.rel === 'payer-action')?.href || '';
+  if (!out.id || !approvalUrl) throw new PayPalError(502, '', res.headers.get('paypal-debug-id') || '', 'tạo đơn: thiếu id/approve');
+  return { id: out.id, approvalUrl };
+}
+
+export async function getPayPalOrder(paypalOrderId: string): Promise<Record<string, any>> {
+  const token = await getPayPalToken();
+  const res = await fetch(`${PAYPAL_BASE}/v2/checkout/orders/${encodeURIComponent(paypalOrderId)}`, {
+    cache: 'no-store',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) throw await paypalFailure('đọc đơn', res);
+  return res.json();
+}
+
+/** Capture một đơn đã duyệt. Ném PayPalError (issue ORDER_ALREADY_CAPTURED, INSTRUMENT_DECLINED…). */
+export async function capturePayPalCheckoutOrder(paypalOrderId: string, requestId: string): Promise<Record<string, any>> {
+  const token = await getPayPalToken();
+  const res = await fetch(`${PAYPAL_BASE}/v2/checkout/orders/${encodeURIComponent(paypalOrderId)}/capture`, {
+    method: 'POST',
+    cache: 'no-store',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      'PayPal-Request-Id': requestId,
+      Prefer: 'return=representation',
+    },
+  });
+  if (!res.ok) throw await paypalFailure('capture', res);
+  return res.json();
 }
 
 // ── Chốt một đơn topup ────────────────────────────────────────
@@ -241,6 +361,11 @@ export async function settlePayPalTopup(
   // Purchase sang GA4/Meta CHỈ bắn ở đây — đúng lần cộng tiền THẬT ĐẦU TIÊN,
   // dù webhook hay trình duyệt là bên gọi tới. Xem lib/marketing/server-conversions.ts.
   if (row.credited) {
+    const [{ fireServerPurchase }, { alertNewPayment }, { sendInvoiceEmail }] = await Promise.all([
+      import('../marketing/server-conversions'),
+      import('../admin/alert'),
+      import('../email/invoice'),
+    ]);
     fireServerPurchase(userId, orderId, pkg.amountVnd);
     // Henry hỏi 2026-09-08: báo ngay khi có người trả tiền (Telegram+WhatsApp).
     // `waitUntil` giữ tiến trình sống đủ để gửi xong dù caller (webhook) đã trả

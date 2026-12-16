@@ -126,6 +126,14 @@ body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--bg); color: 
   .principles { grid-template-columns:1fr; }
   .contact-box { flex-direction:column; text-align:center; }
 }
+.council-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px 12px; margin-top: 24px; }
+.council-grid a { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; text-decoration: none; }
+.council-grid img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--border), 0 0 0 4px var(--bg-soft); background: var(--bg-soft); }
+.council-grid b { font-family: 'Noto Serif', serif; font-size: 14px; font-weight: 600; color: var(--navy); }
+.council-grid span { font-size: 12px; color: var(--text-lt); line-height: 1.35; }
+@media (max-width: 600px) { .council-grid { grid-template-columns: repeat(3, 1fr); } .council-grid img { width: 60px; height: 60px; } }
+.product-box { background: var(--bg-soft); border: 1px solid var(--border-lt); border-radius: 12px; padding: 24px 28px; margin-top: 20px; }
+.product-box a.product-cta { display: inline-block; margin-top: 14px; background: var(--navy); color: #fff; font-weight: 600; font-size: 14px; padding: 11px 20px; border-radius: 8px; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -176,6 +184,43 @@ body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--bg); color: 
   </div>
 
   <div class="section">
+    <div data-i18n="home.nhom-minh-bao-vze5" class="section-label">Nhóm Minh Bảo</div>
+    <div data-i18n="about.muoi-lam-thay-moi-thay-mot" class="section-title">Mười Lăm Thầy, Mỗi Thầy Một Môn</div>
+    <div class="section-body">
+      <p data-i18n="about.minh-bao-la-mot-nhom-muoi">Minh Bảo là một nhóm mười lăm thầy. Mỗi thầy phụ trách một môn và đứng tên các bài, các công cụ của môn đó. Bấm vào từng thầy để xem hồ sơ.</p>
+    </div>
+    <div class="council-grid">
+      <a href="/app/thay/co-nguyet"><img data-i18n-attr="alt:home.thay-co-nguyet" src="/authors/co-nguyet.jpg" alt="Thầy Cổ Nguyệt" width="80" height="80" loading="lazy"><b data-i18n="home.co-nguyet">Cổ Nguyệt</b><span data-i18n="home.tu-vi-goc-luan-giai">Tử Vi gốc &amp; Luận giải</span></a>
+      <a href="/app/thay/tu-nguyen"><img data-i18n-attr="alt:home.thay-tu-nguyen" src="/authors/tu-nguyen.jpg" alt="Thầy Tử Nguyên" width="80" height="80" loading="lazy"><b data-i18n="home.tu-nguyen">Tử Nguyên</b><span data-i18n="home.dai-van-chu-trinh-cuoc-doi">Đại vận &amp; vận hạn</span></a>
+      <a href="/app/thay/nhat-nguyen"><img data-i18n-attr="alt:home.thay-nhat-nguyen" src="/authors/nhat-nguyen.jpg" alt="Thầy Nhật Nguyên" width="80" height="80" loading="lazy"><b data-i18n="home.nhat-nguyen">Nhật Nguyên</b><span data-i18n="home.van-ngan-han-chon-ngay">Vận ngắn hạn &amp; Chọn ngày</span></a>
+      <a href="/app/thay/dau-nam"><img data-i18n-attr="alt:home.thay-dau-nam" src="/authors/dau-nam.jpg" alt="Thầy Đẩu Nam" width="80" height="80" loading="lazy"><b data-i18n="home.dau-nam">Đẩu Nam</b><span data-i18n="home.tinh-duyen-hon-nhan">Tình duyên &amp; Hôn nhân</span></a>
+      <a href="/app/thay/ngoc-tinh"><img data-i18n-attr="alt:home.thay-ngoc-tinh" src="/authors/ngoc-tinh.jpg" alt="Thầy Ngọc Tinh" width="80" height="80" loading="lazy"><b data-i18n="home.ngoc-tinh">Ngọc Tinh</b><span data-i18n="home.tuong-hop-duyen-no">Tương hợp &amp; Duyên nợ</span></a>
+      <a href="/app/thay/dieu-khong"><img data-i18n-attr="alt:home.thay-dieu-khong" src="/authors/dieu-khong.jpg" alt="Thầy Diệu Không" width="80" height="80" loading="lazy"><b data-i18n="home.dieu-khong">Diệu Không</b><span data-i18n="home.su-nghiep-tien-bac">Sự nghiệp &amp; Tiền bạc</span></a>
+      <a href="/app/thay/tam-kinh"><img data-i18n-attr="alt:home.thay-tam-kinh" src="/authors/tam-kinh.jpg" alt="Thầy Tâm Kính" width="80" height="80" loading="lazy"><b data-i18n="home.tam-kinh">Tâm Kính</b><span data-i18n="home.bat-tu-ky-mon">Bát Tự &amp; Kỳ Môn</span></a>
+      <a href="/app/thay/huyen-khong"><img data-i18n-attr="alt:home.thay-huyen-khong" src="/authors/huyen-khong.jpg" alt="Thầy Huyền Không" width="80" height="80" loading="lazy"><b data-i18n="home.huyen-khong">Huyền Không</b><span data-i18n="home.phong-thuy">Phong Thủy</span></a>
+      <a href="/app/thay/bac-minh"><img data-i18n-attr="alt:home.thay-bac-minh" src="/authors/bac-minh.jpg" alt="Thầy Bắc Minh" width="80" height="80" loading="lazy"><b data-i18n="home.bac-minh">Bắc Minh</b><span data-i18n="home.xem-tuong">Xem Tướng</span></a>
+      <a href="/app/thay/linh-son"><img data-i18n-attr="alt:home.thay-linh-son" src="/authors/linh-son.jpg" alt="Thầy Linh Sơn" width="80" height="80" loading="lazy"><b data-i18n="home.linh-son">Linh Sơn</b><span data-i18n="home.su-nghiep-canh-tranh-nhan-mach">Sự nghiệp cạnh tranh &amp; Nhân mạch</span></a>
+      <a href="/app/thay/thien-an"><img data-i18n-attr="alt:home.thay-thien-an" src="/authors/thien-an.jpg" alt="Thầy Thiên Ẩn" width="80" height="80" loading="lazy"><b data-i18n="home.thien-an">Thiên Ẩn</b><span data-i18n="home.dat-ten-day-con">Đặt Tên &amp; Dạy Con</span></a>
+      <a href="/app/thay/linh-co"><img data-i18n-attr="alt:home.thay-linh-co" src="/authors/linh-co.jpg" alt="Thầy Linh Cơ" width="80" height="80" loading="lazy"><b data-i18n="home.linh-co">Linh Cơ</b><span data-i18n="home.kinh-dich-mai-hoa">Kinh Dịch &amp; Mai Hoa</span></a>
+      <a href="/app/thay/thanh-hu"><img data-i18n-attr="alt:home.thay-thanh-hu" src="/authors/thanh-hu.jpg" alt="Thầy Thanh Hư" width="80" height="80" loading="lazy"><b data-i18n="home.thanh-hu">Thanh Hư</b><span data-i18n="home.tarot-than-so">Tarot &amp; Thần Số</span></a>
+      <a href="/app/thay/thai-hu"><img data-i18n-attr="alt:home.thay-thai-hu" src="/authors/thai-hu.jpg" alt="Thầy Thái Hư" width="80" height="80" loading="lazy"><b data-i18n="home.thai-hu">Thái Hư</b><span data-i18n="about.phan-bien">Phản biện</span></a>
+      <a href="/app/thay/tinh-quang"><img data-i18n-attr="alt:home.thay-tinh-quang" src="/authors/tinh-quang.jpg" alt="Thầy Tinh Quang" width="80" height="80" loading="lazy"><b data-i18n="home.tinh-quang">Tinh Quang</b><span data-i18n="home.chiem-tinh-tay">Chiêm tinh Tây</span></a>
+    </div>
+  </div>
+
+  <div class="section">
+    <div data-i18n="about.san-pham" class="section-label">Sản phẩm</div>
+    <div data-i18n="about.mot-la-so-doc-cho-tron" class="section-title">Một Lá Số, Đọc Cho Trọn</div>
+    <div class="section-body">
+      <p data-i18n="about.tu-vi-minh-bao-tap-trung">Tử Vi Minh Bảo tập trung vào một việc: luận giải trọn một lá số Tử Vi. Từ ngày giờ sinh, hệ thống an sao theo cổ pháp, lập lá số 12 cung và dựng bản luận 23 chương: tổng quan, từng cung, chín đại vận và vận hạn năm đang xem. Mỗi đoạn luận được viết sẵn cho một đặc điểm của lá số và ghi rõ dựa trên sao nào, cung nào. Cùng một lá số luôn ra cùng một lời luận.</p>
+      <div class="product-box">
+        <p data-i18n="about.chuong-1-doc-mien-phi-tron">Chương 1 đọc miễn phí. Trọn bộ trả một lần, mở lại không tính thêm, kèm bản PDF.</p>
+        <a data-i18n="about.lap-la-so-cua-ban" class="product-cta" href="/app/luan-giai-tuvi">Lập lá số →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
     <div data-i18n="about.phuong-phap" class="section-label">Phương pháp</div>
     <div data-i18n="about.phuong-phap-luan" class="section-title">Phương Pháp Luận</div>
     <div class="section-body">
@@ -193,7 +238,7 @@ body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--bg); color: 
       <div data-i18n="about.1-nen-tang-du-lieu-thuc" class="subhead">1. Nền tảng dữ liệu thực chứng</div>
       <p data-i18n="about.chung-toi-xay-dung-he-thong">Chúng tôi xây dựng hệ thống dựa trên:</p>
       <ul>
-        <li data-i18n="about.du-lieu-ngay-gio-sinh-cua">Dữ liệu ngày, giờ sinh của hơn 270.000 cá nhân</li>
+        <li data-i18n="about.du-lieu-ngay-gio-sinh-cua">Dữ liệu ngày, giờ sinh của hơn 50.000 cá nhân, có xếp hạng độ tin cậy</li>
         <li data-i18n="about.ket-hop-voi-co-so-du">Kết hợp với cơ sở dữ liệu quốc tế từ AstroDataBank</li>
         <li data-i18n="about.doi-chieu-voi-cac-dien-bien">Đối chiếu với các diễn biến thực tế trong cuộc đời của họ</li>
       </ul>
@@ -301,7 +346,7 @@ body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--bg); color: 
       </div>
       <div class="limit-item">
         <div class="limit-num">3</div>
-        <div data-i18n="about.tri-tue-nhan-tao-chi-xu" class="limit-text">Trí tuệ nhân tạo chỉ xử lý được dựa trên dữ liệu và quy tắc đã được cung cấp. Những điều vượt ra ngoài phạm vi ấy vẫn cần đến sự cân nhắc của con người.</div>
+        <div data-i18n="about.tri-tue-nhan-tao-chi-xu" class="limit-text">Hệ thống chỉ luận được trong phạm vi dữ liệu và quy tắc đã có. Những điều vượt ra ngoài phạm vi ấy vẫn cần đến sự cân nhắc của con người.</div>
       </div>
     </div>
     <div class="quote-block" style="margin-top:24px">
@@ -349,6 +394,6 @@ body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--bg); color: 
   }
 })();
 </script>
-<script src="/nav.js?v=51"></script>
+<script src="/nav.js?v=53"></script>
 </body>
 </html>

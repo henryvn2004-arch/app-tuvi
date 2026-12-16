@@ -45,6 +45,7 @@ import { paywallDisabled, getBalance, deductCredits, logTransaction } from '@/li
 import { railFreeRemaining, railFreeConsume } from '@/lib/billing/viral-budget';
 import { usdLabel, usdPerCredit } from '@/lib/billing/packages';
 import type { ChatConfig } from '@/lib/config/appConfig';
+import { LLM_OFF_CHANNEL_MSG, llmRuntimeEnabled } from '@/lib/llm/runtime';
 
 const SITE = 'https://tuviminhbao.com';
 const ERR_MSG = 'Xin lỗi, mình gặp trục trặc khi xử lý. Bạn thử lại sau giây lát nhé.';
@@ -391,6 +392,13 @@ export async function handleChannelEvent(kit: ChannelKit, ev: ChannelEvent, cfg:
     }
   } else {
     addressMaster = detectMention(text) ?? undefined;
+  }
+
+  // ── Công tắc tổng llm.runtime (lib/llm/runtime.ts) — TRƯỚC cổng tính phí ──
+  // Tắt ⇒ không chạy model, không trừ lượt/Lượng; lệnh tài khoản ở trên vẫn chạy bình thường.
+  if (!(await llmRuntimeEnabled())) {
+    await io.sendText(ev.chatId, LLM_OFF_CHANNEL_MSG);
+    return;
   }
 
   // ── Cổng tính phí (trước khi tốn token LLM) ───────────────────────────

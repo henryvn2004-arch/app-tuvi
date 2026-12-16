@@ -16,6 +16,7 @@ import { withToolOutcome } from '@/lib/ops/tool-outcome';
 import { LUAN_ARC, MAU_ARC, DOC_ARC_TUONG_HOP, ARC_GIONG_NGU_HANH, relevantPalaces } from '@/lib/agent/prompts';
 import { khoiChuDe } from '@/lib/agent/luan-chu-de';
 import { nhanTruThang, nhanTruNam } from '@/lib/engine/diachi';
+import { llmGateResponse } from '@/lib/llm/runtime';
 
 // ─── Chat system prompts ──────────────────────────────────────
 // ⚠️ ĐÂY LÀ BẢN CHÉP TAY, đứng ngoài `buildChatContext`. Nó phục vụ khung chat
@@ -413,5 +414,8 @@ async function runPost(request: NextRequest) {
 // S1 (track COO) — bọc để tự ghi lượt chạy thành công/hỏng vào `events`.
 // Chỉ QUAN SÁT: ngoại lệ vẫn ném lại nguyên vẹn, Response trả về không đổi.
 export async function POST(request: NextRequest) {
+  // Công tắc tổng llm.runtime (lib/llm/runtime.ts): tắt ⇒ 503 `tam_ngung` TRƯỚC mọi cổng tiền/quota/model.
+  const llmOff = await llmGateResponse();
+  if (llmOff) return llmOff;
   return withToolOutcome('xem-tuoi', () => runPost(request));
 }

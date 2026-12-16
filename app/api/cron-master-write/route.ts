@@ -11,6 +11,7 @@ import { brandCheck } from '@/lib/content/brand-check';
 import { BRAND_FORMAT_RULES } from '@/lib/content/brand-rules';
 import { VIRAL_KE_CHUYEN, HOOK_RULES } from '@/lib/content/viral-core';
 import { initialPublishStatus } from '@/lib/content/publish-filter';
+import { assertLlmRuntime } from '@/lib/llm/runtime';
 
 const SUPABASE_URL  = process.env.SUPABASE_URL!;
 const SUPABASE_KEY  = process.env.SUPABASE_SERVICE_KEY!;
@@ -90,6 +91,7 @@ async function fetchMaster(masterId: string): Promise<MasterProfile | null> {
 
 // ── OpenAI embed ───────────────────────────────────────────────────────────────
 async function embedText(text: string): Promise<number[]> {
+  await assertLlmRuntime('embed:cron-master-write'); // công tắc tổng llm.runtime
   const res = await fetch('https://api.openai.com/v1/embeddings', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${OPENAI_KEY}` },

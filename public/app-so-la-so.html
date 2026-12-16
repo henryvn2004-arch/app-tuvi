@@ -9,7 +9,7 @@
 <link rel="preload" href="/fonts/noto-serif-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-serif.css?v=1" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="/fonts/noto-serif.css?v=1"></noscript>
-<link rel="stylesheet" href="/shell.css?v=79"/>
+<link rel="stylesheet" href="/shell.css?v=80"/>
 <style>
 .ws-body{padding:22px 26px 60px;max-width:760px}
 .ls-group{margin-bottom:26px}
@@ -72,10 +72,10 @@
   </main>
 </div>
 
-<script src="/nav.js?v=51" data-icons-only></script>
+<script src="/nav.js?v=53" data-icons-only></script>
 <script src="/auth.js?v=13"></script>
 <script>window.SHELL_ACTIVE='so-la-so';</script>
-<script src="/shell.js?v=165"></script>
+<script src="/shell.js?v=167"></script>
 <script>
 (function(){
   var RELATIONS = [
@@ -99,7 +99,6 @@
     { id:'huong-nghiep-tre',  get label(){ return _tvmbT('js.solaso.tool-hnt','Hướng Nghiệp Trẻ'); },    url:'/app/huong-nghiep-tre',  badge:true },
     { id:'laso',              get label(){ return _tvmbT('js.solaso.tool-lg','Luận Giải Tử Vi'); },     url:'/app/luan-giai',         badge:false },
     { id:'tu-binh',           get label(){ return _tvmbT('js.solaso.tool-tb','Tử Bình Bát Tự'); },      url:'/app/bat-tu',            badge:false },
-    { id:'chu-trinh-cuoc-doi',get label(){ return _tvmbT('js.solaso.tool-ctcd','Chu Trình Cuộc Đời'); },  url:'/app/chu-trinh-cuoc-doi',badge:false },
     { id:'van-han-nam',       get label(){ return _tvmbT('js.solaso.tool-vhn','Vận Hạn Năm'); },         url:'/app/van-han-nam',       badge:false },
   ];
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
@@ -177,7 +176,7 @@
     '<b>🎁 ' + _tvmbT('js.solaso.combo-1-t','Combo: Luận Giải + Tử Bình') + '</b><span>' + _tvmbT('js.solaso.combo-1-s','Mua gộp cả hai, giá rẻ hơn mua rời') + '</span>' +
     '</button>' +
     '<button type="button" class="ls-rep-tile" data-goto="/app/combo-tron-bo" data-chart="' + it.id + '" style="grid-column:1/-1;border-color:var(--gold-soft)">' +
-    '<b>🎁 ' + _tvmbT('js.solaso.combo-2-t','Combo: Trọn Bộ 4 Tool') + '</b><span>' + _tvmbT('js.solaso.combo-2-s','Luận Giải + Tử Bình + Chu Trình Cuộc Đời + Vận Hạn Năm') + '</span>' +
+    '<b>🎁 ' + _tvmbT('js.solaso.combo-2-t','Combo: Trọn Bộ 4 Tool') + '</b><span>' + _tvmbT('js.solaso.combo-2-s','Luận Giải + Tử Bình + Vận Hạn Năm') + '</span>' +
     '</button>';
   }
 

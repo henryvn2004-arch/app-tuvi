@@ -11,6 +11,8 @@ import { withToolOutcome } from '@/lib/ops/tool-outcome';
 import { checkRouteRate, rateLimitedResponse, requestIp } from '@/lib/ops/rate-limit';
 import { chuanHoaDauThanh } from '@/lib/vn-text';
 import { LUAN_ARC_CHUNG, MAU_ARC_CHUNG, DOC_ARC_TUBINH } from '@/lib/agent/prompts';
+import { llmRuntimeEnabled } from '@/lib/llm/runtime';
+import { llmGateResponse } from '@/lib/llm/runtime';
 
 const SUPABASE_URL = process.env.SUPABASE_URL!;
 const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY!;
@@ -308,6 +310,7 @@ async function handleChat(body: any, locale: LangLocale): Promise<Response> {
 // ─── RAG search trong tubinh_docs ──────────────────────────────
 async function searchTubinhDocs(query: string, topK = 5): Promise<string> {
   if (!query || query.length < 3) return '';
+  if (!(await llmRuntimeEnabled())) return ''; // công tắc tổng llm.runtime — embeddings cũng là token
 
   // 1. Embed query qua OpenAI text-embedding-3-small
   const embRes = await fetch('https://api.openai.com/v1/embeddings', {
@@ -723,5 +726,8 @@ async function runPost(request: NextRequest) {
 // S1 (track COO) — bọc để tự ghi lượt chạy thành công/hỏng vào `events`.
 // Chỉ QUAN SÁT: ngoại lệ vẫn ném lại nguyên vẹn, Response trả về không đổi.
 export async function POST(request: NextRequest) {
+  // Công tắc tổng llm.runtime (lib/llm/runtime.ts): tắt ⇒ 503 `tam_ngung` TRƯỚC mọi cổng tiền/quota/model.
+  const llmOff = await llmGateResponse();
+  if (llmOff) return llmOff;
   return withToolOutcome('tubinh', () => runPost(request));
 }

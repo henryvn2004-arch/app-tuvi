@@ -43,7 +43,8 @@ async function open(page: Page, url: string, fakeLocale: boolean) {
 }
 
 async function luanGiaiQueries(page: Page, fake: boolean) {
-  await open(page, '/app/luan-giai', fake);
+  // /app/luan-giai đã 308 sang /app/luan-giai-tuvi (2026-12, Gọn 0 token) — mở thẳng file cũ còn trên đĩa.
+  await open(page, '/app-luan-giai.html', fake);
   await page.waitForFunction(() => typeof (window as any).anSaoLaSo === 'function' && typeof (window as any).QUERIES === 'object');
   return page.evaluate(() => {
     const w = window as any;

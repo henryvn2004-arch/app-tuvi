@@ -203,6 +203,9 @@ Mỗi luật dưới đây sinh ra từ một lần cắn thật. Cột cuối l
 - **`} catch {}` rỗng trên đường tiền là cấm** — best-effort vẫn phải `console.error`.
 
 ### ✍️ Prompt LLM — `docs/luat/llm-prompt.md`
+- **Mọi lượt gọi model lúc chạy đi qua công tắc `llm.runtime`** (`lib/llm/runtime.ts`, THIẾU KHOÁ = TẮT). Route/tool LLM mới:
+  `llmGateResponse()` TRƯỚC cổng tiền **và** thêm tool_id vào `LLM_TOOL_IDS` (cổng trừ Lượng `/api/payment` đọc nó) —
+  thiếu là client đã trừ Lượng rồi route mới 503. `tool_pricing.enabled=false` KHÔNG chặn trừ. Nhật ký 2026-12 "Gọn 0 token".
 - **`max_tokens` KHÔNG phải trần cho phần CHỮ** — Opus 5 tự bật `thinking`, token
   nghĩ ăn CHUNG trần đó (đo: trần hiệu dụng cho văn chỉ còn **~40–55%**). Đặt trần
   mới phải cộng `THINK_BUDGET`. Đây là gốc của 7,9% phần luận bị cắt giữa câu.

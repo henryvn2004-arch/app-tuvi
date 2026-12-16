@@ -38,6 +38,7 @@ import {
   birthFromQuery,
 } from '@/lib/portraits/cache';
 import { requestLocale, withLang } from '@/lib/llm/locale';
+import { llmGateResponse } from '@/lib/llm/runtime';
 
 
 
@@ -384,6 +385,9 @@ export async function GET(request: NextRequest) {
 // Rẽ sang lượt tính thử NGAY TẠI ĐÂY, trước cả withToolOutcome — xem chú thích
 // cùng loại ở app/api/chan-dung-tien-kiep/route.ts.
 export async function POST(request: NextRequest) {
+  // Công tắc tổng llm.runtime (lib/llm/runtime.ts): tắt ⇒ 503 `tam_ngung` TRƯỚC mọi cổng tiền/quota/model.
+  const llmOff = await llmGateResponse();
+  if (llmOff) return llmOff;
   const url = new URL(request.url);
   if (url.searchParams.get('preview') === '1') return runPreview(request);
   return withToolOutcome('chan-dung-vo-chong', () => runPost(request));

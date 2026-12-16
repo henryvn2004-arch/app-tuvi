@@ -10,7 +10,7 @@
 <link rel="preload" href="/fonts/noto-serif-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-serif.css?v=1" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="/fonts/noto-serif.css?v=1"></noscript>
-<link rel="stylesheet" href="/shell.css?v=79"/>
+<link rel="stylesheet" href="/shell.css?v=80"/>
 <style>
 .ws-body{padding:22px 26px 60px;max-width:920px}
 .thay-search{width:100%;max-width:360px;border:1px solid var(--line-2);border-radius:10px;padding:9px 12px;font:inherit;font-size:13px;color:var(--heading);background:var(--white);margin-bottom:18px}
@@ -42,12 +42,12 @@
   </main>
 </div>
 
-<script src="/nav.js?v=51" data-icons-only></script>
+<script src="/nav.js?v=53" data-icons-only></script>
 <script src="/auth.js?v=13"></script>
 <script>window.SHELL_ACTIVE='thay';</script>
 <!-- boot() bên dưới cần ToolPrices ĐỒNG BỘ — để shell.js tự nạp (bất đồng bộ) thì vào thẳng /app/thay ra "Không tìm thấy thầy nào". Cùng id với shell.js/tuvi-paywall.js để không nạp hai lần. -->
 <script id="_tvmb_prices_js" src="/tool-prices.js?v=12"></script>
-<script src="/shell.js?v=165"></script>
+<script src="/shell.js?v=167"></script>
 <script src="/tools-shared/shell-soft-nav.js?v=50"></script>
 <script>
 (function(){
@@ -64,7 +64,7 @@
   // Chỉ dịch khi chữ DB còn TRÙNG câu gốc dưới đây — DB đổi chữ thì hiện chữ DB (không hiện bản dịch cũ của câu khác).
   var TR = {
     'co-nguyet': [[_tvmbT('js.thay.disc-co-nguyet', 'Tử Vi gốc & Luận giải'), 'Tử Vi gốc & Luận giải'], [_tvmbT('js.thay.tag-co-nguyet', 'Xem kỹ cái gốc trước khi luận cái ngọn.'), 'Xem kỹ cái gốc trước khi luận cái ngọn.']],
-    'tu-nguyen': [[_tvmbT('js.thay.disc-tu-nguyen', 'Đại vận & Chu trình cuộc đời'), 'Đại vận & Chu trình cuộc đời'], [_tvmbT('js.thay.tag-tu-nguyen', 'Một câu, chốt luôn — không giải thích thêm.'), 'Một câu, chốt luôn — không giải thích thêm.']],
+    'tu-nguyen': [[_tvmbT('js.thay.disc-tu-nguyen', 'Đại vận & vận hạn'), 'Đại vận & vận hạn'], [_tvmbT('js.thay.tag-tu-nguyen', 'Một câu, chốt luôn — không giải thích thêm.'), 'Một câu, chốt luôn — không giải thích thêm.']],
     'nhat-nguyen': [[_tvmbT('js.thay.disc-nhat-nguyen', 'Vận ngắn hạn & Chọn ngày'), 'Vận ngắn hạn & Chọn ngày'], [_tvmbT('js.thay.tag-nhat-nguyen', 'Còn bao lâu nữa? Đếm ngược cho con luôn.'), 'Còn bao lâu nữa? Đếm ngược cho con luôn.']],
     'dau-nam': [[_tvmbT('js.thay.disc-dau-nam', 'Tình duyên & Hôn nhân'), 'Tình duyên & Hôn nhân'], [_tvmbT('js.thay.tag-dau-nam', 'Sự thật khó nghe, nhưng con cần nghe.'), 'Sự thật khó nghe, nhưng con cần nghe.']],
     'ngoc-tinh': [[_tvmbT('js.thay.disc-ngoc-tinh', 'Tương hợp & Duyên nợ'), 'Tương hợp & Duyên nợ'], [_tvmbT('js.thay.tag-ngoc-tinh', 'So sánh với một điều con không ngờ tới.'), 'So sánh với một điều con không ngờ tới.']],

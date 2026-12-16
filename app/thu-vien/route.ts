@@ -257,7 +257,7 @@ export async function GET(): Promise<Response> {
     url: `${BASE}${s.href}`,
   })),
 })}</script>
-<link rel="stylesheet" href="/shell.css?v=79">
+<link rel="stylesheet" href="/shell.css?v=80">
 <style>
 /* Nằm TRONG khung app (sidebar chung của shell.js) — bấm "Thư viện" ở sidebar
    không còn rơi ra trang có menu ☰ riêng của nav.js. Màu dùng biến của
@@ -297,18 +297,18 @@ export async function GET(): Promise<Response> {
       </div>
       <div class="lib-grid">${cards}</div>
       <div class="lib-cta">
-        <b>Muốn xem lá số của riêng bạn?</b>
-        <p>Nhập ngày sinh — luận giải cá nhân hóa theo đúng lá số của bạn, không phải nội dung tổng hợp.</p>
-        <a href="/app?utm_source=thu-vien&utm_medium=internal&utm_campaign=library">Hỏi Thầy →</a>
+        <b>Đọc lá số của chính bạn</b>
+        <p>Nhập ngày giờ sinh để lập lá số 12 cung và đọc 23 chương luận giải. Chương 1 đọc miễn phí.</p>
+        <a href="/app/luan-giai-tuvi?utm_source=thu-vien&utm_medium=internal&utm_campaign=library">Lập lá số →</a>
       </div>
     </div>
   </main>
 </div>
 <script src="/track.js?v=8" defer></script>
-<script src="/nav.js?v=51" data-icons-only></script>
+<script src="/nav.js?v=53" data-icons-only></script>
 <script src="/auth.js?v=13"></script>
 <script>window.SHELL_ACTIVE='thu-vien';</script>
-<script src="/shell.js?v=165"></script>
+<script src="/shell.js?v=167"></script>
 </body></html>`;
 
   return new NextResponse(html, {

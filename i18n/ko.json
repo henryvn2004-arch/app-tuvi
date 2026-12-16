@@ -67,6 +67,10 @@
   "t": "저희는 다음을 바탕으로 시스템을 만듭니다:",
   "h": "eeb432ac"
  },
+ "about.chuong-1-doc-mien-phi-tron": {
+  "t": "1장은 무료로 읽을 수 있습니다. 전권은 한 번 결제하며, 다시 열어도 추가 요금이 없고 PDF가 포함됩니다.",
+  "h": "903ac468"
+ },
  "about.cong-nghe-duoc-su-dung-o": {
   "t": "여기서 기술을 쓰는 목적은:",
   "h": "93bb9357"
@@ -88,8 +92,8 @@
   "h": "e59344b7"
  },
  "about.du-lieu-ngay-gio-sinh-cua": {
-  "t": "27만 명 이상의 생년월일시 데이터",
-  "h": "b1e54c19"
+  "t": "5만 명 이상의 생년월일·출생 시 데이터 (신뢰도 등급 포함)",
+  "h": "e673a421"
  },
  "about.du-lieu-nguyen-ly-mo-hinh": {
   "t": "데이터 → 원리 → 모델 → 검증 → 해설 → 보정 — 여러 겹의 과정을 거쳐, 각 풀이가 논리적일 뿐 아니라 현실과 대조할 수 있게 합니다.",
@@ -171,6 +175,10 @@
   "t": "명반은 일어날 수 있는 경향을 비출 뿐, 바꿀 수 없는 정해진 운명이 아닙니다.",
   "h": "2f15ed93"
  },
+ "about.lap-la-so-cua-ban": {
+  "t": "명반 세우기 →",
+  "h": "88a696a9"
+ },
  "about.lien-he": {
   "t": "문의",
   "h": "603522f1"
@@ -186,6 +194,10 @@
  "about.ma-chi-dien-giai-lai-cac": {
   "t": "미리 확정된 결과를 다시 풀어 설명할 뿐입니다",
   "h": "101c64d5"
+ },
+ "about.minh-bao-la-mot-nhom-muoi": {
+  "t": "Minh Bảo는 열다섯 스승으로 이루어진 팀입니다. 스승마다 한 분야를 맡아 그 분야의 글과 도구에 이름을 올립니다. 스승을 누르면 프로필을 볼 수 있습니다.",
+  "h": "26799491"
  },
  "about.mo-dau": {
   "t": "들어가며",
@@ -207,6 +219,10 @@
   "t": "풀이 내용, 연구 방법, 시스템 이용에 관한 의견, 제안, 질문이 있으시면 언제든 연락해 주세요.",
   "h": "0b3d271b"
  },
+ "about.mot-la-so-doc-cho-tron": {
+  "t": "명반 하나를, 빠짐없이",
+  "h": "6714dd37"
+ },
  "about.mot-so-thanh-vien-theo-duoi": {
   "t": "명리 풀이를 본업으로 하는 구성원도 있고, 다양한 전문 분야 출신이지만 오랜 시간 진지하게 연구하고 실천해 온 구성원도 있습니다.",
   "h": "a852a127"
@@ -218,6 +234,10 @@
  "about.muc-tieu-la-chuyen-tu-cac": {
   "t": "목표는 고전 속에 흩어진 지식을 구조적이고 일관되며 검증 가능한 풀이 시스템으로 옮기는 것입니다.",
   "h": "fbf9c61c"
+ },
+ "about.muoi-lam-thay-moi-thay-mot": {
+  "t": "열다섯 스승, 한 사람에 한 분야",
+  "h": "0dfa6219"
  },
  "about.nguyen-tac": {
   "t": "원칙",
@@ -255,6 +275,10 @@
   "t": "베트남에서는 자미두수 연구가 오래전부터 이어져 왔습니다. 그렇기에 저희는 기본 원리로 돌아가 신중하고 체계적으로 살펴볼 필요가 있다고 봅니다.",
   "h": "8b0850cc"
  },
+ "about.phan-bien": {
+  "t": "반론 검토",
+  "h": "f03e99f6"
+ },
  "about.phan-hoi-trong-vong-24-48": {
   "t": "영업일 기준 24~48시간 내 답변",
   "h": "ff250e5f"
@@ -282,6 +306,10 @@
  "about.sai-lech-co-the-phat-sinh": {
   "t": "오차는 입력 데이터에서 생길 수 있습니다 — 부정확한 출생 시각이나 전통마다 다른 별 배치 방식 등입니다.",
   "h": "bfa633e6"
+ },
+ "about.san-pham": {
+  "t": "제품",
+  "h": "2a8479d8"
  },
  "about.sau-khi-xac-dinh-duoc-cau": {
   "t": "구조와 주요 논점이 정해진 뒤:",
@@ -336,8 +364,8 @@
   "h": "d691aa6d"
  },
  "about.tri-tue-nhan-tao-chi-xu": {
-  "t": "인공지능은 주어진 데이터와 규칙을 바탕으로만 처리할 수 있습니다. 그 범위를 벗어나는 일에는 여전히 사람의 숙고가 필요합니다.",
-  "h": "32a7ac28"
+  "t": "시스템은 가진 데이터와 규칙의 범위 안에서만 풀이할 수 있습니다. 그 밖의 일은 여전히 사람의 판단이 필요합니다.",
+  "h": "27545a19"
  },
  "about.tu-vi-dau-so": {
   "t": "紫微斗數 · 자미두수",
@@ -362,6 +390,10 @@
  "about.tu-vi-minh-bao-la-he": {
   "t": "명보 자미두수는 고법에 따른 자미두수 명반 작성과 풀이 시스템입니다. 시스템의 방법, 원칙, 정신을 알아보세요.",
   "h": "2f6ab085"
+ },
+ "about.tu-vi-minh-bao-tap-trung": {
+  "t": "Tử Vi Minh Bảo가 집중하는 것은 하나: 자미 명반 하나를 빠짐없이 풀이하는 일입니다. 생년월일과 태어난 시로 시스템이 고법에 따라 안성하고 십이궁 명반을 세워 23장 풀이서를 짭니다: 개관, 각 궁, 아홉 대한, 보고 있는 해의 운세. 문단마다 명반의 한 가지 특징에 맞춰 미리 쓰였고 어떤 별·어떤 궁에 근거하는지 밝힙니다. 같은 명반은 언제나 같은 풀이가 나옵니다.",
+  "h": "4206e628"
  },
  "about.ve-chung-toi": {
   "t": "저희에 대하여",
@@ -1411,10 +1443,6 @@
   "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">자미두수 풀이 보기 →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">자평 사주 보기 →</a>",
   "h": "4bf08a19"
  },
- "combotb.chu-trinh-cuoc-doi-9-chang": {
-  "t": "✦ <b>인생 사이클</b> — 대운 9단계, 인생의 정점과 바닥",
-  "h": "af10818a"
- },
  "combotb.combo": {
   "t": "紫微明寶 · 세트",
   "h": "da13096a"
@@ -1448,8 +1476,8 @@
   "h": "7eaa5de2"
  },
  "combotb.mua-tron-luan-giai-tu-vi": {
-  "t": "자미두수 풀이, 자평 사주, 인생 사이클, 연간 운세를 한 번에 구매하세요. 따로 사는 것보다 저렴합니다.",
-  "h": "8103dab5"
+  "t": "자미두수 풀이, 자평 사주, 연간 운세를 한 번에 구매하세요. 따로 사는 것보다 저렴합니다.",
+  "h": "2a2f426c"
  },
  "combotb.tu-binh-bat-tu-nhat-can": {
   "t": "✦ <b>자평 사주팔자</b> — 일간, 용신, 격국, 대운",
@@ -1460,8 +1488,12 @@
   "h": "4dba2179"
  },
  "combotb.xem-luan-giai-tu-vi-xem": {
-  "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">자미두수 풀이 보기 →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">자평 사주 보기 →</a> <a href=\"/app/chu-trinh-cuoc-doi\" id=\"cbLinkCtcd\">인생 사이클 보기 →</a> <a href=\"/app/van-han-nam\" id=\"cbLinkVhn\">연간 운세 보기 →</a>",
-  "h": "8849b82c"
+  "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">자미두수 풀이 보기 →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">자평 사주 보기 →</a> <a href=\"/app/van-han-nam\" id=\"cbLinkVhn\">연간 운세 보기 →</a>",
+  "h": "24518a4b"
+ },
+ "congcu.270-000-ho-so": {
+  "t": "기록 5만 건 이상",
+  "h": "06d751ae"
  },
  "congcu.3-ngay-toi": {
   "t": "앞으로 3일",
@@ -1470,6 +1502,10 @@
  "congcu.chia-se": {
   "t": "공유",
   "h": "1cb95080"
+ },
+ "congcu.cong-cu-co-phap-la-so": {
+  "t": "고법 도구: 자미 명반, 사주, 궁합, 작명, 길일 택일, 금루, 풍수. 23장 자미두수 풀이 포함, 1장은 무료.",
+  "h": "8b8e7810"
  },
  "congcu.cong-cu-tu-vi-minh-bao": {
   "t": "도구 — 명보 자미두수",
@@ -1488,8 +1524,8 @@
   "h": "c5a27e63"
  },
  "congcu.du-lieu-that-270-000-ho": {
-  "t": "<span class=\"ic\" data-icon=\"globe\"></span><b>실제 데이터</b><span>270,000+ 건의 기록</span>",
-  "h": "eb3da539"
+  "t": "<span class=\"ic\" data-icon=\"globe\"></span><b>실제 데이터</b><span>기록 5만 건 이상</span>",
+  "h": "688fad76"
  },
  "congcu.hoi-thay": {
   "t": "선생님께 묻기",
@@ -1504,12 +1540,20 @@
   "h": "14b92d4e"
  },
  "congcu.hon-270-000-la-so-nguoi": {
-  "t": "270,000+건이 넘는 실제 사람들의 명반을 검증하고, 현대적인 풀이 방법과 고학의 정수를 결합해 분석했어요. 삶에 믿을 만하고 도움이 되는 예측을 전해 드려요.",
-  "h": "4fd47b6e"
+  "t": "일대기가 붙은 생년월일·출생 시 기록 5만 건 이상. 고법 규칙 하나하나를 실제 삶과 대조하는 데 씁니다.",
+  "h": "df879882"
  },
  "congcu.khoa-hoc-tu-du-lieu-that": {
-  "t": "실제 데이터에서 나온 과학, 실제 삶을 위해",
-  "h": "9288a0c9"
+  "t": "고법을 실제 삶과 대조",
+  "h": "eb7a2b0e"
+ },
+ "congcu.luan-giai-la-so-cua-toi": {
+  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>명반 세우기 →",
+  "h": "e1d66fe0"
+ },
+ "congcu.luan-giai-tu-vi-23-chuong": {
+  "t": "<span class=\"hero-ask-ic\" data-icon=\"scroll-text\"></span> <span class=\"hero-ask-tx\"> <b>자미두수 풀이 · 23장</b> <span>십이궁 명반, 아홉 대한, 올해 운세. 1장은 무료로 읽을 수 있습니다.</span> </span> <span class=\"hero-ask-go\" aria-hidden=\"true\">→</span>",
+  "h": "72172bf0"
  },
  "congcu.moi-ngay-mot-chi-dan-song": {
   "t": "<span>하루 한 가지 안내로, 더 주도적으로 살아요</span>",
@@ -1522,6 +1566,10 @@
  "congcu.so-lieu-ngay-do-co-phap": {
   "t": "날짜별 수치는 고법으로 정확히 계산돼요 — 선생님께 물어 나만의 운세를 풀이받으세요.",
   "h": "0445852a"
+ },
+ "congcu.so-lieu-ngay-do-co-phap-anwh": {
+  "t": "<span class=\"today-hanh\" id=\"todayHanh\"></span> <span class=\"today-dot-sep\"></span> <span class=\"today-sub\" id=\"todaySub\">날마다의 수치는 고법으로 계산합니다. 명반을 세우면 당신만의 운세를 볼 수 있습니다.</span>",
+  "h": "e2759bf9"
  },
  "congcu.tai-anh-9-16": {
   "t": "9:16 이미지 받기",
@@ -2713,7 +2761,7 @@
  },
  "faqs.du-lieu-ngay-gio-sinh-cua": {
   "t": "실존 인물 27만 명 이상의 생년월일시 데이터",
-  "h": "234d93e8"
+  "h": "9fac8e86"
  },
  "faqs.du-lieu-thuc-te-giup-xac": {
   "t": "실제 데이터로 패턴을 찾아낸다",
@@ -3475,13 +3523,25 @@
   "t": "시진 보기 →",
   "h": "e1db5866"
  },
+ "home.1-chuong-van-han-nam-dang": {
+  "t": "<span class=\"c\">1장</span><span class=\"t\">보고 있는 해의 운세<small>유년·소한, 해야 할 일과 피해야 할 일</small></span><span class=\"tag tag-lock\">전권</span>",
+  "h": "74c4fb3c"
+ },
+ "home.12-chuong-muoi-hai-cung-chuc": {
+  "t": "<span class=\"c\">12장</span><span class=\"t\">십이궁<small>명궁·형제·부처·자녀·재백…</small></span><span class=\"tag tag-lock\">전권</span>",
+  "h": "e770209c"
+ },
+ "home.23-chuong-doc-tren-web-hoac": {
+  "t": "총 23장, 웹에서 읽거나 PDF로 내려받기",
+  "h": "cb71c5d2"
+ },
  "home.270-000-da-quoc-gia-da": {
-  "t": "<span><span class=\"ic\" data-icon=\"file-text\"></span>270,000+</span> <span><span class=\"ic\" data-icon=\"globe\"></span>다국적</span> <span><span class=\"ic\" data-icon=\"check\"></span>검증 완료</span>",
-  "h": "4d77621e"
+  "t": "<span><span class=\"ic\" data-icon=\"file-text\"></span>출생 시 포함</span> <span><span class=\"ic\" data-icon=\"globe\"></span>여러 나라</span> <span><span class=\"ic\" data-icon=\"check\"></span>신뢰도 등급</span>",
+  "h": "687286f6"
  },
  "home.270-000-ho-so-nguoi-that": {
-  "t": "실존 인물 기록 270,000건 이상",
-  "h": "95fd04d7"
+  "t": "출생 시가 있는 기록 5만 건 이상",
+  "h": "8ff711f5"
  },
  "home.272-783-nguoi-noi-tieng-tra": {
   "t": "유명인 272,783명. 양력이나 음력 기준으로 나와 같은 날 태어난 사람을 찾아보세요.",
@@ -3491,9 +3551,17 @@
   "t": "자미두수·사주·관상·풍수까지, 고법에 따른 50가지 도구.",
   "h": "a05551fa"
  },
+ "home.9-chuong-chin-dai-van-tung": {
+  "t": "<span class=\"c\">9장</span><span class=\"t\">아홉 대한<small>어린 시절부터 노년까지, 십 년마다의 각 단계</small></span><span class=\"tag tag-lock\">전권</span>",
+  "h": "abb6769f"
+ },
  "home.bac-minh": {
   "t": "북명",
   "h": "85833b15"
+ },
+ "home.bai-viet": {
+  "t": "글",
+  "h": "06c1894e"
  },
  "home.bai-viet-kien-thuc": {
   "t": "글 · 지식",
@@ -3506,6 +3574,14 @@
  "home.ban-dang-ban-khoan-dieu-gi": {
   "t": "요즘 어떤 점이 궁금하세요?",
   "h": "a58b1a75"
+ },
+ "home.ban-nhan-duoc-gi": {
+  "t": "받게 되는 것",
+  "h": "3c29fdb4"
+ },
+ "home.ban-pdf-giu-lai": {
+  "t": "보관용 PDF",
+  "h": "66800ac9"
  },
  "home.bat-tu-ky-mon": {
   "t": "사주 · 기문둔갑",
@@ -3535,9 +3611,17 @@
   "t": "서양 점성술",
   "h": "d690a059"
  },
+ "home.chin-chang-dai-van-tu-nho": {
+  "t": "어린 시절부터 노년까지 아홉 대한: 순탄한 시기, 조심해야 할 시기, 그리고 지금 보고 있는 해의 운세까지.",
+  "h": "2eab4e6b"
+ },
  "home.chon-cong-cu-ban-can": {
   "t": "필요한 도구를 선택하세요",
   "h": "f9cb6f65"
+ },
+ "home.chon-noi-sinh": {
+  "t": "출생지 선택",
+  "h": "630bf9e0"
  },
  "home.chu-trinh-cuoc-doi": {
   "t": "인생<br>사이클",
@@ -3551,17 +3635,33 @@
   "t": "<span><span class=\"ic\" data-icon=\"settings\"></span>표준화</span> <span><span class=\"ic\" data-icon=\"compass\"></span>다양한 유파</span>",
   "h": "272f53ac"
  },
+ "home.chuong-1-doc-mien-phi-truoc": {
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span><b>1장은 무료입니다.</b> 읽어 본 뒤 전권을 열지 정하세요.</span>",
+  "h": "fa4dd06d"
+ },
+ "home.chuong-1-mien-phi-tron-bo": {
+  "t": "<span>1장 무료</span><span class=\"dot\">·</span> <span>전권 23장: <b data-tvp-price-vnd=\"luan-giai-tuvi\"></b> (<span data-tvp-price=\"luan-giai-tuvi\">…</span> Lượng)</span>",
+  "h": "f3962db2"
+ },
+ "home.chuong-1-tong-quan-la-so": {
+  "t": "<span class=\"c\">1장</span><span class=\"t\">명반 개관<small>오행국, 명주, 명반 전체의 격</small></span><span class=\"tag tag-free\">무료</span>",
+  "h": "57a3c11f"
+ },
+ "home.chuong-dau-mien-phi": {
+  "t": "1장 무료",
+  "h": "87806ebc"
+ },
  "home.chuyen-gia-tham-dinh-doi-chieu": {
-  "t": "전문가가 풀이 하나하나를 대조하며 강점과 보완할 점을 찾아내고, 이를 바탕으로 풀이 모델을 다듬어 갑니다.",
-  "h": "e78d5a83"
+  "t": "전문가가 문단마다 다시 읽고 맞는 점과 고칠 점을 표시한 뒤 규칙을 조정합니다.",
+  "h": "b460233b"
  },
  "home.co-nguyet": {
   "t": "고월",
   "h": "c58a8850"
  },
  "home.co-so-du-lieu-la-so": {
-  "t": "믿을 수 있는 여러 출처에서 모은 검증된 명반과 인물 기록 데이터베이스입니다. 국가, 직업, 시대도 폭넓게 담았어요.",
-  "h": "bbd6f69e"
+  "t": "일대기와 신뢰도 등급이 붙은 생년월일·출생 시 기록. 여러 나라, 직업, 시대에 걸쳐 있습니다.",
+  "h": "c2297efa"
  },
  "home.con-nguoi-that": {
   "t": "실제 사람들",
@@ -3575,13 +3675,25 @@
   "t": "주요 도구",
   "h": "fac531f0"
  },
+ "home.cong-cu-mien-phi": {
+  "t": "무료 도구",
+  "h": "54206adf"
+ },
  "home.cong-tu-vi-tu-binh-tuong": {
   "t": "자미두수·사주·관상·풍수를 고법으로 풀어내는 포털. 50가지 도구로 명반 풀이, 관상, 풍수, 작명, 길일 택일, 카드 점까지. 명을 알고 때에 순응하며 나아가세요.",
   "h": "82308774"
  },
+ "home.cung-mot-la-so-luon-ra": {
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span>같은 명반은 언제나 같은 풀이, 문단마다 출처를 밝힙니다.</span>",
+  "h": "78622cfc"
+ },
  "home.dai-van-chu-trinh-cuoc-doi": {
-  "t": "대운과 인생 사이클",
-  "h": "ecf72ecb"
+  "t": "대운과 운세",
+  "h": "8ed2aa16"
+ },
+ "home.dai-van-nam-nay": {
+  "t": "대한 &amp; 올해",
+  "h": "7bbb4ca5"
  },
  "home.dang-hoat-dong": {
   "t": "운영 중",
@@ -3590,6 +3702,10 @@
  "home.dang-nhap-de-hoi-thay": {
   "t": "로그인 후 스승께 질문",
   "h": "04961b81"
+ },
+ "home.dat-la-so-canh-tieu-su": {
+  "t": "명반을 실제 일대기와 나란히 놓고 고법이 어디까지 맞는지 확인합니다.",
+  "h": "3a1478f8"
  },
  "home.dat-ten-day-con": {
   "t": "작명 · 자녀 교육",
@@ -3615,9 +3731,25 @@
   "t": "묘공",
   "h": "3bfd70d7"
  },
+ "home.doc-bai-viet": {
+  "t": "글 읽기 →",
+  "h": "7d0058a6"
+ },
  "home.doc-ngay": {
   "t": "지금 읽기 →",
   "h": "1b834375"
+ },
+ "home.doc-phan-tong-quan-la-so": {
+  "t": "먼저 명반 개관을 읽어 보세요. 사람과 일이 맞는다고 확인한 뒤에 다음을 여세요.",
+  "h": "36c6ea90"
+ },
+ "home.doc-them-truoc-khi-lap-la": {
+  "t": "명반을 세우기 전에 더 읽기",
+  "h": "32a9b31d"
+ },
+ "home.doc-tron-la-so-cua-ban": {
+  "t": "당신의 자미 명반을 고법으로 끝까지 읽기",
+  "h": "fce00308"
  },
  "home.doi-chieu": {
   "t": "대조",
@@ -3630,6 +3762,10 @@
  "home.doi-chieu-voi-cuoc-doi-thuc": {
   "t": "실제 삶과 대조하기",
   "h": "4e7d2108"
+ },
+ "home.du-12-cung": {
+  "t": "십이궁 전부",
+  "h": "ac23c36b"
  },
  "home.du-lieu": {
   "t": "데이터",
@@ -3664,8 +3800,12 @@
   "h": "c70bc83d"
  },
  "home.he-thong-duoc-xay-dung-tu": {
-  "t": "실제 데이터와, 여러 단계로 검증하는 풀이 과정을 바탕으로 만든 시스템입니다.",
-  "h": "c74f7c82"
+  "t": "풀이 규칙은 실제 삶과 대조되며 여러 단계의 검토를 거칩니다.",
+  "h": "6ca2f4b3"
+ },
+ "home.ho-va-ten-khong-bat-buoc": {
+  "t": "성명 <span class=\"opt\">(선택)</span>",
+  "h": "3fc30f08"
  },
  "home.hoac-mo-thang-la-so-tu": {
   "t": "또는 바로 열기:<a href=\"/app-luan-giai.html\">자미두수 명반</a><a href=\"/app-bat-tu.html\">사주</a><a href=\"/app-xem-tuoi.html\">부부 궁합</a><a href=\"/app-ngay-tot.html\">길일</a><a href=\"/cong-cu\">모든 도구</a>",
@@ -3688,8 +3828,8 @@
   "h": "f45234a9"
  },
  "home.huan-luyen-va-hieu-chinh-lien": {
-  "t": "지속적인 학습과 보정",
-  "h": "462ae593"
+  "t": "지속적인 조정",
+  "h": "4a3b6fcb"
  },
  "home.huyen-khong": {
   "t": "현공",
@@ -3719,6 +3859,14 @@
   "t": "모델 초기화",
   "h": "aea081f5"
  },
+ "home.khong-nho-gio-sinh-doi-chieu": {
+  "t": "태어난 시를 모르시나요? 지난 사건과 대조해 범위를 좁힙니다.",
+  "h": "950f27fb"
+ },
+ "home.khong-nho-gio-sinh-xac-dinh": {
+  "t": "태어난 시를 모르시나요? 지난 사건으로 <a href=\"/xac-dinh-gio-sinh\">출생 시 확정</a>.",
+  "h": "dfc604f5"
+ },
  "home.kinh-dich-mai-hoa": {
   "t": "주역 · 매화역수",
   "h": "2da7c604"
@@ -3726,6 +3874,10 @@
  "home.la-so": {
   "t": "명반",
   "h": "685adfe6"
+ },
+ "home.la-so-12-cung-23-chuong": {
+  "t": "십이궁 명반과 고법에 따른 23장 풀이. 1장은 무료로 읽을 수 있습니다.",
+  "h": "0fceacf6"
  },
  "home.la-so-cua-rieng-ban-duoc-luan": {
   "t": "나만의 명반을 고법에 따라 풀이합니다",
@@ -3739,6 +3891,14 @@
   "t": "유명인 명반",
   "h": "4f1a9c05"
  },
+ "home.la-so-that-da-doi-chieu": {
+  "t": "실제 삶과 대조한 실존 명반, 출생 시를 찾는 방법, 별과 격국 하나하나를 풀어 쓴 글.",
+  "h": "ccb2a8c8"
+ },
+ "home.la-so-theo-ngay-sinh-nguoi": {
+  "t": "생일별 명반, 같은 날 태어난 사람, 예시 명반.",
+  "h": "f758bc77"
+ },
  "home.la-so-tinh-san-theo-ngay": {
   "t": "생년월일별로 미리 계산해 둔 명반. 1960~2026년을 모두 담았어요.",
   "h": "31d823a9"
@@ -3747,13 +3907,29 @@
   "t": "고법에 따른 자미두수 명반",
   "h": "3afb6ceb"
  },
+ "home.lap-la-so": {
+  "t": "명반 세우기",
+  "h": "f4420a1f"
+ },
+ "home.lap-la-so-cua-toi": {
+  "t": "명반 세우기 →",
+  "h": "88a696a9"
+ },
+ "home.lap-la-so-doc-chuong-1": {
+  "t": "명반 세우고 1장 읽기 →",
+  "h": "25d7fb96"
+ },
  "home.lap-la-so-theo-cac-phuong": {
-  "t": "정통 방식으로 명반을 세우고, 데이터 처리와 정보 표준화를 거쳐 풀이의 초안까지 만들어 줍니다.",
-  "h": "51e2862c"
+  "t": "고법으로 안성하고, 데이터를 정리하고, 초기 풀이 규칙을 작성합니다.",
+  "h": "c362d3d6"
  },
  "home.lap-la-so-theo-co-phap": {
   "t": "고법으로 명반 세우기",
   "h": "cef5dbf2"
+ },
+ "home.lap-la-so-tu-vi-12": {
+  "t": "십이궁 자미 명반을 세우고 고법에 따른 23장 풀이를 끝까지 읽으세요: 개관, 각 궁, 아홉 대한, 올해 운세. 1장은 무료로 읽을 수 있습니다.",
+  "h": "cd39b0a4"
  },
  "home.linh-co": {
   "t": "영기",
@@ -3762,6 +3938,10 @@
  "home.linh-son": {
   "t": "영산",
   "h": "2a6f2364"
+ },
+ "home.loi-luan-dung-tu-co-phap": {
+  "t": "문단마다 명반의 한 가지 특징에 맞춰 미리 쓰였고, 어떤 별·어떤 궁에 근거하는지 밝힙니다. 같은 명반이면 몇 번을 열어도 같은 풀이입니다.",
+  "h": "cdce1445"
  },
  "home.luan-giai-la-so": {
   "t": "명반<br>풀이",
@@ -3775,6 +3955,10 @@
   "t": "내 명반 풀이하기 →",
   "h": "e1183c74"
  },
+ "home.luan-giai-tu-vi": {
+  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>자미두수 풀이",
+  "h": "1fc2abcb"
+ },
  "home.luong": {
   "t": "크레딧",
   "h": "6614284e"
@@ -3787,17 +3971,61 @@
   "t": "오늘의 질문 수",
   "h": "565415a7"
  },
+ "home.menh-phu-mau-phuc-duc-dien": {
+  "t": "명궁·부모·복덕·전택·관록… 궁마다 한 장씩, 그 자리의 주성·보성·사화로 읽어 냅니다.",
+  "h": "1a507d46"
+ },
  "home.moi-cung-mot-phan-luan-rieng": {
   "t": "궁마다 따로 풀이하고, 각 궁의 격국과 사화를 짚으며, 전체 PDF가 함께 제공됩니다.",
   "h": "6c2571cb"
+ },
+ "home.moi-doan-co-nguon": {
+  "t": "문단마다 출처",
+  "h": "6fcadcec"
+ },
+ "home.moi-la-so-chi-tinh-mot": {
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span>명반마다 한 번 결제, 다시 열어도 추가 요금 없음, PDF 포함.</span>",
+  "h": "04b80cd1"
+ },
+ "home.moi-thay-co-trang-ho-so": {
+  "t": "<span>스승마다 프로필 페이지가 있습니다: 맡은 분야, 읽는 방식, 쓴 글.</span> <a class=\"link-more\" href=\"/app/thay\">스승 프로필 보기 →</a>",
+  "h": "88510b77"
  },
  "home.moi-thay-phu-trach-mot-mon": {
   "t": "선생님은 각자 한 분야를 맡아 그 분야의 도구를 감수합니다. 무엇을 물으시든 그 분야 담당 선생님이 답해 드려요.",
   "h": "843f67a7"
  },
+ "home.moi-thay-phu-trach-mot-mon-5p41": {
+  "t": "스승마다 한 분야를 맡아 그 분야의 글과 도구에 이름을 올립니다.",
+  "h": "a8de8de8"
+ },
+ "home.mot-la-so-doc-cho-den": {
+  "t": "명반 하나를 끝까지 읽기",
+  "h": "b9b34922"
+ },
+ "home.muc-luc-23-chuong": {
+  "t": "<b>목차</b><span>23장</span>",
+  "h": "08e3f0d6"
+ },
+ "home.muc-luc-ban-luan": {
+  "t": "풀이서 목차",
+  "h": "98771fdd"
+ },
+ "home.muoi-lam-thay-moi-thay-mot": {
+  "t": "열다섯 스승, 한 사람에 한 분야",
+  "h": "333f3416"
+ },
  "home.nam-sau-toi-cuoi-duoc-khong": {
   "t": "<a class=\"ask-chip\" href=\"/app?q=N%C4%83m%20sau%20t%C3%B4i%20c%C6%B0%E1%BB%9Bi%20%C4%91%C6%B0%E1%BB%A3c%20kh%C3%B4ng%3F&amp;thay=dau-nam&amp;laso=1#chat\">내년에 결혼할 수 있을까요?</a> <a class=\"ask-chip\" href=\"/app?q=Ti%E1%BB%81n%20b%E1%BA%A1c%20n%C4%83m%20t%E1%BB%9Bi%20c%E1%BB%A7a%20t%C3%B4i%20ra%20sao%3F&amp;thay=dieu-khong&amp;laso=1#chat\">내년 재물운은 어떨까요?</a> <a class=\"ask-chip\" href=\"/app?q=Th%C3%A1ng%20n%C3%A0o%20t%E1%BB%91t%20%C4%91%E1%BB%83%20chuy%E1%BB%83n%20nh%C3%A0%3F&amp;thay=nhat-nguyen#chat\">이사하기 좋은 달은 언제일까요?</a> <a class=\"ask-chip\" href=\"/app?q=%C4%90%E1%BA%B7t%20t%C3%AAn%20con%20th%E1%BA%BF%20n%C3%A0o%20cho%20h%E1%BB%A3p%20m%E1%BB%87nh%3F&amp;thay=thien-an#chat\">아이 이름은 어떻게 지어야 명에 맞을까요?</a>",
   "h": "aa3a5362"
+ },
+ "home.ngay-sinh-duong-lich": {
+  "t": "생년월일 (양력)",
+  "h": "a3fccefe"
+ },
+ "home.ngay-sinh-theo-duong-lich-mat": {
+  "t": "양력 생년월일. 1분도 걸리지 않습니다.",
+  "h": "4f35676e"
  },
  "home.nghiem-chung-la-so-doi-chieu": {
   "t": "검증 — 명반과 실제 삶의 대조",
@@ -3819,6 +4047,10 @@
   "t": "안상<br>눈 관상",
   "h": "3e8f9b9f"
  },
+ "home.nhap-ngay-gio-sinh-he-thong": {
+  "t": "생년월일과 태어난 시를 입력하세요. 시스템이 고법으로 안성하고 십이궁 명반을 세워 23장으로 풀어 씁니다: 개관, 각 궁, 아홉 대한, 올해 운세.",
+  "h": "561b094d"
+ },
  "home.nhap-ngay-gio-sinh-nhom-minh-bao": {
   "t": "생년월일시를 입력하면 별을 배치해 12궁 명반을 만들고, Minh Bảo 팀이 궁마다 차례로 풀이합니다. PDF로도 내려받을 수 있습니다.",
   "h": "c4bd6ddb"
@@ -3834,6 +4066,10 @@
  "home.nhom-minh-bao": {
   "t": "<b>— 명보 팀</b>",
   "h": "b95ce2c2"
+ },
+ "home.nhom-minh-bao-vze5": {
+  "t": "Minh Bảo 팀",
+  "h": "c11156b7"
  },
  "home.phan-tich-thong-ke-do-muc": {
   "t": "<span><span class=\"ic\" data-icon=\"bar-chart-3\"></span>통계 분석</span> <span><span class=\"ic\" data-icon=\"clock\"></span>적중도 측정</span>",
@@ -3855,6 +4091,10 @@
   "t": "<span class=\"dna-process-label\"><span class=\"ic\" data-icon=\"circle-dot\"></span>데이터 처리 과정</span> <span class=\"dna-process-label muted\">실제 데이터에서 쓸모 있는 지식으로</span>",
   "h": "106123c0"
  },
+ "home.sinh-o-ngoai-viet-nam": {
+  "t": "베트남 밖에서 태어남",
+  "h": "49894ff1"
+ },
  "home.so-khop-voi-cuoc-doi-thuc": {
   "t": "실제 삶과 맞춰 보기",
   "h": "c9f085e1"
@@ -3875,6 +4115,10 @@
   "t": "직업 · 재물",
   "h": "5bdd0199"
  },
+ "home.tai-ve-hoac-nhan-qua-email": {
+  "t": "내려받거나 이메일로 받으세요. 같은 명반을 나중에 다시 열어도 추가 요금이 없습니다.",
+  "h": "a3d71df4"
+ },
  "home.tam-kinh": {
   "t": "심경",
   "h": "8c71a393"
@@ -3886,6 +4130,10 @@
  "home.tat-ca-cong-cu": {
   "t": "모든<br>도구",
   "h": "8b0b1588"
+ },
+ "home.tat-ca-cong-cu-792j": {
+  "t": "모든 도구 →",
+  "h": "c956e936"
  },
  "home.thai-hu": {
   "t": "태허",
@@ -3987,9 +4235,21 @@
   "t": "수상<br>손금 보기",
   "h": "7abfb95d"
  },
+ "home.thu-vien": {
+  "t": "자료실",
+  "h": "8bdb70c5"
+ },
  "home.thu-vien-100-000-la-so": {
   "t": "명반 라이브러리 100,000건 이상",
   "h": "65b5c446"
+ },
+ "home.thu-vien-la-so": {
+  "t": "명반 자료실",
+  "h": "6336be72"
+ },
+ "home.tim-gio-sinh": {
+  "t": "출생 시 찾기 →",
+  "h": "53793d64"
  },
  "home.tinh-duyen-hon-nhan": {
   "t": "연애 · 결혼",
@@ -4007,9 +4267,17 @@
   "t": "풀이 모델 최적화",
   "h": "dbeada75"
  },
+ "home.tong-quan-12-cung-chin-dai": {
+  "t": "개관, 십이궁, 아홉 대한, 보고 있는 해의 운세를 글로 풀고, 장마다 핵심 문장을 둡니다.",
+  "h": "2fc91d16"
+ },
  "home.tra-cuu-ngay": {
   "t": "지금 찾아보기 →",
   "h": "8651db0c"
+ },
+ "home.tron-bo-23-chuong": {
+  "t": "전권 23장",
+  "h": "67458ac6"
  },
  "home.tu-binh-bat-tu": {
   "t": "자평<br>사주",
@@ -4047,6 +4315,10 @@
   "t": "명보 자미두수 — 명리 포털",
   "h": "a9683d2d"
  },
+ "home.tu-vi-minh-bao-luan-giai": {
+  "t": "Tử Vi Minh Bảo — 고법에 따른 자미두수 풀이",
+  "h": "9839a5d8"
+ },
  "home.tu-vi-nghiem-chung": {
   "t": "자미두수 검증",
   "h": "be800e66"
@@ -4059,6 +4331,10 @@
   "t": "궁합 · 인연",
   "h": "31909263"
  },
+ "home.van-dap-ve-sao-cung-cach": {
+  "t": "별, 궁, 격국과 자주 묻는 질문에 대한 문답.",
+  "h": "3be6af94"
+ },
  "home.van-han-12-thang-toi": {
   "t": "운세<br>앞으로 12개월",
   "h": "4940088c"
@@ -4067,9 +4343,21 @@
   "t": "단기 운세 · 택일",
   "h": "8b090af4"
  },
+ "home.vao-thu-vien": {
+  "t": "자료실로 →",
+  "h": "7624253c"
+ },
  "home.vi-du-nam-toi-toi-co": {
   "t": "예: 내년에 회사를 그만두고 독립하는 게 좋을까요?",
   "h": "36855997"
+ },
+ "home.vi-sao-doc-o-day": {
+  "t": "여기서 읽는 이유",
+  "h": "f7c8fb50"
+ },
+ "home.vung": {
+  "t": "지역",
+  "h": "441b4dde"
  },
  "home.xac-dinh-gio-sinh": {
   "t": "출생 시각 알아보기 →",
@@ -4078,6 +4366,10 @@
  "home.xac-dinh-gio-sinh-632h": {
   "t": "출생 시각<br>알아보기",
   "h": "0a488c7a"
+ },
+ "home.xac-dinh-gio-sinh-xhni": {
+  "t": "출생 시 확정",
+  "h": "c3aee594"
  },
  "home.xem-cac-thay": {
   "t": "선생님들 보기 →",
@@ -4095,9 +4387,17 @@
   "t": "기록 보기 →",
   "h": "0739b410"
  },
+ "home.xem-ngay-tot-la-so-tu": {
+  "t": "<a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"calendar-days\"></span>길일 보기</a> <a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"layout-grid\"></span>자미 명반</a> <a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"home\"></span>금루</a> <a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"sun\"></span>황력</a> <a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"compass\"></span>팔택</a>",
+  "h": "798078e2"
+ },
  "home.xem-ngay-tot-xau": {
   "t": "길흉일<br>확인",
   "h": "7e13c320"
+ },
+ "home.xem-nghiem-chung": {
+  "t": "검증 사례 보기 →",
+  "h": "3b95ecd4"
  },
  "home.xem-tat-ca": {
   "t": "모두 보기 →",
@@ -9219,6 +9519,10 @@
   "t": " ({linh_vuc})",
   "h": "5b141416"
  },
+ "js.home.luan-van-cua-ban-tai": {
+  "t": ". 명반을 세우고 당신의 운세를 읽으려면:",
+  "h": "3e5f35f4"
+ },
  "js.home.luong-chao-mung": {
   "t": " 냥 환영 선물",
   "h": "8b6fe1a2"
@@ -11635,6 +11939,10 @@
   "t": "전체 보기 →",
   "h": "e330670d"
  },
+ "js.nav.bai-viet": {
+  "t": "글",
+  "h": "06c1894e"
+ },
  "js.nav.brand": {
   "t": "명보 자미두수",
   "h": "33336b26"
@@ -11654,6 +11962,10 @@
  "js.nav.cong-cu-col": {
   "t": "도구",
   "h": "a601efbf"
+ },
+ "js.nav.cong-cu-mien-phi": {
+  "t": "무료 도구",
+  "h": "54206adf"
  },
  "js.nav.cong-ty-tnhh-kira-tech-kira": {
   "t": "<strong>Công ty TNHH Kira Tech</strong><br><span class=\"dim\">(Kira Tech Company Limited)</span>",
@@ -11683,9 +11995,17 @@
   "t": "개인정보",
   "h": "7c3bbe11"
  },
+ "js.nav.foot-privacy-full": {
+  "t": "개인정보 처리방침",
+  "h": "863b2217"
+ },
  "js.nav.foot-products": {
   "t": "상품 및 서비스",
   "h": "5af2d451"
+ },
+ "js.nav.foot-refund": {
+  "t": "환불",
+  "h": "147da176"
  },
  "js.nav.foot-terms": {
   "t": "이용약관",
@@ -11699,6 +12019,10 @@
   "t": "소개",
   "h": "20855749"
  },
+ "js.nav.gioi-thieu-top": {
+  "t": "소개",
+  "h": "f4272d6e"
+ },
  "js.nav.hoi-thay": {
   "t": "선생님께 묻기",
   "h": "c9ffbbaf"
@@ -11707,13 +12031,25 @@
   "t": "둘러보기",
   "h": "2dcfd93c"
  },
+ "js.nav.kham-pha-col": {
+  "t": "둘러보기",
+  "h": "db9524f1"
+ },
  "js.nav.lap-la-so": {
   "t": "명반 세우기",
   "h": "3501b515"
  },
+ "js.nav.lap-la-so-cta": {
+  "t": "명반 세우기",
+  "h": "f4420a1f"
+ },
  "js.nav.lien-he": {
   "t": "문의",
   "h": "4df839b4"
+ },
+ "js.nav.luan-giai-tu-vi": {
+  "t": "자미두수 풀이",
+  "h": "ab5a4607"
  },
  "js.nav.menh-kho": {
   "t": "명고",
@@ -11750,6 +12086,10 @@
  "js.nav.phong-thuy-qua-anh": {
   "t": "사진으로 보는 풍수",
   "h": "366d93c7"
+ },
+ "js.nav.phuong-phap": {
+  "t": "방법론",
+  "h": "4f7ecd74"
  },
  "js.nav.phuong-phap-do-tin-cay": {
   "t": "방법과 신뢰도",
@@ -11806,6 +12146,18 @@
  "js.nav.thu-vien-ban-luan-da-chia": {
   "t": "라이브러리 — 공유된 풀이서",
   "h": "017d8d21"
+ },
+ "js.nav.thu-vien-col": {
+  "t": "자료실",
+  "h": "4d885bf7"
+ },
+ "js.nav.thu-vien-la-so": {
+  "t": "명반 자료실",
+  "h": "6336be72"
+ },
+ "js.nav.thu-vien-top": {
+  "t": "자료실",
+  "h": "8bdb70c5"
  },
  "js.nav.toa-nha-master-building-41-43": {
   "t": "Master Building (41-43 Tran Cao Van),<br>호찌민시 3군 쑤언호아 동",
@@ -15306,6 +15658,10 @@
  "js.shell.la-so": {
   "t": "명반",
   "h": "685adfe6"
+ },
+ "js.shell.la-so-cua-toi": {
+  "t": "내 명반",
+  "h": "b51de48a"
  },
  "js.shell.luan-giai-sb": {
   "t": "풀이",
@@ -20100,8 +20456,8 @@
   "h": "c69e7864"
  },
  "js.solaso.combo-2-s": {
-  "t": "자미두수 풀이 + 사주 + 인생 사이클 + 연운",
-  "h": "12345b3e"
+  "t": "자미두수 풀이 + 사주 + 연운",
+  "h": "e346c397"
  },
  "js.solaso.combo-2-t": {
   "t": "콤보: 4개 도구 풀세트",
@@ -23008,8 +23364,8 @@
   "h": "d690a059"
  },
  "js.thay.disc-tu-nguyen": {
-  "t": "대운과 인생 사이클",
-  "h": "8dfa0970"
+  "t": "대운과 운세",
+  "h": "1d5e0985"
  },
  "js.thay.greet-bac-minh": {
   "t": "북명이다. 사진을 보내거나 얼굴 생김새, 걸음걸이를 말로 들려 다오 — 관상을 봐 주마.",
@@ -27449,7 +27805,7 @@
  },
  "ld.faqs.6": {
   "t": "절대적인 결론을 내리는 시스템은 없습니다. 명보 자미두수는 실제 27만 명 이상의 생년월일시 데이터에 국제 데이터베이스 AstroDataBank를 결합하고, 실제 전개와 대조해 만들어졌습니다. 근거는 더 탄탄하지만, 여전히 가치 있는 참고 자료로 보시는 것이 좋습니다.",
-  "h": "4ca0eca8"
+  "h": "6e2d4cd7"
  },
  "ld.faqs.7": {
   "t": "시스템은 어떻게 작동하나요?",
@@ -27470,6 +27826,22 @@
  "ld.home.10": {
   "t": "자미두수·명리·운세에 관심 있는 분",
   "h": "e7968823"
+ },
+ "ld.home.11": {
+  "t": "고법에 따른 자미두수 풀이: 십이궁 명반, 23장 풀이",
+  "h": "48428a27"
+ },
+ "ld.home.12": {
+  "t": "고법에 따른 자미두수 풀이 — 십이궁 명반, 아홉 대한, 해마다의 운세",
+  "h": "c1603aa5"
+ },
+ "ld.home.13": {
+  "t": "고법에 따른 자미두수 명반을 온라인으로 — 정확한 안성, 십이궁·아홉 대한·해마다의 소한·특수 격국 분석. 23장 전권 풀이, 1장은 무료로 읽을 수 있습니다.",
+  "h": "e85efe0c"
+ },
+ "ld.home.14": {
+  "t": "23장 전권 풀이, 1장 무료",
+  "h": "9e48d619"
  },
  "ld.home.2": {
   "t": "50가지 도구를 모은 명리 포털 — 자미두수·자평·관상·풍수를 고법으로",
@@ -27600,8 +27972,12 @@
   "h": "fe4244f3"
  },
  "ld.phuongphap.3": {
-  "t": "검증된 생년월일시 기록 27만 건 이상에, 정치·과학·예술·비즈니스 등 여러 분야 인물의 이력과 삶의 전개 데이터를 결합했습니다.",
-  "h": "029a3ae7"
+  "t": "신뢰도 등급이 붙은 생년월일·출생 시 기록 5만 건 이상과, 정치, 과학, 예술, 비즈니스 등 여러 분야 인물의 일대기와 삶의 사건.",
+  "h": "ddca6786"
+ },
+ "ld.phuongphap.4": {
+  "t": "세운 명반에서 시스템의 조립기가 명반에 있는 별·궁·사화·대한에 맞는 풀이 문단만 골라 23장으로 배열합니다: 개관, 십이궁, 아홉 대한, 보고 있는 해의 운세. 문단마다 그것을 낳은 고법 규칙과 연결되어 있어, 같은 명반은 언제나 같은 풀이가 나옵니다.",
+  "h": "b29f2a43"
  },
  "lienhe.24-48-gio": {
   "t": "24~48시간",
@@ -29820,8 +30196,8 @@
   "h": "2bea45aa"
  },
  "ppx.270-000-ho-so-nhan-vat": {
-  "t": "<b>270,000+</b><span>건의 실존 인물 기록(AstroDataBank)</span>",
-  "h": "249ccdc9"
+  "t": "<b>5만+</b><span>실존 인물 기록 (AstroDataBank 제공)</span>",
+  "h": "72acacde"
  },
  "ppx.5-buoc-tao-nen-moi-ban": {
   "t": "각 풀이를 만드는 5단계: 명반 작성, 실증 대조, 전문가 검증, 모델 보정, 말로 풀어 설명.",
@@ -29847,13 +30223,17 @@
   "t": "4단계: 모델을 계속 학습·갱신 — 학습, 시험과 평가, 개선을 반복해 실제로 쓸 수 있는 완성된 풀이 모델로",
   "h": "45f6ed84"
  },
+ "ppx.buoc-5-ghep-cac-doan-luan": {
+  "t": "5단계: 검증된 풀이 문단을 엮어 완성된 풀이서로 사용자에게 제시",
+  "h": "6de188a0"
+ },
  "ppx.buoc-5-llm-chuyen-doi-ket": {
   "t": "5단계: LLM이 모델 결과를 자연어로 바꾸어 명확하고 개인화된 해설로 만들고, 완성된 풀이를 사용자에게 보여 줌",
   "h": "d5b4c8b7"
  },
  "ppx.cac-quy-tac-da-duoc-chuyen": {
-  "t": "전문가 심사를 거친 규칙은 다시 모델로 들어가 학습이 이어집니다. 시스템은 새로운 실제 명반(표본 외)으로 계속 시험하고, 최적의 정확도에 이를 때까지 개선 주기를 반복합니다.",
-  "h": "d91af071"
+  "t": "전문가가 검증한 규칙은 풀이 자료실로 되돌아갑니다. 시스템은 규칙 작성에 쓰지 않은 새 실제 명반으로 계속 검사하며 조정 과정을 반복합니다.",
+  "h": "44bcec52"
  },
  "ppx.cach-he-thong-hoat-dong": {
   "t": "시스템 작동 방식",
@@ -29867,9 +30247,21 @@
   "t": "시스템 작동 방식 — 자미두수 검증",
   "h": "2384f4b7"
  },
+ "ppx.cap-nhat-va-cai-tien-mo": {
+  "t": "모델 갱신과 개선",
+  "h": "c6abdf76"
+ },
  "ppx.chi-nhung-ket-luan-da-duoc": {
   "t": "검증된 결론만.",
   "h": "34eb8158"
+ },
+ "ppx.chuyen-gia-tu-vi-tham-gia": {
+  "t": "검증에 참여하는 자미두수 전문가",
+  "h": "9c89229a"
+ },
+ "ppx.da-duoc-kiem-chung": {
+  "t": "신뢰도 등급이 붙은",
+  "h": "bd184969"
  },
  "ppx.dien-giai-ket-qua-thanh-loi": {
   "t": "결과를 자연스러운 말로 해설",
@@ -29883,17 +30275,37 @@
   "t": "검증된 실제 데이터와 대조",
   "h": "539cfe91"
  },
+ "ppx.ghep-ban-luan-23-chuong-tu": {
+  "t": "검증된 규칙으로 23장 풀이서를 엮기",
+  "h": "9133324c"
+ },
  "ppx.he-thong-su-dung-hon-270": {
-  "t": "시스템은 <b>AstroDataBank</b>의 <b>검증된</b> 출생 기록 27만 건 이상을 쓰며, 정치·과학·예술·비즈니스 등 여러 분야 인물의 전기와 인생 사건 데이터와 결합합니다.",
-  "h": "c3cee5bc"
+  "t": "시스템은 <b>AstroDataBank</b>의 <b>신뢰도 등급이 붙은</b> 생년월일·출생 시 기록 5만 건 이상을 쓰며, 정치, 과학, 예술, 비즈니스 등 여러 분야 인물의 일대기와 삶의 사건을 함께 씁니다.",
+  "h": "9aba169f"
  },
  "ppx.hieu-chinh-va-toi-uu-mo": {
   "t": "최종 모델 보정과 최적화",
   "h": "5af8fc01"
  },
+ "ppx.ho-so-nhan-vat-thuc-da": {
+  "t": "출생 시와 일대기가 있는 기록",
+  "h": "49ce71e8"
+ },
+ "ppx.ho-so-nhan-vat-thuc-tu": {
+  "t": "실존 인물 기록 (AstroDataBank 제공)",
+  "h": "4809fb47"
+ },
  "ppx.input-bo-quy-tac-da-tham": {
   "t": "<span>입력: 심사된 규칙 세트</span><span class=\"out\">출력: 완성된 풀이 모델</span>",
   "h": "93067baf"
+ },
+ "ppx.input-bo-quy-tac-da-tham-urvl": {
+  "t": "입력: 검증된 규칙집",
+  "h": "218aa8ce"
+ },
+ "ppx.input-ket-qua-doi-chieu": {
+  "t": "입력: 대조 결과",
+  "h": "424cd439"
  },
  "ppx.input-ket-qua-doi-chieu-output": {
   "t": "<span>입력: 대조 결과</span><span class=\"out\">출력: 전문가가 심사한 규칙 세트</span>",
@@ -29903,17 +30315,33 @@
   "t": "<span>입력: 모델의 결과</span><span class=\"out\">출력: 완성된 풀이</span>",
   "h": "b6d766a4"
  },
+ "ppx.input-la-so-da-an-bo": {
+  "t": "<span>입력: 세운 명반 + 검증된 규칙집</span><span class=\"out\">출력: 23장 풀이서, 문단마다 출처</span>",
+  "h": "cecf4bce"
+ },
  "ppx.input-luan-giai-so-khai-du": {
   "t": "<span>입력: 초기 풀이 + 실제 인생 데이터</span><span class=\"out\">출력: 정확도 평가, 오류 발견, 개선 제안</span>",
   "h": "1c5a4557"
+ },
+ "ppx.input-luan-giai-so-khai-du-nta4": {
+  "t": "입력: 초기 풀이 + 실제 삶 데이터",
+  "h": "be2f113b"
  },
  "ppx.input-ngay-gio-sinh-co-thu": {
   "t": "<span>입력: 생년월일시 + 자미두수 고서·자료</span><span class=\"out\">출력: 명반 + 초기 풀이 규칙 세트</span>",
   "h": "f3dd6403"
  },
+ "ppx.input-ngay-gio-sinh-co-thu-wds3": {
+  "t": "입력: 생년월일과 태어난 시 + 고서, 자미두수 문헌",
+  "h": "bcb77f43"
+ },
  "ppx.ket-hop-du-lieu-co-phap": {
   "t": "<span class=\"ic\" data-icon=\"shield-check\"></span>데이터 – 고법 – 전문가 – AI의 결합",
   "h": "a6c14499"
+ },
+ "ppx.ket-hop-du-lieu-co-phap-svtm": {
+  "t": "<span class=\"ic\" data-icon=\"shield-check\"></span>데이터 – 고법 – 전문가의 결합",
+  "h": "7db0fdeb"
  },
  "ppx.ket-qua-sau-doi-chieu-duoc": {
   "t": "대조 후 결과는 연구자, 자미두수가, 현학가로 이루어진 전문가 팀에 보내져, 각 풀이 규칙의 신뢰도를 토론·평가하고 결론짓습니다.",
@@ -29935,6 +30363,10 @@
   "t": "명반 작성과 초기 풀이 모델 구축",
   "h": "8b5789c7"
  },
+ "ppx.lien-tuc": {
+  "t": "지속",
+  "h": "557f07e9"
+ },
  "ppx.lien-tuc-cap-nhat-va-cai": {
   "t": "<b>지속적으로</b><span>모델을 갱신·개선</span>",
   "h": "b810dcc9"
@@ -29955,13 +30387,41 @@
   "t": "이 시스템이 당신의 명반으로 어떻게 작동하는지 보고 싶나요?",
   "h": "afe4354a"
  },
+ "ppx.nguon-du-lieu": {
+  "t": "데이터 출처",
+  "h": "352df97e"
+ },
  "ppx.nguon-du-lieu-270-000-ho": {
-  "t": "<span class=\"pm-source-eyebrow\">데이터 출처</span><b>270,000+</b><span>건의 검증된 실존 인물 기록</span>",
-  "h": "303ab3fd"
+  "t": "<span class=\"pm-source-eyebrow\">데이터 출처</span><b>5만+</b><span>출생 시와 일대기가 있는 기록</span>",
+  "h": "57fb4630"
+ },
+ "ppx.output-bo-quy-tac-duoc-tham": {
+  "t": "출력: 전문가가 검증한 규칙집",
+  "h": "f1941741"
+ },
+ "ppx.output-danh-gia-do-chinh-xac": {
+  "t": "출력: 정확도 평가, 오류 발견, 개선 제안",
+  "h": "e03e7265"
+ },
+ "ppx.output-la-so-tap-quy-tac": {
+  "t": "출력: 명반 + 초기 풀이 규칙집",
+  "h": "8148d930"
+ },
+ "ppx.output-mo-hinh-luan-giai-hoan": {
+  "t": "출력: 완성된 풀이 모델",
+  "h": "628f9763"
  },
  "ppx.quay-lai-trang-chu": {
   "t": "← 홈으로 돌아가기",
   "h": "11355810"
+ },
+ "ppx.quy-tac-luan-giai-da-duoc": {
+  "t": "검증된 풀이 규칙",
+  "h": "ea611d5f"
+ },
+ "ppx.tu-la-so-da-an-bo": {
+  "t": "세운 명반에서 조립기가 명반에 있는 별·궁·사화·대한에 맞는 풀이 문단만 골라 23장으로 배열합니다: 개관, 십이궁, 아홉 대한, 보고 있는 해의 운세. 문단마다 그것을 낳은 고법 규칙과 연결되어 있어, 같은 명반이면 몇 번을 열어도 같은 풀이입니다. 1장은 무료로 읽을 수 있습니다.",
+  "h": "10488151"
  },
  "ppx.tu-thong-tin-ngay-gio-sinh": {
   "t": "생년월일시 정보로 시스템이 고법에 따라 자미두수 명반을 세우고, 자미두수·현학 서적과 자료를 바탕으로 명반의 요소들을 풀이·해설합니다.",
@@ -31350,6 +31810,10 @@
  "taikhoan.luan-giai-chi-tiet-la-so": {
   "t": "\"내 명반을 자세히 풀이해 줘\"",
   "h": "daab7a26"
+ },
+ "taikhoan.luan-giai-tu-vi": {
+  "t": "<span data-icon=\"scroll-text\"></span><span class=\"ml-tx\">자미두수 풀이</span><span class=\"ml-go\">→</span>",
+  "h": "b093221a"
  },
  "taikhoan.luot-hoi-thay": {
   "t": "<span data-icon=\"message-circle\"></span><span class=\"ml-tx\">선생님께 물은 기록</span><span class=\"ml-go\">→</span>",

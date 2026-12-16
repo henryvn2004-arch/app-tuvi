@@ -226,3 +226,51 @@ test('đọc công tắc ném lỗi ⇒ cứ chạy bình thường (người đ
   expect((await res.json()).chapters).toHaveLength(23);
   expect(net.addCredits).toHaveLength(0);
 });
+
+// ── Chương 1 miễn phí (`preview:true`): không đăng nhập, không chạm sổ tiền, chương khoá không rời server ──
+test('XEM THỬ không đăng nhập ⇒ 200, đúng chương 1 có chữ, 22 chương còn lại CHỈ có mục lục, không đụng sổ tiền', async () => {
+  const res = await call(good({ preview: true, slug: undefined }), null);
+  expect(res.status).toBe(200);
+  const d = await res.json();
+  expect(d.preview).toBe(true);
+  expect(d.chapters).toHaveLength(1);
+  expect(d.chapters[0].n).toBe(1);
+  expect(d.chapters[0].markdown.trim().length).toBeGreaterThan(100);
+  expect(d.locked.map((c: { n: number }) => c.n)).toEqual(Array.from({ length: 22 }, (_, i) => i + 2));
+  for (const c of d.locked) {
+    expect(Object.keys(c).sort()).toEqual(['key', 'n', 'title']);
+    expect(c.title).toBeTruthy();
+  }
+  expect(net.calls.some((u) => u.includes('credit_transactions') || u.includes('add_credits'))).toBe(false);
+  expect(net.addCredits).toHaveLength(0);
+});
+
+test('XEM THỬ: chữ của chương 2–23 KHÔNG có trong phản hồi (so với bản đầy đủ đã trả)', async () => {
+  net.owned.add(luanGiaiTuviSlug(TEXT, G, NAM_XEM));
+  const full = await (await call(good())).json();
+  const raw = await (await call(good({ preview: true }), null)).text();
+  for (const c of full.chapters.filter((x: { n: number }) => x.n > 1)) {
+    // lấy một đoạn văn thân bài dài (không phải dòng meta) làm dấu vân tay
+    const para = c.markdown.split(/\n{2,}/).map((s: string) => s.trim()).filter((s: string) => s.length > 80 && !/^[|>*]/.test(s))[0];
+    if (para) expect(raw, `chương ${c.n} rò chữ`).not.toContain(JSON.stringify(para.slice(0, 60)).slice(1, -1));
+  }
+});
+
+test('XEM THỬ khi bộ ghép hỏng ⇒ 500, không hoàn/không trừ gì; công tắc off ⇒ 503', async () => {
+  const r1 = await callWith({ compose: stub({ ok: false, reason: 'thieu-khoi:1' }) }, good({ preview: true }));
+  expect(r1.status).toBe(500);
+  const r2 = await callWith({ composerOn: async () => false }, good({ preview: true }));
+  expect(r2.status).toBe(503);
+  expect(net.addCredits).toHaveLength(0);
+  expect(net.calls.some((u) => u.includes('credit_transactions'))).toBe(false);
+});
+
+test('XEM THỬ thiếu lá số ⇒ 400', async () => {
+  const res = await call({ preview: true, gioiTinh: G, namXem: NAM_XEM }, null);
+  expect(res.status).toBe(400);
+});
+
+test('preview khác `true` (chuỗi "1") KHÔNG mở đường miễn phí — chưa đăng nhập vẫn 401', async () => {
+  const res = await call(good({ preview: '1' }), null);
+  expect(res.status).toBe(401);
+});

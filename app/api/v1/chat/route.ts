@@ -26,6 +26,7 @@ import {
 import { buildToolDefs } from '@/lib/tools/registry';
 import { runAgent } from '@/lib/agent/run';
 import { requestLocale } from '@/lib/llm/locale';
+import { llmRuntimeEnabled, TAM_NGUNG_MESSAGE } from '@/lib/llm/runtime';
 import { getChatConfig, getConfigValue } from '@/lib/config/appConfig';
 import { getRailPrice } from '@/lib/billing/pricing';
 import { chatLogOutcome, chatLoadSession, chatSaveSession } from '@/lib/channels/store';
@@ -87,6 +88,11 @@ export async function POST(request: NextRequest) {
 
   const parsed = validateChatRequest(body);
   if (!parsed.ok) return jsonError('bad_request', parsed.error, 400);
+  // Công tắc tổng llm.runtime (lib/llm/runtime.ts) — TRƯỚC Bậc 0, lượt dùng thử anon, quà free lẫn paywall:
+  // tắt thì không tiêu một suất/Lượng nào. Hỏi Thầy đang ẩn (2026-12, site 0 token).
+  if (!(await llmRuntimeEnabled())) {
+    return jsonError('tam_ngung', TAM_NGUNG_MESSAGE, 503, { error: 'tam_ngung', redirect: '/app/luan-giai-tuvi' });
+  }
   if (!ANTHROPIC_API_KEY) return jsonError('internal', 'Thiếu cấu hình ANTHROPIC_API_KEY', 500);
 
   // Ngôn ngữ do SERVER quyết (header proxy → Referer của trang), đè mọi giá trị client gửi — i18n W8.

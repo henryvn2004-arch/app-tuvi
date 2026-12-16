@@ -4,13 +4,13 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title data-i18n="combotb.combo-tron-bo-4-tool-tu">Combo Trọn Bộ 4 Tool — Tử Vi Minh Bảo</title>
-<meta data-i18n-attr="content:combotb.mua-tron-luan-giai-tu-vi" name="description" content="Mua trọn Luận Giải Tử Vi, Tử Bình Bát Tự, Chu Trình Cuộc Đời và Vận Hạn Năm cùng lúc, giá gộp rẻ hơn mua rời.">
+<meta data-i18n-attr="content:combotb.mua-tron-luan-giai-tu-vi" name="description" content="Mua trọn Luận Giải Tử Vi, Tử Bình Bát Tự và Vận Hạn Năm cùng lúc, giá gộp rẻ hơn mua rời.">
 <link rel="icon" type="image/webp" href="/seal.webp"/>
 <link rel="preload" href="/fonts/noto-serif-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-serif-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-serif.css?v=1" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="/fonts/noto-serif.css?v=1"></noscript>
-<link rel="stylesheet" href="/shell.css?v=79"/>
+<link rel="stylesheet" href="/shell.css?v=80"/>
 <style>
 .ws-body{padding:22px 26px 60px;max-width:640px}
 /* Giữ chỗ form khai sinh — cùng luật đã đo ở app-bat-tu.html/app-luan-giai.html
@@ -52,7 +52,6 @@
       <div class="cb-items">
         <div data-i18n="combotb.luan-giai-tu-vi-tron-13" class="cb-item">✦ <b>Luận Giải Tử Vi</b> — trọn 13 phần, đủ 12 cung + tổng quan</div>
         <div data-i18n="combotb.tu-binh-bat-tu-nhat-can" class="cb-item">✦ <b>Tử Bình Bát Tự</b> — nhật can, dụng thần, cách cục, đại vận</div>
-        <div data-i18n="combotb.chu-trinh-cuoc-doi-9-chang" class="cb-item">✦ <b>Chu Trình Cuộc Đời</b> — 9 chặng đại vận, đỉnh/đáy đời</div>
         <div data-i18n="combotb.van-han-nam-12-thang-toi" class="cb-item">✦ <b>Vận Hạn Năm</b> — 12 tháng tới, tính từ hôm nay</div>
       </div>
       <div id="tuviFormHost"></div>
@@ -65,7 +64,6 @@
         <div data-i18n="combotb.xem-luan-giai-tu-vi-xem" class="cb-done-links">
           <a href="/app/luan-giai" id="cbLinkLaso">Xem Luận Giải Tử Vi →</a>
           <a href="/app/bat-tu" id="cbLinkTuBinh">Xem Tử Bình Bát Tự →</a>
-          <a href="/app/chu-trinh-cuoc-doi" id="cbLinkCtcd">Xem Chu Trình Cuộc Đời →</a>
           <a href="/app/van-han-nam" id="cbLinkVhn">Xem Vận Hạn Năm →</a>
         </div>
       </div>
@@ -77,13 +75,13 @@
 <script src="/tubinh-ansao-engine.js?v=7"></script>
 <script src="/tools-shared/vn-timezone.js?v=1"></script>
 <script src="/tools-shared/noi-sinh.js?v=3"></script>
-<script src="/tuvi-form.js?v=16"></script>
+<script src="/tuvi-form.js?v=17"></script>
 <script src="/auth.js?v=13"></script>
 <script src="/tuvi-paywall.js?v=50"></script>
 <script src="/tool-prices.js?v=12"></script>
-<script src="/nav.js?v=51" data-icons-only></script>
+<script src="/nav.js?v=53" data-icons-only></script>
 <script>window.SHELL_ACTIVE='combo-tron-bo';</script>
-<script src="/shell.js?v=165"></script>
+<script src="/shell.js?v=167"></script>
 <script>
 TuviForm.render('tuviFormHost', {mode:'compact', gioitinh:'nam'});
 // Đến từ Tủ Báo Cáo (app-so-la-so.html) đã set sẵn localStorage['app_birth']
@@ -188,7 +186,6 @@ async function buyCombo(){
       try{ localStorage.setItem('app_birth',JSON.stringify(fd)); }catch(e){ /* ignore */ }
       document.getElementById('cbLinkLaso').href=_tvmbHref('/app/luan-giai');
       document.getElementById('cbLinkTuBinh').href=_tvmbHref('/app/bat-tu');
-      document.getElementById('cbLinkCtcd').href=_tvmbHref('/app/chu-trinh-cuoc-doi');
       document.getElementById('cbLinkVhn').href=_tvmbHref('/app/van-han-nam');
       document.querySelector('.ws-body > .cb-price').style.display='none';
       document.querySelector('.cb-items').style.display='none';

@@ -579,7 +579,7 @@ ${CJK_CSS[locale]}${ask.css}
 <script src="/auth.js?v=13"></script>
 </head><body>
 <div id="nav-ph" style="height:60px;background:#FBFAF6"></div>
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=51" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=53" defer></script>
 <nav class="bc" aria-label="Breadcrumb">
   <a href="${pre}/">${L.home}</a><span>›</span>
   <a href="${hubUrl}">${tenMuc}</a><span>›</span>
@@ -693,7 +693,7 @@ ${CJK_CSS[locale]}${ask.css}
     <h2>${L.ketLuanH}</h2>
     <div class="prose">${h.ketLuanBienTap.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
     <div class="cta">
-      <a class="btn btn-p" href="${pre}/app/luan-giai">${L.ctaLap}</a>
+      <a class="btn btn-p" href="${pre}/app/luan-giai-tuvi">${L.ctaLap}</a>
       <a class="btn btn-s" href="${pre}/phuong-phap">${L.ctaPp}</a>
     </div>
   </section>
