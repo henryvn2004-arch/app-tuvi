@@ -92,8 +92,8 @@
   "h": "e59344b7"
  },
  "about.du-lieu-ngay-gio-sinh-cua": {
-  "t": "Birth date and time data for more than 270,000 people",
-  "h": "b1e54c19"
+  "t": "Birth date and time data for over 50,000 people, with reliability ratings",
+  "h": "e673a421"
  },
  "about.du-lieu-nguyen-ly-mo-hinh": {
   "t": "Data → Principles → Models → Testing → Explanation → Calibration — a multi-layered process, so that every reading is not only logical but can also be checked against reality.",
@@ -176,8 +176,8 @@
   "h": "2f15ed93"
  },
  "about.lap-la-so-cua-ban": {
-  "t": "Cast your chart →",
-  "h": "19328195"
+  "t": "Cast chart →",
+  "h": "88a696a9"
  },
  "about.lien-he": {
   "t": "Contact",
@@ -364,8 +364,8 @@
   "h": "d691aa6d"
  },
  "about.tri-tue-nhan-tao-chi-xu": {
-  "t": "Artificial intelligence can only work from the data and rules it has been given. Anything beyond that still requires human judgment.",
-  "h": "32a7ac28"
+  "t": "The system can only read within the data and rules it has. What lies beyond that still calls for human judgement.",
+  "h": "27545a19"
  },
  "about.tu-vi-dau-so": {
   "t": "紫微斗數 · Zi Wei Dou Shu",
@@ -392,8 +392,8 @@
   "h": "2f6ab085"
  },
  "about.tu-vi-minh-bao-tap-trung": {
-  "t": "Tử Vi Minh Bảo focuses on one thing: a complete reading of one Tử Vi chart. From your date and hour of birth, the system places the stars on a 12-palace chart and builds a 23-chapter reading — overview, each palace, nine major cycles and the fortune of the year in view. The same chart always gives the same reading, and every passage states which star and which palace it rests on.",
-  "h": "37660ced"
+  "t": "Tử Vi Minh Bảo focuses on one thing: a complete reading of one Tử Vi chart. From your date and hour of birth, the system places the stars by the classical method, casts a 12-palace chart and builds a 23-chapter reading: overview, each palace, nine major cycles and the fortune of the year in view. Each passage is written in advance for one feature of the chart and states which star and which palace it rests on. The same chart always gives the same reading.",
+  "h": "4206e628"
  },
  "about.ve-chung-toi": {
   "t": "About us",
@@ -1495,6 +1495,10 @@
   "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">See the Zi Wei reading →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">See Zi Ping BaZi →</a> <a href=\"/app/chu-trinh-cuoc-doi\" id=\"cbLinkCtcd\">See Life Cycles →</a> <a href=\"/app/van-han-nam\" id=\"cbLinkVhn\">See the Year Ahead →</a>",
   "h": "8849b82c"
  },
+ "congcu.270-000-ho-so": {
+  "t": "50,000+ records",
+  "h": "06d751ae"
+ },
  "congcu.3-ngay-toi": {
   "t": "Next 3 days",
   "h": "a9fe9d66"
@@ -1524,8 +1528,8 @@
   "h": "c5a27e63"
  },
  "congcu.du-lieu-that-270-000-ho": {
-  "t": "<span class=\"ic\" data-icon=\"globe\"></span><b>Real data</b><span>270,000+ records</span>",
-  "h": "eb3da539"
+  "t": "<span class=\"ic\" data-icon=\"globe\"></span><b>Real data</b><span>50,000+ records</span>",
+  "h": "688fad76"
  },
  "congcu.hoi-thay": {
   "t": "Ask the Master",
@@ -1540,16 +1544,16 @@
   "h": "14b92d4e"
  },
  "congcu.hon-270-000-la-so-nguoi": {
-  "t": "More than 270,000 real-life charts, verified and analyzed with modern reading methods combined with the best of classical learning, to give predictions that are reliable and useful in daily life.",
-  "h": "4fd47b6e"
+  "t": "Over 50,000 birth date and time records with biographies, used to check each classical rule against real lives.",
+  "h": "df879882"
  },
  "congcu.khoa-hoc-tu-du-lieu-that": {
-  "t": "Science from real data, for real life",
-  "h": "9288a0c9"
+  "t": "Classical method checked against real lives",
+  "h": "eb7a2b0e"
  },
  "congcu.luan-giai-la-so-cua-toi": {
-  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>Read my chart →",
-  "h": "e6a1c888"
+  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>Cast chart →",
+  "h": "e1d66fe0"
  },
  "congcu.luan-giai-tu-vi-23-chuong": {
   "t": "<span class=\"hero-ask-ic\" data-icon=\"scroll-text\"></span> <span class=\"hero-ask-tx\"> <b>Tử Vi Reading · 23 chapters</b> <span>12-palace chart, nine major cycles, this year's fortune. Chapter 1 is free to read.</span> </span> <span class=\"hero-ask-go\" aria-hidden=\"true\">→</span>",
@@ -1568,8 +1572,8 @@
   "h": "0445852a"
  },
  "congcu.so-lieu-ngay-do-co-phap-anwh": {
-  "t": "<span class=\"today-hanh\" id=\"todayHanh\"></span> <span class=\"today-dot-sep\"></span> <span class=\"today-sub\" id=\"todaySub\">Daily figures computed precisely by the classical method — cast your chart for a reading of your own fortune.</span>",
-  "h": "67dcd3f6"
+  "t": "<span class=\"today-hanh\" id=\"todayHanh\"></span> <span class=\"today-dot-sep\"></span> <span class=\"today-sub\" id=\"todaySub\">Daily figures computed by the classical method. Cast your chart to see your own fortune.</span>",
+  "h": "e2759bf9"
  },
  "congcu.tai-anh-9-16": {
   "t": "Download 9:16 image",
@@ -3536,12 +3540,12 @@
   "h": "cb71c5d2"
  },
  "home.270-000-da-quoc-gia-da": {
-  "t": "<span><span class=\"ic\" data-icon=\"file-text\"></span>270,000+</span> <span><span class=\"ic\" data-icon=\"globe\"></span>Worldwide</span> <span><span class=\"ic\" data-icon=\"check\"></span>Verified</span>",
-  "h": "4d77621e"
+  "t": "<span><span class=\"ic\" data-icon=\"file-text\"></span>Birth times</span> <span><span class=\"ic\" data-icon=\"globe\"></span>Many countries</span> <span><span class=\"ic\" data-icon=\"check\"></span>Rated</span>",
+  "h": "687286f6"
  },
  "home.270-000-ho-so-nguoi-that": {
-  "t": "270,000+ real-life records",
-  "h": "95fd04d7"
+  "t": "Over 50,000 records with birth times",
+  "h": "8ff711f5"
  },
  "home.272-783-nguoi-noi-tieng-tra": {
   "t": "272,783 famous people — find out who shares your birthday, by solar or lunar calendar.",
@@ -3636,8 +3640,8 @@
   "h": "272f53ac"
  },
  "home.chuong-1-doc-mien-phi-truoc": {
-  "t": "<span class=\"ic\" data-icon=\"check\"></span><span><b>Read chapter 1 free</b> before deciding to open the full set.</span>",
-  "h": "a636c505"
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span><b>Chapter 1 is free.</b> Read it first, then decide whether to open the full set.</span>",
+  "h": "fa4dd06d"
  },
  "home.chuong-1-mien-phi-tron-bo": {
   "t": "<span>Chapter 1 free</span><span class=\"dot\">·</span> <span>Full set of 23 chapters: <b data-tvp-price-vnd=\"luan-giai-tuvi\"></b> (<span data-tvp-price=\"luan-giai-tuvi\">…</span> Lượng)</span>",
@@ -3648,20 +3652,20 @@
   "h": "57a3c11f"
  },
  "home.chuong-dau-mien-phi": {
-  "t": "First chapter free",
-  "h": "c39fb0d3"
+  "t": "Chapter 1 free",
+  "h": "87806ebc"
  },
  "home.chuyen-gia-tham-dinh-doi-chieu": {
-  "t": "Experts review each reading side by side to spot strengths and areas to improve, then use what they find to refine the interpretation model.",
-  "h": "e78d5a83"
+  "t": "Experts reread each passage, mark what holds and what needs fixing, then adjust the rules.",
+  "h": "b460233b"
  },
  "home.co-nguyet": {
   "t": "Co Nguyet",
   "h": "c58a8850"
  },
  "home.co-so-du-lieu-la-so": {
-  "t": "A database of verified charts and biographies, compiled from many reliable sources across countries, professions and eras.",
-  "h": "bbd6f69e"
+  "t": "Birth date and time records with biographies and reliability ratings, across many countries, professions and eras.",
+  "h": "c2297efa"
  },
  "home.con-nguoi-that": {
   "t": "Real people",
@@ -3748,8 +3752,8 @@
   "h": "32a9b31d"
  },
  "home.doc-tron-la-so-cua-ban": {
-  "t": "Read your whole chart, by the classical method",
-  "h": "6c011329"
+  "t": "Read your whole Tử Vi chart, by the classical method",
+  "h": "fce00308"
  },
  "home.doi-chieu": {
   "t": "Comparison",
@@ -3800,8 +3804,8 @@
   "h": "c70bc83d"
  },
  "home.he-thong-duoc-xay-dung-tu": {
-  "t": "The system is built on real-world data and a multi-layered, verified reading process.",
-  "h": "c74f7c82"
+  "t": "The reading rules are checked against real lives, through several layers of review.",
+  "h": "6ca2f4b3"
  },
  "home.ho-va-ten-khong-bat-buoc": {
   "t": "Full name <span class=\"opt\">(optional)</span>",
@@ -3828,8 +3832,8 @@
   "h": "f45234a9"
  },
  "home.huan-luyen-va-hieu-chinh-lien": {
-  "t": "Continuous training and calibration",
-  "h": "462ae593"
+  "t": "Continuous adjustment",
+  "h": "4a3b6fcb"
  },
  "home.huyen-khong": {
   "t": "Huyen Khong",
@@ -3912,16 +3916,16 @@
   "h": "f4420a1f"
  },
  "home.lap-la-so-cua-toi": {
-  "t": "Cast my chart →",
-  "h": "89fca0d2"
+  "t": "Cast chart →",
+  "h": "88a696a9"
  },
  "home.lap-la-so-doc-chuong-1": {
   "t": "Cast chart &amp; read chapter 1 →",
   "h": "25d7fb96"
  },
  "home.lap-la-so-theo-cac-phuong": {
-  "t": "Charts are cast by the established methods, combined with data processing, normalization and a first-pass interpretation.",
-  "h": "51e2862c"
+  "t": "Place the stars by the classical method, normalise the data and draft the initial reading rules.",
+  "h": "c362d3d6"
  },
  "home.lap-la-so-theo-co-phap": {
   "t": "Casting charts by classical method",
@@ -3940,8 +3944,8 @@
   "h": "2a6f2364"
  },
  "home.loi-luan-dung-tu-co-phap": {
-  "t": "The reading is built from the classical method; every passage states which star, which palace and which source it rests on. The same chart gives the same reading, however many times you open it.",
-  "h": "19dab1e2"
+  "t": "Each passage is written in advance for one feature of the chart and states which star and which palace it rests on. The same chart gives the same reading, however many times you open it.",
+  "h": "cdce1445"
  },
  "home.luan-giai-la-so": {
   "t": "Chart<br>Reading",
@@ -3984,8 +3988,8 @@
   "h": "6fcadcec"
  },
  "home.moi-la-so-chi-tinh-mot": {
-  "t": "<span class=\"ic\" data-icon=\"check\"></span><span>Each chart is charged only once, with a PDF to keep.</span>",
-  "h": "8a1dc979"
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span>Pay once per chart; reopening costs nothing extra, and a PDF is included.</span>",
+  "h": "04b80cd1"
  },
  "home.moi-thay-co-trang-ho-so": {
   "t": "<span>Each master has a profile page: the discipline they cover, their way of reading, the articles they have written.</span> <a class=\"link-more\" href=\"/app/thay\">See the masters' profiles →</a>",
@@ -4048,8 +4052,8 @@
   "h": "3e8f9b9f"
  },
  "home.nhap-ngay-gio-sinh-he-thong": {
-  "t": "Enter your date and hour of birth. The system places the stars on a 12-palace chart, then writes it up in 23 chapters: overview, each palace, nine major cycles and this year's fortune.",
-  "h": "d319218b"
+  "t": "Enter your date and hour of birth. The system places the stars by the classical method, casts a 12-palace chart and writes it up in 23 chapters: overview, each palace, nine major cycles and this year's fortune.",
+  "h": "561b094d"
  },
  "home.nhap-ngay-gio-sinh-nhom-minh-bao": {
   "t": "Enter your birth date and time: the system places the stars to build your 12-palace chart, then the Minh Bảo team reads each palace in turn, with a downloadable PDF.",
@@ -27972,8 +27976,8 @@
   "h": "fe4244f3"
  },
  "ld.phuongphap.3": {
-  "t": "More than 270,000 verified birth-time records, combined with biographical data and life events of people across many fields: politics, science, the arts and business.",
-  "h": "029a3ae7"
+  "t": "Over 50,000 birth date and time records with reliability ratings, together with the biographies and life events of people in many fields: politics, science, the arts, business.",
+  "h": "ddca6786"
  },
  "ld.phuongphap.4": {
   "t": "From the cast chart, the system's assembler selects exactly the passages that match the stars, palaces, transformations and major cycles present in the chart, and arranges them into 23 chapters: overview, 12 palaces, nine major cycles and the fortune of the year in view. Every passage is tied to the classical rule that produced it, and the same chart always gives the same reading.",
@@ -30196,8 +30200,8 @@
   "h": "2bea45aa"
  },
  "ppx.270-000-ho-so-nhan-vat": {
-  "t": "<b>270,000+</b><span>real-person records (from AstroDataBank)</span>",
-  "h": "249ccdc9"
+  "t": "<b>50,000+</b><span>real-person profiles (from AstroDataBank)</span>",
+  "h": "72acacde"
  },
  "ppx.5-buoc-tao-nen-moi-ban": {
   "t": "The 5 steps behind every reading: building the chart, checking against real cases, specialist verification, model calibration, and putting it into words.",
@@ -30232,8 +30236,8 @@
   "h": "d5b4c8b7"
  },
  "ppx.cac-quy-tac-da-duoc-chuyen": {
-  "t": "Rules reviewed by specialists are fed back into the model for further training. The system keeps testing on new real charts (out-of-sample) and repeats the improvement loop until accuracy is optimal.",
-  "h": "d91af071"
+  "t": "Rules reviewed by experts are fed back into the reading library. The system keeps testing on new real charts, outside the set used to write the rules, and repeats the adjustment cycle.",
+  "h": "44bcec52"
  },
  "ppx.cach-he-thong-hoat-dong": {
   "t": "How the system works",
@@ -30260,8 +30264,8 @@
   "h": "9c89229a"
  },
  "ppx.da-duoc-kiem-chung": {
-  "t": "verified",
-  "h": "69519c16"
+  "t": "with reliability ratings",
+  "h": "bd184969"
  },
  "ppx.dien-giai-ket-qua-thanh-loi": {
   "t": "Explaining the results in natural language",
@@ -30280,16 +30284,16 @@
   "h": "9133324c"
  },
  "ppx.he-thong-su-dung-hon-270": {
-  "t": "The system uses more than 270,000 <b>verified</b> birth records from <b>AstroDataBank</b>, combined with biographical data and life events of people across many fields: politics, science, the arts, business, ...",
-  "h": "c3cee5bc"
+  "t": "The system uses over 50,000 birth date and time records <b>with reliability ratings</b> from <b>AstroDataBank</b>, together with the biographies and life events of people in many fields: politics, science, the arts, business.",
+  "h": "9aba169f"
  },
  "ppx.hieu-chinh-va-toi-uu-mo": {
   "t": "Final model calibration and optimization",
   "h": "5af8fc01"
  },
  "ppx.ho-so-nhan-vat-thuc-da": {
-  "t": "verified real-person profiles",
-  "h": "3e6bb5b5"
+  "t": "records with birth times and biographies",
+  "h": "49ce71e8"
  },
  "ppx.ho-so-nhan-vat-thuc-tu": {
   "t": "real-person profiles (from AstroDataBank)",
@@ -30392,8 +30396,8 @@
   "h": "352df97e"
  },
  "ppx.nguon-du-lieu-270-000-ho": {
-  "t": "<span class=\"pm-source-eyebrow\">Data source</span><b>270,000+</b><span>verified real-person records</span>",
-  "h": "303ab3fd"
+  "t": "<span class=\"pm-source-eyebrow\">Data source</span><b>50,000+</b><span>records with birth times and biographies</span>",
+  "h": "57fb4630"
  },
  "ppx.output-bo-quy-tac-duoc-tham": {
   "t": "Output: a rule set reviewed by experts",

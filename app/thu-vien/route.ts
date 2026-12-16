@@ -297,9 +297,9 @@ export async function GET(): Promise<Response> {
       </div>
       <div class="lib-grid">${cards}</div>
       <div class="lib-cta">
-        <b>Muốn xem lá số của riêng bạn?</b>
-        <p>Nhập ngày sinh — lá số 12 cung, luận trọn 23 chương theo đúng lá số của bạn. Chương 1 đọc miễn phí.</p>
-        <a href="/app/luan-giai-tuvi?utm_source=thu-vien&utm_medium=internal&utm_campaign=library">Lập lá số của bạn →</a>
+        <b>Đọc lá số của chính bạn</b>
+        <p>Nhập ngày giờ sinh để lập lá số 12 cung và đọc 23 chương luận giải. Chương 1 đọc miễn phí.</p>
+        <a href="/app/luan-giai-tuvi?utm_source=thu-vien&utm_medium=internal&utm_campaign=library">Lập lá số →</a>
       </div>
     </div>
   </main>

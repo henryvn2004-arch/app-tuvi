@@ -92,8 +92,8 @@
   "h": "e59344b7"
  },
  "about.du-lieu-ngay-gio-sinh-cua": {
-  "t": "超过 270,000 人的出生年月日时数据",
-  "h": "b1e54c19"
+  "t": "逾 5 万人的出生日期与时辰数据，附可信度评级",
+  "h": "e673a421"
  },
  "about.du-lieu-nguyen-ly-mo-hinh": {
   "t": "数据 → 原理 → 模型 → 验证 → 解说 → 校正——多层次的流程，让每一则解读不只合乎逻辑，也能与现实相互对照。",
@@ -176,8 +176,8 @@
   "h": "2f15ed93"
  },
  "about.lap-la-so-cua-ban": {
-  "t": "排您的命盘 →",
-  "h": "19328195"
+  "t": "排命盘 →",
+  "h": "88a696a9"
  },
  "about.lien-he": {
   "t": "联系",
@@ -364,8 +364,8 @@
   "h": "d691aa6d"
  },
  "about.tri-tue-nhan-tao-chi-xu": {
-  "t": "人工智能只能依据所提供的数据与规则来处理。超出此范围的事，仍需要人的斟酌。",
-  "h": "32a7ac28"
+  "t": "系统只能在已有的数据与规则范围内论断。超出范围之事，仍需要人的判断。",
+  "h": "27545a19"
  },
  "about.tu-vi-dau-so": {
   "t": "紫微斗数 · Zi Wei Dou Shu",
@@ -392,8 +392,8 @@
   "h": "2f6ab085"
  },
  "about.tu-vi-minh-bao-tap-trung": {
-  "t": "Tử Vi Minh Bảo 专注于一件事：完整论断一张紫微命盘。依出生日期与时辰，系统安星排出十二宫命盘，再建构 23 章论断——总览、各宫、九个大限与所看年份的运势。同一命盘永远得出同一论断，每段注明依据哪颗星、哪个宫。",
-  "h": "37660ced"
+  "t": "Tử Vi Minh Bảo 专注于一件事：完整论断一张紫微命盘。依出生日期与时辰，系统依古法安星，排出十二宫命盘，建构 23 章论断：总览、各宫、九个大限与所看年份的运势。每段论断都为命盘的某一特点预先写成，并注明依据哪颗星、哪个宫。同一命盘永远得出同一论断。",
+  "h": "4206e628"
  },
  "about.ve-chung-toi": {
   "t": "关于我们",
@@ -1495,6 +1495,10 @@
   "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">查看紫微斗数解读 →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">查看子平八字 →</a> <a href=\"/app/chu-trinh-cuoc-doi\" id=\"cbLinkCtcd\">查看人生周期 →</a> <a href=\"/app/van-han-nam\" id=\"cbLinkVhn\">查看流年运势 →</a>",
   "h": "8849b82c"
  },
+ "congcu.270-000-ho-so": {
+  "t": "逾 5 万笔文件",
+  "h": "06d751ae"
+ },
  "congcu.3-ngay-toi": {
   "t": "未来 3 天",
   "h": "a9fe9d66"
@@ -1524,8 +1528,8 @@
   "h": "c5a27e63"
  },
  "congcu.du-lieu-that-270-000-ho": {
-  "t": "<span class=\"ic\" data-icon=\"globe\"></span><b>真实数据</b><span>270,000+ 份文件</span>",
-  "h": "eb3da539"
+  "t": "<span class=\"ic\" data-icon=\"globe\"></span><b>真实数据</b><span>逾 5 万笔文件</span>",
+  "h": "688fad76"
  },
  "congcu.hoi-thay": {
   "t": "问老师",
@@ -1540,16 +1544,16 @@
   "h": "14b92d4e"
  },
  "congcu.hon-270-000-la-so-nguoi": {
-  "t": "超过 270,000 张真人命盘，经查证并以现代解读方法分析，结合古学精髓，为生活带来可靠而实用的预测。",
-  "h": "4fd47b6e"
+  "t": "逾 5 万笔附生平的出生日期与时辰文件，用来将每条古法规则与真实人生对照。",
+  "h": "df879882"
  },
  "congcu.khoa-hoc-tu-du-lieu-that": {
-  "t": "源自真实数据的科学，服务真实的生活",
-  "h": "9288a0c9"
+  "t": "古法与真实人生对照",
+  "h": "eb7a2b0e"
  },
  "congcu.luan-giai-la-so-cua-toi": {
-  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>论断我的命盘 →",
-  "h": "e6a1c888"
+  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>排命盘 →",
+  "h": "e1d66fe0"
  },
  "congcu.luan-giai-tu-vi-23-chuong": {
   "t": "<span class=\"hero-ask-ic\" data-icon=\"scroll-text\"></span> <span class=\"hero-ask-tx\"> <b>紫微斗数论断 · 23 章</b> <span>十二宫命盘、九个大限、今年运势。第 1 章免费阅读。</span> </span> <span class=\"hero-ask-go\" aria-hidden=\"true\">→</span>",
@@ -1568,8 +1572,8 @@
   "h": "0445852a"
  },
  "congcu.so-lieu-ngay-do-co-phap-anwh": {
-  "t": "<span class=\"today-hanh\" id=\"todayHanh\"></span> <span class=\"today-dot-sep\"></span> <span class=\"today-sub\" id=\"todaySub\">每日数据由古法精确推算——排出命盘即可论断您个人的运势。</span>",
-  "h": "67dcd3f6"
+  "t": "<span class=\"today-hanh\" id=\"todayHanh\"></span> <span class=\"today-dot-sep\"></span> <span class=\"today-sub\" id=\"todaySub\">每日数据依古法推算。排出命盘即可查看您个人的运势。</span>",
+  "h": "e2759bf9"
  },
  "congcu.tai-anh-9-16": {
   "t": "下载 9:16 图片",
@@ -3536,12 +3540,12 @@
   "h": "cb71c5d2"
  },
  "home.270-000-da-quoc-gia-da": {
-  "t": "<span><span class=\"ic\" data-icon=\"file-text\"></span>270,000+</span> <span><span class=\"ic\" data-icon=\"globe\"></span>跨国数据</span> <span><span class=\"ic\" data-icon=\"check\"></span>已经查证</span>",
-  "h": "4d77621e"
+  "t": "<span><span class=\"ic\" data-icon=\"file-text\"></span>含出生时辰</span> <span><span class=\"ic\" data-icon=\"globe\"></span>多国</span> <span><span class=\"ic\" data-icon=\"check\"></span>附可信度评级</span>",
+  "h": "687286f6"
  },
  "home.270-000-ho-so-nguoi-that": {
-  "t": "270,000+ 份真人文件",
-  "h": "95fd04d7"
+  "t": "逾 5 万笔含出生时辰的文件",
+  "h": "8ff711f5"
  },
  "home.272-783-nguoi-noi-tieng-tra": {
   "t": "272,783 位名人——查查谁和您同一天出生，可依国历或农历查找。",
@@ -3636,8 +3640,8 @@
   "h": "272f53ac"
  },
  "home.chuong-1-doc-mien-phi-truoc": {
-  "t": "<span class=\"ic\" data-icon=\"check\"></span><span><b>第 1 章免费阅读</b>，读完再决定是否打开全套。</span>",
-  "h": "a636c505"
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span><b>第 1 章免费。</b>读完再决定是否打开全套。</span>",
+  "h": "fa4dd06d"
  },
  "home.chuong-1-mien-phi-tron-bo": {
   "t": "<span>第 1 章免费</span><span class=\"dot\">·</span> <span>全套 23 章：<b data-tvp-price-vnd=\"luan-giai-tuvi\"></b>（<span data-tvp-price=\"luan-giai-tuvi\">…</span> Lượng）</span>",
@@ -3648,20 +3652,20 @@
   "h": "57a3c11f"
  },
  "home.chuong-dau-mien-phi": {
-  "t": "首章免费",
-  "h": "c39fb0d3"
+  "t": "第 1 章免费",
+  "h": "87806ebc"
  },
  "home.chuyen-gia-tham-dinh-doi-chieu": {
-  "t": "专家逐篇审阅、对照每一份解读，找出优点与待改进之处，借此持续调校解读模型。",
-  "h": "e78d5a83"
+  "t": "专家逐段重读，标出准确与需修正之处，再调整规则。",
+  "h": "b460233b"
  },
  "home.co-nguyet": {
   "t": "古月",
   "h": "c58a8850"
  },
  "home.co-so-du-lieu-la-so": {
-  "t": "经过查证的命盘与传记数据库，汇整自多个可靠来源，涵盖不同国家、职业与时代。",
-  "h": "bbd6f69e"
+  "t": "附生平与可信度评级的出生日期与时辰文件，涵盖多国、多种职业与年代。",
+  "h": "c2297efa"
  },
  "home.con-nguoi-that": {
   "t": "真实的人",
@@ -3748,8 +3752,8 @@
   "h": "32a9b31d"
  },
  "home.doc-tron-la-so-cua-ban": {
-  "t": "依古法，读完您的整张命盘",
-  "h": "6c011329"
+  "t": "依古法，读完您的整张紫微命盘",
+  "h": "fce00308"
  },
  "home.doi-chieu": {
   "t": "对照",
@@ -3800,8 +3804,8 @@
   "h": "c70bc83d"
  },
  "home.he-thong-duoc-xay-dung-tu": {
-  "t": "系统创建在真实数据之上，并经过多层查证的解读流程。",
-  "h": "c74f7c82"
+  "t": "论断规则与真实人生对照，并经多层审查。",
+  "h": "6ca2f4b3"
  },
  "home.ho-va-ten-khong-bat-buoc": {
   "t": "姓名 <span class=\"opt\">（选填）</span>",
@@ -3828,8 +3832,8 @@
   "h": "f45234a9"
  },
  "home.huan-luyen-va-hieu-chinh-lien": {
-  "t": "持续训练与校正",
-  "h": "462ae593"
+  "t": "持续调整",
+  "h": "4a3b6fcb"
  },
  "home.huyen-khong": {
   "t": "玄空",
@@ -3912,16 +3916,16 @@
   "h": "f4420a1f"
  },
  "home.lap-la-so-cua-toi": {
-  "t": "排我的命盘 →",
-  "h": "89fca0d2"
+  "t": "排命盘 →",
+  "h": "88a696a9"
  },
  "home.lap-la-so-doc-chuong-1": {
   "t": "排命盘并阅读第 1 章 →",
   "h": "25d7fb96"
  },
  "home.lap-la-so-theo-cac-phuong": {
-  "t": "依正统方法排出命盘，结合数据处理、信息标准化，并产生初步解读。",
-  "h": "51e2862c"
+  "t": "依古法安星，整理数据，拟定初步的论断规则。",
+  "h": "c362d3d6"
  },
  "home.lap-la-so-theo-co-phap": {
   "t": "依古法排命盘",
@@ -3940,8 +3944,8 @@
   "h": "2a6f2364"
  },
  "home.loi-luan-dung-tu-co-phap": {
-  "t": "论断依古法建构，每段注明依据哪颗星、哪个宫、出自何处。同一命盘，无论打开几次都是同一论断。",
-  "h": "19dab1e2"
+  "t": "每段论断都为命盘的某一特点预先写成，并注明依据哪颗星、哪个宫。同一命盘，无论打开几次都是同一论断。",
+  "h": "cdce1445"
  },
  "home.luan-giai-la-so": {
   "t": "命盘<br>解读",
@@ -3984,8 +3988,8 @@
   "h": "6fcadcec"
  },
  "home.moi-la-so-chi-tinh-mot": {
-  "t": "<span class=\"ic\" data-icon=\"check\"></span><span>每张命盘只计费一次，附可保存的 PDF。</span>",
-  "h": "8a1dc979"
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span>每张命盘付费一次，重新打开不另收费，附 PDF。</span>",
+  "h": "04b80cd1"
  },
  "home.moi-thay-co-trang-ho-so": {
   "t": "<span>每位老师都有个人页面：负责的学门、解读方式、撰写的文章。</span> <a class=\"link-more\" href=\"/app/thay\">查看老师简介 →</a>",
@@ -4048,8 +4052,8 @@
   "h": "3e8f9b9f"
  },
  "home.nhap-ngay-gio-sinh-he-thong": {
-  "t": "输入出生日期与时辰。系统安星排出十二宫命盘，再写成 23 章：总览、各宫、九个大限与今年运势。",
-  "h": "d319218b"
+  "t": "输入出生日期与时辰。系统依古法安星，排出十二宫命盘，写成 23 章：总览、各宫、九个大限与今年运势。",
+  "h": "561b094d"
  },
  "home.nhap-ngay-gio-sinh-nhom-minh-bao": {
   "t": "输入出生日期与时辰,系统安星排出十二宫命盘,再由 Minh Bảo 团队逐宫论断,并附可下载的 PDF。",
@@ -27972,8 +27976,8 @@
   "h": "fe4244f3"
  },
  "ld.phuongphap.3": {
-  "t": "超过 270,000 笔经过验证的出生时间纪录，结合政治、科学、艺术、商业等多个领域人物的生平数据与人生历程。",
-  "h": "029a3ae7"
+  "t": "逾 5 万笔附可信度评级的出生日期与时辰文件，结合政治、科学、艺术、商业等多个领域人物的生平与人生事件。",
+  "h": "ddca6786"
  },
  "ld.phuongphap.4": {
   "t": "从已安星的命盘中，系统的组合器只挑出与盘中星曜、宫位、四化与大限相应的论断段落，排成 23 章：总览、十二宫、九个大限与所看年份的运势。每段都链接到产生它的古法规则，同一命盘永远得出同一论断。",
@@ -30196,8 +30200,8 @@
   "h": "2bea45aa"
  },
  "ppx.270-000-ho-so-nhan-vat": {
-  "t": "<b>270,000+</b><span>份真实人物文件（来自 AstroDataBank）</span>",
-  "h": "249ccdc9"
+  "t": "<b>5 万+</b><span>真实人物文件（取自 AstroDataBank）</span>",
+  "h": "72acacde"
  },
  "ppx.5-buoc-tao-nen-moi-ban": {
   "t": "造就每份解读的 5 个步骤：排盘、实证比对、专家验证、模型校正、以文字解说。",
@@ -30232,8 +30236,8 @@
   "h": "d5b4c8b7"
  },
  "ppx.cac-quy-tac-da-duoc-chuyen": {
-  "t": "经专家审定的规则会回到模型中继续训练。系统持续以新的真实命盘（样本外）进行测试，并反复改进，直到达到最佳准确度。",
-  "h": "d91af071"
+  "t": "经专家审定的规则会回到论断数据库。系统持续以未用于拟定规则的新真实命盘检验，并重复调整的循环。",
+  "h": "44bcec52"
  },
  "ppx.cach-he-thong-hoat-dong": {
   "t": "系统如何运作",
@@ -30260,8 +30264,8 @@
   "h": "9c89229a"
  },
  "ppx.da-duoc-kiem-chung": {
-  "t": "已验证",
-  "h": "69519c16"
+  "t": "附可信度评级",
+  "h": "bd184969"
  },
  "ppx.dien-giai-ket-qua-thanh-loi": {
   "t": "将结果解说为自然的文字",
@@ -30280,16 +30284,16 @@
   "h": "9133324c"
  },
  "ppx.he-thong-su-dung-hon-270": {
-  "t": "系统使用来自 <b>AstroDataBank</b>、<b>经过验证</b>的 270,000 多份出生数据，并结合政治、科学、艺术、商业等各领域人物的生平与人生事件数据。",
-  "h": "c3cee5bc"
+  "t": "系统使用 <b>AstroDataBank</b> 逾 5 万笔<b>附可信度评级</b>的出生日期与时辰文件，并结合政治、科学、艺术、商业等多个领域人物的生平与人生事件。",
+  "h": "9aba169f"
  },
  "ppx.hieu-chinh-va-toi-uu-mo": {
   "t": "最终模型的校正与优化",
   "h": "5af8fc01"
  },
  "ppx.ho-so-nhan-vat-thuc-da": {
-  "t": "已验证的真实人物文件",
-  "h": "3e6bb5b5"
+  "t": "含出生时辰与生平的文件",
+  "h": "49ce71e8"
  },
  "ppx.ho-so-nhan-vat-thuc-tu": {
   "t": "真实人物文件（取自 AstroDataBank）",
@@ -30392,8 +30396,8 @@
   "h": "352df97e"
  },
  "ppx.nguon-du-lieu-270-000-ho": {
-  "t": "<span class=\"pm-source-eyebrow\">数据源</span><b>270,000+</b><span>份经验证的真实人物文件</span>",
-  "h": "303ab3fd"
+  "t": "<span class=\"pm-source-eyebrow\">数据源</span><b>5 万+</b><span>含出生时辰与生平的文件</span>",
+  "h": "57fb4630"
  },
  "ppx.output-bo-quy-tac-duoc-tham": {
   "t": "输出：经专家审定的规则集",

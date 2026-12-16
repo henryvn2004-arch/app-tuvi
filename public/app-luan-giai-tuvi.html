@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Luận Giải Tử Vi — Tử Vi Minh Bảo</title>
-<meta name="description" content="Lập lá số Tử Vi 12 cung rồi đọc trọn 23 chương luận giải theo cổ pháp: tổng quan, từng cung, đại vận chín chu kỳ và vận hạn hiện tại.">
+<meta name="description" content="Lập lá số Tử Vi 12 cung và đọc trọn 23 chương luận giải theo cổ pháp: tổng quan, từng cung, chín đại vận và vận hạn năm đang xem. Chương 1 miễn phí.">
 <link rel="icon" type="image/webp" href="/seal.webp">
 <link rel="preload" href="/fonts/noto-serif-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-serif-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -74,7 +74,7 @@
   <main class="ws" id="ws">
     <div class="ws-top">
       <button class="btn mobile-only" onclick="document.getElementById('shell-sidebar').classList.toggle('open');window.shellSyncBackdrop&&shellSyncBackdrop()" aria-label="Menu">☰</button>
-      <div class="ws-title"><b>Luận Giải Tử Vi</b><span>Lập lá số 12 cung và đọc trọn 23 chương luận giải</span></div>
+      <div class="ws-title"><b>Luận Giải Tử Vi</b><span>Lá số 12 cung, luận giải trọn 23 chương</span></div>
       <div class="ws-actions">
         <button class="btn" id="btnPdf" onclick="lgtPdf()" style="display:none"><span class="ic" data-icon="download"></span> <span id="btnPdfLabel">Tải PDF</span></button>
         <button class="btn" id="btnMail" onclick="lgtMail()" style="display:none"><span class="ic" data-icon="mail"></span> <span id="btnMailLabel">Gửi PDF qua email</span></button>
@@ -89,7 +89,7 @@
         <div class="intro-body">
           <div class="intro-text">
             <div class="intro-t">Luận Giải Tử Vi</div>
-            <div class="intro-d">Một lá số, đọc trọn từ tổng quan, từng cung chức, chín chu kỳ đại vận đến vận hạn đang đi — viết thành văn, có câu then chốt cho từng chương.</div>
+            <div class="intro-d">Đọc trọn một lá số: tổng quan, 12 cung, chín đại vận và vận hạn năm đang xem. Mỗi chương viết thành văn, có câu then chốt.</div>
             <div id="introSrc"></div>
           </div>
         </div>
@@ -102,13 +102,13 @@
       <div id="shellRecent"></div>
 
       <div class="form-card" id="birthPanel">
-        <div class="fc-head"><span class="fc-ic" data-icon="file-text"></span><h2>Nhập thông tin để lập lá số &amp; luận giải</h2></div>
-        <p class="sub">Nhập họ tên, giới tính, ngày giờ sinh và năm muốn luận. Hệ thống lập lá số rồi dựng đủ 23 chương luận giải theo cổ pháp — chương 1 đọc miễn phí, không cần đăng nhập.</p>
+        <div class="fc-head"><span class="fc-ic" data-icon="file-text"></span><h2>Thông tin lá số</h2></div>
+        <p class="sub">Nhập họ tên, giới tính, ngày giờ sinh và năm muốn xem. Hệ thống an sao theo cổ pháp, lập lá số và dựng 23 chương luận giải. Chương 1 đọc miễn phí, không cần đăng nhập.</p>
         <div id="tuviFormHost"></div>
         <div class="tvf-pretty" style="margin-top:2px">
           <div class="tvf-row">
             <div class="tvf-col" style="flex:0 0 150px">
-              <label class="tvf-lb" for="inpNamxem">Năm muốn luận</label>
+              <label class="tvf-lb" for="inpNamxem">Năm xem</label>
               <div class="tvf-ibox"><span class="tvf-ic" data-icon="calendar"></span><select id="inpNamxem"></select><span class="tvf-chev" data-icon="chevron-down"></span></div>
             </div>
           </div>
@@ -118,8 +118,8 @@
             <span class="cb-ic" data-icon="wallet"></span>
             <div>
               <div class="cb-title">Chi phí sử dụng</div>
-              <div class="cb-amt"><span class="vnd" data-tvp-price-vnd="luan-giai-tuvi"></span> mỗi lượt <span class="cb-sub">(<span data-tvp-price="luan-giai-tuvi">…</span> Lượng)</span></div>
-              <div style="font-size:12px;color:var(--text-lt)">Chương 1 đọc miễn phí. Trả khi mở trọn 23 chương; lá số đã mua, mở lại không tính thêm.</div>
+              <div class="cb-amt"><span class="vnd" data-tvp-price-vnd="luan-giai-tuvi"></span> trọn bộ <span class="cb-sub">(<span data-tvp-price="luan-giai-tuvi">…</span> Lượng)</span></div>
+              <div style="font-size:12px;color:var(--text-lt)">Chương 1 miễn phí. Trả một lần khi mở trọn 23 chương; mở lại cùng lá số không tính thêm.</div>
               <div class="cb-pay">
                 <span><span class="ic" data-icon="qr-code"></span> Chuyển khoản (qua QR ngân hàng)</span>
                 <span><span class="ic" data-icon="credit-card"></span> PayPal / Thẻ quốc tế</span>
@@ -128,12 +128,12 @@
           </div>
           <div class="cb-r">
             <span class="cb-ic" data-icon="gift"></span>
-            <div class="cb-r-txt">Mua gói để nhận nhiều ưu đãi hơn.<br><a href="/topup.html">Xem các gói ngay →</a></div>
+            <div class="cb-r-txt">Mua gói Lượng để có giá tốt hơn.<br><a href="/topup.html">Xem các gói →</a></div>
           </div>
         </div>
         <button class="btn-go" id="btnGo" onclick="doLuan()">
           <span class="bg-label"><span class="ic" data-icon="sparkles"></span><b id="btnGoLabel">Lập lá số &amp; đọc chương 1 →</b></span>
-          <small>Chương 1 miễn phí · trọn bộ <span class="vnd" data-tvp-price-vnd="luan-giai-tuvi"></span> <span class="cb-sub">(<span data-tvp-price="luan-giai-tuvi">…</span> Lượng)</span></small>
+          <small>Chương 1 miễn phí · Trọn bộ <span class="vnd" data-tvp-price-vnd="luan-giai-tuvi"></span> <span class="cb-sub">(<span data-tvp-price="luan-giai-tuvi">…</span> Lượng)</span></small>
         </button>
       </div>
 
@@ -143,7 +143,7 @@
           <div class="lgt-jump" id="lgtJump"></div>
           <div id="lgtBody"></div>
           <div id="lgtLock"></div>
-          <p class="lgt-note" id="lgtNote">Lượt này đã được ghi nhận vào tài khoản của bạn — mở lại cùng lá số và năm luận không bị trừ Lượng lần nữa.</p>
+          <p class="lgt-note" id="lgtNote">Bản trọn bộ đã được ghi vào tài khoản của bạn. Mở lại cùng lá số và năm xem không tính thêm.</p>
         </div>
       </div>
     </div>
@@ -244,7 +244,7 @@ async function doLuan(){
     await lgtOpen();
   }catch(e){
     if(window.console) console.error(e);
-    alert('Có lỗi khi lập lá số, thử lại nhé.');
+    alert('Chưa lập được lá số. Bạn thử lại sau ít phút.');
   }finally{
     btn.disabled=false; if(lb) lb.textContent='Lập lá số & đọc chương 1 →';
   }
@@ -285,7 +285,7 @@ async function lgtOpen(opts){
     if(!r.ok||!d||!d.chapters){
       var msg=(d&&(d.error||d.message))||'Chưa dựng được bản luận cho lá số này.';
       if(d&&d.refunded) msg+=' Lượng của lượt này đã được hoàn lại vào ví của bạn.';
-      else if(r.status>=500&&!(d&&d.preview)) msg+=' Nếu Lượng bị trừ, hệ thống sẽ hoàn lại — bạn có thể thử lại sau ít phút.';
+      else if(r.status>=500&&!(d&&d.preview)) msg+=' Nếu Lượng đã bị trừ, hệ thống tự hoàn lại. Bạn thử lại sau ít phút.';
       body.innerHTML='<div class="lgt-err">'+esc(msg)+'</div>';
       return;
     }
@@ -298,7 +298,7 @@ async function lgtOpen(opts){
     lgtProbeMail();
   }catch(e){
     if(window.console) console.error(e);
-    body.innerHTML='<div class="lgt-err">Mất kết nối khi dựng bản luận. Nếu Lượng bị trừ, hệ thống sẽ hoàn lại — hãy thử lại sau ít phút.</div>';
+    body.innerHTML='<div class="lgt-err">Mất kết nối khi dựng bản luận. Nếu Lượng đã bị trừ, hệ thống tự hoàn lại. Bạn thử lại sau ít phút.</div>';
   }
 }
 
@@ -307,7 +307,7 @@ function lgtRenderLock(locked){
   var host=document.getElementById('lgtLock');
   if(!locked.length){ host.innerHTML=''; return; }
   host.innerHTML='<section class="lgt-lock" id="lgt-lock">'+
-    '<div class="lgt-lock-h"><h3>Còn '+locked.length+' chương trong bản đầy đủ</h3>'+
+    '<div class="lgt-lock-h"><h3>Còn '+locked.length+' chương trong bản trọn bộ</h3>'+
     '<p>Mười hai cung, chín đại vận và vận hạn năm '+esc(_st.namxem)+' của chính lá số này. Trả một lần, mở lại không tính thêm, kèm bản PDF.</p></div>'+
     '<ol>'+locked.map(function(c){ return '<li><span class="lgt-no">'+esc(c.n)+'</span><span>'+esc(c.title)+'</span><span class="ic" data-icon="lock"></span></li>'; }).join('')+'</ol>'+
     '<div class="lgt-lock-cta"><button class="btn-go" type="button" id="btnUnlock" onclick="lgtUnlock()">'+
@@ -342,7 +342,7 @@ function lgtBusy(id,labelId,on,textOn,textOff){
   document.getElementById(id).disabled=on;
   document.getElementById(labelId).textContent=on?textOn:textOff;
 }
-async function lgtErr(r){ var d=null; try{ d=await r.json(); }catch(e){ d=null; } return (d&&(d.error||d.message))||'Có lỗi, thử lại sau ít phút.'; }
+async function lgtErr(r){ var d=null; try{ d=await r.json(); }catch(e){ d=null; } return (d&&(d.error||d.message))||'Đã có lỗi. Bạn thử lại sau ít phút.'; }
 async function lgtPdf(){
   if(!_st) return;
   lgtBusy('btnPdf','btnPdfLabel',true,'Đang tạo PDF…','Tải PDF');
@@ -355,7 +355,7 @@ async function lgtPdf(){
     setTimeout(function(){ URL.revokeObjectURL(url); },60000);
   }catch(e){
     if(window.console) console.error(e);
-    alert('Mất kết nối khi tạo PDF, thử lại nhé.');
+    alert('Mất kết nối khi tạo PDF. Bạn thử lại sau ít phút.');
   }finally{ lgtBusy('btnPdf','btnPdfLabel',false,'','Tải PDF'); }
 }
 // Nút email chỉ hiện khi server báo công tắc đã mở (thiếu khoá = tắt) — không hứa thứ chưa chạy.
@@ -373,10 +373,10 @@ async function lgtMail(){
     var r=await fetch('/api/luan-giai-tuvi/email-pdf',{method:'POST',cache:'no-store',headers:await lgtAuthHeaders(),body:JSON.stringify(lgtPayload())});
     if(!r.ok){ alert(await lgtErr(r)); return; }
     var d=await r.json();
-    alert(d&&d.duplicate?'Bản PDF này đã được gửi vào email của bạn trước đó — hãy kiểm tra cả hộp thư rác.':'Đã gửi PDF vào email của bạn.');
+    alert(d&&d.duplicate?'Bản PDF này đã được gửi vào email của bạn trước đó. Bạn kiểm tra cả hộp thư rác.':'Đã gửi PDF vào email của bạn.');
   }catch(e){
     if(window.console) console.error(e);
-    alert('Mất kết nối khi gửi email, thử lại nhé.');
+    alert('Mất kết nối khi gửi email. Bạn thử lại sau ít phút.');
   }finally{ lgtBusy('btnMail','btnMailLabel',false,'','Gửi PDF qua email'); }
 }
 

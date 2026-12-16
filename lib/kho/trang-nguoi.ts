@@ -321,10 +321,10 @@ ${bangGioHtml(m)}
   </section>
 
   <section class="sec ask" id="hoi-thay" aria-labelledby="hoi-thay-h">
-    <h2 id="hoi-thay-h">Lá số của chính bạn nói gì?</h2>
-    <p>Lập lá số của bạn theo cổ pháp và đọc trọn bản luận giải 23 chương như bản của ${esc(m.ten)} ở trên: cung nào đang mạnh, đại vận hiện tại ra sao, năm nay nên chú ý điều gì. Chương 1 đọc miễn phí.</p>
+    <h2 id="hoi-thay-h">Đọc lá số của chính bạn</h2>
+    <p>Lập lá số theo cổ pháp và đọc trọn 23 chương luận giải, như bản của ${esc(m.ten)} ở trên: cung nào mạnh, đại vận hiện tại ra sao, năm nay nên chú ý điều gì. Chương 1 đọc miễn phí.</p>
     <div class="cta">
-      <a class="btn" href="/app/luan-giai-tuvi" data-kho-cta="luan-giai-tuvi">Lập lá số của bạn</a>
+      <a class="btn" href="/app/luan-giai-tuvi" data-kho-cta="luan-giai-tuvi">Lập lá số →</a>
     </div>
   </section>
 </article>
