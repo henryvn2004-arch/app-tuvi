@@ -116,17 +116,17 @@ for (const [ten, f] of [
   ).html;
   ok(lo.includes('id="gio-sinh"'), 'bảng giờ: đối chứng — doan có birth_time vẫn phải ra bảng');
   ok(!lo.includes('09:31'), 'bảng giờ: lộ birth_time của hạng doan');
-  // hộp Hỏi Thầy: chỉ là link sang trải nghiệm trả phí; không giá, không "AI", không hứa miễn phí
+  // hộp cuối trang (id cũ "hoi-thay"): ĐỢT 2 (2026-12-16) lối chat ẩn ⇒ chỉ còn link "Lập lá số" sang
+  // /app/luan-giai-tuvi; không link chat /app, không giá, không "AI". "Chương 1 miễn phí" nay là THẬT
+  // (/api/luan-giai-tuvi preview:true) nên không còn cấm chữ "miễn phí".
   const cuoi = html.slice(html.indexOf('id="hoi-thay"'));
   ok(
-    cuoi.includes('href="/app"') &&
-      cuoi.includes('href="/app/luan-giai-tuvi"') &&
-      cuoi.includes('Hỏi Thầy'),
-    'Hỏi Thầy: thiếu link /app hoặc /app/luan-giai-tuvi ở cuối trang'
+    cuoi.includes('href="/app/luan-giai-tuvi"') && !cuoi.includes('href="/app"'),
+    'hộp cuối trang: phải link /app/luan-giai-tuvi và KHÔNG còn link chat /app'
   );
   ok(
-    !/data-tvp-price|miễn phí|\bAI\b|trí tuệ nhân tạo|Luận Đường|Trợ lý/i.test(cuoi),
-    'Hỏi Thầy: chữ cấm (giá/miễn phí/AI/tên cũ)'
+    !/data-tvp-price|\bAI\b|trí tuệ nhân tạo|Luận Đường|Trợ lý|Hỏi Thầy/i.test(cuoi),
+    'hộp cuối trang: chữ cấm (giá/AI/tên cũ/Hỏi Thầy)'
   );
   ok(!/\bfetch\(|\/api\//.test(cuoi), 'Hỏi Thầy: trang công khai không được gọi API/LLM');
 }

@@ -298,17 +298,17 @@ export async function GET(): Promise<Response> {
       <div class="lib-grid">${cards}</div>
       <div class="lib-cta">
         <b>Muốn xem lá số của riêng bạn?</b>
-        <p>Nhập ngày sinh — luận giải cá nhân hóa theo đúng lá số của bạn, không phải nội dung tổng hợp.</p>
-        <a href="/app?utm_source=thu-vien&utm_medium=internal&utm_campaign=library">Hỏi Thầy →</a>
+        <p>Nhập ngày sinh — lá số 12 cung, luận trọn 23 chương theo đúng lá số của bạn. Chương 1 đọc miễn phí.</p>
+        <a href="/app/luan-giai-tuvi?utm_source=thu-vien&utm_medium=internal&utm_campaign=library">Lập lá số của bạn →</a>
       </div>
     </div>
   </main>
 </div>
 <script src="/track.js?v=8" defer></script>
-<script src="/nav.js?v=51" data-icons-only></script>
+<script src="/nav.js?v=52" data-icons-only></script>
 <script src="/auth.js?v=13"></script>
 <script>window.SHELL_ACTIVE='thu-vien';</script>
-<script src="/shell.js?v=165"></script>
+<script src="/shell.js?v=166"></script>
 </body></html>`;
 
   return new NextResponse(html, {

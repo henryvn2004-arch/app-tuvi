@@ -246,8 +246,6 @@
 
 
 
-  var CHEV = ICONS['chevron-down'];
-
   function isActive(href) {
     if (href === '/') return path === '/' || path === '/index.html';
     return path === href || path.startsWith(href.replace('.html', ''));
@@ -255,24 +253,7 @@
   function navLink(href, label) {
     return '<a class="nav-link' + (isActive(href) ? ' active' : '') + '" href="' + href + '">' + label + '</a>';
   }
-  function ddItem(href, iconKey, label) {
-    var icon = ICONS[iconKey] || '';
-    return '<a class="nav-dd-item' + (path === href ? ' active' : '') + '" href="' + href + '"><span class="nav-ic">' + icon + '</span> ' + label + '</a>';
-  }
-  function ddSection(label) {
-    return '<div class="nav-dd-section">' + label + '</div>';
-  }
-
-  // Active state detection
-  var TUONG_PATHS  = ['/app/dien-tuong','/app/nhan-tuong','/app/thu-tuong','/app/thanh-tuong','/tools/thanh-tuong-pro.html','/tools/khi-sac-ai.html'];
-  var LAM_DEP_PATHS = ['/tools/kieu-toc-ai.html','/tools/mau-sac-hop-menh.html'];
-  var PHONG_PATHS  = ['/app/phong-thuy','/tools/ban-lam-viec.html','/tools/cua-hang-phong-thuy.html','/tools/bat-trach.html','/kim-lau'];
-  var NGAY_PATHS   = ['/ngay-tot','/tools/hoang-dao.html','/tools/ngay-tot.html','/tools/luc-nham.html','/tools/han-nam.html','/tools/chon-ngay-tot.html'];
-  var TENCHU_PATHS  = ['/tools/dat-ten-con.html','/tools/dat-ten-doanh-nghiep.html'];
-  var BAIVIET_PATHS = ['/van-dap','/nghien-cuu','/tac-gia','/phuong-phap'];
-  var KP_PATHS = ['/cong-cu','/menh-kho','/ngay-tot','/thu-vien','/nghiem-chung','/xac-dinh-gio-sinh'].concat(TUONG_PATHS, PHONG_PATHS, NGAY_PATHS, TENCHU_PATHS, LAM_DEP_PATHS);
-
-  function anyActive(arr) { return arr.some(function(p){ return path === p || path.startsWith(p + '/') || path.startsWith(p); }); }
+  // (ddItem/ddSection/*_PATHS/anyActive của hai dropdown cũ đã gỡ ở ĐỢT 2 — xem chú thích "Nav công khai".)
 
   var css = [
     // Khung icon dùng chung — bơm MỘT lần ở đây thay vì lặp
@@ -454,7 +435,7 @@
   // Thay vì đẻ bảng icon thứ hai trong shell.js (28 icon, tên khác hẳn, thiếu
   // 11/15 icon cần dùng — đúng cái "hai bảng trôi khỏi nhau" đã cảnh báo),
   // mấy trang đó nạp CHÍNH file này kèm `data-icons-only`:
-  //     <script src="/nav.js?v=51" data-icons-only></script>
+  //     <script src="/nav.js?v=52" data-icons-only></script>
   // Lúc đó nav.js CHỈ cấp ICONS/iconHtml/mountIcons/EMOJI_TO_ICON + CSS icon,
   // rồi dừng — KHÔNG dựng thanh nav, KHÔNG chèn GA4, KHÔNG chèn conversion.js,
   // KHÔNG chèn auth.js. Một nguồn icon duy nhất cho cả site.
@@ -569,41 +550,10 @@
     var authScript=document.createElement('script'); authScript.id='auth-js-tag'; authScript.src='/auth.js'; document.head.appendChild(authScript);
   }
 
-  // ── Build dropdowns ───────────────────────────────────────────
-
-  // Khám phá — công cụ lẻ + tra cứu (gộp catalog + SEO hub)
-  var dd_kp = '<div class="nav-dd" id="nav-dd-kp">'
-    + '<span class="nav-link' + (anyActive(KP_PATHS)?' active':'') + '" id="nav-dd-kp-toggle" role="button" tabindex="0">' + T('js.nav.kham-pha', 'Khám phá') + ' ' + CHEV + '</span>'
-    + '<div class="nav-dd-menu" id="nav-dd-kp-menu">'
-    + ddSection( T('js.nav.cong-cu', 'Công cụ'))
-    // ⚠️ KHÔNG chép số lượng công cụ hay chữ "miễn phí" vào đây: nav.js nạp trên
-    // ~89 trang nên một con số cũ sẽ nói dối ở khắp nơi (bản trước ghi "47" trong
-    // khi `tool_pricing` đang có 55 tool bật). Giá và trạng thái free chỉ nêu ở
-    // trang tool / tool trong shell, nơi đọc thẳng `tool_pricing`.
-    + ddItem('/cong-cu',                'layout-grid', T('js.nav.tat-ca-cong-cu', 'Tất cả công cụ'))
-    + ddItem('/app/dien-tuong','smile', T('js.nav.xem-tuong-qua-anh', 'Xem tướng qua ảnh'))
-    + ddItem('/app/phong-thuy',  'compass', T('js.nav.phong-thuy-qua-anh', 'Phong thủy qua ảnh'))
-    + ddSection( T('js.nav.tra-cuu', 'Tra cứu'))
-    + ddItem('/menh-kho.html', 'gem', T('js.nav.menh-kho-438k-la-so', 'Mệnh Khố — 438K lá số'))
-    + ddItem('/ngay-tot',      'calendar-days', T('js.nav.ngay-tot-lich-van-nien', 'Ngày Tốt — Lịch vạn niên'))
-    // C3 — đường vào thư viện. Trước đó `/thu-vien` chỉ tới được từ CHÂN TRANG
-    // `/ket-qua`, tức chỉ ai đã mở một link chia sẻ mới thấy — gần như không ai
-    // tìm ra. Đặt ở nav là bề mặt duy nhất phủ được toàn site.
-    + ddItem('/thu-vien',      'image', T('js.nav.thu-vien-ban-luan-da-chia', 'Thư Viện — bản luận đã chia sẻ'))
-    + ddSection( T('js.nav.nguoi-noi-tieng', 'Người nổi tiếng'))
-    + ddItem('/nghiem-chung',  'shield-check', T('js.nav.nghiem-chung-la-so-doi-chieu', 'Nghiệm Chứng — lá số đối chiếu đời thật'))
-    + ddItem('/xac-dinh-gio-sinh', 'clock', T('js.nav.xac-dinh-gio-sinh-12-la', 'Xác Định Giờ Sinh — 12 lá số, giờ nào khớp'))
-    + '</div></div>';
-
-  // Cẩm nang — nghiên cứu, tác giả, khảo luận
-  var dd_cn = '<div class="nav-dd" id="nav-dd-cn">'
-    + '<span class="nav-link' + (anyActive(BAIVIET_PATHS)?' active':'') + '" id="nav-dd-cn-toggle" role="button" tabindex="0">' + T('js.nav.cam-nang', 'Cẩm nang') + ' ' + CHEV + '</span>'
-    + '<div class="nav-dd-menu" id="nav-dd-cn-menu">'
-    + ddItem('/phuong-phap','shield-check', T('js.nav.phuong-phap-do-tin-cay', 'Phương Pháp & Độ Tin Cậy'))
-    + ddItem('/nghien-cuu', 'file-text', T('js.nav.nghien-cuu-tu-vi', 'Nghiên Cứu Tử Vi'))
-    + ddItem('/tac-gia',    'user', T('js.nav.tac-gia', 'Tác Giả'))
-    + ddItem('/van-dap',    'message-circle', T('js.nav.van-dap', 'Vấn Đáp'))
-    + '</div></div>';
+  // ── Nav công khai (ĐỢT 2, 2026-12-16): trang tập trung MỘT sản phẩm (Luận Giải Tử Vi) ──
+  // Bỏ hai dropdown "Khám phá"/"Cẩm nang" và nút "✦ Hỏi Thầy" (lối chat đang ẩn — xem SB_CHAT_ENABLED ở
+  // shell.js). Các trang cũ (công cụ lẻ, Mệnh Khố, Ngày Tốt, Nghiệm Chứng…) vẫn tới được từ chân trang và
+  // từ trang Thư viện. Học theo hororacle: Method · Chart library · About · CTA. (`navLink` khai ở trên.)
 
   // Hamburger đứng TRƯỚC logo trong DOM (thay vì sau `.nav-links`/auth-area như
   // bản cũ) để khớp vị trí "hamburger bên trái" của app-shell (`.ws-top` trong
@@ -615,9 +565,10 @@
     + '<a class="nav-logo" href="/"><img src="/seal.webp" alt="">'
     + '<div class="nav-brand-text"><div class="name">' + T('js.nav.brand', 'Tử Vi Minh Bảo') + '</div><div class="url">' + T('js.nav.slogan', 'Tri mệnh lý – Thuận thế hành') + '</div></div></a>'
     + '<div class="nav-links" id="nav-links">'
-    + '<a class="nav-link nav-cta-ld' + (isActive('/app')?' active':'') + '" href="/app" title="' + T('js.nav.cta-title', 'Lập lá số và hỏi Thầy — vào đây để dùng công cụ') + '">✦ ' + T('js.nav.hoi-thay', 'Hỏi Thầy') + '</a>'
-    + dd_kp
-    + dd_cn
+    + navLink('/phuong-phap', T('js.nav.phuong-phap', 'Phương pháp'))
+    + navLink('/thu-vien', T('js.nav.thu-vien-top', 'Thư viện'))
+    + navLink('/about', T('js.nav.gioi-thieu-top', 'Giới thiệu'))
+    + '<a class="nav-link nav-cta-ld' + (isActive('/app/luan-giai-tuvi')?' active':'') + '" href="/app/luan-giai-tuvi">' + T('js.nav.lap-la-so-cta', 'Lập lá số') + '</a>'
     // Bộ chọn ngôn ngữ (public/i18n.js tự dựng nội dung; ẩn khi trang chưa có bản dịch).
     + '<div class="nav-lang" data-lang-switcher hidden></div>'
     + '</div>'
@@ -644,29 +595,12 @@
     document.addEventListener('DOMContentLoaded', function () { mountIcons(); });
   else mountIcons();
 
-  // ── Mobile dropdown events ─────────────────────────────────────
-  var menus = ['nav-dd-kp-menu','nav-dd-cn-menu'];
-  function closeAll() { menus.forEach(function(id){ var m=document.getElementById(id); if(m)m.classList.remove('open'); }); }
+  // ── Mobile: hamburger mở/đóng danh sách link (không còn dropdown con) ──
+  function closeAll() { var l = document.getElementById('nav-links'); if (l) l.classList.remove('open'); }
 
   document.getElementById('nav-hamburger').addEventListener('click', function(e) {
     e.stopPropagation();
     document.getElementById('nav-links').classList.toggle('open');
-  });
-
-  ['nav-dd-kp-toggle','nav-dd-cn-toggle'].forEach(function(tid, idx) {
-    var busy = false;
-    var el = document.getElementById(tid);
-    if (!el) return;
-    el.addEventListener('click', function(e) {
-      if (window.innerWidth > 700) return;
-      e.preventDefault(); e.stopPropagation();
-      if (busy) return; busy=true; setTimeout(function(){busy=false;},300);
-      var menuId = menus[idx];
-      var menu = document.getElementById(menuId);
-      var was = menu && menu.classList.contains('open');
-      closeAll();
-      if (!was && menu) menu.classList.add('open');
-    });
   });
 
   document.addEventListener('click', closeAll);
@@ -699,29 +633,30 @@
       + '</div>'
       + '</div>'
       + '<div class="ft-divider"></div>'
-      + '<div class="ft-col"><div class="ft-col-title">' + T('js.nav.cong-cu-col', 'Công Cụ') + '<i></i></div>'
-      + ftItem('/app', 'message-circle', T('js.nav.hoi-thay', 'Hỏi Thầy'))
-      + ftItem('/app/luan-giai-tuvi', 'scroll-text', T('js.nav.lap-la-so', 'Lập Lá Số'))
-      + ftItem('/cong-cu', 'layout-grid', T('js.nav.tat-ca-cong-cu-t5z9', 'Tất Cả Công Cụ'))
+      // Cột chân trang (ĐỢT 2): Luận Giải là sản phẩm chính; mọi lối đọc gom ở "Thư viện".
+      + '<div class="ft-col"><div class="ft-col-title">' + T('js.nav.kham-pha-col', 'Khám Phá') + '<i></i></div>'
+      + ftItem('/app/luan-giai-tuvi', 'scroll-text', T('js.nav.luan-giai-tu-vi', 'Luận Giải Tử Vi'))
+      + ftItem('/phuong-phap', 'shield-check', T('js.nav.phuong-phap', 'Phương pháp'))
+      + ftItem('/app/cong-cu', 'layout-grid', T('js.nav.cong-cu-mien-phi', 'Công cụ miễn phí'))
       + '</div>'
-      + '<div class="ft-col"><div class="ft-col-title">' + T('js.nav.tra-cuu-col', 'Tra Cứu') + '<i></i></div>'
-      + ftItem('/menh-kho.html', 'gem', T('js.nav.menh-kho', 'Mệnh Khố'))
-      + ftItem('/ngay-tot', 'calendar-days', T('js.nav.ngay-tot', 'Ngày Tốt'))
-      + ftItem('/thu-vien', 'image', T('js.nav.thu-vien', 'Thư Viện'))
+      + '<div class="ft-col"><div class="ft-col-title">' + T('js.nav.thu-vien-col', 'Thư Viện') + '<i></i></div>'
+      + ftItem('/thu-vien', 'image', T('js.nav.thu-vien-la-so', 'Thư viện lá số'))
       + ftItem('/nghiem-chung', 'shield-check', T('js.nav.nghiem-chung', 'Nghiệm Chứng'))
       + ftItem('/xac-dinh-gio-sinh', 'clock', T('js.nav.xac-dinh-gio-sinh', 'Xác Định Giờ Sinh'))
+      + ftItem('/van-dap', 'book-open', T('js.nav.bai-viet', 'Bài viết'))
       + '</div>'
       + '<div class="ft-col"><div class="ft-col-title">' + T('js.nav.ve-chung-toi', 'Về Chúng Tôi') + '<i></i></div>'
-      + ftItem('/about.html', 'info', T('js.nav.gioi-thieu', 'Giới Thiệu'))
+      + ftItem('/about', 'info', T('js.nav.gioi-thieu', 'Giới Thiệu'))
       + ftItem('/tac-gia', 'user', T('js.nav.tac-gia', 'Tác Giả'))
       + ftItem('/faqs.html', 'lightbulb', T('js.nav.cau-hoi-thuong-gap', 'Câu Hỏi Thường Gặp'))
-      + ftItem('/contact.html', 'mail', T('js.nav.lien-he', 'Liên Hệ'))
+      + ftItem('/contact', 'mail', T('js.nav.lien-he', 'Liên Hệ'))
       + '</div>'
       + '</div>'
       + '<div class="ft-bottom">'
       + '<div class="ft-bottom-left"><span>© 2026 ' + T('js.nav.brand', 'Tử Vi Minh Bảo') + '</span>'
       + '<span class="ft-sep">·</span><a href="/dieu-khoan-dich-vu.html">' + T('js.nav.foot-terms', 'Điều Khoản') + '</a>'
-      + '<span class="ft-sep">·</span><a href="/chinh-sach-bao-mat.html">' + T('js.nav.foot-privacy', 'Chính Sách') + '</a>'
+      + '<span class="ft-sep">·</span><a href="/chinh-sach-bao-mat.html">' + T('js.nav.foot-privacy-full', 'Chính Sách Bảo Mật') + '</a>'
+      + '<span class="ft-sep">·</span><a href="/dieu-khoan-dich-vu.html#thanh-toan-va-hoan-tien">' + T('js.nav.foot-refund', 'Hoàn Tiền') + '</a>'
       + '<span class="ft-sep">·</span><a href="/san-pham-dich-vu.html">' + T('js.nav.foot-products', 'Sản Phẩm &amp; Dịch Vụ') + '</a>'
       + '<span class="ft-sep">·</span><a href="/huong-dan-thanh-toan.html">' + T('js.nav.foot-payment', 'Thanh Toán') + '</a>'
       + '<span class="ft-sep">·</span><a href="/mien-tru-trach-nhiem.html">' + T('js.nav.foot-disclaimer', 'Miễn Trừ Trách Nhiệm') + '</a>'

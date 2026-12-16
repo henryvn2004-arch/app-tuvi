@@ -67,6 +67,10 @@
   "t": "我們以下列基礎建立系統：",
   "h": "eeb432ac"
  },
+ "about.chuong-1-doc-mien-phi-tron": {
+  "t": "第 1 章免費閱讀。全套一次付清，重新開啟不另收費，並附 PDF。",
+  "h": "903ac468"
+ },
  "about.cong-nghe-duoc-su-dung-o": {
   "t": "在此使用技術的目的是：",
   "h": "93bb9357"
@@ -171,6 +175,10 @@
   "t": "命盤只反映可能發生的傾向，而非一成不變的定數。",
   "h": "2f15ed93"
  },
+ "about.lap-la-so-cua-ban": {
+  "t": "排您的命盤 →",
+  "h": "19328195"
+ },
  "about.lien-he": {
   "t": "聯絡",
   "h": "603522f1"
@@ -186,6 +194,10 @@
  "about.ma-chi-dien-giai-lai-cac": {
   "t": "只是重新解說事先已確定的結果",
   "h": "101c64d5"
+ },
+ "about.minh-bao-la-mot-nhom-muoi": {
+  "t": "Minh Bảo 是由十五位老師組成的團隊。每位老師負責一門學問，並為該門的文章與工具署名。點選老師即可查看簡介。",
+  "h": "26799491"
  },
  "about.mo-dau": {
   "t": "開篇",
@@ -207,6 +219,10 @@
   "t": "凡是關於解讀內容、研究方法或系統使用的意見、建議與問題，歡迎與我們聯絡。",
   "h": "0b3d271b"
  },
+ "about.mot-la-so-doc-cho-tron": {
+  "t": "一張命盤，讀得完整",
+  "h": "6714dd37"
+ },
  "about.mot-so-thanh-vien-theo-duoi": {
   "t": "有些成員以命理解讀為本業，另一些成員則來自不同的專業領域，但都經過長期認真的研究與實踐。",
   "h": "a852a127"
@@ -218,6 +234,10 @@
  "about.muc-tieu-la-chuyen-tu-cac": {
   "t": "目標是把經典中零散的知識，轉化為有結構、一致且可驗證的解讀系統。",
   "h": "fbf9c61c"
+ },
+ "about.muoi-lam-thay-moi-thay-mot": {
+  "t": "十五位老師，一人一門",
+  "h": "0dfa6219"
  },
  "about.nguyen-tac": {
   "t": "原則",
@@ -255,6 +275,10 @@
   "t": "在越南，紫微斗數的研究由來已久。正因如此，我們認為需要回到基本原理，審慎而系統地考察。",
   "h": "8b0850cc"
  },
+ "about.phan-bien": {
+  "t": "反方審視",
+  "h": "f03e99f6"
+ },
  "about.phan-hoi-trong-vong-24-48": {
   "t": "工作日 24–48 小時內回覆",
   "h": "ff250e5f"
@@ -282,6 +306,10 @@
  "about.sai-lech-co-the-phat-sinh": {
   "t": "偏差可能來自輸入的資料——出生時辰不準確，或各傳統安星方式的差異。",
   "h": "bfa633e6"
+ },
+ "about.san-pham": {
+  "t": "產品",
+  "h": "2a8479d8"
  },
  "about.sau-khi-xac-dinh-duoc-cau": {
   "t": "確定結構與主要論點之後：",
@@ -362,6 +390,10 @@
  "about.tu-vi-minh-bao-la-he": {
   "t": "明寶紫微斗數是依古法安星排盤與解讀紫微斗數的系統。了解系統的方法、原則與精神。",
   "h": "2f6ab085"
+ },
+ "about.tu-vi-minh-bao-tap-trung": {
+  "t": "Tử Vi Minh Bảo 專注於一件事：完整論斷一張紫微命盤。依出生日期與時辰，系統安星排出十二宮命盤，再建構 23 章論斷——總覽、各宮、九個大限與所看年份的運勢。同一命盤永遠得出同一論斷，每段註明依據哪顆星、哪個宮。",
+  "h": "37660ced"
  },
  "about.ve-chung-toi": {
   "t": "關於我們",
@@ -1471,6 +1503,10 @@
   "t": "分享",
   "h": "1cb95080"
  },
+ "congcu.cong-cu-co-phap-la-so": {
+  "t": "古法工具：紫微命盤、八字、合婚、取名、擇吉日、金樓、風水。另有 23 章紫微斗數論斷，第 1 章免費閱讀。",
+  "h": "8b8e7810"
+ },
  "congcu.cong-cu-tu-vi-minh-bao": {
   "t": "工具——明寶紫微斗數",
   "h": "6f708e6c"
@@ -1511,6 +1547,14 @@
   "t": "源自真實資料的科學，服務真實的生活",
   "h": "9288a0c9"
  },
+ "congcu.luan-giai-la-so-cua-toi": {
+  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>論斷我的命盤 →",
+  "h": "e6a1c888"
+ },
+ "congcu.luan-giai-tu-vi-23-chuong": {
+  "t": "<span class=\"hero-ask-ic\" data-icon=\"scroll-text\"></span> <span class=\"hero-ask-tx\"> <b>紫微斗數論斷 · 23 章</b> <span>十二宮命盤、九個大限、今年運勢。第 1 章免費閱讀。</span> </span> <span class=\"hero-ask-go\" aria-hidden=\"true\">→</span>",
+  "h": "72172bf0"
+ },
  "congcu.moi-ngay-mot-chi-dan-song": {
   "t": "<span>每天一則指引，活得更主動</span>",
   "h": "8b3a21d1"
@@ -1522,6 +1566,10 @@
  "congcu.so-lieu-ngay-do-co-phap": {
   "t": "每日數據由古法精確推算——請老師為您量身論運。",
   "h": "0445852a"
+ },
+ "congcu.so-lieu-ngay-do-co-phap-anwh": {
+  "t": "<span class=\"today-hanh\" id=\"todayHanh\"></span> <span class=\"today-dot-sep\"></span> <span class=\"today-sub\" id=\"todaySub\">每日數據由古法精確推算——排出命盤即可論斷您個人的運勢。</span>",
+  "h": "67dcd3f6"
  },
  "congcu.tai-anh-9-16": {
   "t": "下載 9:16 圖片",
@@ -3475,6 +3523,18 @@
   "t": "查看時辰 →",
   "h": "e1db5866"
  },
+ "home.1-chuong-van-han-nam-dang": {
+  "t": "<span class=\"c\">1 章</span><span class=\"t\">所看年份的運勢<small>流年、小限、宜做與宜避之事</small></span><span class=\"tag tag-lock\">全套</span>",
+  "h": "74c4fb3c"
+ },
+ "home.12-chuong-muoi-hai-cung-chuc": {
+  "t": "<span class=\"c\">12 章</span><span class=\"t\">十二宮<small>命宮、兄弟、夫妻、子女、財帛…</small></span><span class=\"tag tag-lock\">全套</span>",
+  "h": "e770209c"
+ },
+ "home.23-chuong-doc-tren-web-hoac": {
+  "t": "共 23 章，可在網頁閱讀或下載 PDF",
+  "h": "cb71c5d2"
+ },
  "home.270-000-da-quoc-gia-da": {
   "t": "<span><span class=\"ic\" data-icon=\"file-text\"></span>270,000+</span> <span><span class=\"ic\" data-icon=\"globe\"></span>跨國資料</span> <span><span class=\"ic\" data-icon=\"check\"></span>已經查證</span>",
   "h": "4d77621e"
@@ -3491,9 +3551,17 @@
   "t": "50 種工具：紫微斗數、八字、相術、風水，皆依古法而成。",
   "h": "a05551fa"
  },
+ "home.9-chuong-chin-dai-van-tung": {
+  "t": "<span class=\"c\">9 章</span><span class=\"t\">九個大限<small>每十年一段，從幼年到晚年</small></span><span class=\"tag tag-lock\">全套</span>",
+  "h": "abb6769f"
+ },
  "home.bac-minh": {
   "t": "北冥",
   "h": "85833b15"
+ },
+ "home.bai-viet": {
+  "t": "文章",
+  "h": "06c1894e"
  },
  "home.bai-viet-kien-thuc": {
   "t": "文章與知識",
@@ -3506,6 +3574,14 @@
  "home.ban-dang-ban-khoan-dieu-gi": {
   "t": "您心裡在煩惱什麼？",
   "h": "a58b1a75"
+ },
+ "home.ban-nhan-duoc-gi": {
+  "t": "您會得到什麼",
+  "h": "3c29fdb4"
+ },
+ "home.ban-pdf-giu-lai": {
+  "t": "可保存的 PDF",
+  "h": "66800ac9"
  },
  "home.bat-tu-ky-mon": {
   "t": "八字與奇門",
@@ -3535,9 +3611,17 @@
   "t": "西洋占星",
   "h": "d690a059"
  },
+ "home.chin-chang-dai-van-tu-nho": {
+  "t": "從幼年到晚年的九個大限：哪段順遂、哪段宜守，以及您正在看的那一年的運勢。",
+  "h": "2eab4e6b"
+ },
  "home.chon-cong-cu-ban-can": {
   "t": "選擇您需要的工具",
   "h": "f9cb6f65"
+ },
+ "home.chon-noi-sinh": {
+  "t": "選擇出生地",
+  "h": "630bf9e0"
  },
  "home.chu-trinh-cuoc-doi": {
   "t": "人生<br>週期",
@@ -3550,6 +3634,22 @@
  "home.chuan-hoa-da-truong-phai": {
   "t": "<span><span class=\"ic\" data-icon=\"settings\"></span>統一整理</span> <span><span class=\"ic\" data-icon=\"compass\"></span>多派並參</span>",
   "h": "272f53ac"
+ },
+ "home.chuong-1-doc-mien-phi-truoc": {
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span><b>第 1 章免費閱讀</b>，讀完再決定是否開啟全套。</span>",
+  "h": "a636c505"
+ },
+ "home.chuong-1-mien-phi-tron-bo": {
+  "t": "<span>第 1 章免費</span><span class=\"dot\">·</span> <span>全套 23 章：<b data-tvp-price-vnd=\"luan-giai-tuvi\"></b>（<span data-tvp-price=\"luan-giai-tuvi\">…</span> Lượng）</span>",
+  "h": "f3962db2"
+ },
+ "home.chuong-1-tong-quan-la-so": {
+  "t": "<span class=\"c\">第 1 章</span><span class=\"t\">命盤總覽<small>五行局、命主、命盤整體格局</small></span><span class=\"tag tag-free\">免費</span>",
+  "h": "57a3c11f"
+ },
+ "home.chuong-dau-mien-phi": {
+  "t": "首章免費",
+  "h": "c39fb0d3"
  },
  "home.chuyen-gia-tham-dinh-doi-chieu": {
   "t": "專家逐篇審閱、對照每一份解讀，找出優點與待改進之處，藉此持續調校解讀模型。",
@@ -3575,13 +3675,25 @@
   "t": "主要工具",
   "h": "fac531f0"
  },
+ "home.cong-cu-mien-phi": {
+  "t": "免費工具",
+  "h": "54206adf"
+ },
  "home.cong-tu-vi-tu-binh-tuong": {
   "t": "紫微斗數、八字、相術、風水的入口，皆依古法。50 種工具：命盤解讀、面相、風水、取名、擇日、塔羅。知命理，順勢而行。",
   "h": "82308774"
  },
+ "home.cung-mot-la-so-luon-ra": {
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span>同一命盤永遠得出同一論斷，每段皆註明出處。</span>",
+  "h": "78622cfc"
+ },
  "home.dai-van-chu-trinh-cuoc-doi": {
   "t": "大運與人生週期",
   "h": "ecf72ecb"
+ },
+ "home.dai-van-nam-nay": {
+  "t": "大限與今年",
+  "h": "7bbb4ca5"
  },
  "home.dang-hoat-dong": {
   "t": "進行中",
@@ -3590,6 +3702,10 @@
  "home.dang-nhap-de-hoi-thay": {
   "t": "登入後向老師提問",
   "h": "04961b81"
+ },
+ "home.dat-la-so-canh-tieu-su": {
+  "t": "將命盤與真實生平並列，看古法說中幾分。",
+  "h": "3a1478f8"
  },
  "home.dat-ten-day-con": {
   "t": "取名與教養孩子",
@@ -3615,9 +3731,25 @@
   "t": "妙空",
   "h": "3bfd70d7"
  },
+ "home.doc-bai-viet": {
+  "t": "閱讀文章 →",
+  "h": "7d0058a6"
+ },
  "home.doc-ngay": {
   "t": "立即閱讀 →",
   "h": "1b834375"
+ },
+ "home.doc-phan-tong-quan-la-so": {
+  "t": "先讀命盤總覽。確認對得上人、對得上事，再往下開啟。",
+  "h": "36c6ea90"
+ },
+ "home.doc-them-truoc-khi-lap-la": {
+  "t": "排盤前先讀一讀",
+  "h": "32a9b31d"
+ },
+ "home.doc-tron-la-so-cua-ban": {
+  "t": "依古法，讀完您的整張命盤",
+  "h": "6c011329"
  },
  "home.doi-chieu": {
   "t": "對照",
@@ -3630,6 +3762,10 @@
  "home.doi-chieu-voi-cuoc-doi-thuc": {
   "t": "與真實人生對照",
   "h": "4e7d2108"
+ },
+ "home.du-12-cung": {
+  "t": "十二宮齊全",
+  "h": "ac23c36b"
  },
  "home.du-lieu": {
   "t": "資料",
@@ -3666,6 +3802,10 @@
  "home.he-thong-duoc-xay-dung-tu": {
   "t": "系統建立在真實資料之上，並經過多層查證的解讀流程。",
   "h": "c74f7c82"
+ },
+ "home.ho-va-ten-khong-bat-buoc": {
+  "t": "姓名 <span class=\"opt\">（選填）</span>",
+  "h": "3fc30f08"
  },
  "home.hoac-mo-thang-la-so-tu": {
   "t": "或直接開啟：<a href=\"/app-luan-giai.html\">紫微命盤</a><a href=\"/app-bat-tu.html\">八字</a><a href=\"/app-xem-tuoi.html\">夫妻合婚</a><a href=\"/app-ngay-tot.html\">擇日</a><a href=\"/cong-cu\">所有工具</a>",
@@ -3719,6 +3859,14 @@
   "t": "建立模型",
   "h": "aea081f5"
  },
+ "home.khong-nho-gio-sinh-doi-chieu": {
+  "t": "不記得出生時辰？對照過去的事件來縮小範圍。",
+  "h": "950f27fb"
+ },
+ "home.khong-nho-gio-sinh-xac-dinh": {
+  "t": "不記得出生時辰？從過去的事件<a href=\"/xac-dinh-gio-sinh\">推定出生時辰</a>。",
+  "h": "dfc604f5"
+ },
  "home.kinh-dich-mai-hoa": {
   "t": "易經與梅花易數",
   "h": "2da7c604"
@@ -3726,6 +3874,10 @@
  "home.la-so": {
   "t": "命盤",
   "h": "685adfe6"
+ },
+ "home.la-so-12-cung-23-chuong": {
+  "t": "十二宮命盤，依古法論斷共 23 章。第 1 章免費閱讀。",
+  "h": "0fceacf6"
  },
  "home.la-so-cua-rieng-ban-duoc-luan": {
   "t": "專屬於你的命盤,依古法論斷",
@@ -3739,6 +3891,14 @@
   "t": "名人命盤",
   "h": "4f1a9c05"
  },
+ "home.la-so-that-da-doi-chieu": {
+  "t": "與真實人生對照過的命盤、找回出生時辰的方法，以及逐顆星、逐個格局的解說文章。",
+  "h": "ccb2a8c8"
+ },
+ "home.la-so-theo-ngay-sinh-nguoi": {
+  "t": "依生日查命盤、同日出生的人，以及範例命盤。",
+  "h": "f758bc77"
+ },
  "home.la-so-tinh-san-theo-ngay": {
   "t": "依出生日期預先排好的命盤，涵蓋 1960–2026 年。",
   "h": "31d823a9"
@@ -3746,6 +3906,18 @@
  "home.la-so-tu-vi-theo-co": {
   "t": "依古法排的紫微命盤",
   "h": "3afb6ceb"
+ },
+ "home.lap-la-so": {
+  "t": "排命盤",
+  "h": "f4420a1f"
+ },
+ "home.lap-la-so-cua-toi": {
+  "t": "排我的命盤 →",
+  "h": "89fca0d2"
+ },
+ "home.lap-la-so-doc-chuong-1": {
+  "t": "排命盤並閱讀第 1 章 →",
+  "h": "25d7fb96"
  },
  "home.lap-la-so-theo-cac-phuong": {
   "t": "依正統方法排出命盤，結合資料處理、資訊標準化，並產生初步解讀。",
@@ -3755,6 +3927,10 @@
   "t": "依古法排命盤",
   "h": "cef5dbf2"
  },
+ "home.lap-la-so-tu-vi-12": {
+  "t": "排十二宮紫微命盤，依古法讀完 23 章論斷：總覽、各宮、九個大限與今年運勢。第 1 章免費閱讀。",
+  "h": "cd39b0a4"
+ },
  "home.linh-co": {
   "t": "靈機",
   "h": "530b426b"
@@ -3762,6 +3938,10 @@
  "home.linh-son": {
   "t": "靈山",
   "h": "2a6f2364"
+ },
+ "home.loi-luan-dung-tu-co-phap": {
+  "t": "論斷依古法建構，每段註明依據哪顆星、哪個宮、出自何處。同一命盤，無論開啟幾次都是同一論斷。",
+  "h": "19dab1e2"
  },
  "home.luan-giai-la-so": {
   "t": "命盤<br>解讀",
@@ -3775,6 +3955,10 @@
   "t": "論斷我的命盤 →",
   "h": "e1183c74"
  },
+ "home.luan-giai-tu-vi": {
+  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>紫微斗數論斷",
+  "h": "1fc2abcb"
+ },
  "home.luong": {
   "t": "點數",
   "h": "6614284e"
@@ -3787,17 +3971,61 @@
   "t": "今日提問次數",
   "h": "565415a7"
  },
+ "home.menh-phu-mau-phuc-duc-dien": {
+  "t": "命宮、父母、福德、田宅、官祿…每宮各一章，依坐守的主星、輔星與四化來解讀。",
+  "h": "1a507d46"
+ },
  "home.moi-cung-mot-phan-luan-rieng": {
   "t": "每宮獨立論斷,附各宮格局與四化,並提供完整 PDF。",
   "h": "6c2571cb"
+ },
+ "home.moi-doan-co-nguon": {
+  "t": "每段皆有出處",
+  "h": "6fcadcec"
+ },
+ "home.moi-la-so-chi-tinh-mot": {
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span>每張命盤只計費一次，附可保存的 PDF。</span>",
+  "h": "8a1dc979"
+ },
+ "home.moi-thay-co-trang-ho-so": {
+  "t": "<span>每位老師都有個人頁面：負責的學門、解讀方式、撰寫的文章。</span> <a class=\"link-more\" href=\"/app/thay\">查看老師簡介 →</a>",
+  "h": "88510b77"
  },
  "home.moi-thay-phu-trach-mot-mon": {
   "t": "每位老師各專一門，並為該門的工具署名。您問什麼，就由負責那件事的老師回答。",
   "h": "843f67a7"
  },
+ "home.moi-thay-phu-trach-mot-mon-5p41": {
+  "t": "每位老師負責一門學問，並為該門的文章與工具署名。",
+  "h": "a8de8de8"
+ },
+ "home.mot-la-so-doc-cho-den": {
+  "t": "一張命盤，讀到透徹",
+  "h": "b9b34922"
+ },
+ "home.muc-luc-23-chuong": {
+  "t": "<b>目錄</b><span>23 章</span>",
+  "h": "08e3f0d6"
+ },
+ "home.muc-luc-ban-luan": {
+  "t": "論斷目錄",
+  "h": "98771fdd"
+ },
+ "home.muoi-lam-thay-moi-thay-mot": {
+  "t": "十五位老師，一人一門",
+  "h": "333f3416"
+ },
  "home.nam-sau-toi-cuoi-duoc-khong": {
   "t": "<a class=\"ask-chip\" href=\"/app?q=N%C4%83m%20sau%20t%C3%B4i%20c%C6%B0%E1%BB%9Bi%20%C4%91%C6%B0%E1%BB%A3c%20kh%C3%B4ng%3F&amp;thay=dau-nam&amp;laso=1#chat\">明年我能結婚嗎？</a> <a class=\"ask-chip\" href=\"/app?q=Ti%E1%BB%81n%20b%E1%BA%A1c%20n%C4%83m%20t%E1%BB%9Bi%20c%E1%BB%A7a%20t%C3%B4i%20ra%20sao%3F&amp;thay=dieu-khong&amp;laso=1#chat\">我明年的財運如何？</a> <a class=\"ask-chip\" href=\"/app?q=Th%C3%A1ng%20n%C3%A0o%20t%E1%BB%91t%20%C4%91%E1%BB%83%20chuy%E1%BB%83n%20nh%C3%A0%3F&amp;thay=nhat-nguyen#chat\">幾月適合搬家？</a> <a class=\"ask-chip\" href=\"/app?q=%C4%90%E1%BA%B7t%20t%C3%AAn%20con%20th%E1%BA%BF%20n%C3%A0o%20cho%20h%E1%BB%A3p%20m%E1%BB%87nh%3F&amp;thay=thien-an#chat\">孩子的名字怎麼取才合命？</a>",
   "h": "aa3a5362"
+ },
+ "home.ngay-sinh-duong-lich": {
+  "t": "出生日期（國曆）",
+  "h": "a3fccefe"
+ },
+ "home.ngay-sinh-theo-duong-lich-mat": {
+  "t": "以國曆填寫出生日期。不到一分鐘。",
+  "h": "4f35676e"
  },
  "home.nghiem-chung-la-so-doi-chieu": {
   "t": "驗證——命盤對照真實人生",
@@ -3819,6 +4047,10 @@
   "t": "眼相<br>看眼睛",
   "h": "3e8f9b9f"
  },
+ "home.nhap-ngay-gio-sinh-he-thong": {
+  "t": "輸入出生日期與時辰。系統安星排出十二宮命盤，再寫成 23 章：總覽、各宮、九個大限與今年運勢。",
+  "h": "d319218b"
+ },
  "home.nhap-ngay-gio-sinh-nhom-minh-bao": {
   "t": "輸入出生日期與時辰,系統安星排出十二宮命盤,再由 Minh Bảo 團隊逐宮論斷,並附可下載的 PDF。",
   "h": "c4bd6ddb"
@@ -3834,6 +4066,10 @@
  "home.nhom-minh-bao": {
   "t": "<b>——明寶團隊</b>",
   "h": "b95ce2c2"
+ },
+ "home.nhom-minh-bao-vze5": {
+  "t": "Minh Bảo 團隊",
+  "h": "c11156b7"
  },
  "home.phan-tich-thong-ke-do-muc": {
   "t": "<span><span class=\"ic\" data-icon=\"bar-chart-3\"></span>統計分析</span> <span><span class=\"ic\" data-icon=\"clock\"></span>衡量吻合程度</span>",
@@ -3855,6 +4091,10 @@
   "t": "<span class=\"dna-process-label\"><span class=\"ic\" data-icon=\"circle-dot\"></span>資料處理流程</span> <span class=\"dna-process-label muted\">從真實資料 → 到可應用的知識</span>",
   "h": "106123c0"
  },
+ "home.sinh-o-ngoai-viet-nam": {
+  "t": "在越南境外出生",
+  "h": "49894ff1"
+ },
  "home.so-khop-voi-cuoc-doi-thuc": {
   "t": "與真實人生比對",
   "h": "c9f085e1"
@@ -3875,6 +4115,10 @@
   "t": "事業與財運",
   "h": "5bdd0199"
  },
+ "home.tai-ve-hoac-nhan-qua-email": {
+  "t": "可下載或以電子郵件接收。日後重新開啟同一命盤不另收費。",
+  "h": "a3d71df4"
+ },
  "home.tam-kinh": {
   "t": "心鏡",
   "h": "8c71a393"
@@ -3886,6 +4130,10 @@
  "home.tat-ca-cong-cu": {
   "t": "全部<br>工具",
   "h": "8b0b1588"
+ },
+ "home.tat-ca-cong-cu-792j": {
+  "t": "所有工具 →",
+  "h": "c956e936"
  },
  "home.thai-hu": {
   "t": "太虛",
@@ -3987,9 +4235,21 @@
   "t": "手相<br>看掌紋",
   "h": "7abfb95d"
  },
+ "home.thu-vien": {
+  "t": "資料庫",
+  "h": "8bdb70c5"
+ },
  "home.thu-vien-100-000-la-so": {
   "t": "100,000+ 張命盤資料庫",
   "h": "65b5c446"
+ },
+ "home.thu-vien-la-so": {
+  "t": "命盤資料庫",
+  "h": "6336be72"
+ },
+ "home.tim-gio-sinh": {
+  "t": "找出生時辰 →",
+  "h": "53793d64"
  },
  "home.tinh-duyen-hon-nhan": {
   "t": "感情與婚姻",
@@ -4007,9 +4267,17 @@
   "t": "優化解讀模型",
   "h": "dbeada75"
  },
+ "home.tong-quan-12-cung-chin-dai": {
+  "t": "總覽、十二宮、九個大限與所看年份的運勢，寫成文章，每章附一句要旨。",
+  "h": "2fc91d16"
+ },
  "home.tra-cuu-ngay": {
   "t": "立即查詢 →",
   "h": "8651db0c"
+ },
+ "home.tron-bo-23-chuong": {
+  "t": "全套 23 章",
+  "h": "67458ac6"
  },
  "home.tu-binh-bat-tu": {
   "t": "子平<br>八字",
@@ -4047,6 +4315,10 @@
   "t": "明寶紫微斗數——命理入口",
   "h": "a9683d2d"
  },
+ "home.tu-vi-minh-bao-luan-giai": {
+  "t": "Tử Vi Minh Bảo — 依古法的紫微斗數論斷",
+  "h": "9839a5d8"
+ },
  "home.tu-vi-nghiem-chung": {
   "t": "紫微驗證",
   "h": "be800e66"
@@ -4059,6 +4331,10 @@
   "t": "合盤與緣分",
   "h": "31909263"
  },
+ "home.van-dap-ve-sao-cung-cach": {
+  "t": "關於星曜、宮位、格局與常見疑問的問答。",
+  "h": "3be6af94"
+ },
  "home.van-han-12-thang-toi": {
   "t": "未來<br>12 個月運勢",
   "h": "4940088c"
@@ -4067,9 +4343,21 @@
   "t": "近期運勢與擇日",
   "h": "8b090af4"
  },
+ "home.vao-thu-vien": {
+  "t": "進入資料庫 →",
+  "h": "7624253c"
+ },
  "home.vi-du-nam-toi-toi-co": {
   "t": "例如：明年我該離職自己創業嗎？",
   "h": "36855997"
+ },
+ "home.vi-sao-doc-o-day": {
+  "t": "為何在這裡讀",
+  "h": "f7c8fb50"
+ },
+ "home.vung": {
+  "t": "地區",
+  "h": "441b4dde"
  },
  "home.xac-dinh-gio-sinh": {
   "t": "確認出生時辰 →",
@@ -4078,6 +4366,10 @@
  "home.xac-dinh-gio-sinh-632h": {
   "t": "確認<br>出生時辰",
   "h": "0a488c7a"
+ },
+ "home.xac-dinh-gio-sinh-xhni": {
+  "t": "推定出生時辰",
+  "h": "c3aee594"
  },
  "home.xem-cac-thay": {
   "t": "認識老師們 →",
@@ -4095,9 +4387,17 @@
   "t": "查看檔案 →",
   "h": "0739b410"
  },
+ "home.xem-ngay-tot-la-so-tu": {
+  "t": "<a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"calendar-days\"></span>擇吉日</a> <a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"layout-grid\"></span>紫微命盤</a> <a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"home\"></span>金樓</a> <a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"sun\"></span>黃曆</a> <a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"compass\"></span>八宅</a>",
+  "h": "798078e2"
+ },
  "home.xem-ngay-tot-xau": {
   "t": "擇日<br>吉凶",
   "h": "7e13c320"
+ },
+ "home.xem-nghiem-chung": {
+  "t": "查看驗證案例 →",
+  "h": "3b95ecd4"
  },
  "home.xem-tat-ca": {
   "t": "查看全部 →",
@@ -9219,6 +9519,10 @@
   "t": " ({linh_vuc})",
   "h": "5b141416"
  },
+ "js.home.luan-van-cua-ban-tai": {
+  "t": "。排命盤、論您的運勢請到：",
+  "h": "3e5f35f4"
+ },
  "js.home.luong-chao-mung": {
   "t": " 兩歡迎禮",
   "h": "8b6fe1a2"
@@ -11635,6 +11939,10 @@
   "t": "查看完整內容 →",
   "h": "e330670d"
  },
+ "js.nav.bai-viet": {
+  "t": "文章",
+  "h": "06c1894e"
+ },
  "js.nav.brand": {
   "t": "明寶紫微斗數",
   "h": "33336b26"
@@ -11654,6 +11962,10 @@
  "js.nav.cong-cu-col": {
   "t": "工具",
   "h": "a601efbf"
+ },
+ "js.nav.cong-cu-mien-phi": {
+  "t": "免費工具",
+  "h": "54206adf"
  },
  "js.nav.cong-ty-tnhh-kira-tech-kira": {
   "t": "<strong>Công ty TNHH Kira Tech</strong><br><span class=\"dim\">(Kira Tech Company Limited)</span>",
@@ -11683,9 +11995,17 @@
   "t": "隱私權政策",
   "h": "7c3bbe11"
  },
+ "js.nav.foot-privacy-full": {
+  "t": "隱私權政策",
+  "h": "863b2217"
+ },
  "js.nav.foot-products": {
   "t": "產品與服務",
   "h": "5af2d451"
+ },
+ "js.nav.foot-refund": {
+  "t": "退款",
+  "h": "147da176"
  },
  "js.nav.foot-terms": {
   "t": "服務條款",
@@ -11699,6 +12019,10 @@
   "t": "關於",
   "h": "20855749"
  },
+ "js.nav.gioi-thieu-top": {
+  "t": "關於",
+  "h": "f4272d6e"
+ },
  "js.nav.hoi-thay": {
   "t": "問老師",
   "h": "c9ffbbaf"
@@ -11707,13 +12031,25 @@
   "t": "探索",
   "h": "2dcfd93c"
  },
+ "js.nav.kham-pha-col": {
+  "t": "探索",
+  "h": "db9524f1"
+ },
  "js.nav.lap-la-so": {
   "t": "排命盤",
   "h": "3501b515"
  },
+ "js.nav.lap-la-so-cta": {
+  "t": "排命盤",
+  "h": "f4420a1f"
+ },
  "js.nav.lien-he": {
   "t": "聯絡我們",
   "h": "4df839b4"
+ },
+ "js.nav.luan-giai-tu-vi": {
+  "t": "紫微斗數論斷",
+  "h": "ab5a4607"
  },
  "js.nav.menh-kho": {
   "t": "命庫",
@@ -11750,6 +12086,10 @@
  "js.nav.phong-thuy-qua-anh": {
   "t": "照片看風水",
   "h": "366d93c7"
+ },
+ "js.nav.phuong-phap": {
+  "t": "方法論",
+  "h": "4f7ecd74"
  },
  "js.nav.phuong-phap-do-tin-cay": {
   "t": "方法與可信度",
@@ -11806,6 +12146,18 @@
  "js.nav.thu-vien-ban-luan-da-chia": {
   "t": "資料庫——已分享的解讀",
   "h": "017d8d21"
+ },
+ "js.nav.thu-vien-col": {
+  "t": "資料庫",
+  "h": "4d885bf7"
+ },
+ "js.nav.thu-vien-la-so": {
+  "t": "命盤資料庫",
+  "h": "6336be72"
+ },
+ "js.nav.thu-vien-top": {
+  "t": "資料庫",
+  "h": "8bdb70c5"
  },
  "js.nav.toa-nha-master-building-41-43": {
   "t": "Master Building，Trần Cao Vân 街 41-43 號，<br>Xuân Hòa 坊（第 3 郡），胡志明市",
@@ -15306,6 +15658,10 @@
  "js.shell.la-so": {
   "t": "命盤",
   "h": "685adfe6"
+ },
+ "js.shell.la-so-cua-toi": {
+  "t": "我的命盤",
+  "h": "b51de48a"
  },
  "js.shell.luan-giai-sb": {
   "t": "論斷",
@@ -27471,6 +27827,22 @@
   "t": "關注紫微斗數、命理與運勢的人",
   "h": "e7968823"
  },
+ "ld.home.11": {
+  "t": "依古法的紫微斗數論斷：十二宮命盤，23 章論斷",
+  "h": "48428a27"
+ },
+ "ld.home.12": {
+  "t": "依古法的紫微斗數論斷 — 十二宮命盤、九個大限、逐年運勢",
+  "h": "c1603aa5"
+ },
+ "ld.home.13": {
+  "t": "依古法線上排紫微斗數命盤 — 安星精確，分析十二宮、九個大限、逐年小限與特殊格局。完整 23 章論斷，第 1 章免費閱讀。",
+  "h": "e85efe0c"
+ },
+ "ld.home.14": {
+  "t": "完整 23 章論斷，第 1 章免費",
+  "h": "9e48d619"
+ },
  "ld.home.2": {
   "t": "匯集 50 項工具的命理入口——紫微斗數、子平、相術、風水，皆依古法",
   "h": "8e99ad51"
@@ -27602,6 +27974,10 @@
  "ld.phuongphap.3": {
   "t": "超過 270,000 筆經過驗證的出生時間紀錄，結合政治、科學、藝術、商業等多個領域人物的生平資料與人生歷程。",
   "h": "029a3ae7"
+ },
+ "ld.phuongphap.4": {
+  "t": "從已安星的命盤中，系統的組合器只挑出與盤中星曜、宮位、四化與大限相應的論斷段落，排成 23 章：總覽、十二宮、九個大限與所看年份的運勢。每段都連結到產生它的古法規則，同一命盤永遠得出同一論斷。",
+  "h": "b29f2a43"
  },
  "lienhe.24-48-gio": {
   "t": "24 – 48 小時",
@@ -29847,6 +30223,10 @@
   "t": "步驟 4：持續訓練與更新模型——訓練、測試與評估、改進的循環——直到得出可實際應用的完整解讀模型",
   "h": "45f6ed84"
  },
+ "ppx.buoc-5-ghep-cac-doan-luan": {
+  "t": "步驟 5：將審定過的論斷段落組成完整論斷，呈現給使用者",
+  "h": "6de188a0"
+ },
  "ppx.buoc-5-llm-chuyen-doi-ket": {
   "t": "步驟 5：LLM 將模型結果轉為自然語言，清楚且個人化地解說，產出呈現給使用者的完整解讀",
   "h": "d5b4c8b7"
@@ -29867,9 +30247,21 @@
   "t": "系統如何運作 — 紫微驗證",
   "h": "2384f4b7"
  },
+ "ppx.cap-nhat-va-cai-tien-mo": {
+  "t": "更新並改進模型",
+  "h": "c6abdf76"
+ },
  "ppx.chi-nhung-ket-luan-da-duoc": {
   "t": "只有經過驗證的結論。",
   "h": "34eb8158"
+ },
+ "ppx.chuyen-gia-tu-vi-tham-gia": {
+  "t": "參與審定的紫微斗數專家",
+  "h": "9c89229a"
+ },
+ "ppx.da-duoc-kiem-chung": {
+  "t": "已驗證",
+  "h": "69519c16"
  },
  "ppx.dien-giai-ket-qua-thanh-loi": {
   "t": "將結果解說為自然的文字",
@@ -29883,6 +30275,10 @@
   "t": "與經驗證的實際資料比對",
   "h": "539cfe91"
  },
+ "ppx.ghep-ban-luan-23-chuong-tu": {
+  "t": "以審定過的規則組成 23 章論斷",
+  "h": "9133324c"
+ },
  "ppx.he-thong-su-dung-hon-270": {
   "t": "系統使用來自 <b>AstroDataBank</b>、<b>經過驗證</b>的 270,000 多份出生資料，並結合政治、科學、藝術、商業等各領域人物的生平與人生事件資料。",
   "h": "c3cee5bc"
@@ -29891,9 +30287,25 @@
   "t": "最終模型的校正與優化",
   "h": "5af8fc01"
  },
+ "ppx.ho-so-nhan-vat-thuc-da": {
+  "t": "已驗證的真實人物檔案",
+  "h": "3e6bb5b5"
+ },
+ "ppx.ho-so-nhan-vat-thuc-tu": {
+  "t": "真實人物檔案（取自 AstroDataBank）",
+  "h": "4809fb47"
+ },
  "ppx.input-bo-quy-tac-da-tham": {
   "t": "<span>輸入：經審定的規則組</span><span class=\"out\">輸出：完整的解讀模型</span>",
   "h": "93067baf"
+ },
+ "ppx.input-bo-quy-tac-da-tham-urvl": {
+  "t": "輸入：審定過的規則集",
+  "h": "218aa8ce"
+ },
+ "ppx.input-ket-qua-doi-chieu": {
+  "t": "輸入：對照結果",
+  "h": "424cd439"
  },
  "ppx.input-ket-qua-doi-chieu-output": {
   "t": "<span>輸入：比對結果</span><span class=\"out\">輸出：經專業審定的規則組</span>",
@@ -29903,17 +30315,33 @@
   "t": "<span>輸入：模型的結果</span><span class=\"out\">輸出：完整的解讀</span>",
   "h": "b6d766a4"
  },
+ "ppx.input-la-so-da-an-bo": {
+  "t": "<span>輸入：已安星的命盤 + 審定過的規則集</span><span class=\"out\">輸出：23 章論斷，每段皆有出處</span>",
+  "h": "cecf4bce"
+ },
  "ppx.input-luan-giai-so-khai-du": {
   "t": "<span>輸入：初步解讀＋真實人生資料</span><span class=\"out\">輸出：準確度評估、找出錯誤、改進建議</span>",
   "h": "1c5a4557"
+ },
+ "ppx.input-luan-giai-so-khai-du-nta4": {
+  "t": "輸入：初步論斷 + 真實人生資料",
+  "h": "be2f113b"
  },
  "ppx.input-ngay-gio-sinh-co-thu": {
   "t": "<span>輸入：出生年月日時＋紫微古籍、資料</span><span class=\"out\">輸出：命盤＋初步解讀規則組</span>",
   "h": "f3dd6403"
  },
+ "ppx.input-ngay-gio-sinh-co-thu-wds3": {
+  "t": "輸入：出生日期與時辰 + 古籍、紫微斗數文獻",
+  "h": "bcb77f43"
+ },
  "ppx.ket-hop-du-lieu-co-phap": {
   "t": "<span class=\"ic\" data-icon=\"shield-check\"></span>結合資料、古法、專家與 AI",
   "h": "a6c14499"
+ },
+ "ppx.ket-hop-du-lieu-co-phap-svtm": {
+  "t": "<span class=\"ic\" data-icon=\"shield-check\"></span>結合數據 – 古法 – 專家",
+  "h": "7db0fdeb"
  },
  "ppx.ket-qua-sau-doi-chieu-duoc": {
   "t": "比對後的結果會送交由研究者、紫微命理師與玄學家組成的專家團隊，討論、評估並判定每條解讀規則的可信度。",
@@ -29935,6 +30363,10 @@
   "t": "排盤並建立初步解讀模型",
   "h": "8b5789c7"
  },
+ "ppx.lien-tuc": {
+  "t": "持續",
+  "h": "557f07e9"
+ },
  "ppx.lien-tuc-cap-nhat-va-cai": {
   "t": "<b>持續</b><span>更新與改進模型</span>",
   "h": "b810dcc9"
@@ -29955,13 +30387,41 @@
   "t": "想看看這套系統用在您的命盤上是什麼樣子嗎？",
   "h": "afe4354a"
  },
+ "ppx.nguon-du-lieu": {
+  "t": "資料來源",
+  "h": "352df97e"
+ },
  "ppx.nguon-du-lieu-270-000-ho": {
   "t": "<span class=\"pm-source-eyebrow\">資料來源</span><b>270,000+</b><span>份經驗證的真實人物檔案</span>",
   "h": "303ab3fd"
  },
+ "ppx.output-bo-quy-tac-duoc-tham": {
+  "t": "輸出：經專家審定的規則集",
+  "h": "f1941741"
+ },
+ "ppx.output-danh-gia-do-chinh-xac": {
+  "t": "輸出：準確度評估、找出錯誤、改進建議",
+  "h": "e03e7265"
+ },
+ "ppx.output-la-so-tap-quy-tac": {
+  "t": "輸出：命盤 + 初步論斷規則集",
+  "h": "8148d930"
+ },
+ "ppx.output-mo-hinh-luan-giai-hoan": {
+  "t": "輸出：完整的論斷模型",
+  "h": "628f9763"
+ },
  "ppx.quay-lai-trang-chu": {
   "t": "← 返回首頁",
   "h": "11355810"
+ },
+ "ppx.quy-tac-luan-giai-da-duoc": {
+  "t": "已驗證的論斷規則",
+  "h": "ea611d5f"
+ },
+ "ppx.tu-la-so-da-an-bo": {
+  "t": "從已安星的命盤中，組合器只挑出與盤中星曜、宮位、四化與大限相應的論斷段落，排成 23 章：總覽、十二宮、九個大限與所看年份的運勢。每段都連結到產生它的古法規則；同一命盤無論開啟幾次都是同一論斷。第 1 章免費閱讀。",
+  "h": "10488151"
  },
  "ppx.tu-thong-tin-ngay-gio-sinh": {
   "t": "系統依出生年月日時以古法排出紫微命盤，並根據紫微與玄學的書籍、資料，解讀與解說命盤中的各項要素。",

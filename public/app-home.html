@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="congcu.cong-cu-tu-vi-minh-bao">Công cụ — Tử Vi Minh Bảo</title>
-<meta data-i18n-attr="content:congcu.hoi-thay-ve-van-menh-la" name="description" content="Hỏi Thầy về vận mệnh, lá số Tử Vi, Bát Tự, xem tuổi, đặt tên, chọn ngày, ngay trong một cuộc trò chuyện.">
+<meta data-i18n-attr="content:congcu.cong-cu-co-phap-la-so" name="description" content="Công cụ cổ pháp: lá số Tử Vi, Bát Tự, xem tuổi, đặt tên, chọn ngày tốt, Kim Lâu, phong thủy. Kèm Luận Giải Tử Vi 23 chương, chương 1 đọc miễn phí.">
 <link rel="icon" type="image/webp" href="/seal.webp">
 <!-- 🔴 BẮT BUỘC cho đường bật thông báo trên iPhone, không phải tag trang trí.
      Apple chỉ mở Web Push cho trang đã "Thêm vào Màn hình chính" và chạy ở chế
@@ -40,7 +40,7 @@
    `todayCard` bên dưới. Thay cho `.hero`/`.hero h1`/`.hero p`/`.hero .seal`
    (CSS chết từ trước workshop 2026-09 — đã kiểm `grep class="hero"` ra 0
    kết quả trong HTML, không phải xoá nhầm thứ đang dùng). */
-.hero-ask{display:flex;align-items:center;gap:14px;width:100%;background:linear-gradient(135deg,var(--navy),#0d2a49);border:none;border-radius:16px;padding:18px 20px;margin-bottom:18px;color:#fff;cursor:pointer;text-align:left;font-family:inherit;box-shadow:var(--shadow);transition:.15s}
+.hero-ask{text-decoration:none;display:flex;align-items:center;gap:14px;width:100%;background:linear-gradient(135deg,var(--navy),#0d2a49);border:none;border-radius:16px;padding:18px 20px;margin-bottom:18px;color:#fff;cursor:pointer;text-align:left;font-family:inherit;box-shadow:var(--shadow);transition:.15s}
 @media(hover:hover){.hero-ask:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(6,26,46,.18)}}
 .hero-ask-ic{width:42px;height:42px;flex:0 0 auto;border-radius:11px;background:rgba(212,175,55,.16);color:var(--gold);display:flex;align-items:center;justify-content:center}
 .hero-ask-ic svg{width:22px;height:22px}
@@ -403,7 +403,7 @@
 @media(hover:hover){.today-back:hover{color:var(--heading)}}
 .today-cta{display:flex;gap:10px;margin-top:18px}
 @container home (max-width:600px){.today-cta{margin-top:14px;gap:8px}}
-.today-ask{flex:1;background:linear-gradient(180deg,#D4483A,var(--red));color:#fff;border:none;border-radius:14px;
+.today-ask{text-decoration:none;flex:1;background:linear-gradient(180deg,#D4483A,var(--red));color:#fff;border:none;border-radius:14px;
   padding:16px 20px;font-size:19px;font-weight:700;font-family:var(--serif);cursor:pointer;white-space:nowrap;
   display:inline-flex;align-items:center;justify-content:center;gap:11px;
   box-shadow:0 4px 14px rgba(192,57,43,.28);transition:.13s}
@@ -434,25 +434,20 @@
   <main class="ws" id="ws">
     <div class="ws-top">
       <button class="btn mobile-only" onclick="document.getElementById('shell-sidebar').classList.toggle('open');window.shellSyncBackdrop&&shellSyncBackdrop()" aria-label="Menu">☰</button>
-      <div data-i18n="congcu.cong-cu-van-hom-nay-va" class="ws-title"><b>Công cụ</b><span>Vận hôm nay và toàn bộ công cụ theo cổ pháp</span></div>
+      <div data-i18n="congcu.cong-cu-van-hom-nay-va" class="ws-title"><b data-i18n="home.cong-cu">Công cụ</b><span data-i18n="congcu.van-hom-nay-va-toan-bo">Vận hôm nay và toàn bộ công cụ theo cổ pháp</span></div>
     </div>
     <div class="ws-body">
       <div class="home-body">
-        <!-- Bước 11: hộp mời trò chuyện — khối ĐẦU trang, trước cả ô tìm công
-             cụ. `wire()` (cuối file) đã mồi ngữ cảnh rail (Vận Hôm Nay hoặc lá
-             số đã nhớ) NGAY từ lúc tải trang; bấm vào đây chỉ mở đúng cuộc trò
-             chuyện đó ra to hơn — không phải một ô chat riêng, không tự trả
-             lời câu hỏi thay người dùng (cùng nguyên tắc `todayAsk` bên dưới:
-             CHỈ mở rail, không tự gửi gì). Giữ nguyên lưới công cụ phía dưới —
-             đổi trọng tâm trang, không bỏ danh sách. -->
-        <button data-i18n-attr="aria-label:congcu.hoi-thay" class="hero-ask" type="button" id="heroAsk" aria-label="Hỏi Thầy">
-          <span class="hero-ask-ic" data-icon="sparkles"></span>
+        <!-- ĐỢT 2 (2026-12-16): khối đầu trang trỏ về sản phẩm chính (Luận Giải Tử Vi) thay cho hộp "Hỏi Thầy"
+             cũ — lối chat đang ẩn (SB_CHAT_ENABLED ở shell.js). Giữ class `.hero-ask` để khỏi đổi CSS/khung. -->
+        <a data-i18n="congcu.luan-giai-tu-vi-23-chuong" class="hero-ask" id="heroLuan" href="/app/luan-giai-tuvi">
+          <span class="hero-ask-ic" data-icon="scroll-text"></span>
           <span class="hero-ask-tx">
-            <b data-i18n="congcu.hoi-thay">Hỏi Thầy</b>
-            <span data-i18n="congcu.van-hom-nay-la-so-hay" id="heroAskSub">Vận hôm nay, lá số, hay bất cứ điều gì bạn đang vướng…</span>
+            <b>Luận Giải Tử Vi · 23 chương</b>
+            <span>Lá số 12 cung, chín đại vận, vận hạn năm nay. Chương 1 đọc miễn phí.</span>
           </span>
           <span class="hero-ask-go" aria-hidden="true">→</span>
-        </button>
+        </a>
         <!-- SPRINGBOARD — workshop 2026-09: 99% khách trên mobile, 46 công cụ
              giấu sau nút "Xem tất cả" gập lại đo được CHỈ 4,8% người vào /app
              từng mở tiếp một công cụ nào. Thay bằng: header + ô tìm → gợi ý có
@@ -497,10 +492,10 @@
             <button data-i18n="congcu.ve-hom-nay" class="today-back" id="todayBack" type="button">← Về hôm nay</button>
             <div data-i18n="congcu.van-hom-nay" class="today-eyebrow" id="todayEyebrow">Vận hôm nay</div>
             <div class="today-date" id="todayDate">—</div>
-            <div class="today-badgerow">
+            <div data-i18n="congcu.so-lieu-ngay-do-co-phap-anwh" class="today-badgerow">
               <span class="today-hanh" id="todayHanh"></span>
               <span class="today-dot-sep"></span>
-              <span data-i18n="congcu.so-lieu-ngay-do-co-phap" class="today-sub" id="todaySub">Số liệu ngày do cổ pháp tính chính xác — hỏi thầy để luận vận riêng cho bạn.</span>
+              <span class="today-sub" id="todaySub">Số liệu ngày do cổ pháp tính chính xác — lập lá số để luận vận riêng cho bạn.</span>
             </div>
           </div>
           <div class="today-grid" id="todayGrid" style="display:none"></div>
@@ -509,11 +504,11 @@
           <div class="today-next" id="todayNext" style="display:none"></div>
           <div class="today-week" id="todayWeek" hidden></div>
           <div class="today-cta">
-            <button data-i18n="congcu.hoi-thay-ngay" class="today-ask" id="todayAsk" type="button"><span class="ic" data-icon="sparkles"></span>Hỏi Thầy ngay →</button>
+            <a data-i18n="congcu.luan-giai-la-so-cua-toi" class="today-ask" id="todayLuan" href="/app/luan-giai-tuvi"><span class="ic" data-icon="scroll-text"></span>Luận giải lá số của tôi →</a>
             <button data-i18n-attr="title:congcu.chia-se;aria-label:congcu.chia-se" class="today-icbtn" id="todayShare" type="button" title="Chia sẻ" aria-label="Chia sẻ"><span data-icon="share-2"></span></button>
             <button data-i18n-attr="title:congcu.tai-anh-9-16;aria-label:congcu.tai-anh-9-16" class="today-icbtn" id="todayPoster" type="button" title="Tải ảnh 9:16" aria-label="Tải ảnh 9:16"><span data-icon="image"></span></button>
           </div>
-          <div data-i18n="congcu.moi-ngay-mot-chi-dan-song" class="today-foot"><span>Mỗi ngày một chỉ dẫn, sống chủ động hơn</span></div>
+          <div data-i18n="congcu.moi-ngay-mot-chi-dan-song" class="today-foot"><span data-i18n="congcu.moi-ngay-mot-chi-dan-song-4sa6">Mỗi ngày một chỉ dẫn, sống chủ động hơn</span></div>
         </div>
         <!-- hellobot-ui-redesign Đợt 2: dời XUỐNG CUỐI trang (trước đây đứng
              ngay dưới ô tìm, chiếm chỗ đầu trang cho một thẻ giới thiệu —
@@ -529,9 +524,9 @@
             </div>
           </div>
           <div class="core-stats">
-            <div data-i18n="congcu.du-lieu-that-270-000-ho" class="core-stat"><span class="ic" data-icon="globe"></span><b>Dữ liệu thật</b><span>270.000+ hồ sơ</span></div>
-            <div data-i18n="congcu.phuong-phap-chuan-co-hoc-hien" class="core-stat"><span class="ic" data-icon="shield-check"></span><b>Phương pháp chuẩn</b><span>Cổ học × Hiện đại</span></div>
-            <div data-i18n="congcu.ung-dung-thuc-tien-vi-cuoc" class="core-stat"><span class="ic" data-icon="users"></span><b>Ứng dụng thực tiễn</b><span>Vì cuộc sống tốt hơn</span></div>
+            <div data-i18n="congcu.du-lieu-that-270-000-ho" class="core-stat"><span class="ic" data-icon="globe"></span><b data-i18n="home.du-lieu-that">Dữ liệu thật</b><span data-i18n="congcu.270-000-ho-so">270.000+ hồ sơ</span></div>
+            <div data-i18n="congcu.phuong-phap-chuan-co-hoc-hien" class="core-stat"><span class="ic" data-icon="shield-check"></span><b data-i18n="congcu.phuong-phap-chuan">Phương pháp chuẩn</b><span data-i18n="congcu.co-hoc-hien-dai">Cổ học × Hiện đại</span></div>
+            <div data-i18n="congcu.ung-dung-thuc-tien-vi-cuoc" class="core-stat"><span class="ic" data-icon="users"></span><b data-i18n="congcu.ung-dung-thuc-tien">Ứng dụng thực tiễn</b><span data-i18n="congcu.vi-cuoc-song-tot-hon">Vì cuộc sống tốt hơn</span></div>
           </div>
           <div class="core-go" aria-hidden="true">›</div>
         </a>
@@ -552,9 +547,9 @@
 <script src="/tools-shared/cach-cuc.js?v=1"></script>
 <script src="/tools-shared/to-hop.js?v=1"></script>
 <script src="/auth.js?v=13"></script>
-  <script src="/nav.js?v=51" data-icons-only></script>
+  <script src="/nav.js?v=52" data-icons-only></script>
 <script src="/tools-shared/tool-icons.js?v=2"></script>
-<script src="/shell.js?v=165"></script>
+<script src="/shell.js?v=166"></script>
 <script src="/tools-shared/shell-soft-nav.js?v=50"></script>
 <script>
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -714,6 +709,9 @@ if (window.ToolPrices) ToolPrices.load().then(function (d) { if (d) renderNext(d
    Phần còn lại rơi về ĐÚNG nhóm của nó (`tool_groups` + `groupsOf` — CÙNG
    nguồn sidebar dùng, không tự nghĩ ra một cách chia mới). */
 var SPRINGBOARD_MAIN_COUNT = 24;
+/* ĐỢT 2 (2026-12-16): Chu Trình Cuộc Đời đã gộp vào Luận Giải Tử Vi (9 đại vận) — ẩn ô ở đây; nên tắt hẳn
+   bằng `tool_pricing.enabled=false` khi chắc không còn ai mở URL cũ. */
+var SPRINGBOARD_HIDE = { 'chu-trinh-cuoc-doi': 1 };
 /* Tint ô theo nhóm NHU CẦU chính (`need_tags` đầu tiên) — xem 8 lớp `.tint-*`
    trong <style>. Không khớp lớp nào (nhóm mới thêm chưa kịp gán màu) thì rơi
    về `ban-than`, KHÔNG để ô trắng không màu. */
@@ -743,7 +741,7 @@ function renderBanners(d) {
 function renderSpringboard(d) {
   var host = document.getElementById('springboard'); if (!host) return;
   var rows = (d && d.rows) || [], groups = (d && d.groups) || [];
-  var inApp = rows.filter(function (r) { return r && r.app_path; });
+  var inApp = rows.filter(function (r) { return r && r.app_path && !SPRINGBOARD_HIDE[r.tool_id]; });
   if (!inApp.length) return; // chưa có dữ liệu — giữ nguyên lượt render trước (hoặc rỗng), đừng xoá
   var sorted = inApp.slice().sort(function (a, b) {
     var ra = a.home_rank == null ? 1e9 : a.home_rank, rb = b.home_rank == null ? 1e9 : b.home_rank;
@@ -1568,9 +1566,9 @@ if (window.ToolPrices) ToolPrices.load().then(function (d) { if (d) renderBanner
         else Shell.ask('Hôm nay là ngày gì, tôi nên làm gì và tránh gì?');
       }catch(e){}
     };
-    el('todayAsk').onclick=openTodayChat;
-    var heroAsk=el('heroAsk');
-    if(heroAsk) heroAsk.onclick=openTodayChat;
+    // ĐỢT 2: `todayAsk`/`heroAsk` (mở rail Hỏi Thầy) đã thay bằng link sang /app/luan-giai-tuvi — giữ
+    // `openTodayChat` cho lối "hoi_thay" của Khởi Hành bên dưới (nếu còn bật).
+    void openTodayChat;
 
     // Nút "Hỏi trợ lý" của khối chào lần đầu — CHỈ mở rail, không tự gửi gì.
     // `Shell.setContext` phía trên đã mồi sẵn câu chào + chip gợi ý (kịch bản
@@ -1582,10 +1580,10 @@ if (window.ToolPrices) ToolPrices.load().then(function (d) { if (d) renderBanner
     // Chia sẻ vận (vòng khám phá): điện thoại mở share sheet native; desktop chép link.
     var shareBtn=el('todayShare');
     shareBtn.onclick=function(){
-      var url='https://tuviminhbao.com/app';
+      var url='https://tuviminhbao.com/app/luan-giai-tuvi';
       var hlist=hours.map(function(h){return h.chi+(h.range?' ('+h.range+')':'');}).join(', ');
       var txt=_tvmbT('js.home.van-ngay', 'Vận ngày ')+td.d+'/'+td.mo+_tvmbT('js.home.ngay-cwjn', ' — Ngày ')+_tvmbG('canchi', cc)+_tvmbT('js.home.hanh-i81a', ' (hành ')+_tvmbG('hanh', v.ngay.canHanh)+_tvmbT('js.home.p-dong-ngoac', ')')
-        +(v.danhGia?', '+v.danhGia.tinhChat:'')+_tvmbT('js.home.gio-hoang-dao', '. Giờ hoàng đạo: ')+hlist+_tvmbT('js.home.hoi-thay-ve-van-cua-ban', '. Hỏi Thầy về vận của bạn tại:');
+        +(v.danhGia?', '+v.danhGia.tinhChat:'')+_tvmbT('js.home.gio-hoang-dao', '. Giờ hoàng đạo: ')+hlist+_tvmbT('js.home.luan-van-cua-ban-tai', '. Lập lá số và luận vận của bạn tại:');
       if(navigator.share){ navigator.share({title:'Vận hôm nay — Tử Vi Minh Bảo',text:txt,url:url}).catch(function(){}); return; }
       var full=txt+' '+url, done=function(){ flashIcon(shareBtn,'check',1800); };
       if(navigator.clipboard){ navigator.clipboard.writeText(full).then(done,function(){}); }
