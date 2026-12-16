@@ -59,7 +59,39 @@ export type InfoResolver = () => Promise<{ info?: McpKeyInfo; error?: string }>;
  * thứ hai mang link Hỏi Thầy (lib/mcp/hoi-thay.ts). Khối JSON đầu giữ NGUYÊN
  * dạng cũ để client đang parse nó không vỡ.
  */
+/**
+ * Trần cho luồng `subscriptions/listen` — PHẢI dưới `maxDuration` (60s) của route.
+ *
+ * 🔑 VÌ SAO: client MCP đời 2026-07-28 mở `subscriptions/listen` — một luồng SSE
+ * SDK giữ mở VÔ HẠN (chỉ đóng khi `request.signal` abort). Trên Vercel nó không
+ * bao giờ tự kết thúc ⇒ hàm bị giết ở 60s ⇒ "Task timed out after 60 seconds"
+ * (3.638 lần/83 user tới 16/12/2026 — toàn bộ là luồng này, tool thì
+ * deterministic và trả trong vài trăm ms). Abort trước trần thì SDK tự teardown,
+ * đóng luồng gọn, client nối lại như mất mạng thường. Danh sách tool tĩnh nên
+ * đóng luồng không làm mất thông báo nào.
+ */
+const LISTEN_STREAM_MS = 50_000;
+
 export function buildMcpHandler(resolveInfo: InfoResolver, usageKey: string, opts: { hoiThay?: boolean } = {}) {
+  const handler = buildRawHandler(resolveInfo, usageKey, opts);
+  return async (req: Request): Promise<Response> => {
+    if (req.method !== 'POST' || !(req.headers.get('content-type') || '').includes('application/json')) {
+      return handler(req);
+    }
+    const body = await req.text();
+    let isListen = false;
+    try {
+      const msg = JSON.parse(body);
+      isListen = !!msg && typeof msg === 'object' && msg.method === 'subscriptions/listen';
+    } catch {
+      // body hỏng — để SDK tự trả lỗi JSON-RPC như cũ
+    }
+    const signal = isListen ? AbortSignal.any([req.signal, AbortSignal.timeout(LISTEN_STREAM_MS)]) : req.signal;
+    return handler(new Request(req.url, { method: req.method, headers: req.headers, body, signal }));
+  };
+}
+
+function buildRawHandler(resolveInfo: InfoResolver, usageKey: string, opts: { hoiThay?: boolean }) {
   return createMcpHandler(
     (server) => {
       for (const t of TOOLS) {
