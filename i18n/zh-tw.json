@@ -1443,10 +1443,6 @@
   "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">查看紫微斗數解讀 →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">查看子平八字 →</a>",
   "h": "4bf08a19"
  },
- "combotb.chu-trinh-cuoc-doi-9-chang": {
-  "t": "✦ <b>人生週期</b>——9 段大運，人生的高峰與低谷",
-  "h": "af10818a"
- },
  "combotb.combo": {
   "t": "紫微明寶 · 組合",
   "h": "da13096a"
@@ -1480,8 +1476,8 @@
   "h": "7eaa5de2"
  },
  "combotb.mua-tron-luan-giai-tu-vi": {
-  "t": "一次購入紫微斗數解讀、子平八字、人生週期與流年運勢，比分開買更划算。",
-  "h": "8103dab5"
+  "t": "一次購入紫微斗數解讀、子平八字與流年運勢，比分開買更划算。",
+  "h": "2a2f426c"
  },
  "combotb.tu-binh-bat-tu-nhat-can": {
   "t": "✦ <b>子平八字</b>——日干、用神、格局、大運",
@@ -1492,8 +1488,8 @@
   "h": "4dba2179"
  },
  "combotb.xem-luan-giai-tu-vi-xem": {
-  "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">查看紫微斗數解讀 →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">查看子平八字 →</a> <a href=\"/app/chu-trinh-cuoc-doi\" id=\"cbLinkCtcd\">查看人生週期 →</a> <a href=\"/app/van-han-nam\" id=\"cbLinkVhn\">查看流年運勢 →</a>",
-  "h": "8849b82c"
+  "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">查看紫微斗數解讀 →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">查看子平八字 →</a> <a href=\"/app/van-han-nam\" id=\"cbLinkVhn\">查看流年運勢 →</a>",
+  "h": "24518a4b"
  },
  "congcu.270-000-ho-so": {
   "t": "逾 5 萬筆檔案",
@@ -2764,8 +2760,8 @@
   "h": "d2983792"
  },
  "faqs.du-lieu-ngay-gio-sinh-cua": {
-  "t": "超過 270,000 位真人的出生年月日時資料",
-  "h": "234d93e8"
+  "t": "超過 50,000 位真人的出生年月日時資料",
+  "h": "9fac8e86"
  },
  "faqs.du-lieu-thuc-te-giup-xac": {
   "t": "以實際資料找出規律",
@@ -3692,8 +3688,8 @@
   "h": "78622cfc"
  },
  "home.dai-van-chu-trinh-cuoc-doi": {
-  "t": "大運與人生週期",
-  "h": "ecf72ecb"
+  "t": "大運與運限",
+  "h": "8ed2aa16"
  },
  "home.dai-van-nam-nay": {
   "t": "大限與今年",
@@ -20460,8 +20456,8 @@
   "h": "c69e7864"
  },
  "js.solaso.combo-2-s": {
-  "t": "紫微斗數解讀＋八字＋人生週期＋年度運勢",
-  "h": "12345b3e"
+  "t": "紫微斗數解讀＋八字＋年度運勢",
+  "h": "e346c397"
  },
  "js.solaso.combo-2-t": {
   "t": "組合：4項工具完整套組",
@@ -23368,8 +23364,8 @@
   "h": "d690a059"
  },
  "js.thay.disc-tu-nguyen": {
-  "t": "大運與人生週期",
-  "h": "8dfa0970"
+  "t": "大運與運限",
+  "h": "1d5e0985"
  },
  "js.thay.greet-bac-minh": {
   "t": "我是北冥。傳張照片，或描述你的面容、走路的樣子給我聽——我替你看相。",
@@ -27808,8 +27804,8 @@
   "h": "bb52dc39"
  },
  "ld.faqs.6": {
-  "t": "沒有任何系統能給出絕對的結論。明寶紫微斗數建立在超過 270,000 位真實人物的出生時間資料上，結合國際資料庫 AstroDataBank，並與實際經歷對照。結果更有根據，但仍應視為有價值的參考。",
-  "h": "4ca0eca8"
+  "t": "沒有任何系統能給出絕對的結論。明寶紫微斗數建立在超過 50,000 位真實人物的出生時間資料上，結合國際資料庫 AstroDataBank，並與實際經歷對照。結果更有根據，但仍應視為有價值的參考。",
+  "h": "6e2d4cd7"
  },
  "ld.faqs.7": {
   "t": "系統如何運作？",

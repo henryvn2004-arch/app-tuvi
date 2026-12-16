@@ -1443,10 +1443,6 @@
   "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">紫微斗数の鑑定を見る →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">四柱推命を見る →</a>",
   "h": "4bf08a19"
  },
- "combotb.chu-trinh-cuoc-doi-9-chang": {
-  "t": "✦ <b>人生のサイクル</b> — 大運の9つの段階、人生の山と谷",
-  "h": "af10818a"
- },
  "combotb.combo": {
   "t": "紫微明寶 · セット",
   "h": "da13096a"
@@ -1480,8 +1476,8 @@
   "h": "7eaa5de2"
  },
  "combotb.mua-tron-luan-giai-tu-vi": {
-  "t": "紫微斗数の鑑定、四柱推命、人生のサイクル、年運をまとめて購入。別々に買うよりお得です。",
-  "h": "8103dab5"
+  "t": "紫微斗数の鑑定、四柱推命、年運をまとめて購入。別々に買うよりお得です。",
+  "h": "2a2f426c"
  },
  "combotb.tu-binh-bat-tu-nhat-can": {
   "t": "✦ <b>四柱推命（子平）</b> — 日干、用神、格局、大運",
@@ -1492,8 +1488,8 @@
   "h": "4dba2179"
  },
  "combotb.xem-luan-giai-tu-vi-xem": {
-  "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">紫微斗数の鑑定を見る →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">四柱推命を見る →</a> <a href=\"/app/chu-trinh-cuoc-doi\" id=\"cbLinkCtcd\">人生のサイクルを見る →</a> <a href=\"/app/van-han-nam\" id=\"cbLinkVhn\">年運を見る →</a>",
-  "h": "8849b82c"
+  "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">紫微斗数の鑑定を見る →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">四柱推命を見る →</a> <a href=\"/app/van-han-nam\" id=\"cbLinkVhn\">年運を見る →</a>",
+  "h": "24518a4b"
  },
  "congcu.270-000-ho-so": {
   "t": "5万件以上の記録",
@@ -2765,7 +2761,7 @@
  },
  "faqs.du-lieu-ngay-gio-sinh-cua": {
   "t": "実在する27万人以上の生年月日時のデータ",
-  "h": "234d93e8"
+  "h": "9fac8e86"
  },
  "faqs.du-lieu-thuc-te-giup-xac": {
   "t": "実データでパターンを見定める",
@@ -3692,8 +3688,8 @@
   "h": "78622cfc"
  },
  "home.dai-van-chu-trinh-cuoc-doi": {
-  "t": "大運と人生のサイクル",
-  "h": "ecf72ecb"
+  "t": "大運と運勢",
+  "h": "8ed2aa16"
  },
  "home.dai-van-nam-nay": {
   "t": "大限と今年",
@@ -20460,8 +20456,8 @@
   "h": "c69e7864"
  },
  "js.solaso.combo-2-s": {
-  "t": "紫微斗数の鑑定＋四柱推命＋人生のサイクル＋年運",
-  "h": "12345b3e"
+  "t": "紫微斗数の鑑定＋四柱推命＋年運",
+  "h": "e346c397"
  },
  "js.solaso.combo-2-t": {
   "t": "セット：4ツール完全版",
@@ -23368,8 +23364,8 @@
   "h": "d690a059"
  },
  "js.thay.disc-tu-nguyen": {
-  "t": "大運と人生のサイクル",
-  "h": "8dfa0970"
+  "t": "大運と運勢",
+  "h": "1d5e0985"
  },
  "js.thay.greet-bac-minh": {
   "t": "北冥です。写真を送るか、顔立ちや歩き方を言葉で教えてください——人相を見てあげましょう。",
@@ -27809,7 +27805,7 @@
  },
  "ld.faqs.6": {
   "t": "絶対的な結論を出せるシステムはありません。明宝紫微斗数は、実在する27万人以上の生年月日時のデータに、国際データベースAstroDataBankを組み合わせ、実際の出来事と照合して作られています。根拠はより確かですが、価値ある参考情報としてご覧ください。",
-  "h": "4ca0eca8"
+  "h": "6e2d4cd7"
  },
  "ld.faqs.7": {
   "t": "システムはどのように動いていますか？",

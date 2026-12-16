@@ -66,7 +66,7 @@ export async function orgNode(opts: OrgNodeOptions = {}): Promise<Record<string,
     areaServed: ['VN', 'US', 'AU', 'CA'],
     inLanguage: 'vi',
     // Neo về trang phương pháp (/phuong-phap) — quy trình đối chiếu luận giải
-    // với dữ liệu cuộc đời thực đã kiểm chứng (AstroDataBank, 270.000+ hồ sơ)
+    // với dữ liệu cuộc đời thực đã kiểm chứng (AstroDataBank, 50.000+ hồ sơ)
     // trước khi đưa cho chuyên gia thẩm định. Đây là POD kỹ thuật thật của
     // site, không phải khẩu hiệu — knowsAbout trỏ URL để máy đọc kiểm chứng
     // được, không chỉ đọc mô tả ở description.
