@@ -1178,6 +1178,28 @@ hr.tpw-div{border:none;border-top:1.5px solid #f0f0f0;margin:3px 0}
     return hiK * 1000;
   }
 
+  /**
+   * Số USD ô "nạp số tiền tự chọn" của /topup.html sẽ điền sẵn cho `needCredits`
+   * — CÙNG thuật toán `prefillCustomFor` (nhánh USD) bên đó: đơn giá bậc vào
+   * cửa, làm tròn LÊN cent, dò lên tới khi `quoteCustomUsd` đủ, kẹp [2, 200].
+   * 🔑 VÌ SAO: `_money()` quy theo đơn giá gói bậc hai (giá NIÊM YẾT, luật W5)
+   * nên rẻ hơn số khách thật sự trả khi nạp lẻ — tường ghi "còn thiếu ~$9.27"
+   * rồi trang nạp điền $10.32 (QC 16/12/2026). `null` = chưa đọc được gói /
+   * ngoài khoảng ô nhận ⇒ nơi gọi giữ nhãn cũ, không bịa số.
+   */
+  function _usdTopupFor(needCredits) {
+    const TP = window.ToolPrices;
+    if (!TP || !TP.quoteCustomUsd || !(needCredits > 0)) return null;
+    const MIN = 2, MAX = 200;
+    const q = TP.quoteCustomUsd(MIN);
+    if (!q || !q.usdPerCredit) return null;
+    let amount = Math.ceil(needCredits * q.usdPerCredit * 100) / 100;
+    for (let i = 0; i < 100 && TP.quoteCustomUsd(amount).credits < needCredits; i++) amount = Math.round(amount * 100 + 1) / 100;
+    if (amount < MIN) amount = MIN;
+    if (amount > MAX) return null;
+    return amount;
+  }
+
   // `/tools-shared/bank-deeplink.js` dùng CHUNG với topup.html (một nguồn cho
   // khối "mở app ngân hàng") nhưng trang tool không tự có sẵn thẻ <script> đó
   // như topup.html — tự nạp lười ở đây, chỉ 1 lần dù gọi `_openBankQr` nhiều lần.
@@ -1421,7 +1443,10 @@ hr.tpw-div{border:none;border-top:1.5px solid #f0f0f0;margin:3px 0}
     // VNĐ lên làm giá CHÍNH (Henry, 2026-09-20) — cùng luật với `lockPreview`,
     // xem `_vndFirst`. `vndLabel` tự trả '' khi chưa đọc được `credit_packages`,
     // khi đó rơi về "N Lượng" một mình, không bịa số.
-    const needVndLbl = _money(need);
+    // Số tiền CÒN THIẾU là số khách sẽ trả ⇒ lấy đúng số /topup.html điền sẵn
+    // (`_usdTopupFor`), không phải giá niêm yết; quy đổi hụt thì về nhãn cũ.
+    const needTopup = _usdTopupFor(need);
+    const needVndLbl = needTopup != null ? '$' + needTopup.toFixed(2) : _money(need);
     // Số VNĐ của `cost` (tổng giá tool) KHÔNG PHẢI của `need` (phần còn thiếu)
     // — dùng đúng nhãn ứng với số credits đang hiện ra cạnh nó, đừng chép
     // nhầm `needVndLbl` sang chỗ hiện `cost` (hai số khác nhau khi đã có sẵn
