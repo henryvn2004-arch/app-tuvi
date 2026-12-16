@@ -67,6 +67,10 @@
   "t": "We build the system on:",
   "h": "eeb432ac"
  },
+ "about.chuong-1-doc-mien-phi-tron": {
+  "t": "Chapter 1 is free to read. The full set is paid once, reopening costs nothing extra, and a PDF is included.",
+  "h": "903ac468"
+ },
  "about.cong-nghe-duoc-su-dung-o": {
   "t": "Technology is used here to:",
   "h": "93bb9357"
@@ -171,6 +175,10 @@
   "t": "A chart reflects tendencies that may unfold, not an immutable fate.",
   "h": "2f15ed93"
  },
+ "about.lap-la-so-cua-ban": {
+  "t": "Cast your chart →",
+  "h": "19328195"
+ },
  "about.lien-he": {
   "t": "Contact",
   "h": "603522f1"
@@ -186,6 +194,10 @@
  "about.ma-chi-dien-giai-lai-cac": {
   "t": "It only re-explains results that have already been determined",
   "h": "101c64d5"
+ },
+ "about.minh-bao-la-mot-nhom-muoi": {
+  "t": "Minh Bảo is a team of fifteen masters. Each master covers one discipline and signs the articles and tools of that discipline. Click a master to see their profile.",
+  "h": "26799491"
  },
  "about.mo-dau": {
   "t": "Introduction",
@@ -207,6 +219,10 @@
   "t": "For any comments, suggestions or questions about our readings, research methods or using the system, please get in touch.",
   "h": "0b3d271b"
  },
+ "about.mot-la-so-doc-cho-tron": {
+  "t": "One Chart, Read in Full",
+  "h": "6714dd37"
+ },
  "about.mot-so-thanh-vien-theo-duoi": {
   "t": "Some members practice destiny reading as their main profession, while others come from different professional fields but have long, serious records of study and practice.",
   "h": "a852a127"
@@ -218,6 +234,10 @@
  "about.muc-tieu-la-chuyen-tu-cac": {
   "t": "The goal is to turn the scattered knowledge of the classics into a structured, consistent and testable reading system.",
   "h": "fbf9c61c"
+ },
+ "about.muoi-lam-thay-moi-thay-mot": {
+  "t": "Fifteen Masters, One Discipline Each",
+  "h": "0dfa6219"
  },
  "about.nguyen-tac": {
   "t": "Principles",
@@ -255,6 +275,10 @@
   "t": "In Vietnam, the study of Zi Wei Dou Shu goes back a long way. That is why we believe it is necessary to return to first principles and examine them carefully and systematically.",
   "h": "8b0850cc"
  },
+ "about.phan-bien": {
+  "t": "Peer review",
+  "h": "f03e99f6"
+ },
  "about.phan-hoi-trong-vong-24-48": {
   "t": "We reply within 24–48 business hours",
   "h": "ff250e5f"
@@ -282,6 +306,10 @@
  "about.sai-lech-co-the-phat-sinh": {
   "t": "Errors can come from the input data — an inaccurate birth time, or differences in star-placement methods between traditions.",
   "h": "bfa633e6"
+ },
+ "about.san-pham": {
+  "t": "Product",
+  "h": "2a8479d8"
  },
  "about.sau-khi-xac-dinh-duoc-cau": {
   "t": "Once the structure and main points are established:",
@@ -362,6 +390,10 @@
  "about.tu-vi-minh-bao-la-he": {
   "t": "Minh Bao Zi Wei Dou Shu is a system for constructing and reading Zi Wei Dou Shu charts by the classical method. Learn about its methods, principles and spirit.",
   "h": "2f6ab085"
+ },
+ "about.tu-vi-minh-bao-tap-trung": {
+  "t": "Tử Vi Minh Bảo focuses on one thing: a complete reading of one Tử Vi chart. From your date and hour of birth, the system places the stars on a 12-palace chart and builds a 23-chapter reading — overview, each palace, nine major cycles and the fortune of the year in view. The same chart always gives the same reading, and every passage states which star and which palace it rests on.",
+  "h": "37660ced"
  },
  "about.ve-chung-toi": {
   "t": "About us",
@@ -1471,6 +1503,10 @@
   "t": "Share",
   "h": "1cb95080"
  },
+ "congcu.cong-cu-co-phap-la-so": {
+  "t": "Classical tools: Tử Vi chart, Bát Tự, age compatibility, naming, auspicious days, Kim Lâu, feng shui. Plus the 23-chapter Tử Vi Reading, with chapter 1 free to read.",
+  "h": "8b8e7810"
+ },
  "congcu.cong-cu-tu-vi-minh-bao": {
   "t": "Tools — Minh Bao Zi Wei Dou Shu",
   "h": "6f708e6c"
@@ -1511,6 +1547,14 @@
   "t": "Science from real data, for real life",
   "h": "9288a0c9"
  },
+ "congcu.luan-giai-la-so-cua-toi": {
+  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>Read my chart →",
+  "h": "e6a1c888"
+ },
+ "congcu.luan-giai-tu-vi-23-chuong": {
+  "t": "<span class=\"hero-ask-ic\" data-icon=\"scroll-text\"></span> <span class=\"hero-ask-tx\"> <b>Tử Vi Reading · 23 chapters</b> <span>12-palace chart, nine major cycles, this year's fortune. Chapter 1 is free to read.</span> </span> <span class=\"hero-ask-go\" aria-hidden=\"true\">→</span>",
+  "h": "72172bf0"
+ },
  "congcu.moi-ngay-mot-chi-dan-song": {
   "t": "<span>One piece of guidance a day, to live more proactively</span>",
   "h": "8b3a21d1"
@@ -1522,6 +1566,10 @@
  "congcu.so-lieu-ngay-do-co-phap": {
   "t": "Daily figures are calculated precisely by classical methods — ask the Master to read your own outlook.",
   "h": "0445852a"
+ },
+ "congcu.so-lieu-ngay-do-co-phap-anwh": {
+  "t": "<span class=\"today-hanh\" id=\"todayHanh\"></span> <span class=\"today-dot-sep\"></span> <span class=\"today-sub\" id=\"todaySub\">Daily figures computed precisely by the classical method — cast your chart for a reading of your own fortune.</span>",
+  "h": "67dcd3f6"
  },
  "congcu.tai-anh-9-16": {
   "t": "Download 9:16 image",
@@ -3475,6 +3523,18 @@
   "t": "See hours →",
   "h": "e1db5866"
  },
+ "home.1-chuong-van-han-nam-dang": {
+  "t": "<span class=\"c\">1 chapter</span><span class=\"t\">Fortune for the year in view<small>Annual cycle, minor limit, what to do and what to avoid</small></span><span class=\"tag tag-lock\">Full set</span>",
+  "h": "74c4fb3c"
+ },
+ "home.12-chuong-muoi-hai-cung-chuc": {
+  "t": "<span class=\"c\">12 chapters</span><span class=\"t\">The twelve palaces<small>Life, Siblings, Spouse, Children, Wealth…</small></span><span class=\"tag tag-lock\">Full set</span>",
+  "h": "e770209c"
+ },
+ "home.23-chuong-doc-tren-web-hoac": {
+  "t": "23 chapters, read on the web or download as PDF",
+  "h": "cb71c5d2"
+ },
  "home.270-000-da-quoc-gia-da": {
   "t": "<span><span class=\"ic\" data-icon=\"file-text\"></span>270,000+</span> <span><span class=\"ic\" data-icon=\"globe\"></span>Worldwide</span> <span><span class=\"ic\" data-icon=\"check\"></span>Verified</span>",
   "h": "4d77621e"
@@ -3491,9 +3551,17 @@
   "t": "50 tools for Zi Wei Dou Shu, BaZi, physiognomy and feng shui, all by classical method.",
   "h": "a05551fa"
  },
+ "home.9-chuong-chin-dai-van-tung": {
+  "t": "<span class=\"c\">9 chapters</span><span class=\"t\">Nine major cycles<small>Each ten-year stage, from childhood to old age</small></span><span class=\"tag tag-lock\">Full set</span>",
+  "h": "abb6769f"
+ },
  "home.bac-minh": {
   "t": "Bac Minh",
   "h": "85833b15"
+ },
+ "home.bai-viet": {
+  "t": "Articles",
+  "h": "06c1894e"
  },
  "home.bai-viet-kien-thuc": {
   "t": "Articles &amp; Knowledge",
@@ -3506,6 +3574,14 @@
  "home.ban-dang-ban-khoan-dieu-gi": {
   "t": "What's on your mind?",
   "h": "a58b1a75"
+ },
+ "home.ban-nhan-duoc-gi": {
+  "t": "What you get",
+  "h": "3c29fdb4"
+ },
+ "home.ban-pdf-giu-lai": {
+  "t": "A PDF to keep",
+  "h": "66800ac9"
  },
  "home.bat-tu-ky-mon": {
   "t": "BaZi &amp; Qi Men",
@@ -3535,9 +3611,17 @@
   "t": "Western astrology",
   "h": "d690a059"
  },
+ "home.chin-chang-dai-van-tu-nho": {
+  "t": "Nine major cycles from childhood to old age: which stretches run smoothly, which call for caution, and the fortune of the very year you are viewing.",
+  "h": "2eab4e6b"
+ },
  "home.chon-cong-cu-ban-can": {
   "t": "Choose the tool you need",
   "h": "f9cb6f65"
+ },
+ "home.chon-noi-sinh": {
+  "t": "Choose birthplace",
+  "h": "630bf9e0"
  },
  "home.chu-trinh-cuoc-doi": {
   "t": "Life<br>Cycles",
@@ -3550,6 +3634,22 @@
  "home.chuan-hoa-da-truong-phai": {
   "t": "<span><span class=\"ic\" data-icon=\"settings\"></span>Standardized</span> <span><span class=\"ic\" data-icon=\"compass\"></span>Multi-school</span>",
   "h": "272f53ac"
+ },
+ "home.chuong-1-doc-mien-phi-truoc": {
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span><b>Read chapter 1 free</b> before deciding to open the full set.</span>",
+  "h": "a636c505"
+ },
+ "home.chuong-1-mien-phi-tron-bo": {
+  "t": "<span>Chapter 1 free</span><span class=\"dot\">·</span> <span>Full set of 23 chapters: <b data-tvp-price-vnd=\"luan-giai-tuvi\"></b> (<span data-tvp-price=\"luan-giai-tuvi\">…</span> Lượng)</span>",
+  "h": "f3962db2"
+ },
+ "home.chuong-1-tong-quan-la-so": {
+  "t": "<span class=\"c\">Chapter 1</span><span class=\"t\">Chart overview<small>Element bureau, Life master, the chart's overall standing</small></span><span class=\"tag tag-free\">Free</span>",
+  "h": "57a3c11f"
+ },
+ "home.chuong-dau-mien-phi": {
+  "t": "First chapter free",
+  "h": "c39fb0d3"
  },
  "home.chuyen-gia-tham-dinh-doi-chieu": {
   "t": "Experts review each reading side by side to spot strengths and areas to improve, then use what they find to refine the interpretation model.",
@@ -3575,13 +3675,25 @@
   "t": "Main tools",
   "h": "fac531f0"
  },
+ "home.cong-cu-mien-phi": {
+  "t": "Free tools",
+  "h": "54206adf"
+ },
  "home.cong-tu-vi-tu-binh-tuong": {
   "t": "Your gateway to Zi Wei Dou Shu, BaZi, physiognomy and feng shui, all by classical method. 50 tools — chart readings, face reading, feng shui, naming, auspicious dates, tarot. Know your destiny, follow the flow.",
   "h": "82308774"
  },
+ "home.cung-mot-la-so-luon-ra": {
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span>The same chart always gives the same reading, and every passage names its source.</span>",
+  "h": "78622cfc"
+ },
  "home.dai-van-chu-trinh-cuoc-doi": {
   "t": "Major cycles &amp; life cycles",
   "h": "ecf72ecb"
+ },
+ "home.dai-van-nam-nay": {
+  "t": "Major cycles &amp; this year",
+  "h": "7bbb4ca5"
  },
  "home.dang-hoat-dong": {
   "t": "Active",
@@ -3590,6 +3702,10 @@
  "home.dang-nhap-de-hoi-thay": {
   "t": "Sign in to ask the Master",
   "h": "04961b81"
+ },
+ "home.dat-la-so-canh-tieu-su": {
+  "t": "Charts set beside real biographies, to see how far the classical method holds true.",
+  "h": "3a1478f8"
  },
  "home.dat-ten-day-con": {
   "t": "Naming &amp; Parenting",
@@ -3615,9 +3731,25 @@
   "t": "Dieu Khong",
   "h": "3bfd70d7"
  },
+ "home.doc-bai-viet": {
+  "t": "Read articles →",
+  "h": "7d0058a6"
+ },
  "home.doc-ngay": {
   "t": "Read now →",
   "h": "1b834375"
+ },
+ "home.doc-phan-tong-quan-la-so": {
+  "t": "Read the chart overview first. Open the rest only once it clearly fits the right person and the right story.",
+  "h": "36c6ea90"
+ },
+ "home.doc-them-truoc-khi-lap-la": {
+  "t": "Read more before casting your chart",
+  "h": "32a9b31d"
+ },
+ "home.doc-tron-la-so-cua-ban": {
+  "t": "Read your whole chart, by the classical method",
+  "h": "6c011329"
  },
  "home.doi-chieu": {
   "t": "Comparison",
@@ -3630,6 +3762,10 @@
  "home.doi-chieu-voi-cuoc-doi-thuc": {
   "t": "Compared with real lives",
   "h": "4e7d2108"
+ },
+ "home.du-12-cung": {
+  "t": "All 12 palaces",
+  "h": "ac23c36b"
  },
  "home.du-lieu": {
   "t": "Data",
@@ -3666,6 +3802,10 @@
  "home.he-thong-duoc-xay-dung-tu": {
   "t": "The system is built on real-world data and a multi-layered, verified reading process.",
   "h": "c74f7c82"
+ },
+ "home.ho-va-ten-khong-bat-buoc": {
+  "t": "Full name <span class=\"opt\">(optional)</span>",
+  "h": "3fc30f08"
  },
  "home.hoac-mo-thang-la-so-tu": {
   "t": "Or open directly:<a href=\"/app-luan-giai.html\">Zi Wei chart</a><a href=\"/app-bat-tu.html\">BaZi</a><a href=\"/app-xem-tuoi.html\">Marriage compatibility</a><a href=\"/app-ngay-tot.html\">Auspicious days</a><a href=\"/cong-cu\">All tools</a>",
@@ -3719,6 +3859,14 @@
   "t": "Building the model",
   "h": "aea081f5"
  },
+ "home.khong-nho-gio-sinh-doi-chieu": {
+  "t": "Don't know your birth hour? Match past events to narrow it down.",
+  "h": "950f27fb"
+ },
+ "home.khong-nho-gio-sinh-xac-dinh": {
+  "t": "Don't know your birth hour? <a href=\"/xac-dinh-gio-sinh\">Find your birth hour</a> from past events.",
+  "h": "dfc604f5"
+ },
  "home.kinh-dich-mai-hoa": {
   "t": "I Ching &amp; Plum Blossom",
   "h": "2da7c604"
@@ -3726,6 +3874,10 @@
  "home.la-so": {
   "t": "Chart",
   "h": "685adfe6"
+ },
+ "home.la-so-12-cung-23-chuong": {
+  "t": "A 12-palace chart with a 23-chapter reading by the classical method. Chapter 1 is free to read.",
+  "h": "0fceacf6"
  },
  "home.la-so-cua-rieng-ban-duoc-luan": {
   "t": "Your own chart, interpreted by classical method",
@@ -3739,6 +3891,14 @@
   "t": "Famous people's charts",
   "h": "4f1a9c05"
  },
+ "home.la-so-that-da-doi-chieu": {
+  "t": "Real charts checked against real lives, how to recover a birth hour, and articles explaining each star and each pattern.",
+  "h": "ccb2a8c8"
+ },
+ "home.la-so-theo-ngay-sinh-nguoi": {
+  "t": "Charts by birth date, people born on the same day, and sample charts.",
+  "h": "f758bc77"
+ },
  "home.la-so-tinh-san-theo-ngay": {
   "t": "Charts pre-computed by birth date, complete for the years 1960–2026.",
   "h": "31d823a9"
@@ -3746,6 +3906,18 @@
  "home.la-so-tu-vi-theo-co": {
   "t": "Zi Wei chart by classical method",
   "h": "3afb6ceb"
+ },
+ "home.lap-la-so": {
+  "t": "Cast chart",
+  "h": "f4420a1f"
+ },
+ "home.lap-la-so-cua-toi": {
+  "t": "Cast my chart →",
+  "h": "89fca0d2"
+ },
+ "home.lap-la-so-doc-chuong-1": {
+  "t": "Cast chart &amp; read chapter 1 →",
+  "h": "25d7fb96"
  },
  "home.lap-la-so-theo-cac-phuong": {
   "t": "Charts are cast by the established methods, combined with data processing, normalization and a first-pass interpretation.",
@@ -3755,6 +3927,10 @@
   "t": "Casting charts by classical method",
   "h": "cef5dbf2"
  },
+ "home.lap-la-so-tu-vi-12": {
+  "t": "Cast a 12-palace Tử Vi chart and read the full 23-chapter reading by the classical method: overview, each palace, nine major cycles and this year's fortune. Chapter 1 is free to read.",
+  "h": "cd39b0a4"
+ },
  "home.linh-co": {
   "t": "Linh Co",
   "h": "530b426b"
@@ -3762,6 +3938,10 @@
  "home.linh-son": {
   "t": "Linh Son",
   "h": "2a6f2364"
+ },
+ "home.loi-luan-dung-tu-co-phap": {
+  "t": "The reading is built from the classical method; every passage states which star, which palace and which source it rests on. The same chart gives the same reading, however many times you open it.",
+  "h": "19dab1e2"
  },
  "home.luan-giai-la-so": {
   "t": "Chart<br>Reading",
@@ -3775,6 +3955,10 @@
   "t": "Read my chart →",
   "h": "e1183c74"
  },
+ "home.luan-giai-tu-vi": {
+  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>Tử Vi Reading",
+  "h": "1fc2abcb"
+ },
  "home.luong": {
   "t": "credits",
   "h": "6614284e"
@@ -3787,17 +3971,61 @@
   "t": "Questions today",
   "h": "565415a7"
  },
+ "home.menh-phu-mau-phuc-duc-dien": {
+  "t": "Life, Parents, Fortune, Property, Career… each palace gets its own chapter, read from the major stars, minor stars and transformations sitting there.",
+  "h": "1a507d46"
+ },
  "home.moi-cung-mot-phan-luan-rieng": {
   "t": "A separate reading for each palace, with its patterns and four transformations, plus the full PDF.",
   "h": "6c2571cb"
+ },
+ "home.moi-doan-co-nguon": {
+  "t": "Every passage sourced",
+  "h": "6fcadcec"
+ },
+ "home.moi-la-so-chi-tinh-mot": {
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span>Each chart is charged only once, with a PDF to keep.</span>",
+  "h": "8a1dc979"
+ },
+ "home.moi-thay-co-trang-ho-so": {
+  "t": "<span>Each master has a profile page: the discipline they cover, their way of reading, the articles they have written.</span> <a class=\"link-more\" href=\"/app/thay\">See the masters' profiles →</a>",
+  "h": "88510b77"
  },
  "home.moi-thay-phu-trach-mot-mon": {
   "t": "Each Master covers one field and puts their name to the tools in it. Whatever you ask, the Master responsible for it answers.",
   "h": "843f67a7"
  },
+ "home.moi-thay-phu-trach-mot-mon-5p41": {
+  "t": "Each master covers one discipline and signs the articles and tools of that discipline.",
+  "h": "a8de8de8"
+ },
+ "home.mot-la-so-doc-cho-den": {
+  "t": "One chart, read all the way through",
+  "h": "b9b34922"
+ },
+ "home.muc-luc-23-chuong": {
+  "t": "<b>Contents</b><span>23 chapters</span>",
+  "h": "08e3f0d6"
+ },
+ "home.muc-luc-ban-luan": {
+  "t": "Contents of the reading",
+  "h": "98771fdd"
+ },
+ "home.muoi-lam-thay-moi-thay-mot": {
+  "t": "Fifteen masters, one discipline each",
+  "h": "333f3416"
+ },
  "home.nam-sau-toi-cuoi-duoc-khong": {
   "t": "<a class=\"ask-chip\" href=\"/app?q=N%C4%83m%20sau%20t%C3%B4i%20c%C6%B0%E1%BB%9Bi%20%C4%91%C6%B0%E1%BB%A3c%20kh%C3%B4ng%3F&amp;thay=dau-nam&amp;laso=1#chat\">Can I get married next year?</a> <a class=\"ask-chip\" href=\"/app?q=Ti%E1%BB%81n%20b%E1%BA%A1c%20n%C4%83m%20t%E1%BB%9Bi%20c%E1%BB%A7a%20t%C3%B4i%20ra%20sao%3F&amp;thay=dieu-khong&amp;laso=1#chat\">How will my finances look next year?</a> <a class=\"ask-chip\" href=\"/app?q=Th%C3%A1ng%20n%C3%A0o%20t%E1%BB%91t%20%C4%91%E1%BB%83%20chuy%E1%BB%83n%20nh%C3%A0%3F&amp;thay=nhat-nguyen#chat\">Which month is good for moving house?</a> <a class=\"ask-chip\" href=\"/app?q=%C4%90%E1%BA%B7t%20t%C3%AAn%20con%20th%E1%BA%BF%20n%C3%A0o%20cho%20h%E1%BB%A3p%20m%E1%BB%87nh%3F&amp;thay=thien-an#chat\">How do I pick a name that suits my child's chart?</a>",
   "h": "aa3a5362"
+ },
+ "home.ngay-sinh-duong-lich": {
+  "t": "Date of birth (solar calendar)",
+  "h": "a3fccefe"
+ },
+ "home.ngay-sinh-theo-duong-lich-mat": {
+  "t": "Date of birth in the solar calendar. Takes less than a minute.",
+  "h": "4f35676e"
  },
  "home.nghiem-chung-la-so-doi-chieu": {
   "t": "Verification — charts checked against real lives",
@@ -3819,6 +4047,10 @@
   "t": "Eye Reading<br>Read the Eyes",
   "h": "3e8f9b9f"
  },
+ "home.nhap-ngay-gio-sinh-he-thong": {
+  "t": "Enter your date and hour of birth. The system places the stars on a 12-palace chart, then writes it up in 23 chapters: overview, each palace, nine major cycles and this year's fortune.",
+  "h": "d319218b"
+ },
  "home.nhap-ngay-gio-sinh-nhom-minh-bao": {
   "t": "Enter your birth date and time: the system places the stars to build your 12-palace chart, then the Minh Bảo team reads each palace in turn, with a downloadable PDF.",
   "h": "c4bd6ddb"
@@ -3834,6 +4066,10 @@
  "home.nhom-minh-bao": {
   "t": "<b>— The Minh Bao team</b>",
   "h": "b95ce2c2"
+ },
+ "home.nhom-minh-bao-vze5": {
+  "t": "The Minh Bảo team",
+  "h": "c11156b7"
  },
  "home.phan-tich-thong-ke-do-muc": {
   "t": "<span><span class=\"ic\" data-icon=\"bar-chart-3\"></span>Statistical analysis</span> <span><span class=\"ic\" data-icon=\"clock\"></span>Measuring fit</span>",
@@ -3855,6 +4091,10 @@
   "t": "<span class=\"dna-process-label\"><span class=\"ic\" data-icon=\"circle-dot\"></span>Data processing</span> <span class=\"dna-process-label muted\">From real-world data → to applied knowledge</span>",
   "h": "106123c0"
  },
+ "home.sinh-o-ngoai-viet-nam": {
+  "t": "Born outside Vietnam",
+  "h": "49894ff1"
+ },
  "home.so-khop-voi-cuoc-doi-thuc": {
   "t": "Matching real lives",
   "h": "c9f085e1"
@@ -3875,6 +4115,10 @@
   "t": "Career &amp; Money",
   "h": "5bdd0199"
  },
+ "home.tai-ve-hoac-nhan-qua-email": {
+  "t": "Download it or receive it by email. Reopening the same chart later costs nothing extra.",
+  "h": "a3d71df4"
+ },
  "home.tam-kinh": {
   "t": "Tam Kinh",
   "h": "8c71a393"
@@ -3886,6 +4130,10 @@
  "home.tat-ca-cong-cu": {
   "t": "All<br>tools",
   "h": "8b0b1588"
+ },
+ "home.tat-ca-cong-cu-792j": {
+  "t": "All tools →",
+  "h": "c956e936"
  },
  "home.thai-hu": {
   "t": "Thai Hu",
@@ -3987,9 +4235,21 @@
   "t": "Palm Reading<br>Read the Hands",
   "h": "7abfb95d"
  },
+ "home.thu-vien": {
+  "t": "Library",
+  "h": "8bdb70c5"
+ },
  "home.thu-vien-100-000-la-so": {
   "t": "Library of 100,000+ charts",
   "h": "65b5c446"
+ },
+ "home.thu-vien-la-so": {
+  "t": "Chart library",
+  "h": "6336be72"
+ },
+ "home.tim-gio-sinh": {
+  "t": "Find birth hour →",
+  "h": "53793d64"
  },
  "home.tinh-duyen-hon-nhan": {
   "t": "Love &amp; Marriage",
@@ -4007,9 +4267,17 @@
   "t": "Refining the interpretation model",
   "h": "dbeada75"
  },
+ "home.tong-quan-12-cung-chin-dai": {
+  "t": "Overview, 12 palaces, nine major cycles and the fortune of the year in view, written as prose, each chapter with a key sentence.",
+  "h": "2fc91d16"
+ },
  "home.tra-cuu-ngay": {
   "t": "Look up now →",
   "h": "8651db0c"
+ },
+ "home.tron-bo-23-chuong": {
+  "t": "Full set of 23 chapters",
+  "h": "67458ac6"
  },
  "home.tu-binh-bat-tu": {
   "t": "Zi Ping<br>BaZi",
@@ -4047,6 +4315,10 @@
   "t": "Minh Bao Zi Wei Dou Shu — Destiny Portal",
   "h": "a9683d2d"
  },
+ "home.tu-vi-minh-bao-luan-giai": {
+  "t": "Tử Vi Minh Bảo — Tử Vi Reading by the classical method",
+  "h": "9839a5d8"
+ },
  "home.tu-vi-nghiem-chung": {
   "t": "Zi Wei Verification",
   "h": "be800e66"
@@ -4059,6 +4331,10 @@
   "t": "Compatibility &amp; Karmic Bonds",
   "h": "31909263"
  },
+ "home.van-dap-ve-sao-cung-cach": {
+  "t": "Questions and answers on stars, palaces, patterns and common queries.",
+  "h": "3be6af94"
+ },
  "home.van-han-12-thang-toi": {
   "t": "Next<br>12 Months",
   "h": "4940088c"
@@ -4067,9 +4343,21 @@
   "t": "Short-term outlook &amp; Date selection",
   "h": "8b090af4"
  },
+ "home.vao-thu-vien": {
+  "t": "Enter the library →",
+  "h": "7624253c"
+ },
  "home.vi-du-nam-toi-toi-co": {
   "t": "For example: Should I quit my job and go independent next year?",
   "h": "36855997"
+ },
+ "home.vi-sao-doc-o-day": {
+  "t": "Why read here",
+  "h": "f7c8fb50"
+ },
+ "home.vung": {
+  "t": "Region",
+  "h": "441b4dde"
  },
  "home.xac-dinh-gio-sinh": {
   "t": "Find your birth hour →",
@@ -4078,6 +4366,10 @@
  "home.xac-dinh-gio-sinh-632h": {
   "t": "Birth Hour<br>Finder",
   "h": "0a488c7a"
+ },
+ "home.xac-dinh-gio-sinh-xhni": {
+  "t": "Find birth hour",
+  "h": "c3aee594"
  },
  "home.xem-cac-thay": {
   "t": "Meet the Masters →",
@@ -4095,9 +4387,17 @@
   "t": "View record →",
   "h": "0739b410"
  },
+ "home.xem-ngay-tot-la-so-tu": {
+  "t": "<a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"calendar-days\"></span>Auspicious days</a> <a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"layout-grid\"></span>Tử Vi chart</a> <a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"home\"></span>Kim Lâu</a> <a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"sun\"></span>Almanac</a> <a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"compass\"></span>Bát Trạch</a>",
+  "h": "798078e2"
+ },
  "home.xem-ngay-tot-xau": {
   "t": "Auspicious<br>Days",
   "h": "7e13c320"
+ },
+ "home.xem-nghiem-chung": {
+  "t": "See verified cases →",
+  "h": "3b95ecd4"
  },
  "home.xem-tat-ca": {
   "t": "See all →",
@@ -9219,6 +9519,10 @@
   "t": " ({linh_vuc})",
   "h": "5b141416"
  },
+ "js.home.luan-van-cua-ban-tai": {
+  "t": ". Cast your chart and read your fortune at:",
+  "h": "3e5f35f4"
+ },
  "js.home.luong-chao-mung": {
   "t": " welcome credits",
   "h": "8b6fe1a2"
@@ -11635,6 +11939,10 @@
   "t": "See full reading →",
   "h": "e330670d"
  },
+ "js.nav.bai-viet": {
+  "t": "Articles",
+  "h": "06c1894e"
+ },
  "js.nav.brand": {
   "t": "Minh Bao Zi Wei Dou Shu",
   "h": "33336b26"
@@ -11654,6 +11962,10 @@
  "js.nav.cong-cu-col": {
   "t": "Tools",
   "h": "a601efbf"
+ },
+ "js.nav.cong-cu-mien-phi": {
+  "t": "Free tools",
+  "h": "54206adf"
  },
  "js.nav.cong-ty-tnhh-kira-tech-kira": {
   "t": "<strong>Công ty TNHH Kira Tech</strong><br><span class=\"dim\">(Kira Tech Company Limited)</span>",
@@ -11683,9 +11995,17 @@
   "t": "Privacy",
   "h": "7c3bbe11"
  },
+ "js.nav.foot-privacy-full": {
+  "t": "Privacy Policy",
+  "h": "863b2217"
+ },
  "js.nav.foot-products": {
   "t": "Products &amp; Services",
   "h": "5af2d451"
+ },
+ "js.nav.foot-refund": {
+  "t": "Refunds",
+  "h": "147da176"
  },
  "js.nav.foot-terms": {
   "t": "Terms",
@@ -11699,6 +12019,10 @@
   "t": "About",
   "h": "20855749"
  },
+ "js.nav.gioi-thieu-top": {
+  "t": "About",
+  "h": "f4272d6e"
+ },
  "js.nav.hoi-thay": {
   "t": "Ask the Master",
   "h": "c9ffbbaf"
@@ -11707,13 +12031,25 @@
   "t": "Explore",
   "h": "2dcfd93c"
  },
+ "js.nav.kham-pha-col": {
+  "t": "Explore",
+  "h": "db9524f1"
+ },
  "js.nav.lap-la-so": {
   "t": "Create a Chart",
   "h": "3501b515"
  },
+ "js.nav.lap-la-so-cta": {
+  "t": "Cast chart",
+  "h": "f4420a1f"
+ },
  "js.nav.lien-he": {
   "t": "Contact",
   "h": "4df839b4"
+ },
+ "js.nav.luan-giai-tu-vi": {
+  "t": "Tử Vi Reading",
+  "h": "ab5a4607"
  },
  "js.nav.menh-kho": {
   "t": "Chart Vault (Mệnh Khố)",
@@ -11750,6 +12086,10 @@
  "js.nav.phong-thuy-qua-anh": {
   "t": "Feng shui from photos",
   "h": "366d93c7"
+ },
+ "js.nav.phuong-phap": {
+  "t": "Method",
+  "h": "4f7ecd74"
  },
  "js.nav.phuong-phap-do-tin-cay": {
   "t": "Method & Reliability",
@@ -11806,6 +12146,18 @@
  "js.nav.thu-vien-ban-luan-da-chia": {
   "t": "Library — shared readings",
   "h": "017d8d21"
+ },
+ "js.nav.thu-vien-col": {
+  "t": "Library",
+  "h": "4d885bf7"
+ },
+ "js.nav.thu-vien-la-so": {
+  "t": "Chart library",
+  "h": "6336be72"
+ },
+ "js.nav.thu-vien-top": {
+  "t": "Library",
+  "h": "8bdb70c5"
  },
  "js.nav.toa-nha-master-building-41-43": {
   "t": "Toà nhà Master Building, 41-43 Trần Cao Vân,<br>Phường Xuân Hòa (Quận 3), TP.HCM",
@@ -15306,6 +15658,10 @@
  "js.shell.la-so": {
   "t": "Charts",
   "h": "685adfe6"
+ },
+ "js.shell.la-so-cua-toi": {
+  "t": "My chart",
+  "h": "b51de48a"
  },
  "js.shell.luan-giai-sb": {
   "t": "Reading",
@@ -27471,6 +27827,22 @@
   "t": "People interested in Zi Wei Dou Shu, destiny reading and fortune cycles",
   "h": "e7968823"
  },
+ "ld.home.11": {
+  "t": "Tử Vi Đẩu Số reading by the classical method: a 12-palace chart, a 23-chapter reading",
+  "h": "48428a27"
+ },
+ "ld.home.12": {
+  "t": "Tử Vi Đẩu Số reading by the classical method — 12-palace chart, nine major cycles, the fortune of each year",
+  "h": "c1603aa5"
+ },
+ "ld.home.13": {
+  "t": "Cast a Tử Vi Đẩu Số chart online by the classical method — precise star placement, analysis of 12 palaces, 9 major cycles, yearly minor cycles and special patterns. A full 23-chapter reading, with chapter 1 free to read.",
+  "h": "e85efe0c"
+ },
+ "ld.home.14": {
+  "t": "Full 23-chapter reading, chapter 1 free",
+  "h": "9e48d619"
+ },
  "ld.home.2": {
   "t": "A destiny portal with 50 tools — Zi Wei Dou Shu, Zi Ping, physiognomy and feng shui by classical method",
   "h": "8e99ad51"
@@ -27602,6 +27974,10 @@
  "ld.phuongphap.3": {
   "t": "More than 270,000 verified birth-time records, combined with biographical data and life events of people across many fields: politics, science, the arts and business.",
   "h": "029a3ae7"
+ },
+ "ld.phuongphap.4": {
+  "t": "From the cast chart, the system's assembler selects exactly the passages that match the stars, palaces, transformations and major cycles present in the chart, and arranges them into 23 chapters: overview, 12 palaces, nine major cycles and the fortune of the year in view. Every passage is tied to the classical rule that produced it, and the same chart always gives the same reading.",
+  "h": "b29f2a43"
  },
  "lienhe.24-48-gio": {
   "t": "24 – 48 hours",
@@ -29847,6 +30223,10 @@
   "t": "Step 4: the model is continuously trained and updated — a loop of training, testing & evaluation and improvement — until there is a complete reading model ready for use",
   "h": "45f6ed84"
  },
+ "ppx.buoc-5-ghep-cac-doan-luan": {
+  "t": "Step 5: assemble the reviewed passages into a complete reading presented to the user",
+  "h": "6de188a0"
+ },
  "ppx.buoc-5-llm-chuyen-doi-ket": {
   "t": "Step 5: an LLM turns the model's results into natural language, explaining them clearly and personally, producing the complete reading shown to the user",
   "h": "d5b4c8b7"
@@ -29867,9 +30247,21 @@
   "t": "How the System Works — Zi Wei Verification",
   "h": "2384f4b7"
  },
+ "ppx.cap-nhat-va-cai-tien-mo": {
+  "t": "updating and improving the model",
+  "h": "c6abdf76"
+ },
  "ppx.chi-nhung-ket-luan-da-duoc": {
   "t": "Only conclusions that have been verified.",
   "h": "34eb8158"
+ },
+ "ppx.chuyen-gia-tu-vi-tham-gia": {
+  "t": "Tử Vi experts taking part in review",
+  "h": "9c89229a"
+ },
+ "ppx.da-duoc-kiem-chung": {
+  "t": "verified",
+  "h": "69519c16"
  },
  "ppx.dien-giai-ket-qua-thanh-loi": {
   "t": "Explaining the results in natural language",
@@ -29883,6 +30275,10 @@
   "t": "Checking against verified real data",
   "h": "539cfe91"
  },
+ "ppx.ghep-ban-luan-23-chuong-tu": {
+  "t": "Assemble a 23-chapter reading from the reviewed rules",
+  "h": "9133324c"
+ },
  "ppx.he-thong-su-dung-hon-270": {
   "t": "The system uses more than 270,000 <b>verified</b> birth records from <b>AstroDataBank</b>, combined with biographical data and life events of people across many fields: politics, science, the arts, business, ...",
   "h": "c3cee5bc"
@@ -29891,9 +30287,25 @@
   "t": "Final model calibration and optimization",
   "h": "5af8fc01"
  },
+ "ppx.ho-so-nhan-vat-thuc-da": {
+  "t": "verified real-person profiles",
+  "h": "3e6bb5b5"
+ },
+ "ppx.ho-so-nhan-vat-thuc-tu": {
+  "t": "real-person profiles (from AstroDataBank)",
+  "h": "4809fb47"
+ },
  "ppx.input-bo-quy-tac-da-tham": {
   "t": "<span>Input: the reviewed rule set</span><span class=\"out\">Output: a complete reading model</span>",
   "h": "93067baf"
+ },
+ "ppx.input-bo-quy-tac-da-tham-urvl": {
+  "t": "Input: the reviewed rule set",
+  "h": "218aa8ce"
+ },
+ "ppx.input-ket-qua-doi-chieu": {
+  "t": "Input: comparison results",
+  "h": "424cd439"
  },
  "ppx.input-ket-qua-doi-chieu-output": {
   "t": "<span>Input: comparison results</span><span class=\"out\">Output: a specialist-reviewed rule set</span>",
@@ -29903,17 +30315,33 @@
   "t": "<span>Input: the model's results</span><span class=\"out\">Output: a complete reading</span>",
   "h": "b6d766a4"
  },
+ "ppx.input-la-so-da-an-bo": {
+  "t": "<span>Input: the cast chart + the reviewed rule set</span><span class=\"out\">Output: a 23-chapter reading, every passage sourced</span>",
+  "h": "cecf4bce"
+ },
  "ppx.input-luan-giai-so-khai-du": {
   "t": "<span>Input: preliminary reading + real-life data</span><span class=\"out\">Output: accuracy assessment, errors found, suggested improvements</span>",
   "h": "1c5a4557"
+ },
+ "ppx.input-luan-giai-so-khai-du-nta4": {
+  "t": "Input: draft readings + real life data",
+  "h": "be2f113b"
  },
  "ppx.input-ngay-gio-sinh-co-thu": {
   "t": "<span>Input: birth date and time + classical Zi Wei texts and references</span><span class=\"out\">Output: chart + preliminary reading rule set</span>",
   "h": "f3dd6403"
  },
+ "ppx.input-ngay-gio-sinh-co-thu-wds3": {
+  "t": "Input: date and hour of birth + classical texts and Tử Vi literature",
+  "h": "bcb77f43"
+ },
  "ppx.ket-hop-du-lieu-co-phap": {
   "t": "<span class=\"ic\" data-icon=\"shield-check\"></span>Data – classical method – specialists – AI, combined",
   "h": "a6c14499"
+ },
+ "ppx.ket-hop-du-lieu-co-phap-svtm": {
+  "t": "<span class=\"ic\" data-icon=\"shield-check\"></span>Data – classical method – experts, combined",
+  "h": "7db0fdeb"
  },
  "ppx.ket-qua-sau-doi-chieu-duoc": {
   "t": "The comparison results go to a specialist team of researchers, Zi Wei practitioners and esoteric scholars, who discuss, evaluate and conclude how reliable each reading rule is.",
@@ -29935,6 +30363,10 @@
   "t": "Building the chart and a preliminary reading model",
   "h": "8b5789c7"
  },
+ "ppx.lien-tuc": {
+  "t": "Ongoing",
+  "h": "557f07e9"
+ },
  "ppx.lien-tuc-cap-nhat-va-cai": {
   "t": "<b>Continuous</b><span>model updates and improvements</span>",
   "h": "b810dcc9"
@@ -29955,13 +30387,41 @@
   "t": "Want to see how this system works with your chart?",
   "h": "afe4354a"
  },
+ "ppx.nguon-du-lieu": {
+  "t": "Data source",
+  "h": "352df97e"
+ },
  "ppx.nguon-du-lieu-270-000-ho": {
   "t": "<span class=\"pm-source-eyebrow\">Data source</span><b>270,000+</b><span>verified real-person records</span>",
   "h": "303ab3fd"
  },
+ "ppx.output-bo-quy-tac-duoc-tham": {
+  "t": "Output: a rule set reviewed by experts",
+  "h": "f1941741"
+ },
+ "ppx.output-danh-gia-do-chinh-xac": {
+  "t": "Output: accuracy assessment, errors found, suggested improvements",
+  "h": "e03e7265"
+ },
+ "ppx.output-la-so-tap-quy-tac": {
+  "t": "Output: chart + draft set of reading rules",
+  "h": "8148d930"
+ },
+ "ppx.output-mo-hinh-luan-giai-hoan": {
+  "t": "Output: a complete reading model",
+  "h": "628f9763"
+ },
  "ppx.quay-lai-trang-chu": {
   "t": "← Back to home",
   "h": "11355810"
+ },
+ "ppx.quy-tac-luan-giai-da-duoc": {
+  "t": "verified reading rules",
+  "h": "ea611d5f"
+ },
+ "ppx.tu-la-so-da-an-bo": {
+  "t": "From the cast chart, the assembler selects exactly the passages that match the stars, palaces, transformations and major cycles present in the chart, and arranges them into 23 chapters: overview, 12 palaces, nine major cycles and the fortune of the year in view. Every passage is tied to the classical rule that produced it; the same chart always gives the same reading, however many times you open it. Chapter 1 is free to read.",
+  "h": "10488151"
  },
  "ppx.tu-thong-tin-ngay-gio-sinh": {
   "t": "From your birth date and time, the system builds a Zi Wei chart by the classical method and draws on Zi Wei and esoteric texts and references to interpret and explain each element of the chart.",

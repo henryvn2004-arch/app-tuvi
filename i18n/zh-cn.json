@@ -67,6 +67,10 @@
   "t": "我们以下列基础创建系统：",
   "h": "eeb432ac"
  },
+ "about.chuong-1-doc-mien-phi-tron": {
+  "t": "第 1 章免费阅读。全套一次付清，重新打开不另收费，并附 PDF。",
+  "h": "903ac468"
+ },
  "about.cong-nghe-duoc-su-dung-o": {
   "t": "在此使用技术的目的是：",
   "h": "93bb9357"
@@ -171,6 +175,10 @@
   "t": "命盘只反映可能发生的倾向，而非一成不变的定数。",
   "h": "2f15ed93"
  },
+ "about.lap-la-so-cua-ban": {
+  "t": "排您的命盘 →",
+  "h": "19328195"
+ },
  "about.lien-he": {
   "t": "联系",
   "h": "603522f1"
@@ -186,6 +194,10 @@
  "about.ma-chi-dien-giai-lai-cac": {
   "t": "只是重新解说事先已确定的结果",
   "h": "101c64d5"
+ },
+ "about.minh-bao-la-mot-nhom-muoi": {
+  "t": "Minh Bảo 是由十五位老师组成的团队。每位老师负责一门学问，并为该门的文章与工具署名。点击老师即可查看简介。",
+  "h": "26799491"
  },
  "about.mo-dau": {
   "t": "开篇",
@@ -207,6 +219,10 @@
   "t": "凡是关于解读内容、研究方法或系统使用的意见、建议与问题，欢迎与我们联系。",
   "h": "0b3d271b"
  },
+ "about.mot-la-so-doc-cho-tron": {
+  "t": "一张命盘，读得完整",
+  "h": "6714dd37"
+ },
  "about.mot-so-thanh-vien-theo-duoi": {
   "t": "有些成员以命理解读为本业，另一些成员则来自不同的专业领域，但都经过长期认真的研究与实践。",
   "h": "a852a127"
@@ -218,6 +234,10 @@
  "about.muc-tieu-la-chuyen-tu-cac": {
   "t": "目标是把经典中零散的知识，转化为有结构、一致且可验证的解读系统。",
   "h": "fbf9c61c"
+ },
+ "about.muoi-lam-thay-moi-thay-mot": {
+  "t": "十五位老师，一人一门",
+  "h": "0dfa6219"
  },
  "about.nguyen-tac": {
   "t": "原则",
@@ -255,6 +275,10 @@
   "t": "在越南，紫微斗数的研究由来已久。正因如此，我们认为需要回到基本原理，审慎而系统地考察。",
   "h": "8b0850cc"
  },
+ "about.phan-bien": {
+  "t": "反方审视",
+  "h": "f03e99f6"
+ },
  "about.phan-hoi-trong-vong-24-48": {
   "t": "工作日 24–48 小时内回复",
   "h": "ff250e5f"
@@ -282,6 +306,10 @@
  "about.sai-lech-co-the-phat-sinh": {
   "t": "偏差可能来自输入的数据——出生时辰不准确，或各传统安星方式的差异。",
   "h": "bfa633e6"
+ },
+ "about.san-pham": {
+  "t": "产品",
+  "h": "2a8479d8"
  },
  "about.sau-khi-xac-dinh-duoc-cau": {
   "t": "确定结构与主要论点之后：",
@@ -362,6 +390,10 @@
  "about.tu-vi-minh-bao-la-he": {
   "t": "明宝紫微斗数是依古法安星排盘与解读紫微斗数的系统。了解系统的方法、原则与精神。",
   "h": "2f6ab085"
+ },
+ "about.tu-vi-minh-bao-tap-trung": {
+  "t": "Tử Vi Minh Bảo 专注于一件事：完整论断一张紫微命盘。依出生日期与时辰，系统安星排出十二宫命盘，再建构 23 章论断——总览、各宫、九个大限与所看年份的运势。同一命盘永远得出同一论断，每段注明依据哪颗星、哪个宫。",
+  "h": "37660ced"
  },
  "about.ve-chung-toi": {
   "t": "关于我们",
@@ -1471,6 +1503,10 @@
   "t": "分享",
   "h": "1cb95080"
  },
+ "congcu.cong-cu-co-phap-la-so": {
+  "t": "古法工具：紫微命盘、八字、合婚、取名、择吉日、金楼、风水。另有 23 章紫微斗数论断，第 1 章免费阅读。",
+  "h": "8b8e7810"
+ },
  "congcu.cong-cu-tu-vi-minh-bao": {
   "t": "工具——明宝紫微斗数",
   "h": "6f708e6c"
@@ -1511,6 +1547,14 @@
   "t": "源自真实数据的科学，服务真实的生活",
   "h": "9288a0c9"
  },
+ "congcu.luan-giai-la-so-cua-toi": {
+  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>论断我的命盘 →",
+  "h": "e6a1c888"
+ },
+ "congcu.luan-giai-tu-vi-23-chuong": {
+  "t": "<span class=\"hero-ask-ic\" data-icon=\"scroll-text\"></span> <span class=\"hero-ask-tx\"> <b>紫微斗数论断 · 23 章</b> <span>十二宫命盘、九个大限、今年运势。第 1 章免费阅读。</span> </span> <span class=\"hero-ask-go\" aria-hidden=\"true\">→</span>",
+  "h": "72172bf0"
+ },
  "congcu.moi-ngay-mot-chi-dan-song": {
   "t": "<span>每天一则指引，活得更主动</span>",
   "h": "8b3a21d1"
@@ -1522,6 +1566,10 @@
  "congcu.so-lieu-ngay-do-co-phap": {
   "t": "每日数据由古法精确推算——请老师为您量身论运。",
   "h": "0445852a"
+ },
+ "congcu.so-lieu-ngay-do-co-phap-anwh": {
+  "t": "<span class=\"today-hanh\" id=\"todayHanh\"></span> <span class=\"today-dot-sep\"></span> <span class=\"today-sub\" id=\"todaySub\">每日数据由古法精确推算——排出命盘即可论断您个人的运势。</span>",
+  "h": "67dcd3f6"
  },
  "congcu.tai-anh-9-16": {
   "t": "下载 9:16 图片",
@@ -3475,6 +3523,18 @@
   "t": "查看时辰 →",
   "h": "e1db5866"
  },
+ "home.1-chuong-van-han-nam-dang": {
+  "t": "<span class=\"c\">1 章</span><span class=\"t\">所看年份的运势<small>流年、小限、宜做与宜避之事</small></span><span class=\"tag tag-lock\">全套</span>",
+  "h": "74c4fb3c"
+ },
+ "home.12-chuong-muoi-hai-cung-chuc": {
+  "t": "<span class=\"c\">12 章</span><span class=\"t\">十二宫<small>命宫、兄弟、夫妻、子女、财帛…</small></span><span class=\"tag tag-lock\">全套</span>",
+  "h": "e770209c"
+ },
+ "home.23-chuong-doc-tren-web-hoac": {
+  "t": "共 23 章，可在网页阅读或下载 PDF",
+  "h": "cb71c5d2"
+ },
  "home.270-000-da-quoc-gia-da": {
   "t": "<span><span class=\"ic\" data-icon=\"file-text\"></span>270,000+</span> <span><span class=\"ic\" data-icon=\"globe\"></span>跨国数据</span> <span><span class=\"ic\" data-icon=\"check\"></span>已经查证</span>",
   "h": "4d77621e"
@@ -3491,9 +3551,17 @@
   "t": "50 种工具：紫微斗数、八字、相术、风水，皆依古法而成。",
   "h": "a05551fa"
  },
+ "home.9-chuong-chin-dai-van-tung": {
+  "t": "<span class=\"c\">9 章</span><span class=\"t\">九个大限<small>每十年一段，从幼年到晚年</small></span><span class=\"tag tag-lock\">全套</span>",
+  "h": "abb6769f"
+ },
  "home.bac-minh": {
   "t": "北冥",
   "h": "85833b15"
+ },
+ "home.bai-viet": {
+  "t": "文章",
+  "h": "06c1894e"
  },
  "home.bai-viet-kien-thuc": {
   "t": "文章与知识",
@@ -3506,6 +3574,14 @@
  "home.ban-dang-ban-khoan-dieu-gi": {
   "t": "您心里在烦恼什么？",
   "h": "a58b1a75"
+ },
+ "home.ban-nhan-duoc-gi": {
+  "t": "您会得到什么",
+  "h": "3c29fdb4"
+ },
+ "home.ban-pdf-giu-lai": {
+  "t": "可保存的 PDF",
+  "h": "66800ac9"
  },
  "home.bat-tu-ky-mon": {
   "t": "八字与奇门",
@@ -3535,9 +3611,17 @@
   "t": "西洋占星",
   "h": "d690a059"
  },
+ "home.chin-chang-dai-van-tu-nho": {
+  "t": "从幼年到晚年的九个大限：哪段顺遂、哪段宜守，以及您正在看的那一年的运势。",
+  "h": "2eab4e6b"
+ },
  "home.chon-cong-cu-ban-can": {
   "t": "选择您需要的工具",
   "h": "f9cb6f65"
+ },
+ "home.chon-noi-sinh": {
+  "t": "选择出生地",
+  "h": "630bf9e0"
  },
  "home.chu-trinh-cuoc-doi": {
   "t": "人生<br>周期",
@@ -3550,6 +3634,22 @@
  "home.chuan-hoa-da-truong-phai": {
   "t": "<span><span class=\"ic\" data-icon=\"settings\"></span>统一整理</span> <span><span class=\"ic\" data-icon=\"compass\"></span>多派并参</span>",
   "h": "272f53ac"
+ },
+ "home.chuong-1-doc-mien-phi-truoc": {
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span><b>第 1 章免费阅读</b>，读完再决定是否打开全套。</span>",
+  "h": "a636c505"
+ },
+ "home.chuong-1-mien-phi-tron-bo": {
+  "t": "<span>第 1 章免费</span><span class=\"dot\">·</span> <span>全套 23 章：<b data-tvp-price-vnd=\"luan-giai-tuvi\"></b>（<span data-tvp-price=\"luan-giai-tuvi\">…</span> Lượng）</span>",
+  "h": "f3962db2"
+ },
+ "home.chuong-1-tong-quan-la-so": {
+  "t": "<span class=\"c\">第 1 章</span><span class=\"t\">命盘总览<small>五行局、命主、命盘整体格局</small></span><span class=\"tag tag-free\">免费</span>",
+  "h": "57a3c11f"
+ },
+ "home.chuong-dau-mien-phi": {
+  "t": "首章免费",
+  "h": "c39fb0d3"
  },
  "home.chuyen-gia-tham-dinh-doi-chieu": {
   "t": "专家逐篇审阅、对照每一份解读，找出优点与待改进之处，借此持续调校解读模型。",
@@ -3575,13 +3675,25 @@
   "t": "主要工具",
   "h": "fac531f0"
  },
+ "home.cong-cu-mien-phi": {
+  "t": "免费工具",
+  "h": "54206adf"
+ },
  "home.cong-tu-vi-tu-binh-tuong": {
   "t": "紫微斗数、八字、相术、风水的入口，皆依古法。50 种工具：命盘解读、面相、风水、取名、择日、塔罗。知命理，顺势而行。",
   "h": "82308774"
  },
+ "home.cung-mot-la-so-luon-ra": {
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span>同一命盘永远得出同一论断，每段皆注明出处。</span>",
+  "h": "78622cfc"
+ },
  "home.dai-van-chu-trinh-cuoc-doi": {
   "t": "大运与人生周期",
   "h": "ecf72ecb"
+ },
+ "home.dai-van-nam-nay": {
+  "t": "大限与今年",
+  "h": "7bbb4ca5"
  },
  "home.dang-hoat-dong": {
   "t": "进行中",
@@ -3590,6 +3702,10 @@
  "home.dang-nhap-de-hoi-thay": {
   "t": "登录后向老师提问",
   "h": "04961b81"
+ },
+ "home.dat-la-so-canh-tieu-su": {
+  "t": "将命盘与真实生平并列，看古法说中几分。",
+  "h": "3a1478f8"
  },
  "home.dat-ten-day-con": {
   "t": "取名与教养孩子",
@@ -3615,9 +3731,25 @@
   "t": "妙空",
   "h": "3bfd70d7"
  },
+ "home.doc-bai-viet": {
+  "t": "阅读文章 →",
+  "h": "7d0058a6"
+ },
  "home.doc-ngay": {
   "t": "立即阅读 →",
   "h": "1b834375"
+ },
+ "home.doc-phan-tong-quan-la-so": {
+  "t": "先读命盘总览。确认对得上人、对得上事，再往下打开。",
+  "h": "36c6ea90"
+ },
+ "home.doc-them-truoc-khi-lap-la": {
+  "t": "排盘前先读一读",
+  "h": "32a9b31d"
+ },
+ "home.doc-tron-la-so-cua-ban": {
+  "t": "依古法，读完您的整张命盘",
+  "h": "6c011329"
  },
  "home.doi-chieu": {
   "t": "对照",
@@ -3630,6 +3762,10 @@
  "home.doi-chieu-voi-cuoc-doi-thuc": {
   "t": "与真实人生对照",
   "h": "4e7d2108"
+ },
+ "home.du-12-cung": {
+  "t": "十二宫齐全",
+  "h": "ac23c36b"
  },
  "home.du-lieu": {
   "t": "数据",
@@ -3666,6 +3802,10 @@
  "home.he-thong-duoc-xay-dung-tu": {
   "t": "系统创建在真实数据之上，并经过多层查证的解读流程。",
   "h": "c74f7c82"
+ },
+ "home.ho-va-ten-khong-bat-buoc": {
+  "t": "姓名 <span class=\"opt\">（选填）</span>",
+  "h": "3fc30f08"
  },
  "home.hoac-mo-thang-la-so-tu": {
   "t": "或直接打开：<a href=\"/app-luan-giai.html\">紫微命盘</a><a href=\"/app-bat-tu.html\">八字</a><a href=\"/app-xem-tuoi.html\">夫妻合婚</a><a href=\"/app-ngay-tot.html\">择日</a><a href=\"/cong-cu\">所有工具</a>",
@@ -3719,6 +3859,14 @@
   "t": "创建模型",
   "h": "aea081f5"
  },
+ "home.khong-nho-gio-sinh-doi-chieu": {
+  "t": "不记得出生时辰？对照过去的事件来缩小范围。",
+  "h": "950f27fb"
+ },
+ "home.khong-nho-gio-sinh-xac-dinh": {
+  "t": "不记得出生时辰？从过去的事件<a href=\"/xac-dinh-gio-sinh\">推定出生时辰</a>。",
+  "h": "dfc604f5"
+ },
  "home.kinh-dich-mai-hoa": {
   "t": "易经与梅花易数",
   "h": "2da7c604"
@@ -3726,6 +3874,10 @@
  "home.la-so": {
   "t": "命盘",
   "h": "685adfe6"
+ },
+ "home.la-so-12-cung-23-chuong": {
+  "t": "十二宫命盘，依古法论断共 23 章。第 1 章免费阅读。",
+  "h": "0fceacf6"
  },
  "home.la-so-cua-rieng-ban-duoc-luan": {
   "t": "专属于你的命盘,依古法论断",
@@ -3739,6 +3891,14 @@
   "t": "名人命盘",
   "h": "4f1a9c05"
  },
+ "home.la-so-that-da-doi-chieu": {
+  "t": "与真实人生对照过的命盘、找回出生时辰的方法，以及逐颗星、逐个格局的解说文章。",
+  "h": "ccb2a8c8"
+ },
+ "home.la-so-theo-ngay-sinh-nguoi": {
+  "t": "依生日查命盘、同日出生的人，以及范例命盘。",
+  "h": "f758bc77"
+ },
  "home.la-so-tinh-san-theo-ngay": {
   "t": "依出生日期预先排好的命盘，涵盖 1960–2026 年。",
   "h": "31d823a9"
@@ -3746,6 +3906,18 @@
  "home.la-so-tu-vi-theo-co": {
   "t": "依古法排的紫微命盘",
   "h": "3afb6ceb"
+ },
+ "home.lap-la-so": {
+  "t": "排命盘",
+  "h": "f4420a1f"
+ },
+ "home.lap-la-so-cua-toi": {
+  "t": "排我的命盘 →",
+  "h": "89fca0d2"
+ },
+ "home.lap-la-so-doc-chuong-1": {
+  "t": "排命盘并阅读第 1 章 →",
+  "h": "25d7fb96"
  },
  "home.lap-la-so-theo-cac-phuong": {
   "t": "依正统方法排出命盘，结合数据处理、信息标准化，并产生初步解读。",
@@ -3755,6 +3927,10 @@
   "t": "依古法排命盘",
   "h": "cef5dbf2"
  },
+ "home.lap-la-so-tu-vi-12": {
+  "t": "排十二宫紫微命盘，依古法读完 23 章论断：总览、各宫、九个大限与今年运势。第 1 章免费阅读。",
+  "h": "cd39b0a4"
+ },
  "home.linh-co": {
   "t": "灵机",
   "h": "530b426b"
@@ -3762,6 +3938,10 @@
  "home.linh-son": {
   "t": "灵山",
   "h": "2a6f2364"
+ },
+ "home.loi-luan-dung-tu-co-phap": {
+  "t": "论断依古法建构，每段注明依据哪颗星、哪个宫、出自何处。同一命盘，无论打开几次都是同一论断。",
+  "h": "19dab1e2"
  },
  "home.luan-giai-la-so": {
   "t": "命盘<br>解读",
@@ -3775,6 +3955,10 @@
   "t": "论断我的命盘 →",
   "h": "e1183c74"
  },
+ "home.luan-giai-tu-vi": {
+  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>紫微斗数论断",
+  "h": "1fc2abcb"
+ },
  "home.luong": {
   "t": "点数",
   "h": "6614284e"
@@ -3787,17 +3971,61 @@
   "t": "今日提问次数",
   "h": "565415a7"
  },
+ "home.menh-phu-mau-phuc-duc-dien": {
+  "t": "命宫、父母、福德、田宅、官禄…每宫各一章，依坐守的主星、辅星与四化来解读。",
+  "h": "1a507d46"
+ },
  "home.moi-cung-mot-phan-luan-rieng": {
   "t": "每宫独立论断,附各宫格局与四化,并提供完整 PDF。",
   "h": "6c2571cb"
+ },
+ "home.moi-doan-co-nguon": {
+  "t": "每段皆有出处",
+  "h": "6fcadcec"
+ },
+ "home.moi-la-so-chi-tinh-mot": {
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span>每张命盘只计费一次，附可保存的 PDF。</span>",
+  "h": "8a1dc979"
+ },
+ "home.moi-thay-co-trang-ho-so": {
+  "t": "<span>每位老师都有个人页面：负责的学门、解读方式、撰写的文章。</span> <a class=\"link-more\" href=\"/app/thay\">查看老师简介 →</a>",
+  "h": "88510b77"
  },
  "home.moi-thay-phu-trach-mot-mon": {
   "t": "每位老师各专一门，并为该门的工具署名。您问什么，就由负责那件事的老师回答。",
   "h": "843f67a7"
  },
+ "home.moi-thay-phu-trach-mot-mon-5p41": {
+  "t": "每位老师负责一门学问，并为该门的文章与工具署名。",
+  "h": "a8de8de8"
+ },
+ "home.mot-la-so-doc-cho-den": {
+  "t": "一张命盘，读到透彻",
+  "h": "b9b34922"
+ },
+ "home.muc-luc-23-chuong": {
+  "t": "<b>目录</b><span>23 章</span>",
+  "h": "08e3f0d6"
+ },
+ "home.muc-luc-ban-luan": {
+  "t": "论断目录",
+  "h": "98771fdd"
+ },
+ "home.muoi-lam-thay-moi-thay-mot": {
+  "t": "十五位老师，一人一门",
+  "h": "333f3416"
+ },
  "home.nam-sau-toi-cuoi-duoc-khong": {
   "t": "<a class=\"ask-chip\" href=\"/app?q=N%C4%83m%20sau%20t%C3%B4i%20c%C6%B0%E1%BB%9Bi%20%C4%91%C6%B0%E1%BB%A3c%20kh%C3%B4ng%3F&amp;thay=dau-nam&amp;laso=1#chat\">明年我能结婚吗？</a> <a class=\"ask-chip\" href=\"/app?q=Ti%E1%BB%81n%20b%E1%BA%A1c%20n%C4%83m%20t%E1%BB%9Bi%20c%E1%BB%A7a%20t%C3%B4i%20ra%20sao%3F&amp;thay=dieu-khong&amp;laso=1#chat\">我明年的财运如何？</a> <a class=\"ask-chip\" href=\"/app?q=Th%C3%A1ng%20n%C3%A0o%20t%E1%BB%91t%20%C4%91%E1%BB%83%20chuy%E1%BB%83n%20nh%C3%A0%3F&amp;thay=nhat-nguyen#chat\">几月适合搬家？</a> <a class=\"ask-chip\" href=\"/app?q=%C4%90%E1%BA%B7t%20t%C3%AAn%20con%20th%E1%BA%BF%20n%C3%A0o%20cho%20h%E1%BB%A3p%20m%E1%BB%87nh%3F&amp;thay=thien-an#chat\">孩子的名字怎么取才合命？</a>",
   "h": "aa3a5362"
+ },
+ "home.ngay-sinh-duong-lich": {
+  "t": "出生日期（国历）",
+  "h": "a3fccefe"
+ },
+ "home.ngay-sinh-theo-duong-lich-mat": {
+  "t": "以国历填写出生日期。不到一分钟。",
+  "h": "4f35676e"
  },
  "home.nghiem-chung-la-so-doi-chieu": {
   "t": "验证——命盘对照真实人生",
@@ -3819,6 +4047,10 @@
   "t": "眼相<br>看眼睛",
   "h": "3e8f9b9f"
  },
+ "home.nhap-ngay-gio-sinh-he-thong": {
+  "t": "输入出生日期与时辰。系统安星排出十二宫命盘，再写成 23 章：总览、各宫、九个大限与今年运势。",
+  "h": "d319218b"
+ },
  "home.nhap-ngay-gio-sinh-nhom-minh-bao": {
   "t": "输入出生日期与时辰,系统安星排出十二宫命盘,再由 Minh Bảo 团队逐宫论断,并附可下载的 PDF。",
   "h": "c4bd6ddb"
@@ -3834,6 +4066,10 @@
  "home.nhom-minh-bao": {
   "t": "<b>——明宝团队</b>",
   "h": "b95ce2c2"
+ },
+ "home.nhom-minh-bao-vze5": {
+  "t": "Minh Bảo 团队",
+  "h": "c11156b7"
  },
  "home.phan-tich-thong-ke-do-muc": {
   "t": "<span><span class=\"ic\" data-icon=\"bar-chart-3\"></span>统计分析</span> <span><span class=\"ic\" data-icon=\"clock\"></span>衡量吻合程度</span>",
@@ -3855,6 +4091,10 @@
   "t": "<span class=\"dna-process-label\"><span class=\"ic\" data-icon=\"circle-dot\"></span>数据处理流程</span> <span class=\"dna-process-label muted\">从真实数据 → 到可应用的知识</span>",
   "h": "106123c0"
  },
+ "home.sinh-o-ngoai-viet-nam": {
+  "t": "在越南境外出生",
+  "h": "49894ff1"
+ },
  "home.so-khop-voi-cuoc-doi-thuc": {
   "t": "与真实人生比对",
   "h": "c9f085e1"
@@ -3875,6 +4115,10 @@
   "t": "事业与财运",
   "h": "5bdd0199"
  },
+ "home.tai-ve-hoac-nhan-qua-email": {
+  "t": "可下载或以电子邮件接收。日后重新打开同一命盘不另收费。",
+  "h": "a3d71df4"
+ },
  "home.tam-kinh": {
   "t": "心镜",
   "h": "8c71a393"
@@ -3886,6 +4130,10 @@
  "home.tat-ca-cong-cu": {
   "t": "全部<br>工具",
   "h": "8b0b1588"
+ },
+ "home.tat-ca-cong-cu-792j": {
+  "t": "所有工具 →",
+  "h": "c956e936"
  },
  "home.thai-hu": {
   "t": "太虚",
@@ -3987,9 +4235,21 @@
   "t": "手相<br>看掌纹",
   "h": "7abfb95d"
  },
+ "home.thu-vien": {
+  "t": "数据库",
+  "h": "8bdb70c5"
+ },
  "home.thu-vien-100-000-la-so": {
   "t": "100,000+ 张命盘数据库",
   "h": "65b5c446"
+ },
+ "home.thu-vien-la-so": {
+  "t": "命盘数据库",
+  "h": "6336be72"
+ },
+ "home.tim-gio-sinh": {
+  "t": "找出生时辰 →",
+  "h": "53793d64"
  },
  "home.tinh-duyen-hon-nhan": {
   "t": "感情与婚姻",
@@ -4007,9 +4267,17 @@
   "t": "优化解读模型",
   "h": "dbeada75"
  },
+ "home.tong-quan-12-cung-chin-dai": {
+  "t": "总览、十二宫、九个大限与所看年份的运势，写成文章，每章附一句要旨。",
+  "h": "2fc91d16"
+ },
  "home.tra-cuu-ngay": {
   "t": "立即查找 →",
   "h": "8651db0c"
+ },
+ "home.tron-bo-23-chuong": {
+  "t": "全套 23 章",
+  "h": "67458ac6"
  },
  "home.tu-binh-bat-tu": {
   "t": "子平<br>八字",
@@ -4047,6 +4315,10 @@
   "t": "明宝紫微斗数——命理入口",
   "h": "a9683d2d"
  },
+ "home.tu-vi-minh-bao-luan-giai": {
+  "t": "Tử Vi Minh Bảo — 依古法的紫微斗数论断",
+  "h": "9839a5d8"
+ },
  "home.tu-vi-nghiem-chung": {
   "t": "紫微验证",
   "h": "be800e66"
@@ -4059,6 +4331,10 @@
   "t": "合盘与缘分",
   "h": "31909263"
  },
+ "home.van-dap-ve-sao-cung-cach": {
+  "t": "关于星曜、宫位、格局与常见疑问的问答。",
+  "h": "3be6af94"
+ },
  "home.van-han-12-thang-toi": {
   "t": "未来<br>12 个月运势",
   "h": "4940088c"
@@ -4067,9 +4343,21 @@
   "t": "近期运势与择日",
   "h": "8b090af4"
  },
+ "home.vao-thu-vien": {
+  "t": "进入数据库 →",
+  "h": "7624253c"
+ },
  "home.vi-du-nam-toi-toi-co": {
   "t": "例如：明年我该离职自己创业吗？",
   "h": "36855997"
+ },
+ "home.vi-sao-doc-o-day": {
+  "t": "为何在这里读",
+  "h": "f7c8fb50"
+ },
+ "home.vung": {
+  "t": "地区",
+  "h": "441b4dde"
  },
  "home.xac-dinh-gio-sinh": {
   "t": "确认出生时辰 →",
@@ -4078,6 +4366,10 @@
  "home.xac-dinh-gio-sinh-632h": {
   "t": "确认<br>出生时辰",
   "h": "0a488c7a"
+ },
+ "home.xac-dinh-gio-sinh-xhni": {
+  "t": "推定出生时辰",
+  "h": "c3aee594"
  },
  "home.xem-cac-thay": {
   "t": "认识老师们 →",
@@ -4095,9 +4387,17 @@
   "t": "查看文件 →",
   "h": "0739b410"
  },
+ "home.xem-ngay-tot-la-so-tu": {
+  "t": "<a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"calendar-days\"></span>择吉日</a> <a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"layout-grid\"></span>紫微命盘</a> <a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"home\"></span>金楼</a> <a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"sun\"></span>黄历</a> <a href=\"/app/cong-cu\"><span class=\"ic\" data-icon=\"compass\"></span>八宅</a>",
+  "h": "798078e2"
+ },
  "home.xem-ngay-tot-xau": {
   "t": "择日<br>吉凶",
   "h": "7e13c320"
+ },
+ "home.xem-nghiem-chung": {
+  "t": "查看验证案例 →",
+  "h": "3b95ecd4"
  },
  "home.xem-tat-ca": {
   "t": "查看全部 →",
@@ -9219,6 +9519,10 @@
   "t": " ({linh_vuc})",
   "h": "5b141416"
  },
+ "js.home.luan-van-cua-ban-tai": {
+  "t": "。排命盘、论您的运势请到：",
+  "h": "3e5f35f4"
+ },
  "js.home.luong-chao-mung": {
   "t": " 两欢迎礼",
   "h": "8b6fe1a2"
@@ -11635,6 +11939,10 @@
   "t": "查看完整内容 →",
   "h": "e330670d"
  },
+ "js.nav.bai-viet": {
+  "t": "文章",
+  "h": "06c1894e"
+ },
  "js.nav.brand": {
   "t": "明宝紫微斗数",
   "h": "33336b26"
@@ -11654,6 +11962,10 @@
  "js.nav.cong-cu-col": {
   "t": "工具",
   "h": "a601efbf"
+ },
+ "js.nav.cong-cu-mien-phi": {
+  "t": "免费工具",
+  "h": "54206adf"
  },
  "js.nav.cong-ty-tnhh-kira-tech-kira": {
   "t": "<strong>Công ty TNHH Kira Tech</strong><br><span class=\"dim\">(Kira Tech Company Limited)</span>",
@@ -11683,9 +11995,17 @@
   "t": "隐私权政策",
   "h": "7c3bbe11"
  },
+ "js.nav.foot-privacy-full": {
+  "t": "隐私权政策",
+  "h": "863b2217"
+ },
  "js.nav.foot-products": {
   "t": "产品与服务",
   "h": "5af2d451"
+ },
+ "js.nav.foot-refund": {
+  "t": "退款",
+  "h": "147da176"
  },
  "js.nav.foot-terms": {
   "t": "服务条款",
@@ -11699,6 +12019,10 @@
   "t": "关于",
   "h": "20855749"
  },
+ "js.nav.gioi-thieu-top": {
+  "t": "关于",
+  "h": "f4272d6e"
+ },
  "js.nav.hoi-thay": {
   "t": "问老师",
   "h": "c9ffbbaf"
@@ -11707,13 +12031,25 @@
   "t": "探索",
   "h": "2dcfd93c"
  },
+ "js.nav.kham-pha-col": {
+  "t": "探索",
+  "h": "db9524f1"
+ },
  "js.nav.lap-la-so": {
   "t": "排命盘",
   "h": "3501b515"
  },
+ "js.nav.lap-la-so-cta": {
+  "t": "排命盘",
+  "h": "f4420a1f"
+ },
  "js.nav.lien-he": {
   "t": "联系我们",
   "h": "4df839b4"
+ },
+ "js.nav.luan-giai-tu-vi": {
+  "t": "紫微斗数论断",
+  "h": "ab5a4607"
  },
  "js.nav.menh-kho": {
   "t": "命库",
@@ -11750,6 +12086,10 @@
  "js.nav.phong-thuy-qua-anh": {
   "t": "照片看风水",
   "h": "366d93c7"
+ },
+ "js.nav.phuong-phap": {
+  "t": "方法论",
+  "h": "4f7ecd74"
  },
  "js.nav.phuong-phap-do-tin-cay": {
   "t": "方法与可信度",
@@ -11806,6 +12146,18 @@
  "js.nav.thu-vien-ban-luan-da-chia": {
   "t": "数据库——已分享的解读",
   "h": "017d8d21"
+ },
+ "js.nav.thu-vien-col": {
+  "t": "数据库",
+  "h": "4d885bf7"
+ },
+ "js.nav.thu-vien-la-so": {
+  "t": "命盘数据库",
+  "h": "6336be72"
+ },
+ "js.nav.thu-vien-top": {
+  "t": "数据库",
+  "h": "8bdb70c5"
  },
  "js.nav.toa-nha-master-building-41-43": {
   "t": "Master Building，Trần Cao Vân 街 41-43 号，<br>Xuân Hòa 坊（第 3 郡），胡志明市",
@@ -15306,6 +15658,10 @@
  "js.shell.la-so": {
   "t": "命盘",
   "h": "685adfe6"
+ },
+ "js.shell.la-so-cua-toi": {
+  "t": "我的命盘",
+  "h": "b51de48a"
  },
  "js.shell.luan-giai-sb": {
   "t": "论断",
@@ -27471,6 +27827,22 @@
   "t": "关注紫微斗数、命理与运势的人",
   "h": "e7968823"
  },
+ "ld.home.11": {
+  "t": "依古法的紫微斗数论断：十二宫命盘，23 章论断",
+  "h": "48428a27"
+ },
+ "ld.home.12": {
+  "t": "依古法的紫微斗数论断 — 十二宫命盘、九个大限、逐年运势",
+  "h": "c1603aa5"
+ },
+ "ld.home.13": {
+  "t": "依古法在线排紫微斗数命盘 — 安星精确，分析十二宫、九个大限、逐年小限与特殊格局。完整 23 章论断，第 1 章免费阅读。",
+  "h": "e85efe0c"
+ },
+ "ld.home.14": {
+  "t": "完整 23 章论断，第 1 章免费",
+  "h": "9e48d619"
+ },
  "ld.home.2": {
   "t": "汇集 50 项工具的命理入口——紫微斗数、子平、相术、风水，皆依古法",
   "h": "8e99ad51"
@@ -27602,6 +27974,10 @@
  "ld.phuongphap.3": {
   "t": "超过 270,000 笔经过验证的出生时间纪录，结合政治、科学、艺术、商业等多个领域人物的生平数据与人生历程。",
   "h": "029a3ae7"
+ },
+ "ld.phuongphap.4": {
+  "t": "从已安星的命盘中，系统的组合器只挑出与盘中星曜、宫位、四化与大限相应的论断段落，排成 23 章：总览、十二宫、九个大限与所看年份的运势。每段都链接到产生它的古法规则，同一命盘永远得出同一论断。",
+  "h": "b29f2a43"
  },
  "lienhe.24-48-gio": {
   "t": "24 – 48 小时",
@@ -29847,6 +30223,10 @@
   "t": "步骤 4：持续训练与更新模型——训练、测试与评估、改进的循环——直到得出可实际应用的完整解读模型",
   "h": "45f6ed84"
  },
+ "ppx.buoc-5-ghep-cac-doan-luan": {
+  "t": "步骤 5：将审定过的论断段落组成完整论断，呈现给用户",
+  "h": "6de188a0"
+ },
  "ppx.buoc-5-llm-chuyen-doi-ket": {
   "t": "步骤 5：LLM 将模型结果转为自然语言，清楚且个人化地解说，产出呈现给用户的完整解读",
   "h": "d5b4c8b7"
@@ -29867,9 +30247,21 @@
   "t": "系统如何运作 — 紫微验证",
   "h": "2384f4b7"
  },
+ "ppx.cap-nhat-va-cai-tien-mo": {
+  "t": "更新并改进模型",
+  "h": "c6abdf76"
+ },
  "ppx.chi-nhung-ket-luan-da-duoc": {
   "t": "只有经过验证的结论。",
   "h": "34eb8158"
+ },
+ "ppx.chuyen-gia-tu-vi-tham-gia": {
+  "t": "参与审定的紫微斗数专家",
+  "h": "9c89229a"
+ },
+ "ppx.da-duoc-kiem-chung": {
+  "t": "已验证",
+  "h": "69519c16"
  },
  "ppx.dien-giai-ket-qua-thanh-loi": {
   "t": "将结果解说为自然的文字",
@@ -29883,6 +30275,10 @@
   "t": "与经验证的实际数据比对",
   "h": "539cfe91"
  },
+ "ppx.ghep-ban-luan-23-chuong-tu": {
+  "t": "以审定过的规则组成 23 章论断",
+  "h": "9133324c"
+ },
  "ppx.he-thong-su-dung-hon-270": {
   "t": "系统使用来自 <b>AstroDataBank</b>、<b>经过验证</b>的 270,000 多份出生数据，并结合政治、科学、艺术、商业等各领域人物的生平与人生事件数据。",
   "h": "c3cee5bc"
@@ -29891,9 +30287,25 @@
   "t": "最终模型的校正与优化",
   "h": "5af8fc01"
  },
+ "ppx.ho-so-nhan-vat-thuc-da": {
+  "t": "已验证的真实人物文件",
+  "h": "3e6bb5b5"
+ },
+ "ppx.ho-so-nhan-vat-thuc-tu": {
+  "t": "真实人物文件（取自 AstroDataBank）",
+  "h": "4809fb47"
+ },
  "ppx.input-bo-quy-tac-da-tham": {
   "t": "<span>输入：经审定的规则组</span><span class=\"out\">输出：完整的解读模型</span>",
   "h": "93067baf"
+ },
+ "ppx.input-bo-quy-tac-da-tham-urvl": {
+  "t": "输入：审定过的规则集",
+  "h": "218aa8ce"
+ },
+ "ppx.input-ket-qua-doi-chieu": {
+  "t": "输入：对照结果",
+  "h": "424cd439"
  },
  "ppx.input-ket-qua-doi-chieu-output": {
   "t": "<span>输入：比对结果</span><span class=\"out\">输出：经专业审定的规则组</span>",
@@ -29903,17 +30315,33 @@
   "t": "<span>输入：模型的结果</span><span class=\"out\">输出：完整的解读</span>",
   "h": "b6d766a4"
  },
+ "ppx.input-la-so-da-an-bo": {
+  "t": "<span>输入：已安星的命盘 + 审定过的规则集</span><span class=\"out\">输出：23 章论断，每段皆有出处</span>",
+  "h": "cecf4bce"
+ },
  "ppx.input-luan-giai-so-khai-du": {
   "t": "<span>输入：初步解读＋真实人生数据</span><span class=\"out\">输出：准确度评估、找出错误、改进建议</span>",
   "h": "1c5a4557"
+ },
+ "ppx.input-luan-giai-so-khai-du-nta4": {
+  "t": "输入：初步论断 + 真实人生数据",
+  "h": "be2f113b"
  },
  "ppx.input-ngay-gio-sinh-co-thu": {
   "t": "<span>输入：出生年月日时＋紫微古籍、数据</span><span class=\"out\">输出：命盘＋初步解读规则组</span>",
   "h": "f3dd6403"
  },
+ "ppx.input-ngay-gio-sinh-co-thu-wds3": {
+  "t": "输入：出生日期与时辰 + 古籍、紫微斗数文献",
+  "h": "bcb77f43"
+ },
  "ppx.ket-hop-du-lieu-co-phap": {
   "t": "<span class=\"ic\" data-icon=\"shield-check\"></span>结合数据、古法、专家与 AI",
   "h": "a6c14499"
+ },
+ "ppx.ket-hop-du-lieu-co-phap-svtm": {
+  "t": "<span class=\"ic\" data-icon=\"shield-check\"></span>结合数据 – 古法 – 专家",
+  "h": "7db0fdeb"
  },
  "ppx.ket-qua-sau-doi-chieu-duoc": {
   "t": "比对后的结果会送交由研究者、紫微命理师与玄学家组成的专家团队，讨论、评估并判定每条解读规则的可信度。",
@@ -29935,6 +30363,10 @@
   "t": "排盘并创建初步解读模型",
   "h": "8b5789c7"
  },
+ "ppx.lien-tuc": {
+  "t": "持续",
+  "h": "557f07e9"
+ },
  "ppx.lien-tuc-cap-nhat-va-cai": {
   "t": "<b>持续</b><span>更新与改进模型</span>",
   "h": "b810dcc9"
@@ -29955,13 +30387,41 @@
   "t": "想看看这套系统用在您的命盘上是什么样子吗？",
   "h": "afe4354a"
  },
+ "ppx.nguon-du-lieu": {
+  "t": "数据源",
+  "h": "352df97e"
+ },
  "ppx.nguon-du-lieu-270-000-ho": {
   "t": "<span class=\"pm-source-eyebrow\">数据源</span><b>270,000+</b><span>份经验证的真实人物文件</span>",
   "h": "303ab3fd"
  },
+ "ppx.output-bo-quy-tac-duoc-tham": {
+  "t": "输出：经专家审定的规则集",
+  "h": "f1941741"
+ },
+ "ppx.output-danh-gia-do-chinh-xac": {
+  "t": "输出：准确度评估、找出错误、改进建议",
+  "h": "e03e7265"
+ },
+ "ppx.output-la-so-tap-quy-tac": {
+  "t": "输出：命盘 + 初步论断规则集",
+  "h": "8148d930"
+ },
+ "ppx.output-mo-hinh-luan-giai-hoan": {
+  "t": "输出：完整的论断模型",
+  "h": "628f9763"
+ },
  "ppx.quay-lai-trang-chu": {
   "t": "← 返回首页",
   "h": "11355810"
+ },
+ "ppx.quy-tac-luan-giai-da-duoc": {
+  "t": "已验证的论断规则",
+  "h": "ea611d5f"
+ },
+ "ppx.tu-la-so-da-an-bo": {
+  "t": "从已安星的命盘中，组合器只挑出与盘中星曜、宫位、四化与大限相应的论断段落，排成 23 章：总览、十二宫、九个大限与所看年份的运势。每段都链接到产生它的古法规则；同一命盘无论打开几次都是同一论断。第 1 章免费阅读。",
+  "h": "10488151"
  },
  "ppx.tu-thong-tin-ngay-gio-sinh": {
   "t": "系统依出生年月日时以古法排出紫微命盘，并根据紫微与玄学的书籍、数据，解读与解说命盘中的各项要素。",

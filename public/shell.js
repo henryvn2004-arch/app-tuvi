@@ -507,21 +507,27 @@
   // `app_hist_v1_*` + `/api/tuvi-chats`). Tài khoản dồn xuống đáy, bấm mở menu.
   // Bỏ hẳn tabbar dưới đáy điện thoại: mọi đích của nó đều nằm ở đây.
   // `href` phải khớp đường dẫn mà `shell-soft-nav.js` dùng để tô mục đang mở.
+  // ĐỢT 2 (2026-12-16) — trang tập trung MỘT sản phẩm (Luận Giải Tử Vi). Lối chat "Hỏi Thầy" (nút Hỏi Thầy mới,
+  // "Gần đây", "Tất cả lượt Hỏi Thầy") và các mục phụ (Các Thầy · Báo cáo · Chu Trình Cuộc Đời — nay gộp vào Luận
+  // Giải · Nhiệm vụ · Mời bạn) chỉ bị ẨN khỏi thanh bên, KHÔNG xoá trang: URL cũ vẫn sống. Mở lại = bật cờ dưới đây
+  // (lối chat) hoặc bỏ `hidden:true` (từng mục).
+  var SB_CHAT_ENABLED = false;
   var SB_NAV = [
     { id: 'luan-giai-tuvi', label: T('js.shell.luan-giai-sb', 'Luận Giải'), href: '/app/luan-giai-tuvi', icon: 'scroll-text' },
-    { id: 'chu-trinh-cuoc-doi', label: T('js.shell.chu-trinh-sb', 'Chu Trình Cuộc Đời'), href: '/app/chu-trinh-cuoc-doi', icon: 'hourglass' },
-    { id: 'thay', label: T('js.shell.cac-thay', 'Các Thầy'), href: '/app/thay', icon: 'users' },
-    { id: 'cong-cu', label: T('js.shell.cong-cu', 'Công cụ'), href: '/app/cong-cu', icon: 'layout-grid' },
-    { id: 'so-la-so', label: T('js.shell.la-so', 'Lá số'), href: '/app/so-la-so', icon: 'folder' },
-    { id: 'bao-cao', label: T('js.shell.bao-cao', 'Báo cáo'), href: '/app/bao-cao', icon: 'file-text' },
+    { id: 'chu-trinh-cuoc-doi', label: T('js.shell.chu-trinh-sb', 'Chu Trình Cuộc Đời'), href: '/app/chu-trinh-cuoc-doi', icon: 'hourglass', hidden: true },
+    { id: 'so-la-so', label: T('js.shell.la-so-cua-toi', 'Lá số của tôi'), href: '/app/so-la-so', icon: 'folder' },
     { id: 'thu-vien', label: T('js.shell.thu-vien', 'Thư viện'), href: '/thu-vien', icon: 'book-open' },
+    { id: 'cong-cu', label: T('js.shell.cong-cu', 'Công cụ'), href: '/app/cong-cu', icon: 'layout-grid' },
+    { id: 'thay', label: T('js.shell.cac-thay', 'Các Thầy'), href: '/app/thay', icon: 'users', hidden: true },
+    { id: 'bao-cao', label: T('js.shell.bao-cao', 'Báo cáo'), href: '/app/bao-cao', icon: 'file-text', hidden: true },
   ];
   var SB_MORE = [
-    { id: 'tro-chuyen', label: T('js.shell.tat-ca-luot-hoi-thay', 'Tất cả lượt Hỏi Thầy'), href: '/app/tro-chuyen', icon: 'message-circle' },
-    { id: 'nhiem-vu', label: T('js.shell.nhiem-vu-nhan-luong', 'Nhiệm vụ nhận Lượng'), href: '/app/ho-so#nhiemvu', icon: 'check-circle' },
-    { id: 'moi-ban', label: T('js.shell.moi-ban-be', 'Mời bạn bè'), href: '/app/ho-so#moiban', icon: 'gift' },
+    { id: 'tro-chuyen', label: T('js.shell.tat-ca-luot-hoi-thay', 'Tất cả lượt Hỏi Thầy'), href: '/app/tro-chuyen', icon: 'message-circle', hidden: !SB_CHAT_ENABLED },
+    { id: 'nhiem-vu', label: T('js.shell.nhiem-vu-nhan-luong', 'Nhiệm vụ nhận Lượng'), href: '/app/ho-so#nhiemvu', icon: 'check-circle', hidden: true },
+    { id: 'moi-ban', label: T('js.shell.moi-ban-be', 'Mời bạn bè'), href: '/app/ho-so#moiban', icon: 'gift', hidden: true },
     { id: 'nap-luong', label: T('js.shell.nap-luong', 'Nạp Lượng'), href: '/app/nap-luong', icon: 'wallet' },
   ];
+  function sbShown(it) { return !it.hidden; }
   var SB_RECENT_MAX = 20;
   var SB_MINI_KEY = 'sb_mini_v1';
   function sbItem(it, extra) {
@@ -536,14 +542,15 @@
       '<button class="sbn-ib" type="button" data-sbn="search" data-tip="' + esc(T('js.shell.tim-kiem-ctrl-k', 'Tìm kiếm (Ctrl K)')) + '" aria-label="' + esc(T('js.shell.tim-kiem', 'Tìm kiếm')) + '">' + svg('search') + '</button>' +
       '<button class="sbn-ib" type="button" data-sbn="collapse" data-tip="' + esc(T('js.shell.thu-gon-thanh-ben', 'Thu gọn thanh bên')) + '" aria-label="' + esc(T('js.shell.thu-gon-thanh-ben', 'Thu gọn thanh bên')) + '">' + svg('panel-left') + '</button>' +
       '</div><nav class="sbn-scroll" aria-label="' + esc(T('js.shell.dieu-huong', 'Điều hướng')) + '">' +
-      '<a class="sbn-item" href="' + H('/app') + '" data-sbn="new" data-tip="' + esc(T('js.shell.hoi-thay-moi', 'Hỏi Thầy mới')) + '" aria-label="' + esc(T('js.shell.hoi-thay-moi', 'Hỏi Thầy mới')) + '">' + svg('pen-line') + '<span class="sbn-tx">' + T('js.shell.hoi-thay-moi', 'Hỏi Thầy mới') + '</span></a>';
-    SB_NAV.forEach(function (it) { h += sbItem(it); });
+      (SB_CHAT_ENABLED ? '<a class="sbn-item" href="' + H('/app') + '" data-sbn="new" data-tip="' + esc(T('js.shell.hoi-thay-moi', 'Hỏi Thầy mới')) + '" aria-label="' + esc(T('js.shell.hoi-thay-moi', 'Hỏi Thầy mới')) + '">' + svg('pen-line') + '<span class="sbn-tx">' + T('js.shell.hoi-thay-moi', 'Hỏi Thầy mới') + '</span></a>' : '');
+    SB_NAV.filter(sbShown).forEach(function (it) { h += sbItem(it); });
     h += '<button class="sbn-item" type="button" data-sbn="more" aria-expanded="false">' + svg('more-horizontal') + '<span class="sbn-tx">' + T('js.shell.them', 'Thêm') + '</span></button>' +
       '<div class="sbn-more" hidden>';
-    SB_MORE.forEach(function (it) { h += sbItem(it); });
+    SB_MORE.filter(sbShown).forEach(function (it) { h += sbItem(it); });
     h += '</div>' +
-      '<div class="sbn-sec"><span>' + T('js.shell.gan-day', 'Gần đây') + '</span><a href="' + H('/app/tro-chuyen') + '">' + T('js.shell.xem-tat-ca', 'Xem tất cả') + '</a></div>' +
-      '<div class="sbn-recent" id="sbRecent"></div>' +
+      (SB_CHAT_ENABLED ?
+        '<div class="sbn-sec"><span>' + T('js.shell.gan-day', 'Gần đây') + '</span><a href="' + H('/app/tro-chuyen') + '">' + T('js.shell.xem-tat-ca', 'Xem tất cả') + '</a></div>' +
+        '<div class="sbn-recent" id="sbRecent"></div>' : '') +
       '</nav>' +
       // Thẻ QR Zalo tĩnh — chỉ máy tính (CSS ẩn trên cảm ứng/màn thấp/sb-mini).
       // `loading=lazy`: ảnh trong khối display:none không bị tải.
@@ -679,6 +686,7 @@
     }).join('');
   }
   function renderSidebarRecent() {
+    if (!SB_CHAT_ENABLED) return; // Đợt 2: "Gần đây" (lượt Hỏi Thầy) đang ẩn ⇒ khỏi gọi /api/tuvi-chats
     var loc = sbRecentLocal();
     var cached = null;
     try { cached = JSON.parse(sessionStorage.getItem(SB_RECENT_SS) || 'null'); } catch (e) { /* ignore */ }
@@ -5422,7 +5430,18 @@
       b = { ngay: ngay, thang: thang, nam: nam, gioitinh: p.get('gioitinh') === 'nu' ? 'nu' : 'nam' };
       if (p.get('ten')) b.hoten = String(p.get('ten')).slice(0, 60);
       gio = parseInt(p.get('gio'), 10);
-      if (gio >= 0 && gio <= 23) { b.gioHour = gio; b.gioPhut = 0; }
+      if (gio >= 0 && gio <= 23) {
+        var phut = parseInt(p.get('phut'), 10);
+        b.gioHour = gio; b.gioPhut = phut >= 0 && phut <= 59 ? phut : 0;
+        // Nơi sinh ngoài VN (form trang chủ): `noisinh` = mã nước (NoiSinh.NUOC), `noisinhtz` = vùng (tuỳ chọn).
+        // TuviForm.setData chỉ khôi phục nơi sinh khi có `goc` (giờ GỐC tại nơi sinh) — chính là giờ trong link.
+        var ns = String(p.get('noisinh') || '').toUpperCase();
+        if (/^[A-Z]{2}$/.test(ns) && ns !== 'VN') {
+          b.noiSinh = ns;
+          if (p.get('noisinhtz')) b.noiSinhTz = String(p.get('noisinhtz')).slice(0, 64);
+          b.goc = { ngay: ngay, thang: thang, nam: nam, gioHour: b.gioHour, gioPhut: b.gioPhut };
+        }
+      }
       nx = parseInt(p.get('namxem'), 10);
       if (nx >= 2000 && nx <= 2100) b.namxem = nx;
       return b;

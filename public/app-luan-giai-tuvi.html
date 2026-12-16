@@ -53,6 +53,17 @@
 .lgt-dv .ag{fill:var(--text-mid);font-size:10px}
 .lgt-err{font-size:13.5px;color:var(--tx-red);padding:14px 16px;border:1px solid var(--tx-red);border-radius:10px;background:var(--white);line-height:1.6}
 .lgt-note{font-size:12px;color:var(--text-lt);margin-top:26px;padding-top:12px;border-top:1px solid var(--line)}
+/* Chương khoá (bản xem thử): CHỈ số + tiêu đề — server không gửi chữ của chương khoá. */
+.lgt-lock{margin-top:28px;border:1px solid var(--line);border-radius:14px;background:var(--white);overflow:hidden}
+.lgt-lock-h{padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+.lgt-lock-h h3{margin:0 0 4px;font-family:var(--serif);font-size:19px;color:var(--heading)}
+.lgt-lock-h p{margin:0;font-size:13.5px;color:var(--text-mid);line-height:1.6}
+.lgt-lock ol{list-style:none;margin:0;padding:6px 0;max-height:320px;overflow:auto}
+.lgt-lock li{display:flex;gap:10px;align-items:baseline;padding:7px 20px;font-size:14px;color:var(--text-mid)}
+.lgt-lock li .lgt-no{min-width:26px}
+.lgt-lock li .ic{width:13px;height:13px;color:var(--text-lt);margin-left:auto;flex:none}
+.lgt-lock-cta{padding:16px 20px 18px;border-top:1px solid var(--line);background:var(--paper)}
+.lgt-lock-cta .btn-go{margin:0}
 </style>
 </head>
 <body>
@@ -68,7 +79,6 @@
         <button class="btn" id="btnPdf" onclick="lgtPdf()" style="display:none"><span class="ic" data-icon="download"></span> <span id="btnPdfLabel">Tải PDF</span></button>
         <button class="btn" id="btnMail" onclick="lgtMail()" style="display:none"><span class="ic" data-icon="mail"></span> <span id="btnMailLabel">Gửi PDF qua email</span></button>
         <button class="btn" id="btnEdit" onclick="showForm()" style="display:none">Sửa thông tin</button>
-        <button class="btn mobile-only" onclick="Shell.openRail()">✦ Hỏi Thầy</button>
       </div>
     </div>
     <div class="ws-body">
@@ -93,7 +103,7 @@
 
       <div class="form-card" id="birthPanel">
         <div class="fc-head"><span class="fc-ic" data-icon="file-text"></span><h2>Nhập thông tin để lập lá số &amp; luận giải</h2></div>
-        <p class="sub">Nhập họ tên, giới tính, ngày giờ sinh và năm muốn luận. Hệ thống lập lá số rồi dựng đủ 23 chương luận giải theo cổ pháp.</p>
+        <p class="sub">Nhập họ tên, giới tính, ngày giờ sinh và năm muốn luận. Hệ thống lập lá số rồi dựng đủ 23 chương luận giải theo cổ pháp — chương 1 đọc miễn phí, không cần đăng nhập.</p>
         <div id="tuviFormHost"></div>
         <div class="tvf-pretty" style="margin-top:2px">
           <div class="tvf-row">
@@ -109,7 +119,7 @@
             <div>
               <div class="cb-title">Chi phí sử dụng</div>
               <div class="cb-amt"><span class="vnd" data-tvp-price-vnd="luan-giai-tuvi"></span> mỗi lượt <span class="cb-sub">(<span data-tvp-price="luan-giai-tuvi">…</span> Lượng)</span></div>
-              <div style="font-size:12px;color:var(--text-lt)">Lá số đã mua, mở lại không tính thêm.</div>
+              <div style="font-size:12px;color:var(--text-lt)">Chương 1 đọc miễn phí. Trả khi mở trọn 23 chương; lá số đã mua, mở lại không tính thêm.</div>
               <div class="cb-pay">
                 <span><span class="ic" data-icon="qr-code"></span> Chuyển khoản (qua QR ngân hàng)</span>
                 <span><span class="ic" data-icon="credit-card"></span> PayPal / Thẻ quốc tế</span>
@@ -122,8 +132,8 @@
           </div>
         </div>
         <button class="btn-go" id="btnGo" onclick="doLuan()">
-          <span class="bg-label"><span class="ic" data-icon="sparkles"></span><b id="btnGoLabel">Lập lá số &amp; Luận giải →</b></span>
-          <small>Tốn <span class="vnd" data-tvp-price-vnd="luan-giai-tuvi"></span> <span class="cb-sub">(<span data-tvp-price="luan-giai-tuvi">…</span> Lượng)</span></small>
+          <span class="bg-label"><span class="ic" data-icon="sparkles"></span><b id="btnGoLabel">Lập lá số &amp; đọc chương 1 →</b></span>
+          <small>Chương 1 miễn phí · trọn bộ <span class="vnd" data-tvp-price-vnd="luan-giai-tuvi"></span> <span class="cb-sub">(<span data-tvp-price="luan-giai-tuvi">…</span> Lượng)</span></small>
         </button>
       </div>
 
@@ -132,7 +142,8 @@
           <div class="lgt-chartbox chart-wrap" id="lgtChart"></div>
           <div class="lgt-jump" id="lgtJump"></div>
           <div id="lgtBody"></div>
-          <p class="lgt-note">Lượt này đã được ghi nhận vào tài khoản của bạn — mở lại cùng lá số và năm luận không bị trừ Lượng lần nữa. Muốn hỏi sâu hơn một điều trong bản luận, hãy hỏi Thầy ở khung chat bên phải.</p>
+          <div id="lgtLock"></div>
+          <p class="lgt-note" id="lgtNote">Lượt này đã được ghi nhận vào tài khoản của bạn — mở lại cùng lá số và năm luận không bị trừ Lượng lần nữa.</p>
         </div>
       </div>
     </div>
@@ -155,8 +166,8 @@ window.SHELL_INTRO={key:'luan-giai-tuvi'};</script>
 <script src="/tools-shared/nam-luan-select.js?v=1"></script>
 <script src="/auth.js?v=13"></script>
 <script src="/tuvi-paywall.js?v=50"></script>
-<script src="/nav.js?v=51" data-icons-only></script>
-<script src="/shell.js?v=165"></script>
+<script src="/nav.js?v=52" data-icons-only></script>
+<script src="/shell.js?v=166"></script>
 <script src="/tools-shared/shell-soft-nav.js?v=50"></script>
 <script src="/tools-shared/luan-giai-birth.js?v=1"></script>
 <script src="/tools-shared/i18n.js?v=10"></script>
@@ -228,17 +239,31 @@ async function doLuan(){
     var slug=await lgtSlug(laSoText,gioitinh,namxem);
     _st={ls:ls,fd:fd,laSoText:laSoText,slug:slug,gioitinh:gioitinh,namxem:namxem,birth:birth,fdIn:fdIn};
     try{ if(window.Shell&&Shell.rememberBirth) Shell.rememberBirth(Object.assign({},fdIn,{namxem:namxem})); }catch(e){ /* nhớ form hỏng không được chặn mở bản luận */ }
-    // CHỐT THANH TOÁN TRƯỚC khi gọi server ghép (server cũng tự kiểm lại). Đã mua đúng slug này thì mở thẳng, không trừ.
-    await TuviPaywall.requireCredits(slug,function(){ return lgtOpen(); });
+    // Chương 1 MIỄN PHÍ: chưa trả thì server chỉ gửi chương 1 + mục lục (`preview:true`, không chạm sổ tiền).
+    // Mở trọn bộ đi qua lgtUnlock() → TuviPaywall.requireCredits (CHỐT THANH TOÁN TRƯỚC khi gọi server ghép).
+    await lgtOpen();
   }catch(e){
     if(window.console) console.error(e);
     alert('Có lỗi khi lập lá số, thử lại nhé.');
   }finally{
-    btn.disabled=false; if(lb) lb.textContent='Lập lá số & Luận giải →';
+    btn.disabled=false; if(lb) lb.textContent='Lập lá số & đọc chương 1 →';
   }
 }
 
-async function lgtOpen(){
+async function lgtToken(){
+  return (window.Auth&&Auth.getFreshToken)?await Auth.getFreshToken():((window.Auth&&Auth.getSession&&Auth.getSession())||{}).access_token;
+}
+async function lgtFetch(preview,token){
+  var body={laSoText:_st.laSoText,gioiTinh:_st.gioitinh,namXem:_st.namxem,birth:_st.birth};
+  if(preview) body.preview=true; else body.slug=_st.slug;
+  var r=await fetch('/api/luan-giai-tuvi',{method:'POST',cache:'no-store',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+(token||'')},body:JSON.stringify(body)});
+  var d=null; try{ d=await r.json(); }catch(e){ d=null; }
+  return {r:r,d:d};
+}
+// opts.full=true: vừa trả xong (gọi từ requireCredits) ⇒ chỉ xin bản đầy đủ, không lùi về bản xem thử.
+async function lgtOpen(opts){
+  opts=opts||{};
   var panel=document.getElementById('lgtPanel'), body=document.getElementById('lgtBody');
   document.getElementById('birthPanel').style.display='none';
   _lgtIntro(false);
@@ -246,30 +271,61 @@ async function lgtOpen(){
   document.getElementById('btnEdit').style.display='';
   document.getElementById('lgtChart').innerHTML='';
   document.getElementById('lgtJump').innerHTML='';
-  body.innerHTML='<p class="lgt-note" style="border:0;margin:0">Đang dựng 23 chương luận giải…</p>';
+  document.getElementById('lgtLock').innerHTML='';
+  document.getElementById('lgtNote').style.display='none';
+  ['btnPdf','btnMail'].forEach(function(id){ document.getElementById(id).style.display='none'; });
+  body.innerHTML='<p class="lgt-note" style="border:0;margin:0">Đang dựng bản luận giải…</p>';
   panel.scrollIntoView({block:'start'});
   try{
-    var token=(window.Auth&&Auth.getFreshToken)?await Auth.getFreshToken():((window.Auth&&Auth.getSession&&Auth.getSession())||{}).access_token;
-    var r=await fetch('/api/luan-giai-tuvi',{method:'POST',cache:'no-store',
-      headers:{'Content-Type':'application/json','Authorization':'Bearer '+(token||'')},
-      body:JSON.stringify({slug:_st.slug,laSoText:_st.laSoText,gioiTinh:_st.gioitinh,namXem:_st.namxem,birth:_st.birth})});
-    var d=null; try{ d=await r.json(); }catch(e){ d=null; }
+    var token=await lgtToken(), res=null;
+    // Đã đăng nhập: thử bản đầy đủ trước (đã mua đúng slug thì mở thẳng). 401/402 = chưa mua ⇒ bản xem thử.
+    if(token||opts.full) res=await lgtFetch(false,token);
+    if(!opts.full&&(!res||res.r.status===401||res.r.status===402)) res=await lgtFetch(true,token);
+    var r=res.r, d=res.d;
     if(!r.ok||!d||!d.chapters){
       var msg=(d&&(d.error||d.message))||'Chưa dựng được bản luận cho lá số này.';
       if(d&&d.refunded) msg+=' Lượng của lượt này đã được hoàn lại vào ví của bạn.';
-      else if(r.status>=500) msg+=' Nếu Lượng bị trừ, hệ thống sẽ hoàn lại — bạn có thể thử lại sau ít phút.';
+      else if(r.status>=500&&!(d&&d.preview)) msg+=' Nếu Lượng bị trừ, hệ thống sẽ hoàn lại — bạn có thể thử lại sau ít phút.';
       body.innerHTML='<div class="lgt-err">'+esc(msg)+'</div>';
       return;
     }
     document.getElementById('lgtChart').innerHTML=renderGrid(_st.ls,_st.fd);
     if(window.mountIcons) window.mountIcons(document.getElementById('lgtChart'));
-    lgtRender(d.chapters);
+    lgtRender(d.chapters,d.preview?(d.locked||[]):null);
+    if(d.preview){ lgtRenderLock(d.locked||[]); return; }
+    document.getElementById('lgtNote').style.display='';
     document.getElementById('btnPdf').style.display='';
     lgtProbeMail();
   }catch(e){
     if(window.console) console.error(e);
     body.innerHTML='<div class="lgt-err">Mất kết nối khi dựng bản luận. Nếu Lượng bị trừ, hệ thống sẽ hoàn lại — hãy thử lại sau ít phút.</div>';
   }
+}
+
+// ── Chương khoá (bản xem thử): chỉ số + tiêu đề từ server, nút mở trọn bộ đi qua paywall ──
+function lgtRenderLock(locked){
+  var host=document.getElementById('lgtLock');
+  if(!locked.length){ host.innerHTML=''; return; }
+  host.innerHTML='<section class="lgt-lock" id="lgt-lock">'+
+    '<div class="lgt-lock-h"><h3>Còn '+locked.length+' chương trong bản đầy đủ</h3>'+
+    '<p>Mười hai cung, chín đại vận và vận hạn năm '+esc(_st.namxem)+' của chính lá số này. Trả một lần, mở lại không tính thêm, kèm bản PDF.</p></div>'+
+    '<ol>'+locked.map(function(c){ return '<li><span class="lgt-no">'+esc(c.n)+'</span><span>'+esc(c.title)+'</span><span class="ic" data-icon="lock"></span></li>'; }).join('')+'</ol>'+
+    '<div class="lgt-lock-cta"><button class="btn-go" type="button" id="btnUnlock" onclick="lgtUnlock()">'+
+      '<span class="bg-label"><span class="ic" data-icon="scroll-text"></span><b>Mở trọn 23 chương →</b></span>'+
+      '<small><span class="vnd" data-tvp-price-vnd="luan-giai-tuvi"></span> <span class="cb-sub">(<span data-tvp-price="luan-giai-tuvi">…</span> Lượng)</span></small>'+
+    '</button></div></section>';
+  if(window.mountIcons) window.mountIcons(host);
+  TuviPaywall.fillPriceSlots(host).then(function(){ _fillVndSlots(host,'luan-giai-tuvi'); });
+}
+async function lgtUnlock(){
+  if(!_st) return;
+  var b=document.getElementById('btnUnlock'); if(b) b.disabled=true;
+  try{
+    // CHỐT THANH TOÁN TRƯỚC khi gọi server ghép bản đầy đủ (server cũng tự kiểm lại). Đã mua đúng slug ⇒ mở thẳng, không trừ.
+    await TuviPaywall.requireCredits(_st.slug,function(){ return lgtOpen({full:true}); });
+  }catch(e){
+    if(window.console) console.error('[luan-giai-tuvi] mở trọn bộ',e);
+  }finally{ if(b&&document.body.contains(b)) b.disabled=false; }
 }
 
 // ── PDF / email PDF — phần của lượt ĐÃ MUA, KHÔNG tính thêm Lượng (server tự kiểm slug, soạn lại bằng composer) ──
@@ -397,9 +453,10 @@ function lgtChapterHtml(c){
   return h+'</section>';
 }
 
-function lgtRender(chapters){
+function lgtRender(chapters,locked){
   var list=chapters.slice().sort(function(a,b){return a.n-b.n;}).map(lgtLayout);
-  document.getElementById('lgtJump').innerHTML=list.map(function(c){return '<a href="#lgt-ch-'+c.n+'">'+c.n+'. '+esc(c.title)+'</a>';}).join('');
+  document.getElementById('lgtJump').innerHTML=list.map(function(c){return '<a href="#lgt-ch-'+c.n+'">'+c.n+'. '+esc(c.title)+'</a>';}).join('')+
+    (locked&&locked.length?'<a href="#lgt-lock">Mở trọn 23 chương</a>':'');
   document.getElementById('lgtBody').innerHTML=list.map(lgtChapterHtml).join('');
 }
 </script>
