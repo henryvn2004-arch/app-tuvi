@@ -704,6 +704,16 @@ section.blk { padding: 56px 0; }
       el.textContent = c != null ? window.ToolPrices.usdLabel(c) : '';
     });
   }).catch(function (err) { console.error('[home] giá', err); });
+
+  // ── Bật mua lẻ (email + PayPal) thì giá do server quyết (GET /api/luan-giai-tuvi/order) THẮNG giá quy từ Lượng ──
+  fetch('/api/luan-giai-tuvi/order', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.enabled || !d.priceUsd) return;
+    var line = document.querySelector('.price-line');
+    if (!line) return;
+    var spans = line.querySelectorAll(':scope > span');
+    var last = spans[spans.length - 1];
+    if (last) last.textContent = 'Trọn bộ 23 chương: $' + String(d.priceUsd).replace(/\.00$/, '') + ' USD';
+  }).catch(function (err) { console.error('[home] giá mua lẻ', err); });
 })();
 </script>
 </body>

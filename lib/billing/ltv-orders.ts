@@ -13,7 +13,8 @@
 //
 // GIÁ (một nguồn, server quyết): `tool_pricing['luan-giai-tuvi']` (đã áp khuyến mãi qua `getToolPrice`) × đơn giá USD
 // của 1 Lượng (`usdPerCredit()`, suy từ credit_packages bậc hai), làm tròn LÊN cent — ĐÚNG phép `usdLabel()` mà mọi ô
-// giá "~$X" đang hiện. Không có khoá giá USD riêng ⇒ không có hai giá trôi lệch nhau. Đọc hụt ⇒ null ⇒ KHÔNG bán.
+// giá "~$X" đang hiện. NGOẠI LỆ: có `app_config['luan_giai_tuvi.price_usd']` (giá tròn Henry chốt) thì khoá đó THẮNG; khi
+// bật mua lẻ, trang chủ + trang Luận Giải hiện giá lấy từ GET /api/luan-giai-tuvi/order (cùng hàm này). Đọc hụt ⇒ KHÔNG bán.
 // ============================================================
 import { createHmac } from 'crypto';
 import { getToolPrice } from './pricing';
@@ -150,8 +151,23 @@ export function usdFromCredits(credits: number, rate: number): string | null {
   return (Math.ceil(credits * rate * 100 - 1e-9) / 100).toFixed(2);
 }
 
+/** `app_config['luan_giai_tuvi.price_usd']` (Henry chốt 2026-12-16: 9). CÓ khoá hợp lệ ⇒ đây là giá DUY NHẤT của đường
+ *  mua lẻ (giá tròn, sửa bằng SQL không cần deploy); thiếu/sai ⇒ lùi về phép quy Lượng → USD bên dưới. */
+export const PRICE_USD_KEY = 'luan_giai_tuvi.price_usd';
+export function usdFromConfig(v: unknown): string | null {
+  const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN;
+  if (!(n > 0) || !isFinite(n) || n > 1000) return null;
+  return (Math.round(n * 100) / 100).toFixed(2);
+}
+
 /** Giá USD của một bản trọn bộ NGAY LÚC NÀY, hoặc null (tool tắt / đọc hụt / miễn phí) ⇒ không bán. */
 export async function ltvPriceUsd(): Promise<string | null> {
+  const fixed = usdFromConfig(await getConfigValue<unknown>(PRICE_USD_KEY, null));
+  if (fixed) {
+    // Tool tắt thì không bán, kể cả khi có giá USD.
+    const credits = await getToolPrice(LUAN_GIAI_TUVI_TOOL_ID);
+    return credits == null ? null : fixed;
+  }
   const credits = await getToolPrice(LUAN_GIAI_TUVI_TOOL_ID);
   if (credits == null || credits <= 0) return null;
   return usdFromCredits(credits, await usdPerCredit());

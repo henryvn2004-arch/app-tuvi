@@ -61,6 +61,11 @@ revoke all on sequence public.ltv_resend_log_id_seq from public, anon, authentic
 --  where table_name in ('ltv_orders', 'ltv_resend_log') and grantee in ('anon', 'authenticated');    -- 0 dòng
 -- select conname from pg_constraint where conrelid = 'public.ltv_orders'::regclass;                 -- có *_paypal_capture_id_key
 
+-- ── Giá bán lẻ (Henry chốt 2026-12-16): $9 tròn. Chạy trước deploy được — chỉ có tác dụng khi đã bật guest_checkout.
+-- Đổi giá sau này: sửa đúng dòng này (lib/billing/ltv-orders.ts ltvPriceUsd đọc, TTL ngắn, không cần deploy).
+insert into public.app_config (key, value) values ('luan_giai_tuvi.price_usd', '9'::jsonb)
+  on conflict (key) do update set value = excluded.value;
+
 -- ── BẬT thanh toán mới — CHỈ chạy SAU khi prod đã phục vụ code Đợt 4 ──
 -- (kiểm: curl -s https://tuviminhbao.com/api/luan-giai-tuvi/order → {"enabled":false,...} chứ không phải 404),
 -- VÀ đã đặt ORDER_LINK_SECRET trên Vercel, VÀ webhook PayPal đã thêm 2 loại sự kiện mới. Thiếu khoá = TẮT.

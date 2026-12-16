@@ -17,7 +17,7 @@ import { POST as CAPTURE_POST } from '@/app/api/luan-giai-tuvi/order/capture/rou
 import { POST as WEBHOOK_POST } from '@/app/api/paypal-webhook/route';
 import { POST as LGT_POST } from '@/app/api/luan-giai-tuvi/route';
 import { signLtvToken, verifyLtvToken, LTV_TOKEN_TTL_SEC } from '@/lib/billing/ltv-token';
-import { settleLtvOrder, ltvOrderGrantsSlug, ltvOrdersForResend, usdFromCredits, RESEND_PER_EMAIL_PER_HOUR } from '@/lib/billing/ltv-orders';
+import { settleLtvOrder, ltvOrderGrantsSlug, ltvOrdersForResend, usdFromCredits, usdFromConfig, RESEND_PER_EMAIL_PER_HOUR } from '@/lib/billing/ltv-orders';
 import { defaultDeliveryDeps, deliverLtvOrder } from '@/lib/billing/ltv-delivery';
 import { luanGiaiTuviSlug } from '@/lib/composer/luan-giai-tuvi-slug';
 import { computeLaso, formatLaSoV2 } from '@/lib/engine/laso';
@@ -54,6 +54,7 @@ interface Net {
   mails: Row[];
   calls: string[];
   ppCaptureAmount: string | null; // ép PayPal "thu" số khác giá đơn (kiểm lệch tiền)
+  priceUsd: unknown; // app_config[luan_giai_tuvi.price_usd] (null = thiếu khoá)
 }
 let net: Net;
 const realFetch = globalThis.fetch;
@@ -84,6 +85,7 @@ test.beforeEach(() => {
     mails: [],
     calls: [],
     ppCaptureAmount: null,
+    priceUsd: null,
   };
   defaultDeliveryDeps.renderPdf = async () => ({ filename: 'x.pdf', base64: 'UERG' });
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -108,6 +110,7 @@ test.beforeEach(() => {
       if (table === 'app_config') {
         const key = url.searchParams.get('key');
         if (key === 'eq.luan_giai_tuvi.guest_checkout') return json(net.flag == null ? [] : [{ value: net.flag }]);
+        if (key === 'eq.luan_giai_tuvi.price_usd') return json(net.priceUsd == null ? [] : [{ value: net.priceUsd }]);
         return json([]);
       }
       if (table === 'tool_pricing') return json([{ tool_id: 'luan-giai-tuvi', credits: 190, enabled: true, parts: 1 }]);
@@ -274,6 +277,18 @@ test('mã mở lại: thiếu ORDER_LINK_SECRET ⇒ fail-closed (không ký, kh�
 });
 
 // ── Tạo đơn ───────────────────────────────────────────────────────
+test('giá tròn app_config[luan_giai_tuvi.price_usd] THẮNG giá quy từ Lượng; khoá sai ⇒ lùi về phép quy', async () => {
+  expect(usdFromConfig(9)).toBe('9.00');
+  expect(usdFromConfig('12.5')).toBe('12.50');
+  for (const bad of [null, '', 0, -1, 'abc', 5000]) expect(usdFromConfig(bad)).toBeNull();
+  net.priceUsd = 9;
+  expect(await (await ORDER_GET(new NextRequest('http://localhost/api/luan-giai-tuvi/order'))).json()).toMatchObject({ enabled: true, priceUsd: '9.00' });
+  const fresh = await createOrder({ expectedPriceUsd: '9.00' });
+  expect(fresh.status).toBe(200);
+  expect(net.db.ltv_orders[0].amount_usd).toBe('9.00');
+  expect((await createOrder({ expectedPriceUsd: PRICE })).status).toBe(409); // giá quy cũ ⇒ báo giá mới
+});
+
 test('giá USD suy từ tool_pricing × usdPerCredit, làm tròn LÊN cent (cùng phép usdLabel)', async () => {
   expect(usdFromCredits(190, 39 / 800)).toBe(PRICE);
   expect(usdFromCredits(0, 0.05)).toBeNull();

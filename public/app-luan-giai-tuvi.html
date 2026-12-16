@@ -376,7 +376,7 @@ async function ltvConfig(){
     return _ltvCfg||{enabled:false};
   }catch(e){ if(window.console) console.error('[ltv] đọc cấu hình',e); return {enabled:false}; }
 }
-function ltvPriceText(cfg){ return '$'+esc(cfg.priceUsd)+' USD'; }
+function ltvPriceText(cfg){ return '$'+esc(String(cfg.priceUsd).replace(/\.00$/,''))+' USD'; }
 function ltvStatus(html,isErr){
   var el=document.getElementById('ltvStatus');
   if(!html){ el.style.display='none'; el.innerHTML=''; return; }
