@@ -38,11 +38,11 @@ test.describe('Hồ Sơ (/app/ho-so) — logged in', () => {
     expect(text).toContain('@');
   });
 
-  test('3 tab + lối tắt sang Lá số / Báo cáo / Hỏi Thầy', async ({ page }) => {
+  test('3 tab + lối tắt sang Lá số / Báo cáo / Luận Giải', async ({ page }) => {
     if (!await isDashboardVisible(page)) { console.warn('Chưa login, bỏ qua'); return; }
     await expect(page.locator('.tab-btn')).toHaveCount(3);
     await expect(page.locator('#tab-credits')).toBeVisible();
-    for (const href of ['/app/so-la-so', '/app/bao-cao', '/app/tro-chuyen']) {
+    for (const href of ['/app/so-la-so', '/app/bao-cao', '/app/luan-giai-tuvi']) {
       await expect(page.locator(`.my-links a[href="${href}"]`)).toBeVisible();
     }
   });

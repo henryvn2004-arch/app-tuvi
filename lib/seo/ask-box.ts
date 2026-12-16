@@ -46,7 +46,7 @@ const LAP_CSS = `
 /** Khối "Lập lá số của bạn" — thay ô Hỏi Thầy khi lối chat tắt. HTML tĩnh, không JS. */
 export function lapLaSoEnd(birth?: AskBirth | null, fam = ''): string {
   const p = new URLSearchParams({ ...birthParams(birth), utm_source: 'seo', utm_medium: 'internal', utm_campaign: fam || 'seo' });
-  return `<div class="lls-box" data-fam="${esc(fam)}"><div class="lls-tx"><b>Lập lá số của bạn</b><p>Lá số 12 cung, luận trọn 23 chương theo cổ pháp: tổng quan, từng cung, chín đại vận và vận hạn năm nay. Chương 1 đọc miễn phí.</p></div><a href="/app/luan-giai-tuvi?${esc(p.toString())}">Lập lá số →</a></div>`;
+  return `<div class="lls-box" data-fam="${esc(fam)}"><div class="lls-tx"><b>Đọc lá số của chính bạn</b><p>Lá số 12 cung, luận trọn 23 chương theo cổ pháp: tổng quan, từng cung, chín đại vận và vận hạn năm nay. Chương 1 đọc miễn phí.</p></div><a href="/app/luan-giai-tuvi?${esc(p.toString())}">Lập lá số →</a></div>`;
 }
 
 

@@ -282,17 +282,6 @@
     '.nav-link svg{width:11px;height:11px;opacity:.7;flex-shrink:0}',
     '.nav-hamburger{display:none;background:none;border:none;color:#0F2A3D;cursor:pointer;padding:8px;z-index:400;position:relative}',
     '.nav-hamburger svg{width:22px;height:22px;display:block}',
-    '.nav-dd{position:relative;display:flex;align-items:center}',
-    '.nav-dd-menu{display:none;position:absolute;top:100%;left:0;background:#fff;border:1px solid #ccc;border-top:3px solid #C8A96A;min-width:220px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:500;max-height:80vh;overflow-y:auto}',
-    '.nav-dd:hover .nav-dd-menu{display:block}',
-    '.nav-dd-item{display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:13px;color:#1a1a1a;text-decoration:none;border-bottom:1px solid #f0f0f0;transition:background .12s}',
-    '.nav-dd-item:last-child{border-bottom:none}',
-    '.nav-dd-item:hover{background:#F5F4F0;color:#0F2A3D}',
-    '.nav-dd-item.active{color:#9A7B3A;font-weight:600}',
-    '.nav-dd-item .nav-ic{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex-shrink:0;color:#9A7B3A}',
-    '.nav-dd-item .nav-ic svg{width:16px;height:16px;display:block}',
-    '.nav-dd-section{padding:8px 16px 4px;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#9A7B3A;background:#fdfaf5;border-bottom:1px solid #efe8d8;margin-top:2px}',
-    '.nav-dd-section:first-child{margin-top:0}',
     '.nav-lang{display:flex;align-items:center;margin-left:4px}.nav-lang[hidden]{display:none}',
     '@media(max-width:900px){.topnav{padding:0 16px;gap:0}.nav-links{gap:0}}',
     '@media(max-width:700px){',
@@ -308,15 +297,6 @@
     // hamburger (38px) + auth area (rộng nhất khi đã đăng nhập: badge Lượng
     // + avatar, ước lượng RỘNG để không tái phạm khi nội dung auth đổi).
     '.nav-logo{flex-shrink:1;min-width:0;max-width:calc(100vw - 220px)}',
-    '.nav-dd{width:100%;display:block}',
-    '.nav-dd:hover .nav-dd-menu{display:none}',
-    '.nav-dd-menu{position:static;border:none;box-shadow:none;background:rgba(15,42,61,.04);width:100%;max-height:60vh;overflow-y:auto}',
-    '.nav-dd-menu.open{display:block !important}',
-    '.nav-dd-item{color:#0F2A3D;padding:9px 36px;border-bottom:1px solid rgba(15,42,61,.05)}',
-    '.nav-dd-item:hover{background:rgba(15,42,61,.05);color:#0F2A3D}',
-    '.nav-dd-item.active{color:#9A7B3A}',
-    '.nav-dd-item .nav-ic{color:#9A7B3A}',
-    '.nav-dd-section{background:rgba(200,169,106,.15);color:#9A7B3A;padding:7px 24px 4px}',
     '}'
   ].join('');
 
@@ -435,7 +415,7 @@
   // Thay vì đẻ bảng icon thứ hai trong shell.js (28 icon, tên khác hẳn, thiếu
   // 11/15 icon cần dùng — đúng cái "hai bảng trôi khỏi nhau" đã cảnh báo),
   // mấy trang đó nạp CHÍNH file này kèm `data-icons-only`:
-  //     <script src="/nav.js?v=52" data-icons-only></script>
+  //     <script src="/nav.js?v=53" data-icons-only></script>
   // Lúc đó nav.js CHỈ cấp ICONS/iconHtml/mountIcons/EMOJI_TO_ICON + CSS icon,
   // rồi dừng — KHÔNG dựng thanh nav, KHÔNG chèn GA4, KHÔNG chèn conversion.js,
   // KHÔNG chèn auth.js. Một nguồn icon duy nhất cho cả site.

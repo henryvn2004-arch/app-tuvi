@@ -27,6 +27,15 @@ test.describe('Navigation', () => {
     expect(count).toBeGreaterThanOrEqual(3);
   });
 
+  test('thanh nav Đợt 2: Phương pháp · Thư viện · Giới thiệu + CTA Lập lá số', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    for (const href of ['/phuong-phap', '/thu-vien', '/about']) {
+      await expect(page.locator(`.nav-links a.nav-link[href$="${href}"]`).first()).toBeVisible();
+    }
+    await expect(page.locator('.nav-links a.nav-cta-ld')).toHaveAttribute('href', /\/app\/luan-giai-tuvi$/);
+  });
+
   test('mobile hamburger menu hoạt động', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');

@@ -92,8 +92,8 @@
   "h": "e59344b7"
  },
  "about.du-lieu-ngay-gio-sinh-cua": {
-  "t": "超過 270,000 人的出生年月日時資料",
-  "h": "b1e54c19"
+  "t": "逾 5 萬人的出生日期與時辰資料，附可信度評級",
+  "h": "e673a421"
  },
  "about.du-lieu-nguyen-ly-mo-hinh": {
   "t": "資料 → 原理 → 模型 → 驗證 → 解說 → 校正——多層次的流程，讓每一則解讀不只合乎邏輯，也能與現實相互對照。",
@@ -176,8 +176,8 @@
   "h": "2f15ed93"
  },
  "about.lap-la-so-cua-ban": {
-  "t": "排您的命盤 →",
-  "h": "19328195"
+  "t": "排命盤 →",
+  "h": "88a696a9"
  },
  "about.lien-he": {
   "t": "聯絡",
@@ -364,8 +364,8 @@
   "h": "d691aa6d"
  },
  "about.tri-tue-nhan-tao-chi-xu": {
-  "t": "人工智慧只能依據所提供的資料與規則來處理。超出此範圍的事，仍需要人的斟酌。",
-  "h": "32a7ac28"
+  "t": "系統只能在已有的資料與規則範圍內論斷。超出範圍之事，仍需要人的判斷。",
+  "h": "27545a19"
  },
  "about.tu-vi-dau-so": {
   "t": "紫微斗數 · Zi Wei Dou Shu",
@@ -392,8 +392,8 @@
   "h": "2f6ab085"
  },
  "about.tu-vi-minh-bao-tap-trung": {
-  "t": "Tử Vi Minh Bảo 專注於一件事：完整論斷一張紫微命盤。依出生日期與時辰，系統安星排出十二宮命盤，再建構 23 章論斷——總覽、各宮、九個大限與所看年份的運勢。同一命盤永遠得出同一論斷，每段註明依據哪顆星、哪個宮。",
-  "h": "37660ced"
+  "t": "Tử Vi Minh Bảo 專注於一件事：完整論斷一張紫微命盤。依出生日期與時辰，系統依古法安星，排出十二宮命盤，建構 23 章論斷：總覽、各宮、九個大限與所看年份的運勢。每段論斷都為命盤的某一特點預先寫成，並註明依據哪顆星、哪個宮。同一命盤永遠得出同一論斷。",
+  "h": "4206e628"
  },
  "about.ve-chung-toi": {
   "t": "關於我們",
@@ -1495,6 +1495,10 @@
   "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">查看紫微斗數解讀 →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">查看子平八字 →</a> <a href=\"/app/chu-trinh-cuoc-doi\" id=\"cbLinkCtcd\">查看人生週期 →</a> <a href=\"/app/van-han-nam\" id=\"cbLinkVhn\">查看流年運勢 →</a>",
   "h": "8849b82c"
  },
+ "congcu.270-000-ho-so": {
+  "t": "逾 5 萬筆檔案",
+  "h": "06d751ae"
+ },
  "congcu.3-ngay-toi": {
   "t": "未來 3 天",
   "h": "a9fe9d66"
@@ -1524,8 +1528,8 @@
   "h": "c5a27e63"
  },
  "congcu.du-lieu-that-270-000-ho": {
-  "t": "<span class=\"ic\" data-icon=\"globe\"></span><b>真實資料</b><span>270,000+ 份檔案</span>",
-  "h": "eb3da539"
+  "t": "<span class=\"ic\" data-icon=\"globe\"></span><b>真實資料</b><span>逾 5 萬筆檔案</span>",
+  "h": "688fad76"
  },
  "congcu.hoi-thay": {
   "t": "問老師",
@@ -1540,16 +1544,16 @@
   "h": "14b92d4e"
  },
  "congcu.hon-270-000-la-so-nguoi": {
-  "t": "超過 270,000 張真人命盤，經查證並以現代解讀方法分析，結合古學精髓，為生活帶來可靠而實用的預測。",
-  "h": "4fd47b6e"
+  "t": "逾 5 萬筆附生平的出生日期與時辰檔案，用來將每條古法規則與真實人生對照。",
+  "h": "df879882"
  },
  "congcu.khoa-hoc-tu-du-lieu-that": {
-  "t": "源自真實資料的科學，服務真實的生活",
-  "h": "9288a0c9"
+  "t": "古法與真實人生對照",
+  "h": "eb7a2b0e"
  },
  "congcu.luan-giai-la-so-cua-toi": {
-  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>論斷我的命盤 →",
-  "h": "e6a1c888"
+  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>排命盤 →",
+  "h": "e1d66fe0"
  },
  "congcu.luan-giai-tu-vi-23-chuong": {
   "t": "<span class=\"hero-ask-ic\" data-icon=\"scroll-text\"></span> <span class=\"hero-ask-tx\"> <b>紫微斗數論斷 · 23 章</b> <span>十二宮命盤、九個大限、今年運勢。第 1 章免費閱讀。</span> </span> <span class=\"hero-ask-go\" aria-hidden=\"true\">→</span>",
@@ -1568,8 +1572,8 @@
   "h": "0445852a"
  },
  "congcu.so-lieu-ngay-do-co-phap-anwh": {
-  "t": "<span class=\"today-hanh\" id=\"todayHanh\"></span> <span class=\"today-dot-sep\"></span> <span class=\"today-sub\" id=\"todaySub\">每日數據由古法精確推算——排出命盤即可論斷您個人的運勢。</span>",
-  "h": "67dcd3f6"
+  "t": "<span class=\"today-hanh\" id=\"todayHanh\"></span> <span class=\"today-dot-sep\"></span> <span class=\"today-sub\" id=\"todaySub\">每日數據依古法推算。排出命盤即可查看您個人的運勢。</span>",
+  "h": "e2759bf9"
  },
  "congcu.tai-anh-9-16": {
   "t": "下載 9:16 圖片",
@@ -3536,12 +3540,12 @@
   "h": "cb71c5d2"
  },
  "home.270-000-da-quoc-gia-da": {
-  "t": "<span><span class=\"ic\" data-icon=\"file-text\"></span>270,000+</span> <span><span class=\"ic\" data-icon=\"globe\"></span>跨國資料</span> <span><span class=\"ic\" data-icon=\"check\"></span>已經查證</span>",
-  "h": "4d77621e"
+  "t": "<span><span class=\"ic\" data-icon=\"file-text\"></span>含出生時辰</span> <span><span class=\"ic\" data-icon=\"globe\"></span>多國</span> <span><span class=\"ic\" data-icon=\"check\"></span>附可信度評級</span>",
+  "h": "687286f6"
  },
  "home.270-000-ho-so-nguoi-that": {
-  "t": "270,000+ 份真人檔案",
-  "h": "95fd04d7"
+  "t": "逾 5 萬筆含出生時辰的檔案",
+  "h": "8ff711f5"
  },
  "home.272-783-nguoi-noi-tieng-tra": {
   "t": "272,783 位名人——查查誰和您同一天出生，可依國曆或農曆查詢。",
@@ -3636,8 +3640,8 @@
   "h": "272f53ac"
  },
  "home.chuong-1-doc-mien-phi-truoc": {
-  "t": "<span class=\"ic\" data-icon=\"check\"></span><span><b>第 1 章免費閱讀</b>，讀完再決定是否開啟全套。</span>",
-  "h": "a636c505"
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span><b>第 1 章免費。</b>讀完再決定是否開啟全套。</span>",
+  "h": "fa4dd06d"
  },
  "home.chuong-1-mien-phi-tron-bo": {
   "t": "<span>第 1 章免費</span><span class=\"dot\">·</span> <span>全套 23 章：<b data-tvp-price-vnd=\"luan-giai-tuvi\"></b>（<span data-tvp-price=\"luan-giai-tuvi\">…</span> Lượng）</span>",
@@ -3648,20 +3652,20 @@
   "h": "57a3c11f"
  },
  "home.chuong-dau-mien-phi": {
-  "t": "首章免費",
-  "h": "c39fb0d3"
+  "t": "第 1 章免費",
+  "h": "87806ebc"
  },
  "home.chuyen-gia-tham-dinh-doi-chieu": {
-  "t": "專家逐篇審閱、對照每一份解讀，找出優點與待改進之處，藉此持續調校解讀模型。",
-  "h": "e78d5a83"
+  "t": "專家逐段重讀，標出準確與需修正之處，再調整規則。",
+  "h": "b460233b"
  },
  "home.co-nguyet": {
   "t": "古月",
   "h": "c58a8850"
  },
  "home.co-so-du-lieu-la-so": {
-  "t": "經過查證的命盤與傳記資料庫，彙整自多個可靠來源，涵蓋不同國家、職業與時代。",
-  "h": "bbd6f69e"
+  "t": "附生平與可信度評級的出生日期與時辰檔案，涵蓋多國、多種職業與年代。",
+  "h": "c2297efa"
  },
  "home.con-nguoi-that": {
   "t": "真實的人",
@@ -3748,8 +3752,8 @@
   "h": "32a9b31d"
  },
  "home.doc-tron-la-so-cua-ban": {
-  "t": "依古法，讀完您的整張命盤",
-  "h": "6c011329"
+  "t": "依古法，讀完您的整張紫微命盤",
+  "h": "fce00308"
  },
  "home.doi-chieu": {
   "t": "對照",
@@ -3800,8 +3804,8 @@
   "h": "c70bc83d"
  },
  "home.he-thong-duoc-xay-dung-tu": {
-  "t": "系統建立在真實資料之上，並經過多層查證的解讀流程。",
-  "h": "c74f7c82"
+  "t": "論斷規則與真實人生對照，並經多層審查。",
+  "h": "6ca2f4b3"
  },
  "home.ho-va-ten-khong-bat-buoc": {
   "t": "姓名 <span class=\"opt\">（選填）</span>",
@@ -3828,8 +3832,8 @@
   "h": "f45234a9"
  },
  "home.huan-luyen-va-hieu-chinh-lien": {
-  "t": "持續訓練與校正",
-  "h": "462ae593"
+  "t": "持續調整",
+  "h": "4a3b6fcb"
  },
  "home.huyen-khong": {
   "t": "玄空",
@@ -3912,16 +3916,16 @@
   "h": "f4420a1f"
  },
  "home.lap-la-so-cua-toi": {
-  "t": "排我的命盤 →",
-  "h": "89fca0d2"
+  "t": "排命盤 →",
+  "h": "88a696a9"
  },
  "home.lap-la-so-doc-chuong-1": {
   "t": "排命盤並閱讀第 1 章 →",
   "h": "25d7fb96"
  },
  "home.lap-la-so-theo-cac-phuong": {
-  "t": "依正統方法排出命盤，結合資料處理、資訊標準化，並產生初步解讀。",
-  "h": "51e2862c"
+  "t": "依古法安星，整理資料，擬定初步的論斷規則。",
+  "h": "c362d3d6"
  },
  "home.lap-la-so-theo-co-phap": {
   "t": "依古法排命盤",
@@ -3940,8 +3944,8 @@
   "h": "2a6f2364"
  },
  "home.loi-luan-dung-tu-co-phap": {
-  "t": "論斷依古法建構，每段註明依據哪顆星、哪個宮、出自何處。同一命盤，無論開啟幾次都是同一論斷。",
-  "h": "19dab1e2"
+  "t": "每段論斷都為命盤的某一特點預先寫成，並註明依據哪顆星、哪個宮。同一命盤，無論開啟幾次都是同一論斷。",
+  "h": "cdce1445"
  },
  "home.luan-giai-la-so": {
   "t": "命盤<br>解讀",
@@ -3984,8 +3988,8 @@
   "h": "6fcadcec"
  },
  "home.moi-la-so-chi-tinh-mot": {
-  "t": "<span class=\"ic\" data-icon=\"check\"></span><span>每張命盤只計費一次，附可保存的 PDF。</span>",
-  "h": "8a1dc979"
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span>每張命盤付費一次，重新開啟不另收費，附 PDF。</span>",
+  "h": "04b80cd1"
  },
  "home.moi-thay-co-trang-ho-so": {
   "t": "<span>每位老師都有個人頁面：負責的學門、解讀方式、撰寫的文章。</span> <a class=\"link-more\" href=\"/app/thay\">查看老師簡介 →</a>",
@@ -4048,8 +4052,8 @@
   "h": "3e8f9b9f"
  },
  "home.nhap-ngay-gio-sinh-he-thong": {
-  "t": "輸入出生日期與時辰。系統安星排出十二宮命盤，再寫成 23 章：總覽、各宮、九個大限與今年運勢。",
-  "h": "d319218b"
+  "t": "輸入出生日期與時辰。系統依古法安星，排出十二宮命盤，寫成 23 章：總覽、各宮、九個大限與今年運勢。",
+  "h": "561b094d"
  },
  "home.nhap-ngay-gio-sinh-nhom-minh-bao": {
   "t": "輸入出生日期與時辰,系統安星排出十二宮命盤,再由 Minh Bảo 團隊逐宮論斷,並附可下載的 PDF。",
@@ -27972,8 +27976,8 @@
   "h": "fe4244f3"
  },
  "ld.phuongphap.3": {
-  "t": "超過 270,000 筆經過驗證的出生時間紀錄，結合政治、科學、藝術、商業等多個領域人物的生平資料與人生歷程。",
-  "h": "029a3ae7"
+  "t": "逾 5 萬筆附可信度評級的出生日期與時辰檔案，結合政治、科學、藝術、商業等多個領域人物的生平與人生事件。",
+  "h": "ddca6786"
  },
  "ld.phuongphap.4": {
   "t": "從已安星的命盤中，系統的組合器只挑出與盤中星曜、宮位、四化與大限相應的論斷段落，排成 23 章：總覽、十二宮、九個大限與所看年份的運勢。每段都連結到產生它的古法規則，同一命盤永遠得出同一論斷。",
@@ -30196,8 +30200,8 @@
   "h": "2bea45aa"
  },
  "ppx.270-000-ho-so-nhan-vat": {
-  "t": "<b>270,000+</b><span>份真實人物檔案（來自 AstroDataBank）</span>",
-  "h": "249ccdc9"
+  "t": "<b>5 萬+</b><span>真實人物檔案（取自 AstroDataBank）</span>",
+  "h": "72acacde"
  },
  "ppx.5-buoc-tao-nen-moi-ban": {
   "t": "造就每份解讀的 5 個步驟：排盤、實證比對、專家驗證、模型校正、以文字解說。",
@@ -30232,8 +30236,8 @@
   "h": "d5b4c8b7"
  },
  "ppx.cac-quy-tac-da-duoc-chuyen": {
-  "t": "經專家審定的規則會回到模型中繼續訓練。系統持續以新的真實命盤（樣本外）進行測試，並反覆改進，直到達到最佳準確度。",
-  "h": "d91af071"
+  "t": "經專家審定的規則會回到論斷資料庫。系統持續以未用於擬定規則的新真實命盤檢驗，並重複調整的循環。",
+  "h": "44bcec52"
  },
  "ppx.cach-he-thong-hoat-dong": {
   "t": "系統如何運作",
@@ -30260,8 +30264,8 @@
   "h": "9c89229a"
  },
  "ppx.da-duoc-kiem-chung": {
-  "t": "已驗證",
-  "h": "69519c16"
+  "t": "附可信度評級",
+  "h": "bd184969"
  },
  "ppx.dien-giai-ket-qua-thanh-loi": {
   "t": "將結果解說為自然的文字",
@@ -30280,16 +30284,16 @@
   "h": "9133324c"
  },
  "ppx.he-thong-su-dung-hon-270": {
-  "t": "系統使用來自 <b>AstroDataBank</b>、<b>經過驗證</b>的 270,000 多份出生資料，並結合政治、科學、藝術、商業等各領域人物的生平與人生事件資料。",
-  "h": "c3cee5bc"
+  "t": "系統使用 <b>AstroDataBank</b> 逾 5 萬筆<b>附可信度評級</b>的出生日期與時辰檔案，並結合政治、科學、藝術、商業等多個領域人物的生平與人生事件。",
+  "h": "9aba169f"
  },
  "ppx.hieu-chinh-va-toi-uu-mo": {
   "t": "最終模型的校正與優化",
   "h": "5af8fc01"
  },
  "ppx.ho-so-nhan-vat-thuc-da": {
-  "t": "已驗證的真實人物檔案",
-  "h": "3e6bb5b5"
+  "t": "含出生時辰與生平的檔案",
+  "h": "49ce71e8"
  },
  "ppx.ho-so-nhan-vat-thuc-tu": {
   "t": "真實人物檔案（取自 AstroDataBank）",
@@ -30392,8 +30396,8 @@
   "h": "352df97e"
  },
  "ppx.nguon-du-lieu-270-000-ho": {
-  "t": "<span class=\"pm-source-eyebrow\">資料來源</span><b>270,000+</b><span>份經驗證的真實人物檔案</span>",
-  "h": "303ab3fd"
+  "t": "<span class=\"pm-source-eyebrow\">資料來源</span><b>5 萬+</b><span>含出生時辰與生平的檔案</span>",
+  "h": "57fb4630"
  },
  "ppx.output-bo-quy-tac-duoc-tham": {
   "t": "輸出：經專家審定的規則集",
@@ -31810,6 +31814,10 @@
  "taikhoan.luan-giai-chi-tiet-la-so": {
   "t": "「幫我詳細解讀命盤」",
   "h": "daab7a26"
+ },
+ "taikhoan.luan-giai-tu-vi": {
+  "t": "<span data-icon=\"scroll-text\"></span><span class=\"ml-tx\">紫微斗數論斷</span><span class=\"ml-go\">→</span>",
+  "h": "b093221a"
  },
  "taikhoan.luot-hoi-thay": {
   "t": "<span data-icon=\"message-circle\"></span><span class=\"ml-tx\">問老師紀錄</span><span class=\"ml-go\">→</span>",

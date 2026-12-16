@@ -697,6 +697,13 @@ window.TuviForm = (window.TuviForm && window.TuviForm._noiSinh) ? window.TuviFor
       q3 = T('js.tuviform.q3','Giờ sinh của con là mấy giờ?'),
       onDone: onDoneRaw,
     } = options;
+    // Lối chat "Hỏi Thầy" TẮT (shell.js `CHAT_ENABLED=false`, 2026-12-16): rail bị giấu nên hội thoại nhập liệu
+    // không ai thấy ⇒ mở form tĩnh `#birthPanel` (field thật + nút tính sẵn — cùng đường "Sửa thông tin").
+    if (window.SHELL_CHAT_ENABLED === false) {
+      const bp = document.getElementById('birthPanel');
+      if (bp) bp.style.display = 'block';
+      return;
+    }
     const chat = document.getElementById('chat');
     if (!chat) return;
     // Form gõ tay và bong bóng "sổ lá số" chạy SONG SONG (xem chú thích dưới)

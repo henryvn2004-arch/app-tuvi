@@ -92,8 +92,8 @@
   "h": "e59344b7"
  },
  "about.du-lieu-ngay-gio-sinh-cua": {
-  "t": "27万人以上の生年月日と出生時刻のデータ",
-  "h": "b1e54c19"
+  "t": "5万人以上の生年月日・出生時刻データ（信頼度評価付き）",
+  "h": "e673a421"
  },
  "about.du-lieu-nguyen-ly-mo-hinh": {
   "t": "データ → 原理 → モデル → 検証 → 解説 → 調整——幾層にも重ねた工程により、一つひとつの鑑定が論理的であるだけでなく、現実と照らし合わせられるものになります。",
@@ -176,8 +176,8 @@
   "h": "2f15ed93"
  },
  "about.lap-la-so-cua-ban": {
-  "t": "あなたの命盤を作成 →",
-  "h": "19328195"
+  "t": "命盤を作成 →",
+  "h": "88a696a9"
  },
  "about.lien-he": {
   "t": "お問い合わせ",
@@ -364,8 +364,8 @@
   "h": "d691aa6d"
  },
  "about.tri-tue-nhan-tao-chi-xu": {
-  "t": "人工知能は、与えられたデータと規則に基づいてしか処理できません。その範囲を超えることには、やはり人の判断が必要です。",
-  "h": "32a7ac28"
+  "t": "システムが読めるのは、持っているデータと規則の範囲内だけです。その外にあることは、やはり人の判断が必要です。",
+  "h": "27545a19"
  },
  "about.tu-vi-dau-so": {
   "t": "紫微斗數 · しびとすう",
@@ -392,8 +392,8 @@
   "h": "2f6ab085"
  },
  "about.tu-vi-minh-bao-tap-trung": {
-  "t": "Tử Vi Minh Bảoが取り組むのは一つ：一つの紫微命盤を余すところなく鑑定すること。生年月日と出生時刻から、システムが星を配して十二宮の命盤を作り、全23章の鑑定書を組み立てます——概観、各宮、九つの大限、表示中の年の運勢。同じ命盤からは常に同じ鑑定文が出て、各段落がどの星・どの宮に基づくかを明記します。",
-  "h": "37660ced"
+  "t": "Tử Vi Minh Bảoが取り組むのは一つ：一つの紫微命盤を余すところなく鑑定すること。生年月日と出生時刻から、システムが古法で安星し、十二宮の命盤を作り、全23章の鑑定書を組み立てます：概観、各宮、九つの大限、表示中の年の運勢。各段落は命盤の一つの特徴に合わせてあらかじめ書かれ、どの星・どの宮に基づくかを明記します。同じ命盤からは常に同じ鑑定文が出ます。",
+  "h": "4206e628"
  },
  "about.ve-chung-toi": {
   "t": "私たちについて",
@@ -1495,6 +1495,10 @@
   "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">紫微斗数の鑑定を見る →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">四柱推命を見る →</a> <a href=\"/app/chu-trinh-cuoc-doi\" id=\"cbLinkCtcd\">人生のサイクルを見る →</a> <a href=\"/app/van-han-nam\" id=\"cbLinkVhn\">年運を見る →</a>",
   "h": "8849b82c"
  },
+ "congcu.270-000-ho-so": {
+  "t": "5万件以上の記録",
+  "h": "06d751ae"
+ },
  "congcu.3-ngay-toi": {
   "t": "今後3日間",
   "h": "a9fe9d66"
@@ -1524,8 +1528,8 @@
   "h": "c5a27e63"
  },
  "congcu.du-lieu-that-270-000-ho": {
-  "t": "<span class=\"ic\" data-icon=\"globe\"></span><b>実データ</b><span>270,000件以上の記録</span>",
-  "h": "eb3da539"
+  "t": "<span class=\"ic\" data-icon=\"globe\"></span><b>実データ</b><span>5万件以上の記録</span>",
+  "h": "688fad76"
  },
  "congcu.hoi-thay": {
   "t": "先生に聞く",
@@ -1540,16 +1544,16 @@
   "h": "14b92d4e"
  },
  "congcu.hon-270-000-la-so-nguoi": {
-  "t": "270,000件以上の実在の人物の命盤を検証し、現代的な鑑定手法と古来の知恵を組み合わせて分析。暮らしに役立つ、信頼できる見立てをお届けします。",
-  "h": "4fd47b6e"
+  "t": "経歴付きの生年月日・出生時刻の記録5万件以上。古法の規則を一つずつ実際の人生と照合するのに使います。",
+  "h": "df879882"
  },
  "congcu.khoa-hoc-tu-du-lieu-that": {
-  "t": "実データに基づく科学を、実際の暮らしのために",
-  "h": "9288a0c9"
+  "t": "古法を実際の人生と照合",
+  "h": "eb7a2b0e"
  },
  "congcu.luan-giai-la-so-cua-toi": {
-  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>私の命盤を鑑定 →",
-  "h": "e6a1c888"
+  "t": "<span class=\"ic\" data-icon=\"scroll-text\"></span>命盤を作成 →",
+  "h": "e1d66fe0"
  },
  "congcu.luan-giai-tu-vi-23-chuong": {
   "t": "<span class=\"hero-ask-ic\" data-icon=\"scroll-text\"></span> <span class=\"hero-ask-tx\"> <b>紫微斗数鑑定 · 全23章</b> <span>十二宮の命盤、九つの大限、今年の運勢。第1章は無料で読めます。</span> </span> <span class=\"hero-ask-go\" aria-hidden=\"true\">→</span>",
@@ -1568,8 +1572,8 @@
   "h": "0445852a"
  },
  "congcu.so-lieu-ngay-do-co-phap-anwh": {
-  "t": "<span class=\"today-hanh\" id=\"todayHanh\"></span> <span class=\"today-dot-sep\"></span> <span class=\"today-sub\" id=\"todaySub\">日々の数値は古法で正確に算出——命盤を作ればあなた自身の運勢を鑑定します。</span>",
-  "h": "67dcd3f6"
+  "t": "<span class=\"today-hanh\" id=\"todayHanh\"></span> <span class=\"today-dot-sep\"></span> <span class=\"today-sub\" id=\"todaySub\">日々の数値は古法で算出。命盤を作ればあなた自身の運勢が見られます。</span>",
+  "h": "e2759bf9"
  },
  "congcu.tai-anh-9-16": {
   "t": "画像を保存 (9:16)",
@@ -3536,12 +3540,12 @@
   "h": "cb71c5d2"
  },
  "home.270-000-da-quoc-gia-da": {
-  "t": "<span><span class=\"ic\" data-icon=\"file-text\"></span>270,000+</span> <span><span class=\"ic\" data-icon=\"globe\"></span>多国籍</span> <span><span class=\"ic\" data-icon=\"check\"></span>検証済み</span>",
-  "h": "4d77621e"
+  "t": "<span><span class=\"ic\" data-icon=\"file-text\"></span>出生時刻あり</span> <span><span class=\"ic\" data-icon=\"globe\"></span>多国籍</span> <span><span class=\"ic\" data-icon=\"check\"></span>信頼度評価あり</span>",
+  "h": "687286f6"
  },
  "home.270-000-ho-so-nguoi-that": {
-  "t": "実在の人物270,000件以上の記録",
-  "h": "95fd04d7"
+  "t": "出生時刻のある記録5万件以上",
+  "h": "8ff711f5"
  },
  "home.272-783-nguoi-noi-tieng-tra": {
   "t": "著名人272,783人。西暦または旧暦で、あなたと同じ日に生まれた人を調べられます。",
@@ -3636,8 +3640,8 @@
   "h": "272f53ac"
  },
  "home.chuong-1-doc-mien-phi-truoc": {
-  "t": "<span class=\"ic\" data-icon=\"check\"></span><span><b>第1章は無料で読めます</b>。全巻を開くかはその後で決められます。</span>",
-  "h": "a636c505"
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span><b>第1章は無料。</b>読んでから全巻を開くか決められます。</span>",
+  "h": "fa4dd06d"
  },
  "home.chuong-1-mien-phi-tron-bo": {
   "t": "<span>第1章無料</span><span class=\"dot\">·</span> <span>全23章：<b data-tvp-price-vnd=\"luan-giai-tuvi\"></b>（<span data-tvp-price=\"luan-giai-tuvi\">…</span> Lượng）</span>",
@@ -3648,20 +3652,20 @@
   "h": "57a3c11f"
  },
  "home.chuong-dau-mien-phi": {
-  "t": "最初の章は無料",
-  "h": "c39fb0d3"
+  "t": "第1章無料",
+  "h": "87806ebc"
  },
  "home.chuyen-gia-tham-dinh-doi-chieu": {
-  "t": "専門家が一つひとつの鑑定を照らし合わせて、強みと改善点を見つけ、鑑定の精度を高めていきます。",
-  "h": "e78d5a83"
+  "t": "専門家が各段落を読み直し、合っている点と直すべき点を記して、規則を調整します。",
+  "h": "b460233b"
  },
  "home.co-nguyet": {
   "t": "古月",
   "h": "c58a8850"
  },
  "home.co-so-du-lieu-la-so": {
-  "t": "信頼できる複数の情報源から集めた、検証済みの命盤と人物伝のデータベース。国・職業・時代も幅広くそろえています。",
-  "h": "bbd6f69e"
+  "t": "経歴と信頼度評価の付いた生年月日・出生時刻の記録。多くの国、職業、時代にわたります。",
+  "h": "c2297efa"
  },
  "home.con-nguoi-that": {
   "t": "実在の人々",
@@ -3748,8 +3752,8 @@
   "h": "32a9b31d"
  },
  "home.doc-tron-la-so-cua-ban": {
-  "t": "あなたの命盤を、古法で最後まで読む",
-  "h": "6c011329"
+  "t": "あなたの紫微命盤を、古法で最後まで読む",
+  "h": "fce00308"
  },
  "home.doi-chieu": {
   "t": "照合",
@@ -3800,8 +3804,8 @@
   "h": "c70bc83d"
  },
  "home.he-thong-duoc-xay-dung-tu": {
-  "t": "実際のデータと、幾重にも検証を重ねた鑑定プロセスをもとに作られたシステムです。",
-  "h": "c74f7c82"
+  "t": "鑑定の規則は実際の人生と照合され、何層もの検証を経ています。",
+  "h": "6ca2f4b3"
  },
  "home.ho-va-ten-khong-bat-buoc": {
   "t": "氏名 <span class=\"opt\">（任意）</span>",
@@ -3828,8 +3832,8 @@
   "h": "f45234a9"
  },
  "home.huan-luyen-va-hieu-chinh-lien": {
-  "t": "継続的な学習と調整",
-  "h": "462ae593"
+  "t": "継続的な調整",
+  "h": "4a3b6fcb"
  },
  "home.huyen-khong": {
   "t": "玄空",
@@ -3912,16 +3916,16 @@
   "h": "f4420a1f"
  },
  "home.lap-la-so-cua-toi": {
-  "t": "私の命盤を作成 →",
-  "h": "89fca0d2"
+  "t": "命盤を作成 →",
+  "h": "88a696a9"
  },
  "home.lap-la-so-doc-chuong-1": {
   "t": "命盤を作成して第1章を読む →",
   "h": "25d7fb96"
  },
  "home.lap-la-so-theo-cac-phuong": {
-  "t": "正統的な手法で命盤を作成し、データ処理と情報の標準化を経て、鑑定のたたき台まで作ります。",
-  "h": "51e2862c"
+  "t": "古法で安星し、データを整え、初期の鑑定規則を作成します。",
+  "h": "c362d3d6"
  },
  "home.lap-la-so-theo-co-phap": {
   "t": "古法で命盤を作る",
@@ -3940,8 +3944,8 @@
   "h": "2a6f2364"
  },
  "home.loi-luan-dung-tu-co-phap": {
-  "t": "鑑定文は古法から組み立てられ、各段落がどの星・どの宮・どの出典に基づくかを明記します。同じ命盤なら何度開いても同じ鑑定文です。",
-  "h": "19dab1e2"
+  "t": "各段落は命盤の一つの特徴に合わせてあらかじめ書かれ、どの星・どの宮に基づくかを明記します。同じ命盤なら何度開いても同じ鑑定文です。",
+  "h": "cdce1445"
  },
  "home.luan-giai-la-so": {
   "t": "命盤<br>鑑定",
@@ -3984,8 +3988,8 @@
   "h": "6fcadcec"
  },
  "home.moi-la-so-chi-tinh-mot": {
-  "t": "<span class=\"ic\" data-icon=\"check\"></span><span>一つの命盤につき課金は一度だけ。保存用PDF付き。</span>",
-  "h": "8a1dc979"
+  "t": "<span class=\"ic\" data-icon=\"check\"></span><span>命盤ごとに一度の支払い。開き直しても追加料金なし、PDF付き。</span>",
+  "h": "04b80cd1"
  },
  "home.moi-thay-co-trang-ho-so": {
   "t": "<span>各師匠にはプロフィールページがあります：担当分野、読み方、執筆記事。</span> <a class=\"link-more\" href=\"/app/thay\">師匠のプロフィールを見る →</a>",
@@ -4048,8 +4052,8 @@
   "h": "3e8f9b9f"
  },
  "home.nhap-ngay-gio-sinh-he-thong": {
-  "t": "生年月日と出生時刻を入力。システムが星を配して十二宮の命盤を作り、全23章にまとめます：概観、各宮、九つの大限、今年の運勢。",
-  "h": "d319218b"
+  "t": "生年月日と出生時刻を入力。システムが古法で安星し、十二宮の命盤を作り、全23章にまとめます：概観、各宮、九つの大限、今年の運勢。",
+  "h": "561b094d"
  },
  "home.nhap-ngay-gio-sinh-nhom-minh-bao": {
   "t": "生年月日と時刻を入力すると、星を配置して12宮の命盤を作成し、Minh Bảoチームが宮ごとに読み解きます。PDFもダウンロードできます。",
@@ -27972,8 +27976,8 @@
   "h": "fe4244f3"
  },
  "ld.phuongphap.3": {
-  "t": "検証済みの生年月日時の記録27万件以上に、政治・科学・芸術・ビジネスなど多くの分野の人物の経歴と人生の歩みのデータを組み合わせています。",
-  "h": "029a3ae7"
+  "t": "信頼度評価付きの生年月日・出生時刻の記録5万件以上と、政治、科学、芸術、ビジネスなど多くの分野の人物の経歴と人生の出来事。",
+  "h": "ddca6786"
  },
  "ld.phuongphap.4": {
   "t": "作成済みの命盤から、システムの組立機が命盤にある星・宮・四化・大限に対応する鑑定段落だけを選び、23章に並べます：概観、十二宮、九つの大限、表示中の年の運勢。各段落はそれを生んだ古法の規則に結び付いており、同じ命盤からは常に同じ鑑定文が出ます。",
@@ -30196,8 +30200,8 @@
   "h": "2bea45aa"
  },
  "ppx.270-000-ho-so-nhan-vat": {
-  "t": "<b>270,000+</b><span>件の実在人物の記録（AstroDataBankより）</span>",
-  "h": "249ccdc9"
+  "t": "<b>5万+</b><span>実在人物の記録（AstroDataBankより）</span>",
+  "h": "72acacde"
  },
  "ppx.5-buoc-tao-nen-moi-ban": {
   "t": "一つひとつの鑑定を生み出す5つの段階：命盤の作成、実例との照合、専門家による検証、モデルの調整、言葉での解説。",
@@ -30232,8 +30236,8 @@
   "h": "d5b4c8b7"
  },
  "ppx.cac-quy-tac-da-duoc-chuyen": {
-  "t": "専門家の審査を経たルールはモデルに戻され、学習が続けられます。システムは新しい実際の命盤（アウトオブサンプル）で検証を続け、最適な精度に達するまで改良のサイクルを繰り返します。",
-  "h": "d91af071"
+  "t": "専門家が検証した規則は鑑定ライブラリに戻されます。システムは規則作りに使っていない新しい実際の命盤で検証を続け、調整のサイクルを繰り返します。",
+  "h": "44bcec52"
  },
  "ppx.cach-he-thong-hoat-dong": {
   "t": "システムの仕組み",
@@ -30260,8 +30264,8 @@
   "h": "9c89229a"
  },
  "ppx.da-duoc-kiem-chung": {
-  "t": "検証済み",
-  "h": "69519c16"
+  "t": "信頼度評価付き",
+  "h": "bd184969"
  },
  "ppx.dien-giai-ket-qua-thanh-loi": {
   "t": "結果を自然な言葉で解説",
@@ -30280,16 +30284,16 @@
   "h": "9133324c"
  },
  "ppx.he-thong-su-dung-hon-270": {
-  "t": "システムは<b>AstroDataBank</b>の<b>検証済み</b>出生データ27万件以上を用い、政治、科学、芸術、ビジネスなど多くの分野の人物の経歴や人生の出来事のデータと組み合わせています。",
-  "h": "c3cee5bc"
+  "t": "システムは<b>AstroDataBank</b>の<b>信頼度評価付き</b>の生年月日・出生時刻の記録5万件以上を使い、政治、科学、芸術、ビジネスなど多くの分野の人物の経歴と人生の出来事を合わせて用います。",
+  "h": "9aba169f"
  },
  "ppx.hieu-chinh-va-toi-uu-mo": {
   "t": "最終的なモデルの調整と最適化",
   "h": "5af8fc01"
  },
  "ppx.ho-so-nhan-vat-thuc-da": {
-  "t": "検証済みの実在人物の記録",
-  "h": "3e6bb5b5"
+  "t": "出生時刻と経歴のある記録",
+  "h": "49ce71e8"
  },
  "ppx.ho-so-nhan-vat-thuc-tu": {
   "t": "実在人物の記録（AstroDataBankより）",
@@ -30392,8 +30396,8 @@
   "h": "352df97e"
  },
  "ppx.nguon-du-lieu-270-000-ho": {
-  "t": "<span class=\"pm-source-eyebrow\">データソース</span><b>270,000+</b><span>件の検証済み実在人物の記録</span>",
-  "h": "303ab3fd"
+  "t": "<span class=\"pm-source-eyebrow\">データソース</span><b>5万+</b><span>出生時刻と経歴のある記録</span>",
+  "h": "57fb4630"
  },
  "ppx.output-bo-quy-tac-duoc-tham": {
   "t": "出力：専門家が検証した規則集",
@@ -31810,6 +31814,10 @@
  "taikhoan.luan-giai-chi-tiet-la-so": {
   "t": "「私の命盤を詳しく鑑定して」",
   "h": "daab7a26"
+ },
+ "taikhoan.luan-giai-tu-vi": {
+  "t": "<span data-icon=\"scroll-text\"></span><span class=\"ml-tx\">紫微斗数鑑定</span><span class=\"ml-go\">→</span>",
+  "h": "b093221a"
  },
  "taikhoan.luot-hoi-thay": {
   "t": "<span data-icon=\"message-circle\"></span><span class=\"ml-tx\">先生への質問履歴</span><span class=\"ml-go\">→</span>",
