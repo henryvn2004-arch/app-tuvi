@@ -7,10 +7,9 @@ test.describe('Tu Binh Regression paywall (shell /app/bat-tu)', () => {
   });
 
   test('page load OK', async ({ page }) => {
-    // Bước 6: #birthPanel (chứa <h2>) ẩn mặc định — hội thoại trong rail (#chat)
-    // là màn hình đầu thật sự nay. Vẫn giữ đúng ý bài kiểm cũ: có nội dung
-    // chào/hỏi hiện ra ngay khi vào trang.
-    await expect(page.locator('#chat .msg.a').first()).toBeVisible();
+    // Đợt 2 (2026-12-16): lối chat "Hỏi Thầy" tắt ⇒ rail giấu, renderChat() mở lại form tĩnh #birthPanel.
+    await expect(page.locator('#birthPanel h2')).toBeVisible();
+    await expect(page.locator('#shell-rail')).toBeHidden();
   });
 
   test('REGRESSION paywall KHONG auto-popup khi submit', async ({ page }) => {

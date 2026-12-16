@@ -145,11 +145,14 @@ async function run(page: Page) {
 // Bước 6 (2026-09-22): #birthPanel chuyển ẩn mặc định — hội thoại trong rail
 // (#chat) mới là màn hình đầu THẬT (chat-first, xem nhật ký "Chat-first bước
 // 6"). Form cũ vẫn tồn tại nguyên vẹn, chỉ lùi thành đường "Sửa" sau kết quả.
-test('hội thoại (rail) là màn hình đầu khi vào trang, không phải form', async ({ page }) => {
+// Đợt 2 (2026-12-16, Henry "Hỏi Thầy: ẩn hẳn"): lối chat tắt (shell.js `CHAT_ENABLED=false`) ⇒ rail bị giấu và
+// `TuviForm.renderChat()` mở lại form tĩnh `#birthPanel` — form mới là màn hình đầu.
+test('form tĩnh là màn hình đầu khi vào trang, rail chat bị giấu', async ({ page }) => {
   await stubApis(page);
   await page.goto('/app-luan-giai.html');
-  await expect(page.locator('#birthPanel')).toBeHidden();
-  await expect(page.locator('#chat .msg.a').first()).toBeVisible();
+  await expect(page.locator('#birthPanel')).toBeVisible();
+  await expect(page.locator('#birthPanel #btnGo')).toBeVisible();
+  await expect(page.locator('#shell-rail')).toBeHidden();
   await expect(page.locator('#sampCta')).toHaveCount(0);
 });
 

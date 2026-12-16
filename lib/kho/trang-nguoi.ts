@@ -285,7 +285,7 @@ ${CSS_BIEU_DO}
 <script src="/auth.js?v=13"></script>
 </head><body>
 <div id="nav-ph" style="height:60px;background:#FBFAF6"></div>
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=52" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=53" defer></script>
 <nav class="bc" aria-label="Breadcrumb"><a href="/">Trang chủ</a><span>›</span><a href="/${m.muc}">${esc(tenMuc)}</a><span>›</span><span>${esc(m.ten)}</span></nav>
 <article class="wrap">
   <header class="hero">

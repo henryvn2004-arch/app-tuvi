@@ -8368,5 +8368,6 @@
  "ppx.output-la-so-tap-quy-tac": "Output: lá số + tập quy tắc luận giải sơ khai",
  "ppx.output-mo-hinh-luan-giai-hoan": "Output: mô hình luận giải hoàn chỉnh",
  "ppx.quy-tac-luan-giai-da-duoc": "quy tắc luận giải đã được kiểm chứng",
- "ppx.tu-la-so-da-an-bo": "Từ lá số đã an, bộ ghép chọn đúng những đoạn luận ứng với sao, cung, tứ hoá và đại vận có trong lá số, rồi sắp thành 23 chương: tổng quan, 12 cung, chín đại vận và vận hạn năm đang xem. Mỗi đoạn gắn với quy tắc cổ pháp đã sinh ra nó; cùng một lá số luôn ra cùng một lời luận, không đổi theo lần bấm. Chương 1 đọc miễn phí."
+ "ppx.tu-la-so-da-an-bo": "Từ lá số đã an, bộ ghép chọn đúng những đoạn luận ứng với sao, cung, tứ hoá và đại vận có trong lá số, rồi sắp thành 23 chương: tổng quan, 12 cung, chín đại vận và vận hạn năm đang xem. Mỗi đoạn gắn với quy tắc cổ pháp đã sinh ra nó; cùng một lá số luôn ra cùng một lời luận, không đổi theo lần bấm. Chương 1 đọc miễn phí.",
+ "taikhoan.luan-giai-tu-vi": "<span data-icon=\"scroll-text\"></span><span class=\"ml-tx\">Luận Giải Tử Vi</span><span class=\"ml-go\">→</span>"
 }

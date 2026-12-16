@@ -31811,6 +31811,10 @@
   "t": "\"Give me a detailed reading of my chart\"",
   "h": "daab7a26"
  },
+ "taikhoan.luan-giai-tu-vi": {
+  "t": "<span data-icon=\"scroll-text\"></span><span class=\"ml-tx\">Tử Vi Reading</span><span class=\"ml-go\">→</span>",
+  "h": "b093221a"
+ },
  "taikhoan.luot-hoi-thay": {
   "t": "<span data-icon=\"message-circle\"></span><span class=\"ml-tx\">Ask the Master history</span><span class=\"ml-go\">→</span>",
   "h": "2603dd9c"

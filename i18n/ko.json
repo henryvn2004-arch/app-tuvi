@@ -31811,6 +31811,10 @@
   "t": "\"내 명반을 자세히 풀이해 줘\"",
   "h": "daab7a26"
  },
+ "taikhoan.luan-giai-tu-vi": {
+  "t": "<span data-icon=\"scroll-text\"></span><span class=\"ml-tx\">자미두수 풀이</span><span class=\"ml-go\">→</span>",
+  "h": "b093221a"
+ },
  "taikhoan.luot-hoi-thay": {
   "t": "<span data-icon=\"message-circle\"></span><span class=\"ml-tx\">선생님께 물은 기록</span><span class=\"ml-go\">→</span>",
   "h": "2603dd9c"

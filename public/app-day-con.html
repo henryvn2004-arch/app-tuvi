@@ -10,7 +10,7 @@
 <link rel="preload" href="/fonts/noto-serif-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-serif.css?v=1" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="/fonts/noto-serif.css?v=1"></noscript>
-<link rel="stylesheet" href="/shell.css?v=79">
+<link rel="stylesheet" href="/shell.css?v=80">
 <style>
 .form-card{max-width:860px}
 .btn-go:disabled{opacity:.6;cursor:not-allowed}
@@ -491,14 +491,14 @@ window.SHELL_INTRO={key:'day-con'};</script>
 <script src="/laso-chart.js?v=14"></script>
 <script src="/tools-shared/vn-timezone.js?v=1"></script>
 <script src="/tools-shared/noi-sinh.js?v=3"></script>
-<script src="/tuvi-form.js?v=16"></script>
+<script src="/tuvi-form.js?v=17"></script>
 <script src="/tools-shared/cung-ngay-sinh.js?v=4"></script>
 <script src="/tuvi-paywall.js?v=50"></script>
 <script src="/tools-shared/hook-layer.js?v=8"></script>
 <script src="/auth.js?v=13"></script>
-  <script src="/nav.js?v=52" data-icons-only></script>
+  <script src="/nav.js?v=53" data-icons-only></script>
 <script src="/tools-shared/sample-hint.js?v=2"></script>
-<script src="/shell.js?v=166"></script>
+<script src="/shell.js?v=167"></script>
 <script src="/tools-shared/shell-soft-nav.js?v=50"></script>
 <script src="/tools-shared/ai-loading-steps.js?v=11"></script>
 <script>
@@ -573,6 +573,8 @@ function _tpwResuming(){ try{ return new URL(location.href).searchParams.get('tp
 function startIntake(){
   if(_tpwResuming())return;
   if(window.Shell&&Shell.pendingRestore&&Shell.pendingRestore())return;
+  // Lối chat "Hỏi Thầy" tắt (shell.js CHAT_ENABLED=false): rail giấu ⇒ mở form tĩnh thay hội thoại.
+  if(window.SHELL_CHAT_ENABLED===false){ var _bp=document.getElementById('birthPanel'); if(_bp) _bp.style.display='block'; return; }
   chatStepMoiLo();
 }
 function chatStepMoiLo(){

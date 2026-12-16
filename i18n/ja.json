@@ -31811,6 +31811,10 @@
   "t": "「私の命盤を詳しく鑑定して」",
   "h": "daab7a26"
  },
+ "taikhoan.luan-giai-tu-vi": {
+  "t": "<span data-icon=\"scroll-text\"></span><span class=\"ml-tx\">紫微斗数鑑定</span><span class=\"ml-go\">→</span>",
+  "h": "b093221a"
+ },
  "taikhoan.luot-hoi-thay": {
   "t": "<span data-icon=\"message-circle\"></span><span class=\"ml-tx\">先生への質問履歴</span><span class=\"ml-go\">→</span>",
   "h": "2603dd9c"

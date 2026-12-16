@@ -31811,6 +31811,10 @@
   "t": "「帮我详细解读命盘」",
   "h": "daab7a26"
  },
+ "taikhoan.luan-giai-tu-vi": {
+  "t": "<span data-icon=\"scroll-text\"></span><span class=\"ml-tx\">紫微斗数论断</span><span class=\"ml-go\">→</span>",
+  "h": "b093221a"
+ },
  "taikhoan.luot-hoi-thay": {
   "t": "<span data-icon=\"message-circle\"></span><span class=\"ml-tx\">问老师纪录</span><span class=\"ml-go\">→</span>",
   "h": "2603dd9c"

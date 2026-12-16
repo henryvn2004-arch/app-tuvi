@@ -62,29 +62,28 @@ test.describe('Mobile — hamburger menu', () => {
   });
 });
 
-// ── Mobile — hội thoại nhập liệu (bước 6) ─────────────────────────────────────
-// Trang laso THẬT là app-luan-giai.html (/luan-giai.html cũ nay 301 sang
-// /app/luan-giai — Henry, 2026-09-14, xem plan productize luận giải).
-// Bước 6 (2026-09-22): #birthPanel/#tuviFormHost tĩnh chuyển ẩn mặc định —
-// `TuviForm.renderChat()` dựng hội thoại 4 bước trong #chat thay thế, đây
-// mới là màn hình đầu THẬT trên mobile. Field ảo bước 1 dùng prefix 'cx'
-// (renderChat gọi không prefix → cp='c'+('' || 'x')='cx', xem tuvi-form.js).
-test.describe('Mobile — Luận Giải hội thoại', () => {
-  test('bước hỏi tên/giới tính có thể tap và nhập liệu', async ({ page }) => {
+// ── Mobile — form nhập liệu Luận Giải ─────────────────────────────────────────
+// Trang laso THẬT là app-luan-giai.html (/luan-giai.html cũ nay 301 sang /app/luan-giai).
+// Đợt 2 (2026-12-16, "Hỏi Thầy: ẩn hẳn"): hội thoại nhập liệu trong rail TẮT (shell.js `CHAT_ENABLED=false`)
+// ⇒ `TuviForm.renderChat()` mở form tĩnh `#birthPanel` (prefix rỗng ⇒ `#hoten`, nút `#btnGo`).
+test.describe('Mobile — Luận Giải form', () => {
+  test('ô họ tên có thể tap và nhập liệu', async ({ page }) => {
     await page.goto('/app-luan-giai.html');
     await page.waitForLoadState('networkidle');
     await page.waitForFunction('typeof TuviForm !== "undefined"', { timeout: 10_000 });
 
-    const nameInput = page.locator('#cx-hoten');
+    const nameInput = page.locator('#birthPanel #hoten');
     await expect(nameInput).toBeVisible({ timeout: 8000 });
     const box = await nameInput.boundingBox();
     expect(box?.width).toBeGreaterThan(100);
+    await nameInput.fill('Nguyễn Văn A');
+    await expect(nameInput).toHaveValue('Nguyễn Văn A');
   });
 
-  test('nút "Tiếp tục" không bị crop trên mobile', async ({ page }) => {
+  test('nút lập lá số không bị crop trên mobile', async ({ page }) => {
     await page.goto('/app-luan-giai.html');
     await page.waitForLoadState('networkidle');
-    const btn = page.locator('#cx-next1');
+    const btn = page.locator('#birthPanel #btnGo');
     await expect(btn).toBeVisible({ timeout: 20_000 });
 
     const box = await btn.boundingBox();
