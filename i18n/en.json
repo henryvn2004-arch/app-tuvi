@@ -10795,6 +10795,10 @@
   "t": "✓ Chart cast",
   "h": "0b838efd"
  },
+ "js.luangiai.da-lap-xong-mo-ban-day-du": {
+  "t": "** is ready. Ask me to go deeper, or open the full reading to cover all 12 palaces, chart patterns and the Four Transformations.",
+  "h": "90dbc299"
+ },
  "js.luangiai.da-luu-la-so-nay-vao": {
   "t": "✓ This chart is saved to your account.",
   "h": "5a2ac1c6"
@@ -10862,6 +10866,10 @@
  "js.luangiai.la-so-cua": {
   "t": "Chart of ",
   "h": "505f9cf1"
+ },
+ "js.luangiai.la-so-cua-da-lap-xong": {
+  "t": "The chart of **",
+  "h": "4717a35e"
  },
  "js.luangiai.lap-la-so-luan-giai-ngay": {
   "t": "Cast Chart & Read Now →",
@@ -19330,6 +19338,10 @@
  "js.shellui.sd-vanh-aria": {
   "t": "Five Elements wheel of the number",
   "h": "b9e1de4e"
+ },
+ "js.shellui.se-tra-loi-khi-co-tai-khoan": {
+  "t": " will answer you once you have an account. Sign up to:",
+  "h": "927d557b"
  },
  "js.shellui.sinh-con-bo": {
   "t": "Having a child · father ",

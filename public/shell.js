@@ -3490,6 +3490,9 @@
     if (document.querySelector('.sh-topup-modal')) return;
     var thay = authorLabel();
     var price = _rc.price;
+    // Thầy ĐÃ trả lời câu nào trong phiên này chưa — chưa thì không được viết
+    // "còn nhiều điều muốn nói" (QC 16/12: khách chưa nhận chữ nào đã đọc câu đó).
+    var daNoi = messages.some(function (m) { return m && m.role === 'assistant' && m.content; });
     function build(g) {
       // Tổng câu hỏi được thêm = câu TẶNG (`rail.signup_free_turns`, cấp ở
       // /api/signup-signal) + số câu mà Lượng quà đủ trả. Đếm bằng CÂU vì
@@ -3504,7 +3507,9 @@
           ('<button class="stm-x" aria-label="' + T('js.shellui.dong', 'Đóng') + '">✕</button>') +
           '<img class="stm-ava" src="' + authorAva() + '" alt="">' +
           ('<div class="stm-t">' + T('js.shellui.dang-ky-de-hoi-tiep', 'Đăng ký để hỏi tiếp') + '</div>') +
-          '<div class="stm-d">' + esc(thay) + T('js.shellui.con-nhieu-dieu-muon-noi-ve-tai-khoan', ' còn nhiều điều muốn nói về lá số này. Đăng ký tài khoản để:') +
+          '<div class="stm-d">' + esc(thay) + (daNoi
+            ? T('js.shellui.con-nhieu-dieu-muon-noi-ve-tai-khoan', ' còn nhiều điều muốn nói về lá số này. Đăng ký tài khoản để:')
+            : T('js.shellui.se-tra-loi-khi-co-tai-khoan', ' sẽ trả lời bạn khi bạn có tài khoản. Đăng ký để:')) +
             '<ul class="stm-ul">' +
               li(câu ? T('js.shellui.hoi-thay-them', 'Hỏi Thầy thêm <b>') + câu + T('js.shellui.cau-bang-luong-tang', ' câu</b> bằng Lượng tặng kèm') + (pendingQ ? T('js.shellui.cau-vua-roi-duoc-tra-loi', ' — câu vừa rồi được trả lời ngay') : '')
                      : T('js.shellui.dung-luong-de-hoi-thay', 'Dùng Lượng để hỏi Thầy bất cứ lúc nào')) +
@@ -5848,6 +5853,28 @@
     row.appendChild(av); row.appendChild(typing);
     typing.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>'; chat.appendChild(row);
     chat.scrollTop = chat.scrollHeight;
+    // Tường ĐĂNG KÝ cho khách đã hết lượt dùng thử. GIỮ câu đang hỏi dở: đăng ký
+    // xong (nhất là OAuth, tải lại trang) người ta khỏi gõ lại — 45% người đăng
+    // ký từng không hỏi thêm câu nào khi câu này bị bỏ.
+    function trialWall() {
+      _rc.anon = true; _rc.anonLeft = 0; renderRailMeter();
+      var _tq = text;
+      try {
+        sessionStorage.setItem('app_pending_ask', JSON.stringify({ q: _tq, t: Date.now() }));
+        var _ts = location.search;
+        localStorage.setItem('auth_return_to', location.pathname + (/[?&]auto=1\b/.test(_ts) ? _ts : (_ts ? _ts + '&auto=1' : '?auto=1')));
+      } catch (e) { /* ignore */ }
+      typing.innerHTML = ('<p>' + T('js.shellui.hoi-thay-can-tai-khoan', 'Hỏi Thầy cần có tài khoản.') + ' <a href="#" id="railSignupLink" style="color:var(--blue);font-weight:600">' + T('js.shellui.dang-ky-link', 'Đăng ký') + '</a> ' + T('js.shellui.de-hoi-tiep-cau-vua-roi', 'để hỏi tiếp — câu vừa rồi sẽ được trả lời ngay sau khi đăng ký.') + '</p>');
+      var _sl = document.getElementById('railSignupLink');
+      if (_sl) _sl.addEventListener('click', function (ev) { ev.preventDefault(); openAnonSignupModal(_tq); });
+      openAnonSignupModal(_tq);
+      streaming = false; setSend(true); messages.pop();
+    }
+    // Đã BIẾT là hết lượt (rail-status báo `anonTrialLeft: 0`, ví dụ khi
+    // `anon.rail_trial_turns=0`) ⇒ chặn NGAY, không hiện "đang gõ" rồi mới từ
+    // chối sau một vòng mạng (QC 16/12: trông như Thầy sắp trả lời rồi đòi đăng
+    // ký). Đã đăng nhập ở tab khác mà `_rc` còn cũ ⇒ để server quyết.
+    if (_rc.anon && _rc.anonLeft === 0 && !imgs.length && !(window.Auth && Auth.isLoggedIn && Auth.isLoggedIn())) { trialWall(); return; }
     streaming = true; setSend(false); renderSuggs();
 
     var acc = '';
@@ -5913,23 +5940,7 @@
         // phải cho họ thấy đăng ký đổi được gì.
         var _isTrial = false;
         try { var _ed = await res.clone().json(); _isTrial = _ed && _ed.code === 'anon_trial_exhausted'; } catch (e) { /* ignore */ }
-        if (_isTrial) {
-          _rc.anon = true; _rc.anonLeft = 0; renderRailMeter();
-          // GIỮ câu đang hỏi dở — cùng cơ chế nhánh đăng nhập bên dưới. Trước đây
-          // câu này bị bỏ: đăng ký xong (nhất là OAuth, tải lại trang) người ta
-          // phải tự gõ lại, và 45% người đăng ký không hỏi thêm câu nào.
-          var _tq = text;
-          try {
-            sessionStorage.setItem('app_pending_ask', JSON.stringify({ q: _tq, t: Date.now() }));
-            var _ts = location.search;
-            localStorage.setItem('auth_return_to', location.pathname + (/[?&]auto=1\b/.test(_ts) ? _ts : (_ts ? _ts + '&auto=1' : '?auto=1')));
-          } catch (e) { /* ignore */ }
-          typing.innerHTML = ('<p>' + T('js.shellui.hoi-thay-can-tai-khoan', 'Hỏi Thầy cần có tài khoản.') + ' <a href="#" id="railSignupLink" style="color:var(--blue);font-weight:600">' + T('js.shellui.dang-ky-link', 'Đăng ký') + '</a> ' + T('js.shellui.de-hoi-tiep-cau-vua-roi', 'để hỏi tiếp — câu vừa rồi sẽ được trả lời ngay sau khi đăng ký.') + '</p>');
-          var _sl = document.getElementById('railSignupLink');
-          if (_sl) _sl.addEventListener('click', function (ev) { ev.preventDefault(); openAnonSignupModal(_tq); });
-          openAnonSignupModal(_tq);
-          streaming = false; setSend(true); messages.pop(); return;
-        }
+        if (_isTrial) { trialWall(); return; }
         // Chưa đăng nhập → LƯU câu hỏi + đường quay lại (kèm ?auto=1 để tự lập
         // lại lá số) rồi mở đăng nhập. Email: đăng nhập tại chỗ → hỏi tiếp ngay.
         // OAuth: auth-callback đưa về đúng trang này, autoRun lập lại lá số,

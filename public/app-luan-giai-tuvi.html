@@ -160,7 +160,7 @@ window.SHELL_INTRO={key:'luan-giai-tuvi'};</script>
 <script src="/auth.js?v=13"></script>
 <script src="/tuvi-paywall.js?v=51"></script>
 <script src="/nav.js?v=51" data-icons-only></script>
-<script src="/shell.js?v=165"></script>
+<script src="/shell.js?v=166"></script>
 <script src="/tools-shared/shell-soft-nav.js?v=50"></script>
 <script src="/tools-shared/luan-giai-birth.js?v=1"></script>
 <script src="/tools-shared/i18n.js?v=10"></script>
@@ -260,6 +260,16 @@ function lgtShowChart(){
   chart.innerHTML=renderGrid(_st.ls,_st.fd);
   if(window.mountIcons) window.mountIcons(chart);
   panel.scrollIntoView({block:'start'});
+  // Báo lá số cho khung Hỏi Thầy — thiếu bước này thì rail ghi "Chưa có lá số nào", ô nhập khoá (QC 16/12).
+  try{
+    var f=_st.fdIn||{}, nm=f.hoten||'';
+    if(window.SHELL_INTRO&&Shell.dismissIntro) Shell.dismissIntro(window.SHELL_INTRO.key);
+    Shell.setContext({
+      birth:{day:f.ngay,month:f.thang,year:f.nam,hourBranch:f.gioIdx,hour:f.gioHour,minute:f.gioPhut,gender:f.gioitinh,name:nm||undefined,lich:f.lich,noiSinh:f.noiSinh},
+      label:'Luận giải '+(nm||'lá số')+' · '+f.ngay+'/'+f.thang+'/'+f.nam+' · năm '+_st.namxem,
+      greeting:'Lá số của **'+(nm||'bạn')+'** đã lập xong. Hỏi tôi để đào sâu một cung, hoặc mở bản luận 23 chương để đọc trọn.'
+    });
+  }catch(e){ if(window.console) console.error('[luan-giai-tuvi] setContext',e); }
 }
 // Đã có quyền với slug này chưa — cùng `action=check` mà `requireCredits` dùng. Chưa đăng nhập / hỏi hụt ⇒ false
 // (rơi về ô mời mở khoá; bấm vào đó `requireCredits` vẫn tự kiểm lại nên người đã mua KHÔNG bao giờ bị trừ hai lần).

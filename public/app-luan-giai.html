@@ -436,7 +436,7 @@ window.SHELL_INTRO={key:'luan-giai'};</script>
 <script src="/tools-shared/hook-facts.js?v=3"></script>
 <script src="/tools-shared/hook-layer.js?v=8"></script>
   <script src="/nav.js?v=51" data-icons-only></script>
-<script src="/shell.js?v=165"></script>
+<script src="/shell.js?v=166"></script>
 <script src="/tools-shared/shell-soft-nav.js?v=50"></script>
 <script src="/tools-shared/ai-loading-steps.js?v=11"></script>
 <script src="/tools-shared/phan-pool.js?v=1"></script>
@@ -734,11 +734,10 @@ async function doLuan(){
     Shell.setContext({
       birth:{day:dd,month:mm,year:yyyy,hourBranch:gioAmIdx,hour:hh,minute:pp,gender:gioitinh,name:name||undefined,lich:fdIn.lich,noiSinh:fdIn.noiSinh},
       label:_tvmbT('js.luangiai.luan-giai', 'Luận giải ')+(name||_tvmbT('js.luangiai.la-so', 'lá số'))+' · '+dd+'/'+mm+'/'+yyyy+_tvmbT('js.battu.nam', ' · năm ')+namxem,
-      // Đợt 0 (2026-09-24): "đã sẵn sàng" đọc như đã có bản ĐẦY ĐỦ, trong khi
-      // lúc này mới chỉ có phần 1 "Tổng Quan Lá Số" (FREE_PHAN=1) miễn phí,
-      // 12 cung còn lại vẫn khoá. Đổi rõ thành "bản xem trước" — khớp với
-      // renderLuan() thật sự đang khoá gì, tránh khách tưởng đã có bản đủ.
-      greeting:_tvmbT('js.luangiai.ban-xem-truoc-cua', 'Bản **xem trước** của **')+(name||_tvmbT('js.battu.ban', 'bạn'))+_tvmbT('js.luangiai.da-xong-phan-tong-quan-hoi', '** đã xong — phần tổng quan. Hỏi tôi để đào sâu, hoặc mở bản đầy đủ để đọc hết 12 cung, cách cục, tứ hóa.'),
+      // Không hứa "bản xem trước đã xong — phần tổng quan": từ 2026-12-07
+      // `preview.enabled` TẮT thì phần 1 cũng khoá, câu đó thành nói dối (QC
+      // hành trình mua 16/12). Câu dưới đúng ở CẢ hai trạng thái công tắc.
+      greeting:_tvmbT('js.luangiai.la-so-cua-da-lap-xong', 'Lá số của **')+(name||_tvmbT('js.battu.ban', 'bạn'))+_tvmbT('js.luangiai.da-lap-xong-mo-ban-day-du', '** đã lập xong. Hỏi tôi để đào sâu, hoặc mở bản luận giải đầy đủ để đọc 12 cung, cách cục, tứ hóa.'),
       chips:buildLuanChips(ls,namxem)
     });
     // Chia sẻ: TOÀN BỘ nội dung đang hiển thị trên màn hình (`liveText:true`
