@@ -11,7 +11,7 @@ const BASE = 'https://www.tuviminhbao.com';
 const CAN_NAMES = ['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
 const CHI_NAMES = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
 const MONTHS    = ['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12'];
-const VALID_YEARS = Array.from({ length: 51 }, (_, i) => 1960 + i); // 1960–2010
+const VALID_YEARS = Array.from({ length: 67 }, (_, i) => 1960 + i); // 1960–2026 — khớp 67 ô năm trên public/menh-kho.html
 
 function esc(s: unknown) {
   return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');

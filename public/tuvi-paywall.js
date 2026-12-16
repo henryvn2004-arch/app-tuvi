@@ -1204,10 +1204,22 @@ hr.tpw-div{border:none;border-top:1.5px solid #f0f0f0;margin:3px 0}
   // Cờ rail VNĐ (QR + MoMo) — hỏi `pay-methods` MỘT lần lúc nạp file, đọc đồng
   // bộ trong `_qrAmountFor`. Hỏi hụt ⇒ giữ `null` ⇒ coi như TẮT.
   let _vndRails = null;
+  // Dòng "Chuyển khoản (qua QR ngân hàng)" chép TĨNH trong ô chi phí của ~23
+  // trang tool (`.cb-pay`) — rail đang tắt mà vẫn hiện là hứa thứ không có
+  // (QC 16/12/2026). Ẩn mặc định, chỉ hiện khi server xác nhận cờ BẬT — cùng
+  // hướng an toàn với `_qrAmountFor`: ẩn nhầm còn PayPal, hiện nhầm là nói sai.
+  try {
+    const st = document.createElement('style');
+    st.textContent = 'html:not(.tvpw-vnd-on) .cb-pay>span:has(>[data-icon="qr-code"]){display:none}';
+    document.head.appendChild(st);
+  } catch (e) { /* không có DOM */ }
   try {
     fetch('/api/payment?action=pay-methods', { cache: 'no-store' })
       .then((r) => r.json())
-      .then((d) => { _vndRails = !!(d && d.bank); })
+      .then((d) => {
+        _vndRails = !!(d && d.bank);
+        if (_vndRails) document.documentElement.classList.add('tvpw-vnd-on');
+      })
       .catch(() => {});
   } catch (e) { /* không có fetch — để null (tắt) */ }
   function _checkMomoAvailable() {
