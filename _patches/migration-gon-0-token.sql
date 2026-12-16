@@ -93,15 +93,14 @@ commit;
 -- select tool_id, credits from tool_pricing where enabled and need_tags = 'mien-phi' and not coalesce(is_free,false) and credits > 0;
 --   Muốn miễn phí thật: update tool_pricing set is_free = true, credits = 0, updated_at = now() where tool_id in (...);
 
--- ── ROLLBACK ────────────────────────────────────────────────────────────────
+-- ── ROLLBACK (từ bảng chụp ở khối 0) ─────────────────────────────────────────
 -- begin;
--- -- (a) bật lại model (cẩn thận: mở lại đường đốt token):
--- update app_config set value = to_jsonb('on'::text) where key = 'llm.runtime';
--- -- các khoá khác: đặt lại giá trị cũ (đọc trước khi chạy file này!), vd:
--- -- update app_config set value = to_jsonb(true) where key = 'preview.enabled';
--- -- (b) bật lại tool:
--- update tool_pricing set enabled = true, updated_at = now() where tool_id in ( …danh sách khối (b)… );
--- -- (c) nhóm: chạy lại khối 2 của _patches/migration-tool-groups-10-nhom.sql (gán need_tags) rồi:
--- update tool_groups set enabled = true, updated_at = now() where key <> 'mien-phi';
--- update tool_groups set enabled = false, updated_at = now() where key = 'mien-phi';
+-- update app_config a set value = b.value from _bk_gon0token_app_config b where a.key = b.key;
+-- delete from app_config where key = 'llm.runtime' and key not in (select key from _bk_gon0token_app_config);
+--   ⚠️ xoá khoá llm.runtime vẫn = TẮT (fail-closed); muốn bật model phải đặt 'on'.
+-- update tool_pricing t set enabled = b.enabled, need_tags = b.need_tags, updated_at = now()
+--   from _bk_gon0token_tool_pricing b where t.tool_id = b.tool_id;
+-- update tool_groups g set enabled = b.enabled, updated_at = now() from _bk_gon0token_tool_groups b where g.key = b.key;
+-- update tool_groups set enabled = false, updated_at = now() where key = 'mien-phi'
+--   and key not in (select key from _bk_gon0token_tool_groups);
 -- commit;
