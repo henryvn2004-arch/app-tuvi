@@ -244,15 +244,35 @@ export async function zaloSendButtons(userId: string, text: string, buttons: Cha
   });
 }
 
-/** Tin tư vấn đính kèm ảnh (theo URL công khai). */
+/**
+ * Tin tư vấn đính kèm ảnh (theo URL công khai).
+ *
+ * ⚠️ Zalo tự tải URL ảnh với thời hạn ngắn; ảnh lá số (`/api/og/*`) render theo
+ * yêu cầu, lượt đầu chạy lạnh có thể quá hạn đó ⇒ `-201 image is invalid` (log
+ * Vercel 09–12/2026). Tự tải trước để CDN có sẵn bản cache, rồi mới gửi; vẫn
+ * -201 thì thử lại đúng một lần (lúc đó chắc chắn đã có cache).
+ */
 export async function zaloSendImage(userId: string, url: string, caption?: string): Promise<void> {
-  await postMessage(userId, {
+  try {
+    const warm = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(15_000) });
+    if (!warm.ok) console.error(`[zalo] làm nóng ảnh lỗi HTTP ${warm.status}`, url);
+    await warm.arrayBuffer().catch(() => undefined);
+  } catch (e) {
+    console.error('[zalo] làm nóng ảnh lỗi mạng', url, e);
+  }
+  const message = {
     ...(caption ? { text: caption.slice(0, MSG_LIMIT) } : {}),
     attachment: {
       type: 'template',
       payload: { template_type: 'media', elements: [{ media_type: 'image', url }] },
     },
-  });
+  };
+  try {
+    await postMessage(userId, message);
+  } catch (e) {
+    if (!(e instanceof Error) || !e.message.includes('error=-201')) throw e;
+    await postMessage(userId, message);
+  }
 }
 
 // ── Gửi FILE (PDF báo cáo) ──────────────────────────────────
