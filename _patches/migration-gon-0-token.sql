@@ -94,6 +94,9 @@ update public.tool_pricing
 update public.tool_groups set enabled = false, updated_at = now() where key not in ('ban-than', 'mien-phi');
 update public.tool_groups set enabled = true,  updated_at = now() where key = 'ban-than';
 
+-- ── (d) Chu Trình đã gộp vào Luận Giải: nhãn môn của thầy Tử Nguyên ──
+update public.master_profiles set discipline = 'Đại vận & vận hạn' where id = 'tu-nguyen';
+
 commit;
 
 -- ── Verify ──────────────────────────────────────────────────────────────────
