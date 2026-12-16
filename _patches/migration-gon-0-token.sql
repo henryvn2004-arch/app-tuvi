@@ -25,6 +25,16 @@
 
 begin;
 
+-- ── (0) Chụp trạng thái cũ để ROLLBACK đúng từng dòng (need_tags bị ghi đè ở khối c) ──
+create table if not exists public._bk_gon0token_app_config   as select key, value from public.app_config;
+create table if not exists public._bk_gon0token_tool_pricing as select tool_id, enabled, need_tags from public.tool_pricing;
+create table if not exists public._bk_gon0token_tool_groups  as select key, enabled from public.tool_groups;
+alter table public._bk_gon0token_app_config   enable row level security;
+alter table public._bk_gon0token_tool_pricing enable row level security;
+alter table public._bk_gon0token_tool_groups  enable row level security;
+revoke all on public._bk_gon0token_app_config, public._bk_gon0token_tool_pricing, public._bk_gon0token_tool_groups
+  from public, anon, authenticated;
+
 -- ── (a) Công tắc ────────────────────────────────────────────────────────────
 insert into public.app_config (key, value, note) values
   ('llm.runtime',                 to_jsonb('off'::text), 'Cong tac tong goi model luc chay. ''on'' = bat; moi gia tri khac/thieu khoa = TAT (fail-closed). lib/llm/runtime.ts'),
