@@ -29,6 +29,7 @@ Luật rút ra từ các mục này đã được cô đọng lên `CLAUDE.md`. 
 
 | # | tháng | file | mục |
 |---:|---|---|---|
+| 1 | 2026-12 | `2026-12.md` | 🩺 Vá theo QC 16/12: /mcp timeout = luồng `subscriptions/listen` treo (abort 50s) · Mệnh Khố 2011–2026 hết 404 · "còn thiếu" khớp số nạp lẻ · ẩn dòng QR khi rail VNĐ tắt · Zalo làm nóng ảnh + thử lại · 404 tiếng Việt |
 | 1 | 2026-12 | `2026-12.md` | 🗺️ Sitemap kho: tệp phần 2 dùng đường dẫn sạch `/sitemap-<mục>-<p>.xml` (GSC từ chối nộp tay `?p=`), rewrite về `?p=`, `duongTepSitemap` một nguồn, phép thử + red-team |
 | 1 | 2026-12 | `2026-12.md` | 🏷️ Luận Giải Tử Vi: thêm dòng "lá số đã mua, mở lại không tính thêm" dưới ô giá (thử thật: mở lại không trừ lần hai, nhưng nút vẫn ghi "Tốn 190 Lượng" dễ hiểu nhầm) |
 | 1 | 2026-12 | `2026-12.md` | 📄 Luận Giải Tử Vi: PDF + gửi PDF qua email cho người ĐÃ MUA (soạn lại bằng composer, `hasAnySlugAccess` chính xác, không trừ tiền; email công tắc `luan_giai_tuvi.email_pdf` mặc định TẮT, chống trùng theo user+slug); `renderLuanGiaiPdf` thêm `title?`; `next.config` đóng font+composer cho 2 route mới |
