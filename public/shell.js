@@ -563,6 +563,9 @@
           '<a class="sbn-item" href="' + H('/contact.html') + '">' + svg('message-circle') + '<span class="sbn-tx">' + T('js.shell.ho-tro', 'Hỗ trợ') + '</span></a>' +
           // Mặc định ẨN — khách chưa đăng nhập thấy "Đăng xuất" là bịa ra một
           // hành động không có thật. `paintAuth()` tự hiện khi có session.
+          // Khách ẩn danh (phiên Supabase is_anonymous): hiện "Đăng nhập" để mở
+          // đúng luồng có sẵn cho người ĐÃ có tài khoản; không có "Đăng xuất".
+          '<button class="sbn-item" type="button" data-act="login" id="sbLogin" style="display:none">' + svg('door-open') + '<span class="sbn-tx">' + T('js.auth.dang-nhap', 'Đăng nhập') + '</span></button>' +
           '<a class="sbn-item danger" href="#" data-act="signout" id="sbSignout" style="display:none">' + svg('door-open') + '<span class="sbn-tx">' + T('js.shell.dang-xuat', 'Đăng xuất') + '</span></a>' +
         '</div>' +
         '<div class="sbn-lang" data-lang-switcher data-dir="up" hidden></div>' +
@@ -622,6 +625,10 @@
         menu.hidden = !menu.hidden; me.setAttribute('aria-expanded', String(!menu.hidden));
       } else if (k === 'theme') {
         toggleTheme(); menu.hidden = true;
+      } else if (k === 'login') {
+        // Khách ẩn danh: Auth.require() bỏ qua modal khi đã có session, nên gọi thẳng.
+        e.preventDefault(); menu.hidden = true;
+        if (window.showAuthModal) window.showAuthModal(null, 'signin');
       } else if (k === 'signout') {
         e.preventDefault();
         try { window.Auth && Auth.signOut && Auth.signOut(); } catch (err) { /* ignore */ }
@@ -4599,7 +4606,7 @@
   // lúc mở (y hệt cả 4 trang thật — không trang nào gọi lại setContext() sau
   // khi có kết quả), streamed text ở lại trong lịch sử chat làm "kết quả".
   function runTuongMatSSE(chat, toolId, opts) {
-    ensureScripts(['/auth.js?v=13', '/tuvi-paywall.js?v=51'], function (err) {
+    ensureScripts(['/auth.js?v=14', '/tuvi-paywall.js?v=51'], function (err) {
       if (err || typeof TuviPaywall === 'undefined') { inlineErrorBubble(chat, T('js.shellui.khong-nap-duoc-cong-thanh-toan', 'không nạp được cổng thanh toán.')); return; }
       Shell.setContext({ toolId: toolId, label: opts.label, placeholder: opts.placeholder, greeting: opts.greeting, chips: opts.chips });
       var bubble = inlPhotoBubble(chat, '<p>' + esc(opts.uploadHint) + '</p>', '', T('js.shellui.phan-tich', 'Phân tích →'), function (photo, bubbleEl, showErr) {
@@ -4672,7 +4679,7 @@
   // /api/tuong-mat, kết quả JSON. Trang thật gọi LẠI Shell.setContext() sau
   // khi có kết quả (label/greeting/chips theo đúng response) — replay y hệt.
   function runTuongMatJSON(chat, toolId, opts) {
-    ensureScripts(['/auth.js?v=13', '/tuvi-paywall.js?v=51'], function (err) {
+    ensureScripts(['/auth.js?v=14', '/tuvi-paywall.js?v=51'], function (err) {
       if (err || typeof TuviPaywall === 'undefined') { inlineErrorBubble(chat, T('js.shellui.khong-nap-duoc-cong-thanh-toan', 'không nạp được cổng thanh toán.')); return; }
       Shell.setContext({ toolId: toolId, label: opts.label, placeholder: opts.placeholder, greeting: opts.greeting, chips: opts.chips });
       var bubble = inlPhotoBubble(chat, '<p>' + esc(opts.uploadHint) + '</p>', opts.extraFieldsHtml || '', T('js.shellui.phan-tich', 'Phân tích →'), function (photo, bubbleEl, showErr) {
@@ -4793,7 +4800,7 @@
   // 'bat-trach' (bước 17), không chép công thức lần hai.
   var DOOR_DIR_OPTS = [['S', T('js.shellui.huong-nam', 'Nam')], ['N', T('js.shellui.huong-bac', 'Bắc')], ['E', T('js.shellui.huong-dong', 'Đông')], ['W', T('js.shellui.huong-tay', 'Tây')], ['SE', T('js.shellui.huong-dong-nam', 'Đông Nam')], ['SW', T('js.shellui.huong-tay-nam', 'Tây Nam')], ['NE', T('js.shellui.huong-dong-bac', 'Đông Bắc')], ['NW', T('js.shellui.huong-tay-bac', 'Tây Bắc')]];
   function runPhongThuyPhoto(chat, toolId, opts) {
-    ensureScripts(['/auth.js?v=13', '/tuvi-paywall.js?v=51', '/tools-shared/bat-trach.js?v=3'], function (err) {
+    ensureScripts(['/auth.js?v=14', '/tuvi-paywall.js?v=51', '/tools-shared/bat-trach.js?v=3'], function (err) {
       if (err || typeof TuviPaywall === 'undefined' || typeof BatTrachTool === 'undefined') { inlineErrorBubble(chat, T('js.shellui.khong-nap-duoc-cong-thanh-toan', 'không nạp được cổng thanh toán.')); return; }
       Shell.setContext({ toolId: toolId, label: opts.label, placeholder: opts.placeholder, greeting: opts.greeting, chips: opts.chips });
       var extraOpts = opts.extraOptions.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('');
@@ -4904,7 +4911,7 @@
   // được 3/6 trục Cốt/Nhục/Thế — không phải suy diễn, chính trang thật cũng
   // chỉ đo được ngần đó khi người dùng chọn nhánh ảnh thay vì ký sống).
   function runButTuong(chat, toolId) {
-    ensureScripts(['/auth.js?v=13', '/tuvi-paywall.js?v=51', '/tools-shared/but-tuong.js'], function (err) {
+    ensureScripts(['/auth.js?v=14', '/tuvi-paywall.js?v=51', '/tools-shared/but-tuong.js'], function (err) {
       if (err || typeof TuviPaywall === 'undefined' || typeof BuTuongTool === 'undefined') { inlineErrorBubble(chat, T('js.shellui.khong-nap-duoc-cong-thanh-toan', 'không nạp được cổng thanh toán.')); return; }
       Shell.setContext({
         toolId: toolId, label: T('js.shellui.but-tuong', 'Bút Tướng'), placeholder: T('js.shellui.hoi-thay-ve-but-tuong', 'Hỏi thầy về bút tướng…'),
@@ -4953,7 +4960,7 @@
   // ── Trả phí KHÔNG cần ảnh (mau-sac-hop-menh/trang-phuc-theo-ngay) — vẫn
   // qua requireCredits(), chỉ khác chỗ input là field chứ không phải ảnh.
   function runMauSacHopMenh(chat, toolId) {
-    ensureScripts(['/auth.js?v=13', '/tuvi-paywall.js?v=51', '/tools-shared/bat-trach.js?v=3'], function (err) {
+    ensureScripts(['/auth.js?v=14', '/tuvi-paywall.js?v=51', '/tools-shared/bat-trach.js?v=3'], function (err) {
       if (err || typeof TuviPaywall === 'undefined' || typeof BatTrachTool === 'undefined') { inlineErrorBubble(chat, T('js.shellui.khong-nap-duoc-cong-thanh-toan', 'không nạp được cổng thanh toán.')); return; }
       Shell.setContext({
         toolId: toolId, label: T('js.paywall.mau-sac-hop-menh', 'Màu Sắc Hợp Mệnh'), placeholder: T('js.shellui.hoi-thay-ve-mau-sac-hop', 'Hỏi thầy về màu sắc hợp mệnh…'),
@@ -5019,7 +5026,7 @@
     return { text: T('js.shellui.menh-khac-ngay-ngay-trung-binh', 'Mệnh khắc Ngày — ngày trung bình, cẩn thận') };
   }
   function runTrangPhucTheoNgay(chat, toolId) {
-    ensureScripts(['/auth.js?v=13', '/tuvi-paywall.js?v=51'], function (err) {
+    ensureScripts(['/auth.js?v=14', '/tuvi-paywall.js?v=51'], function (err) {
       if (err || typeof TuviPaywall === 'undefined') { inlineErrorBubble(chat, T('js.shellui.khong-nap-duoc-cong-thanh-toan', 'không nạp được cổng thanh toán.')); return; }
       Shell.setContext({
         toolId: toolId, label: T('js.paywall.trang-phuc-theo-ngay', 'Trang Phục Theo Ngày'), placeholder: T('js.shellui.hoi-thay-ve-trang-phuc-theo', 'Hỏi thầy về trang phục theo ngày…'),
@@ -6495,8 +6502,13 @@
       // Đợt 0 (2026-09-24): "Đăng xuất" chỉ hiện khi CÓ session thật — mặc
       // định ẩn ở markup (renderSidebar), tự hiện/ẩn lại mỗi lượt paintAuth()
       // chạy (login xong, hoặc session đổi qua interval ở boot()).
+      // Khách ẩn danh: KHÔNG có "Đăng xuất" (không có tài khoản để thoát) mà có
+      // "Đăng nhập" cho người đã có tài khoản.
+      var anon = !!(s && s.user && s.user.is_anonymous);
       var so = document.getElementById('sbSignout');
-      if (so) so.style.display = (s && s.user) ? '' : 'none';
+      if (so) so.style.display = (s && s.user && !anon) ? '' : 'none';
+      var li = document.getElementById('sbLogin');
+      if (li) li.style.display = anon ? '' : 'none';
       paintSidebarBalance();
     } catch (e) { /* ignore */ }
   }
