@@ -34,7 +34,7 @@
     e.preventDefault();
     deferredPrompt = e;
     if (visits >= 2 || state.completedLaso) {
-      showInstallBanner();
+      whenFree(showInstallBanner);
     }
   });
 
@@ -42,9 +42,21 @@
   window.triggerPwaInstall = function () {
     var s = getState();
     setState(Object.assign({}, s, { completedLaso: true }));
-    if (deferredPrompt) showInstallBanner();
-    else if (isIosSafari()) showIosBanner();
+    if (deferredPrompt) whenFree(showInstallBanner);
+    else if (isIosSafari()) whenFree(showIosBanner);
   };
+
+  // Một lớp nổi mỗi lúc (QC 16/12): cùng hàm với public/i18n.js (file tách riêng nên chép ngắn).
+  function floatBusy() {
+    var m = document.getElementById('auth-modal');
+    return !!document.querySelector('[data-float-layer],.sh-topup-modal') || !!(m && m.style.display !== 'none' && m.offsetParent !== null);
+  }
+  function whenFree(fn) {
+    if (!floatBusy()) { fn(); return; }
+    var n = 0, t = setInterval(function () {
+      if (!floatBusy()) { clearInterval(t); fn(); } else if (++n > 120) clearInterval(t);
+    }, 1000);
+  }
 
   function isIosSafari() {
     var ua = navigator.userAgent;
@@ -62,6 +74,7 @@
     if (document.getElementById('pwa-banner')) return;
     var banner = document.createElement('div');
     banner.id = 'pwa-banner';
+    banner.setAttribute('data-float-layer', 'install');
     // Đứng TRÊN tabbar của app-shell (fixed đáy, z 49) — bottom:0 thì che kín
     // 5 tab cho tới khi khách tự tìm nút ×. +16px cho nút Chat nổi lòi lên.
     var tb = document.querySelector('.tabbar');
@@ -94,6 +107,7 @@
     if (document.getElementById('pwa-banner')) return;
     var banner = document.createElement('div');
     banner.id = 'pwa-banner';
+    banner.setAttribute('data-float-layer', 'install');
     // Đứng TRÊN tabbar của app-shell (fixed đáy, z 49) — bottom:0 thì che kín
     // 5 tab cho tới khi khách tự tìm nút ×. +16px cho nút Chat nổi lòi lên.
     var tb = document.querySelector('.tabbar');
@@ -115,9 +129,9 @@
   // iOS: hiện khi visit ≥2 (không cần beforeinstallprompt)
   if (isIosSafari() && visits >= 2) {
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function () { setTimeout(showIosBanner, 2000); });
+      document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { whenFree(showIosBanner); }, 2000); });
     } else {
-      setTimeout(showIosBanner, 2000);
+      setTimeout(function () { whenFree(showIosBanner); }, 2000);
     }
   }
 })();

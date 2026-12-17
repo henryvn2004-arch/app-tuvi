@@ -22,6 +22,8 @@ import { ORG_ID } from '@/lib/seo/entity';
 import { fetchThayCard, seoAsk } from '@/lib/seo/ask-box';
 import { celebPhoto } from '@/lib/celeb/photo';
 import { parseKeyT1 } from '@/lib/celeb/lunar-key';
+import { asciiSlug } from '@/lib/kho/slug.mjs';
+import { danhMuc } from '@/lib/nghiem-chung/store';
 
 const SB_URL = process.env.SUPABASE_URL!;
 const SB_KEY = process.env.SUPABASE_SERVICE_KEY!;
@@ -130,6 +132,18 @@ export async function GET(
     ? `Có ${tong} người nổi tiếng được ghi nhận sinh ngày ${d}/${m} (mọi năm), trong đó nổi bật nhất là ${top3.join(', ')}. Người sinh ngày này thuộc cung hoàng đạo ${cung} theo chiêm tinh phương Tây.`
     : `Chưa có dữ liệu người nổi tiếng sinh ngày ${d}/${m} trong kho. Người sinh ngày này thuộc cung hoàng đạo ${cung} theo chiêm tinh phương Tây.`;
 
+  // Người đã có trang hồ sơ trong site (Nghiệm Chứng / Xác Định Giờ Sinh, chỉ trang ĐÃ index) thì thẻ dẫn vào
+  // đó thay vì ra Wikipedia (QC 16/12: 201 khách/tháng, 0 người chạy công cụ). Khớp theo slug ASCII của tên
+  // VÀ năm sinh — trùng tên khác năm thì KHÔNG nối. Đọc danh mục hỏng ⇒ mọi thẻ giữ link ngoài như cũ.
+  const hoSo = new Map<string, string>();
+  try {
+    for (const x of await danhMuc()) {
+      if (x.indexed) hoSo.set(`${x.slug}|${x.namSinh}`, `/${x.gioDoan ? 'xac-dinh-gio-sinh' : 'nghiem-chung'}/${x.slug}`);
+    }
+  } catch (e) {
+    console.error('[thu-vien/ngay-sinh] danhMuc', e);
+  }
+
   const cards = rows
     .map((r) => {
       const anh = anhCho(r);
@@ -139,7 +153,8 @@ export async function GET(
         ? `<img class="pp-img" src="${esc(anh.url)}" alt="${esc(r.name)}" loading="lazy" width="120" height="120">`
         : `<div class="pp-img pp-img-ph">${esc(r.name.slice(0, 1))}</div>`;
       const al = parseKeyT1(r.key_t1);
-      return `<a class="pp-card" href="${esc(r.wiki_url || trangAnh || '#')}" target="_blank" rel="noopener nofollow">
+      const trong = hoSo.get(`${asciiSlug(r.name)}|${year}`);
+      return `<a class="pp-card" href="${esc(trong || r.wiki_url || trangAnh || '#')}"${trong ? '' : ' target="_blank" rel="noopener nofollow"'}>
         ${anhTag}
         <div class="pp-name">${esc(r.name)}</div>
         <div class="pp-meta">${[r.occupation, r.country, year].filter(Boolean).map(esc).join(' · ')}</div>
@@ -280,6 +295,11 @@ body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);min-hei
 .faq-item{margin-bottom:16px}
 .faq-q{font-size:14.5px;font-weight:600;color:var(--navy);margin-bottom:5px}
 .faq-a{font-size:14px;color:var(--text-mid);line-height:1.6}
+.cta-laso{margin-top:32px;padding:22px 24px;background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;text-align:center}
+.cta-laso p{font-family:var(--serif);font-size:17px;color:var(--navy);font-weight:600;margin-bottom:6px}
+.cta-laso span{display:block;font-size:13.5px;color:var(--text-mid);margin-bottom:14px}
+.cta-laso a{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:12px 26px;border-radius:8px}
+.cta-laso a:hover{background:var(--gold)}
 .day-nav{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:24px;border-top:1px solid var(--border-lt)}
 .day-nav a{font-size:13px;color:var(--navy);text-decoration:none;font-weight:600}
 .day-nav a:hover{color:var(--gold)}
@@ -289,7 +309,7 @@ ${ask.css}
 <script src="/auth.js?v=13"></script>
 </head><body>
 <div id="nav-ph" style="height:60px;background:#FBFAF6"></div>
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=51" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=53" defer></script>
 <div class="bc">
   <a href="/">Trang Chủ</a><span>›</span>
   <a href="/thu-vien">Thư Viện</a><span>›</span>
@@ -308,6 +328,11 @@ ${ask.css}
   <div class="faq-wrap">
     <h2 class="faq-title">Câu Hỏi Thường Gặp</h2>
     ${faqs.map((f) => `<div class="faq-item"><div class="faq-q">${esc(f.q)}</div><div class="faq-a">${esc(f.a)}</div></div>`).join('')}
+  </div>
+  <div class="cta-laso" id="lap-la-so">
+    <p>Bạn sinh ngày ${d}/${m}? Lập lá số của chính bạn</p>
+    <span>Cùng ngày dương lịch chưa là cùng lá số — nhập đủ năm và giờ sinh để thấy cung Mệnh, sao chiếu và vận hạn của riêng bạn.</span>
+    <a href="/app/luan-giai-tuvi" data-cta="lap-la-so">Lập lá số của bạn</a>
   </div>
   <div class="day-nav">
     <a href="${hubUrl}/${prevNgay}">← Ngày trước</a>

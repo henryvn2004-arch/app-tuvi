@@ -276,7 +276,7 @@ ${ASK_CSS}
   </div>
 </div>
 ${ask.bar}
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=51" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=53" defer></script>
 ${ASK_SCRIPT}
 </body></html>`;
 }
@@ -399,7 +399,7 @@ ${commonHead}
 <div id="nav-ph" style="height:60px;background:#FBFAF6"></div>
 ${bcHTML}
 ${chuaDich}${L === 'vi' ? row.rendered_html : `<div lang="vi">${row.rendered_html}</div>`}
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=51" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=53" defer></script>
 </body></html>`;
   }
   const luanGiai: Record<string,string> = ((dich ? ctx.luan : row.luan_giai) as Record<string,string>) || {};
@@ -415,7 +415,7 @@ ${commonHead}
 ${bcHTML}
 <h1>${title}</h1>
 ${chuaDich}<div${L !== 'vi' && !dich ? ' lang="vi"' : ''}>${bodyHTML}</div>
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=51" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=53" defer></script>
 </body></html>`;
 }
 
@@ -1670,8 +1670,8 @@ a.sao-link:hover{opacity:1;border-bottom-style:solid}
 .s24b p{font-size:13px;color:var(--text-mid);line-height:1.75;margin-bottom:10px}
 .s24b p:last-child{margin-bottom:0}
 .s24b strong{color:var(--navy)}
-.laso-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);border:2px solid #555;background:#555;gap:1px;position:relative}
-.cung-cell{border:1px solid #888;padding:8px 7px 26px;min-height:150px;position:relative;display:flex;flex-direction:column;background:#F7F7F7;overflow:hidden}
+.laso-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,1fr);border:2px solid #555;background:#555;gap:1px;position:relative}
+.cung-cell{min-width:0;border:1px solid #888;padding:8px 7px 26px;min-height:150px;position:relative;display:flex;flex-direction:column;background:#F7F7F7;overflow:hidden}
 .cung-cell.is-menh{border:2px solid #7C6942;background:#FFFDF7}
 .cung-cell.cur-van{outline:2px solid #7FA7A3;outline-offset:-2px}
 .cung-empty{background:#f8f8f8;min-height:150px}
@@ -1781,10 +1781,10 @@ ${relatedArticles.length ? `<div style="background:#F9F4EB;border-top:2px solid 
 </div>` : ''}
 ${relatedHTML}
 ${ask.bar}
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=51" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=53" defer></script>
 ${ASK_SCRIPT}
 <script src="/share.js" defer></script>
-<script src="/pwa-push.js?v=3" defer></script>
+<script src="/pwa-push.js?v=4" defer></script>
 <script>
 window.addEventListener('load', function () {
   if (window.ShareButtons) {
