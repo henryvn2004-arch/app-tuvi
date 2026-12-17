@@ -14,6 +14,14 @@
     document.head.appendChild(i18nS);
   }
 
+  // Chế độ bán bản luận giải (app_config 'storefront.reading_mode'): file này tự hỏi /api/storefront và chỉ làm việc khi bật.
+  // Nạp ở ĐÂY vì nav.js có mặt trên mọi trang (kể cả `data-icons-only`). Nguồn: lib/config/storefront.ts.
+  if (!window.__SF && !document.querySelector('script[src^="/storefront.js"]')) {
+    var sfS = document.createElement('script');
+    sfS.src = '/storefront.js?v=1';
+    document.head.appendChild(sfS);
+  }
+
   // Auto-generated from lucide-static v1.16.0 — 88 icons
   var ICONS = {
     'alert-triangle': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>',
@@ -457,7 +465,7 @@
   // Thay vì đẻ bảng icon thứ hai trong shell.js (28 icon, tên khác hẳn, thiếu
   // 11/15 icon cần dùng — đúng cái "hai bảng trôi khỏi nhau" đã cảnh báo),
   // mấy trang đó nạp CHÍNH file này kèm `data-icons-only`:
-  //     <script src="/nav.js?v=53" data-icons-only></script>
+  //     <script src="/nav.js?v=54" data-icons-only></script>
   // Lúc đó nav.js CHỈ cấp ICONS/iconHtml/mountIcons/EMOJI_TO_ICON + CSS icon,
   // rồi dừng — KHÔNG dựng thanh nav, KHÔNG chèn GA4, KHÔNG chèn conversion.js,
   // KHÔNG chèn auth.js. Một nguồn icon duy nhất cho cả site.

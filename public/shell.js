@@ -450,7 +450,7 @@
       if (!el) {
         el = document.createElement('script');
         el.id = '_tvmb_prices_js';
-        el.src = '/tool-prices.js?v=12';
+        el.src = '/tool-prices.js?v=13';
         document.head.appendChild(el);
       }
       el.addEventListener('load', function () { resolve(); });
@@ -4615,7 +4615,7 @@
   // KHÔNG hỏi xác nhận trước khi trừ khi đủ số dư — giá trên nút là lần DUY
   // NHẤT khách thấy số trước khi bị trừ, không phải chi tiết trang trí.
   function paidBtnPrice(product, bubbleEl, baseLabel) {
-    ensureScripts(['/tool-prices.js?v=12'], function () {
+    ensureScripts(['/tool-prices.js?v=13'], function () {
       if (typeof window.ToolPrices === 'undefined' || !window.ToolPrices.load) return;
       window.ToolPrices.load().then(function () {
         var cost = window.ToolPrices.get(product);
@@ -4633,7 +4633,7 @@
   // lúc mở (y hệt cả 4 trang thật — không trang nào gọi lại setContext() sau
   // khi có kết quả), streamed text ở lại trong lịch sử chat làm "kết quả".
   function runTuongMatSSE(chat, toolId, opts) {
-    ensureScripts(['/auth.js?v=14', '/tuvi-paywall.js?v=52'], function (err) {
+    ensureScripts(['/auth.js?v=14', '/tuvi-paywall.js?v=53'], function (err) {
       if (err || typeof TuviPaywall === 'undefined') { inlineErrorBubble(chat, T('js.shellui.khong-nap-duoc-cong-thanh-toan', 'không nạp được cổng thanh toán.')); return; }
       Shell.setContext({ toolId: toolId, label: opts.label, placeholder: opts.placeholder, greeting: opts.greeting, chips: opts.chips });
       var bubble = inlPhotoBubble(chat, '<p>' + esc(opts.uploadHint) + '</p>', '', T('js.shellui.phan-tich', 'Phân tích →'), function (photo, bubbleEl, showErr) {
@@ -4706,7 +4706,7 @@
   // /api/tuong-mat, kết quả JSON. Trang thật gọi LẠI Shell.setContext() sau
   // khi có kết quả (label/greeting/chips theo đúng response) — replay y hệt.
   function runTuongMatJSON(chat, toolId, opts) {
-    ensureScripts(['/auth.js?v=14', '/tuvi-paywall.js?v=52'], function (err) {
+    ensureScripts(['/auth.js?v=14', '/tuvi-paywall.js?v=53'], function (err) {
       if (err || typeof TuviPaywall === 'undefined') { inlineErrorBubble(chat, T('js.shellui.khong-nap-duoc-cong-thanh-toan', 'không nạp được cổng thanh toán.')); return; }
       Shell.setContext({ toolId: toolId, label: opts.label, placeholder: opts.placeholder, greeting: opts.greeting, chips: opts.chips });
       var bubble = inlPhotoBubble(chat, '<p>' + esc(opts.uploadHint) + '</p>', opts.extraFieldsHtml || '', T('js.shellui.phan-tich', 'Phân tích →'), function (photo, bubbleEl, showErr) {
@@ -4827,7 +4827,7 @@
   // 'bat-trach' (bước 17), không chép công thức lần hai.
   var DOOR_DIR_OPTS = [['S', T('js.shellui.huong-nam', 'Nam')], ['N', T('js.shellui.huong-bac', 'Bắc')], ['E', T('js.shellui.huong-dong', 'Đông')], ['W', T('js.shellui.huong-tay', 'Tây')], ['SE', T('js.shellui.huong-dong-nam', 'Đông Nam')], ['SW', T('js.shellui.huong-tay-nam', 'Tây Nam')], ['NE', T('js.shellui.huong-dong-bac', 'Đông Bắc')], ['NW', T('js.shellui.huong-tay-bac', 'Tây Bắc')]];
   function runPhongThuyPhoto(chat, toolId, opts) {
-    ensureScripts(['/auth.js?v=14', '/tuvi-paywall.js?v=52', '/tools-shared/bat-trach.js?v=3'], function (err) {
+    ensureScripts(['/auth.js?v=14', '/tuvi-paywall.js?v=53', '/tools-shared/bat-trach.js?v=3'], function (err) {
       if (err || typeof TuviPaywall === 'undefined' || typeof BatTrachTool === 'undefined') { inlineErrorBubble(chat, T('js.shellui.khong-nap-duoc-cong-thanh-toan', 'không nạp được cổng thanh toán.')); return; }
       Shell.setContext({ toolId: toolId, label: opts.label, placeholder: opts.placeholder, greeting: opts.greeting, chips: opts.chips });
       var extraOpts = opts.extraOptions.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('');
@@ -4938,7 +4938,7 @@
   // được 3/6 trục Cốt/Nhục/Thế — không phải suy diễn, chính trang thật cũng
   // chỉ đo được ngần đó khi người dùng chọn nhánh ảnh thay vì ký sống).
   function runButTuong(chat, toolId) {
-    ensureScripts(['/auth.js?v=14', '/tuvi-paywall.js?v=52', '/tools-shared/but-tuong.js'], function (err) {
+    ensureScripts(['/auth.js?v=14', '/tuvi-paywall.js?v=53', '/tools-shared/but-tuong.js'], function (err) {
       if (err || typeof TuviPaywall === 'undefined' || typeof BuTuongTool === 'undefined') { inlineErrorBubble(chat, T('js.shellui.khong-nap-duoc-cong-thanh-toan', 'không nạp được cổng thanh toán.')); return; }
       Shell.setContext({
         toolId: toolId, label: T('js.shellui.but-tuong', 'Bút Tướng'), placeholder: T('js.shellui.hoi-thay-ve-but-tuong', 'Hỏi thầy về bút tướng…'),
@@ -4987,7 +4987,7 @@
   // ── Trả phí KHÔNG cần ảnh (mau-sac-hop-menh/trang-phuc-theo-ngay) — vẫn
   // qua requireCredits(), chỉ khác chỗ input là field chứ không phải ảnh.
   function runMauSacHopMenh(chat, toolId) {
-    ensureScripts(['/auth.js?v=14', '/tuvi-paywall.js?v=52', '/tools-shared/bat-trach.js?v=3'], function (err) {
+    ensureScripts(['/auth.js?v=14', '/tuvi-paywall.js?v=53', '/tools-shared/bat-trach.js?v=3'], function (err) {
       if (err || typeof TuviPaywall === 'undefined' || typeof BatTrachTool === 'undefined') { inlineErrorBubble(chat, T('js.shellui.khong-nap-duoc-cong-thanh-toan', 'không nạp được cổng thanh toán.')); return; }
       Shell.setContext({
         toolId: toolId, label: T('js.paywall.mau-sac-hop-menh', 'Màu Sắc Hợp Mệnh'), placeholder: T('js.shellui.hoi-thay-ve-mau-sac-hop', 'Hỏi thầy về màu sắc hợp mệnh…'),
@@ -5053,7 +5053,7 @@
     return { text: T('js.shellui.menh-khac-ngay-ngay-trung-binh', 'Mệnh khắc Ngày — ngày trung bình, cẩn thận') };
   }
   function runTrangPhucTheoNgay(chat, toolId) {
-    ensureScripts(['/auth.js?v=14', '/tuvi-paywall.js?v=52'], function (err) {
+    ensureScripts(['/auth.js?v=14', '/tuvi-paywall.js?v=53'], function (err) {
       if (err || typeof TuviPaywall === 'undefined') { inlineErrorBubble(chat, T('js.shellui.khong-nap-duoc-cong-thanh-toan', 'không nạp được cổng thanh toán.')); return; }
       Shell.setContext({
         toolId: toolId, label: T('js.paywall.trang-phuc-theo-ngay', 'Trang Phục Theo Ngày'), placeholder: T('js.shellui.hoi-thay-ve-trang-phuc-theo', 'Hỏi thầy về trang phục theo ngày…'),

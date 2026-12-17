@@ -136,7 +136,7 @@
           <div class="lgt-chartbox chart-wrap" id="lgtChart"></div>
           <div class="lgt-jump" id="lgtJump"></div>
           <div id="lgtBody"></div>
-          <p class="lgt-note" id="lgtPaidNote">Lượt này đã được ghi nhận vào tài khoản của bạn — mở lại cùng lá số và năm luận không bị trừ Lượng lần nữa. Muốn hỏi sâu hơn một điều trong bản luận, hãy hỏi Thầy ở khung chat bên phải.</p>
+          <p class="lgt-note" id="lgtPaidNote">Lượt này đã được ghi nhận vào tài khoản của bạn — mở lại cùng lá số và năm luận sẽ không bị tính thêm.</p>
         </div>
       </div>
     </div>
@@ -158,8 +158,8 @@ window.SHELL_INTRO={key:'luan-giai-tuvi'};</script>
 <script src="/tuvi-form.js?v=16"></script>
 <script src="/tools-shared/nam-luan-select.js?v=1"></script>
 <script src="/auth.js?v=14"></script>
-<script src="/tuvi-paywall.js?v=52"></script>
-<script src="/nav.js?v=53" data-icons-only></script>
+<script src="/tuvi-paywall.js?v=53"></script>
+<script src="/nav.js?v=54" data-icons-only></script>
 <script src="/shell.js?v=168"></script>
 <script src="/tools-shared/shell-soft-nav.js?v=50"></script>
 <script src="/tools-shared/luan-giai-birth.js?v=1"></script>
@@ -330,8 +330,8 @@ async function lgtOpen(){
     var d=null; try{ d=await r.json(); }catch(e){ d=null; }
     if(!r.ok||!d||!d.chapters){
       var msg=(d&&(d.error||d.message))||'Chưa dựng được bản luận cho lá số này.';
-      if(d&&d.refunded) msg+=' Lượng của lượt này đã được hoàn lại vào ví của bạn.';
-      else if(r.status>=500) msg+=' Nếu Lượng bị trừ, hệ thống sẽ hoàn lại — bạn có thể thử lại sau ít phút.';
+      if(d&&d.refunded) msg+=' Khoản thanh toán của lượt này đã được hoàn lại vào tài khoản của bạn.';
+      else if(r.status>=500) msg+=' Nếu bạn đã bị tính phí, hệ thống sẽ hoàn lại — bạn có thể thử lại sau ít phút.';
       body.innerHTML='<div class="lgt-err">'+esc(msg)+'</div>';
       return;
     }
@@ -340,7 +340,7 @@ async function lgtOpen(){
     lgtProbeMail();
   }catch(e){
     if(window.console) console.error(e);
-    body.innerHTML='<div class="lgt-err">Mất kết nối khi dựng bản luận. Nếu Lượng bị trừ, hệ thống sẽ hoàn lại — hãy thử lại sau ít phút.</div>';
+    body.innerHTML='<div class="lgt-err">Mất kết nối khi dựng bản luận. Nếu bạn đã bị tính phí, hệ thống sẽ hoàn lại — hãy thử lại sau ít phút.</div>';
   }
 }
 
