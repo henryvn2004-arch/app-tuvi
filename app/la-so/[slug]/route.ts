@@ -270,13 +270,13 @@ ${ASK_CSS}
   ${scoresHTML ? `<div class="section"><div class="section-title"><span class="ic-inline" data-icon-emoji="📊" style="display:inline-flex;width:1em;height:1em;vertical-align:-2px;color:#7C6942">📊</span> Điểm 6 Chiều Từng Cung</div><div class="scores-grid">${scoresHTML}</div></div>` : ''}
   ${contentHTML ? `<div class="section"><div class="body-content">${contentHTML}</div></div>` : ''}
   <div class="cta-box">
-    <h3>Luận Giải Chuyên Sâu Đầy Đủ — 24 Phần</h3>
+    <h3>Luận Giải Chuyên Sâu Đầy Đủ — 23 Chương</h3>
     <p>Luận giải chuyên sâu về tính cách, sự nghiệp, tình duyên, vận hạn theo cổ pháp Tử Vi Đẩu Số — ngày giờ sinh đã điền sẵn, không phải nhập lại.</p>
     <a class="cta-btn" href="${appLuanGiaiHref(parseIsrSlug(slug))}">Xem Luận Giải →</a>
   </div>
 </div>
 ${ask.bar}
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=52" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=53" defer></script>
 ${ASK_SCRIPT}
 </body></html>`;
 }
@@ -399,7 +399,7 @@ ${commonHead}
 <div id="nav-ph" style="height:60px;background:#FBFAF6"></div>
 ${bcHTML}
 ${chuaDich}${L === 'vi' ? row.rendered_html : `<div lang="vi">${row.rendered_html}</div>`}
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=52" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=53" defer></script>
 </body></html>`;
   }
   const luanGiai: Record<string,string> = ((dich ? ctx.luan : row.luan_giai) as Record<string,string>) || {};
@@ -415,7 +415,7 @@ ${commonHead}
 ${bcHTML}
 <h1>${title}</h1>
 ${chuaDich}<div${L !== 'vi' && !dich ? ' lang="vi"' : ''}>${bodyHTML}</div>
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=52" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=53" defer></script>
 </body></html>`;
 }
 
@@ -1583,7 +1583,7 @@ function buildIsrHTML(ls: Rec, params: IsrParams, slug: string, relatedArticles:
     ...(curDV ? [{ q: `Đại vận hiện tại của lá số này là gì?`,
       a: `Đại vận hiện tại là Cung ${String(curDV.diaChi||'')} (tuổi ${String(curDV.tuoiStart||'')}–${String(curDV.tuoiEnd||'')}).` }] : []),
     { q: `Điểm cung mệnh của lá số ${canChiNam} ${gtLabel.toLowerCase()} giờ ${gioLabel} là bao nhiêu?`,
-      a: diemMenh > 0 ? `Điểm cung mệnh là ${diemMenh.toFixed(1)}/10. Để xem phân tích chi tiết 24 phần, dùng công cụ luận giải tại tuviminhbao.com.` : `Xem điểm chi tiết bằng công cụ luận giải tại tuviminhbao.com.` },
+      a: diemMenh > 0 ? `Điểm cung mệnh là ${diemMenh.toFixed(1)}/10. Để xem phân tích chi tiết 23 chương, dùng công cụ luận giải tại tuviminhbao.com.` : `Xem điểm chi tiết bằng công cụ luận giải tại tuviminhbao.com.` },
   ];
 
   const schema = JSON.stringify([
@@ -1745,7 +1745,7 @@ ${ASK_CSS}
 
     <div>
       <div class="cta-box">
-        <h3>Luận Giải Chuyên Sâu — 24 Phần</h3>
+        <h3>Luận Giải Chuyên Sâu — 23 Chương</h3>
         <p>Phân tích chuyên sâu tính cách, sự nghiệp, tình duyên, vận hạn năm ${namXem} — ngày giờ sinh đã điền sẵn, không phải nhập lại.</p>
         <a class="cta-btn" href="${appLuanGiaiHref(params)}">Xem Luận Giải Chuyên Sâu →</a>
       </div>
@@ -1781,7 +1781,7 @@ ${relatedArticles.length ? `<div style="background:#F9F4EB;border-top:2px solid 
 </div>` : ''}
 ${relatedHTML}
 ${ask.bar}
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=52" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=53" defer></script>
 ${ASK_SCRIPT}
 <script src="/share.js" defer></script>
 <script src="/pwa-push.js?v=3" defer></script>

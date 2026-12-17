@@ -462,7 +462,7 @@
   // Thay vì đẻ bảng icon thứ hai trong shell.js (28 icon, tên khác hẳn, thiếu
   // 11/15 icon cần dùng — đúng cái "hai bảng trôi khỏi nhau" đã cảnh báo),
   // mấy trang đó nạp CHÍNH file này kèm `data-icons-only`:
-  //     <script src="/nav.js?v=52" data-icons-only></script>
+  //     <script src="/nav.js?v=53" data-icons-only></script>
   // Lúc đó nav.js CHỈ cấp ICONS/iconHtml/mountIcons/EMOJI_TO_ICON + CSS icon,
   // rồi dừng — KHÔNG dựng thanh nav, KHÔNG chèn GA4, KHÔNG chèn conversion.js,
   // KHÔNG chèn auth.js. Một nguồn icon duy nhất cho cả site.
@@ -592,7 +592,7 @@
     + ddItem('/app/dien-tuong','smile', T('js.nav.xem-tuong-qua-anh', 'Xem tướng qua ảnh'))
     + ddItem('/app/phong-thuy',  'compass', T('js.nav.phong-thuy-qua-anh', 'Phong thủy qua ảnh'))
     + ddSection( T('js.nav.tra-cuu', 'Tra cứu'))
-    + ddItem('/menh-kho.html', 'gem', T('js.nav.menh-kho-438k-la-so', 'Mệnh Khố — 438K lá số'))
+    + ddItem('/menh-kho.html', 'gem', T('js.nav.menh-kho-438k-la-so', 'Mệnh Khố — 575K lá số'))
     + ddItem('/ngay-tot',      'calendar-days', T('js.nav.ngay-tot-lich-van-nien', 'Ngày Tốt — Lịch vạn niên'))
     // C3 — đường vào thư viện. Trước đó `/thu-vien` chỉ tới được từ CHÂN TRANG
     // `/ket-qua`, tức chỉ ai đã mở một link chia sẻ mới thấy — gần như không ai

@@ -947,6 +947,28 @@ hr.tpw-div{border:none;border-top:1.5px solid #f0f0f0;margin:3px 0}
     return !!(window.Auth && window.Auth.isAnonymous && window.Auth.isAnonymous());
   }
 
+  // Quà đăng ký — nguồn thật là `app_config['credits.signup_bonus_variants']`
+  // qua `/api/payment?action=signup-bonus` (cùng nguồn trang /topup.html), KHÔNG
+  // chép số. Chỉ nói với khách CHƯA có tài khoản thật (`is_anonymous`); đọc hụt
+  // thì im lặng, không hứa con số có thể sai.
+  let _signupBonus = null, _signupBonusAsked = false;
+  function _askSignupBonus() {
+    if (_signupBonusAsked) return;
+    _signupBonusAsked = true;
+    fetch('/api/payment?action=signup-bonus', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((d) => { if (d && Number(d.bonus) > 0) _signupBonus = Number(d.bonus); })
+      .catch((e) => { console.error('[paywall] signup-bonus', e); });
+  }
+  function _signupLine() {
+    if (!_isAnonymous()) return '';
+    _askSignupBonus();
+    if (!(_signupBonus > 0)) return '';
+    return '<div class="tpw-signup" style="font-size:12px;color:#7C6942;margin-top:8px">' +
+      T('js.paywall.dang-ky-tang', 'Đăng ký tài khoản được tặng ') + _signupBonus + T('js.paywall.dang-ky-tang-luong', ' Lượng.') + '</div>';
+  }
+  if (typeof window !== 'undefined') setTimeout(function () { if (_isAnonymous()) _askSignupBonus(); }, 1500);
+
   let _qrTimer = null, _qrOrderCode = null, _qrLastFocus = null;
 
   function _qrEl() {
@@ -1477,7 +1499,7 @@ hr.tpw-div{border:none;border-top:1.5px solid #f0f0f0;margin:3px 0}
       _softLock(
         ('<div class="tpw-lock-t">' + T('js.paywall.con-thieu', '⊙ Còn thiếu') + ' ') + _vndFirst(need, needVndLbl) + '</div>' +
         ('<div class="tpw-lock-s">' + T('js.paywall.ban-con', 'Bạn còn <b>')) + balance + T('js.paywall.thao-tac-nay-ton-1zm6', '</b> · thao tác này tốn <b>') + cost + '</b>' +
-        T('js.paywall.nap-them-la-mo-ra-ngay', '<br>Nạp thêm là mở ra ngay.</div>') +
+        T('js.paywall.nap-them-la-mo-ra-ngay', '<br>Nạp thêm là mở ra ngay.</div>') + _signupLine() +
         '<a class="tpw-btn topup" href="' + H('/topup.html') + '" onclick="' + _topupClick('paywall', need) + ('">' + T('js.paywall.nap-luong', 'Nạp Lượng →') + '</a>') +
         ('<button class="tpw-lock-x" onclick="TuviPaywall._closeLock()">' + T('js.shellui.de-sau', 'Để sau') + '</button>')
       );
@@ -1507,7 +1529,7 @@ hr.tpw-div{border:none;border-top:1.5px solid #f0f0f0;margin:3px 0}
       ('<div class="tpw-hd"><div class="tpw-hd-t">' + T('js.paywall.khong-du-luong', '⊙ Không đủ Lượng') + '</div><div class="tpw-hd-s">' + T('js.paywall.can-them', 'Cần thêm') + ' ') + _vndFirst(need, needVndLbl) + '</div></div>' +
       '<div class="tpw-center">' +
         ('<div class="tpw-msg">' + T('js.paywall.so-du', 'Số dư: <strong>')) + balance + T('js.paywall.luong-can', ' lượng</strong> · Cần: ') + _vndFirst(cost, costVndLbl) + '<br>' +
-        ('<span style="font-size:12px;color:#999">' + T('js.paywall.nap-them-luong-de-tiep-tuc', 'Nạp thêm Lượng để tiếp tục.') + '</span></div>') +
+        ('<span style="font-size:12px;color:#999">' + T('js.paywall.nap-them-luong-de-tiep-tuc', 'Nạp thêm Lượng để tiếp tục.') + '</span></div>') + _signupLine() +
         '<a class="tpw-btn topup" href="' + H('/topup.html') + '" onclick="' + _topupClick('paywall', need) + ('">' + T('js.paywall.nap-luong', 'Nạp Lượng →') + '</a>') +
       '</div>' +
       ('<div class="tpw-ft"><button class="tpw-btn cancel" onclick="TuviPaywall._close()">' + T('js.shellui.dong', 'Đóng') + '</button></div>')
