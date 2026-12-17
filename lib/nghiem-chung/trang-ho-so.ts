@@ -479,7 +479,7 @@ ${hreflang}<link rel="icon" type="image/webp" href="/seal.webp">
 <link rel="preload" href="/fonts/noto-serif-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 ${locale === 'vi' ? '<link rel="preload" href="/fonts/noto-serif-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin>\n' : ''}<link rel="preload" href="/fonts/noto-serif.css?v=1" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="/fonts/noto-serif.css?v=1"></noscript>
-<link rel="stylesheet" href="/laso-chart.css?v=7">
+<link rel="stylesheet" href="/laso-chart.css?v=8">
 <script type="application/ld+json">${schema}</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -579,7 +579,7 @@ ${CJK_CSS[locale]}${ask.css}
 <script src="/auth.js?v=14"></script>
 </head><body>
 <div id="nav-ph" style="height:60px;background:#FBFAF6"></div>
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=52" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=53" defer></script>
 <nav class="bc" aria-label="Breadcrumb">
   <a href="${pre}/">${L.home}</a><span>›</span>
   <a href="${hubUrl}">${tenMuc}</a><span>›</span>

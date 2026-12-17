@@ -41,7 +41,7 @@
   };
   if (!window.TVMB_I18N && !document.querySelector('script[src^="/i18n.js"]')) {
     var i18nS = document.createElement('script');
-    i18nS.src = '/i18n.js?v=3';
+    i18nS.src = '/i18n.js?v=4';
     i18nS.async = true;
     document.head.appendChild(i18nS);
   }
@@ -462,6 +462,9 @@
   // nội dung từ khung hình đầu, rồi mới hỏi mạng và vẽ lại nếu có gì đổi.
   // Mạng hỏng mà sidebar trống là mất đường đi khắp app — tệ hơn hẳn một danh
   // sách hơi cũ. Giá thì KHÔNG lấy từ lối lùi này (xem tool-prices.js).
+  var _authorChosen = false;
+  // Công cụ không có dòng nào trong `master_profiles.tool_ids` → thầy môn gốc của nó (khoá = SHELL_ACTIVE).
+  var TOOL_DEFAULT_THAY = { 'luan-giai-tuvi': 'co-nguyet' };
   function loadCatalog() {
     return ensureToolPrices().then(function () {
       if (!window.ToolPrices) return;
@@ -475,7 +478,13 @@
         // công cụ chưa gán) giữ nguyên thầy đã chọn ngẫu nhiên/đã ghim trước.
         if (d && ACTIVE) {
           var m = ToolPrices.masterForTool(ACTIVE, d);
-          if (m) { setAuthor(m.id); fillIntroMaster(m); }
+          // Thầy đã được CHỌN THEO CÂU HỎI/CHỦ ĐỀ ở lượt tải này (`chooseAuthor`/`joinThay`)
+          // thì thắng thầy đứng tên công cụ — catalog về trễ mà ghi đè là hỏi tình duyên
+          // lại gặp thầy sự nghiệp (QC 16/12).
+          if (m && !_authorChosen) { setAuthor(m.id); fillIntroMaster(m); }
+          // Công cụ CHƯA gán thầy nào trong `master_profiles.tool_ids`: đừng để thầy ghim từ
+          // trang trước (vd Bắc Minh xem tướng) đứng tiếp ở trang luận lá số.
+          else if (!m && !_authorChosen && TOOL_DEFAULT_THAY[ACTIVE]) setAuthor(TOOL_DEFAULT_THAY[ACTIVE]);
         }
       });
     });
@@ -2519,6 +2528,22 @@
     else host.appendChild(btn);
   }
 
+  // Cụm nút nổi trên MÀN HẸP đè lên nội dung đang đọc (lưới 12 cung, kết quả Nạp Âm — QC 16/12):
+  // cuộn XUỐNG (đang đọc) ⇒ trượt khỏi mép phải; cuộn LÊN hoặc về đầu trang ⇒ hiện lại. Chỉ ≤900px
+  // (cùng ngưỡng `shell.css` neo `right:14px`); desktop có cột rail riêng nên không đè gì.
+  // `.ws-fab` cuộn trong `#ws` (không phải window) ⇒ nghe `scroll` ở pha capture trên `document`.
+  // Chỉ đổi transform/opacity ⇒ không đổi rect của khối (CLS) — xem khối GIỮ CHỖ ở shell.css.
+  var _fabTop = new WeakMap();
+  document.addEventListener('scroll', function (e) {
+    var t = e.target === document ? document.scrollingElement : e.target;
+    if (!t || typeof t.scrollTop !== 'number' || !window.matchMedia('(max-width:900px)').matches) return;
+    var top = t.scrollTop, prev = _fabTop.get(t) || 0, d = top - prev;
+    if (Math.abs(d) < 8) return; // cuộn ngang (khung lưới) / rung nhẹ: bỏ qua
+    _fabTop.set(t, top);
+    var host = document.getElementById('wsFab'); if (!host) return;
+    host.classList.toggle('fab-away', d > 0 && top > 120);
+  }, true);
+
   // ── ZALO OA — "Hỏi thầy qua Zalo" ở góc phải dưới, MỌI trang shell ──────
   // Đo 7 ngày đến 2026-10-01: 85% người thật đáp vào `/app/*`, nơi chưa có
   // lối nào sang Zalo (QR chỉ nằm ở ô cuối trang SEO, `lib/seo/ask-box.ts`).
@@ -3529,8 +3554,10 @@
       document.body.appendChild(wrap);
       var close = _escCloses(function () { wrap.remove(); });
       wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
-      wrap.querySelector('.stm-x').addEventListener('click', close);
-      wrap.querySelector('.stm-later').addEventListener('click', close);
+      // Khách từ chối đăng ký ⇒ bỏ luôn câu dở, không để nó chờ gửi lại ở lần mở sau.
+      var _dropPending = function () { try { sessionStorage.removeItem('app_pending_ask'); } catch (e) { /* ignore */ } close(); };
+      wrap.querySelector('.stm-x').addEventListener('click', _dropPending);
+      wrap.querySelector('.stm-later').addEventListener('click', _dropPending);
       wrap.querySelector('[data-act="do-signup"]').addEventListener('click', function () {
         close();
         try { track('cta_click', { tool_id: ACTIVE, meta: { from: 'anon_trial_wall' } }); } catch (e) { /* ignore */ }
@@ -5286,10 +5313,13 @@
       } catch (e) { /* ignore */ }
       // Pending-ask: câu hỏi mang từ trang chủ (hero "một cửa") vào — rail tự hỏi
       // ngay khi đã có ngữ cảnh. Chỉ dùng 1 lần, bỏ qua nếu quá cũ (>10 phút).
+      // CHỈ đúng trang đã lưu nó (`pa.p`): OAuth đưa khách về chính trang đó
+      // (`auth_return_to`); sang trang khác thì đây là câu hỏi CŨ của lượt
+      // trước — gửi lại là app tự hỏi thay khách (QC 16/12).
       try {
         var pa = JSON.parse(sessionStorage.getItem('app_pending_ask') || 'null');
         if (pa) sessionStorage.removeItem('app_pending_ask');
-        if (pa && pa.q && (Date.now() - (pa.t || 0) < 600000)) ask(pa.q);
+        if (pa && pa.q && pa.p === location.pathname && (Date.now() - (pa.t || 0) < 600000)) ask(pa.q);
       } catch (e) { /* ignore */ }
     },
     ask: function (t) { ask(t); },
@@ -5332,6 +5362,7 @@
     // thứ tự này bắt buộc: renderRail() dọn `#chat` về rỗng, gọi SAU sẽ xoá
     // mất nội dung trang đích vừa ghi.
     _resyncTool: function () {
+      _authorChosen = false; // thầy chọn theo câu hỏi chỉ thắng trong lượt trang đó
       ACTIVE = window.SHELL_ACTIVE || '';
       CHATFIRST = !!window.SHELL_CHATFIRST;
       CHAT_INTAKE = !!window.SHELL_CHAT_INTAKE;
@@ -5556,7 +5587,7 @@
     // chép tay lần hai. `chooseAuthor(id)` ghim thầy đó cho phiên hiện tại
     // (localStorage `tvc_author_v1`) rồi tự sơn lại rail nếu rail đang mở.
     authorRoster: AUTHOR_ROSTER,
-    chooseAuthor: setAuthor,
+    chooseAuthor: function (id) { _authorChosen = true; setAuthor(id); },
   };
   window.Shell = Shell;
 
@@ -5762,6 +5793,7 @@
   }
   function joinThay(id) {
     if (!authorById(id)) return;
+    _authorChosen = true;
     setAuthor(id);
     if (_navDone) { paintHomeHeader(); return; } // đổi thầy giữa chừng: chỉ đổi người nói
     _navDone = true;
@@ -5867,7 +5899,7 @@
       _rc.anon = true; _rc.anonLeft = 0; renderRailMeter();
       var _tq = text;
       try {
-        sessionStorage.setItem('app_pending_ask', JSON.stringify({ q: _tq, t: Date.now() }));
+        sessionStorage.setItem('app_pending_ask', JSON.stringify({ q: _tq, t: Date.now(), p: location.pathname }));
         var _ts = location.search;
         localStorage.setItem('auth_return_to', location.pathname + (/[?&]auto=1\b/.test(_ts) ? _ts : (_ts ? _ts + '&auto=1' : '?auto=1')));
       } catch (e) { /* ignore */ }
@@ -5954,7 +5986,7 @@
         // setContext đọc app_pending_ask → tự hỏi tiếp. Không mất thông tin đã nhập.
         var _q = text;
         try {
-          sessionStorage.setItem('app_pending_ask', JSON.stringify({ q: _q, t: Date.now() }));
+          sessionStorage.setItem('app_pending_ask', JSON.stringify({ q: _q, t: Date.now(), p: location.pathname }));
           var _s = location.search;
           var _back = location.pathname + (/[?&]auto=1\b/.test(_s) ? _s : (_s ? _s + '&auto=1' : '?auto=1'));
           localStorage.setItem('auth_return_to', _back);

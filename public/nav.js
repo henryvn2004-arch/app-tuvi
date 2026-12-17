@@ -9,7 +9,7 @@
   var T = function (k, d) { return window.TVMB_I18N ? window.TVMB_I18N.t(k, d) : d; };
   if (!window.TVMB_I18N && !document.querySelector('script[src^="/i18n.js"]')) {
     var i18nS = document.createElement('script');
-    i18nS.src = '/i18n.js?v=3';
+    i18nS.src = '/i18n.js?v=4';
     i18nS.async = true;
     document.head.appendChild(i18nS);
   }
@@ -318,6 +318,9 @@
     '.nav-links{display:none;position:absolute;top:60px;left:0;right:0;background:#FBFAF6;flex-direction:column;padding:8px 0 16px;gap:0;border-bottom:1px solid #e8e3d8;z-index:199;overflow-y:auto;max-height:calc(100vh - 60px)}',
     '.nav-links.open{display:flex}',
     '.nav-link{padding:10px 24px;border-radius:0;width:100%;display:block}',
+    // Hàng 100% rộng + lề riêng của desktop (`.nav-cta-ld` margin-right 6px, `.nav-lang` margin-left 4px) tràn khung
+    // flex-column ⇒ menu mở ra có thanh cuộn ngang ở 500px (QC 16/12). Bỏ lề + chặn tràn ngang.
+    '.nav-links{overflow-x:hidden}.nav-cta-ld{margin-right:0}.nav-lang{margin-left:0}',
     '.nav-hamburger{display:block}',
     '.nav-lang{padding:4px 16px}',
     // `#nav-auth-area` là `position:fixed` (xem comment ở JS bên dưới) nên
@@ -454,7 +457,7 @@
   // Thay vì đẻ bảng icon thứ hai trong shell.js (28 icon, tên khác hẳn, thiếu
   // 11/15 icon cần dùng — đúng cái "hai bảng trôi khỏi nhau" đã cảnh báo),
   // mấy trang đó nạp CHÍNH file này kèm `data-icons-only`:
-  //     <script src="/nav.js?v=52" data-icons-only></script>
+  //     <script src="/nav.js?v=53" data-icons-only></script>
   // Lúc đó nav.js CHỈ cấp ICONS/iconHtml/mountIcons/EMOJI_TO_ICON + CSS icon,
   // rồi dừng — KHÔNG dựng thanh nav, KHÔNG chèn GA4, KHÔNG chèn conversion.js,
   // KHÔNG chèn auth.js. Một nguồn icon duy nhất cho cả site.
@@ -756,7 +759,7 @@
   // PWA: smart install prompt (deferred load)
   window.addEventListener('load', function () {
     var s = document.createElement('script');
-    s.src = '/pwa-install.js?v=3';
+    s.src = '/pwa-install.js?v=4';
     document.head.appendChild(s);
   });
 

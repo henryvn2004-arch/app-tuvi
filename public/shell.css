@@ -225,6 +225,10 @@ html.sb-mini .sbn-menu{right:auto;width:240px}
 /* Icon-only, tròn, đều cỡ — chữ dồn hết vào tooltip (`data-tip`, xem khối
    `.tip` bên dưới) thay vì nằm cạnh icon. */
 .ws-fab .btn{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;background:var(--white);box-shadow:var(--shadow-lg);position:relative;pointer-events:auto}
+.ws-fab{transition:transform .2s ease,opacity .2s ease}
+.ws-fab.fab-away{transform:translateX(72px);opacity:0}
+.ws-fab.fab-away .btn{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.ws-fab{transition:none}}
 .ws-fab .btn svg{width:19px;height:19px;flex:0 0 auto}
 .ws-fab .fbtn-fb{background:#1877F2;border-color:#1877F2;color:#fff}
 @media(hover:hover){.ws-fab .fbtn-fb:hover{background:#1466d6;border-color:#1466d6;color:#fff}}

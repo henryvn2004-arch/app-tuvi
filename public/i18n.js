@@ -228,17 +228,38 @@
     if (locale !== 'vi') return;
     var cookie = getCookie();
     if (cookie === 'vi') return; // đã chọn ở lại tiếng Việt
+    // Trình duyệt ưu tiên tiếng Việt ⇒ không gợi ý — kể cả khi cookie còn dấu một lần ghé /en (QC 16/12).
+    var first = String((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+    if (first.indexOf('vi') === 0) return;
     var target = cookie || browserLocale();
     if (!target || !BAR[target]) return;
     try {
       if (!cookie && localStorage.getItem('tvmb_lang_dismiss') === '1') return;
       if (cookie && sessionStorage.getItem('tvmb_lang_dismiss') === '1') return;
     } catch (e) { /* ignore */ }
+    if ((a[pagePath()] || []).indexOf(target) < 0) return;
+    whenFree(function () { mountBar(a, target, cookie); });
+  }
+  // Một lớp nổi mỗi lúc (QC 16/12): banner cài app, popup nhắc vận, hộp đăng ký và thanh này cùng neo đáy màn
+  // hình ⇒ chồng lên nhau. Mỗi lớp gắn `data-float-layer` và chỉ dựng khi chưa có lớp nào khác (pwa-install.js,
+  // pwa-push.js có cùng hàm — file tách riêng nên chép ngắn, KHÔNG dùng chung được).
+  function floatBusy() {
+    var m = document.getElementById('auth-modal');
+    return !!document.querySelector('[data-float-layer],.sh-topup-modal') || !!(m && m.style.display !== 'none' && m.offsetParent !== null);
+  }
+  function whenFree(fn) {
+    if (!floatBusy()) { fn(); return; }
+    var n = 0, t = setInterval(function () {
+      if (!floatBusy()) { clearInterval(t); fn(); } else if (++n > 120) clearInterval(t);
+    }, 1000);
+  }
+  function mountBar(a, target, cookie) {
     var p = pagePath();
-    if ((a[p] || []).indexOf(target) < 0) return;
+    if ((a[p] || []).indexOf(target) < 0 || document.querySelector('.tvl-bar')) return;
     injectCss();
     var bar = document.createElement('div');
     bar.className = 'tvl-bar';
+    bar.setAttribute('data-float-layer', 'lang');
     bar.setAttribute('role', 'region');
     bar.setAttribute('lang', HREFLANG[target]);
     bar.setAttribute('aria-label', 'Language');
@@ -248,7 +269,15 @@
     go.href = urlFor(target, p) + location.search + location.hash;
     go.textContent = BAR[target][1];
     go.setAttribute('hreflang', HREFLANG[target]);
-    go.addEventListener('click', function () { setCookie(target); });
+    // Soft-nav đổi URL mà KHÔNG tải lại file này ⇒ href dựng một lần lúc đầu kẹt ở trang đầu tiên
+    // (/en/app/cong-cu). Dựng lại theo trang hiện tại mỗi lần; trang này chưa có bản dịch thì gỡ thanh.
+    function refresh() {
+      var cur = pagePath();
+      if ((a[cur] || []).indexOf(target) < 0) { bar.remove(); document.removeEventListener('tvmb:softnav', refresh); return; }
+      go.href = urlFor(target, cur) + location.search + location.hash;
+    }
+    document.addEventListener('tvmb:softnav', refresh);
+    go.addEventListener('click', function () { refresh(); setCookie(target); });
     var x = document.createElement('button');
     x.type = 'button';
     x.setAttribute('aria-label', 'Close');

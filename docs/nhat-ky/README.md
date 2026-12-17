@@ -1,5 +1,6 @@
 # Nhật ký phát triển — mục lục
 
+661 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
 660 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
 
 **Bảy file dưới đây KHÔNG được nạp tự động.** Cần thì tra:
@@ -12,7 +13,7 @@ sed -n '120,190p' docs/nhat-ky/2026-08.md    # đọc đúng đoạn, đừng ca
 
 | file | số mục | dung lượng |
 |---|---:|---:|
-| `2026-12.md` | 31 | 87858 B |
+| `2026-12.md` | 32 | 100086 B |
 | `2026-11.md` | 88 | 303,311 B |
 | `2026-10.md` | 16 | 39,635 B |
 | `2026-09.md` | 360 | 1,241,867 B |
@@ -29,6 +30,7 @@ Luật rút ra từ các mục này đã được cô đọng lên `CLAUDE.md`. 
 
 | # | tháng | file | mục |
 |---:|---|---|---|
+| 1 | 2026-12 | `2026-12.md` | 🧭 QC 17/12: câu hỏi cũ chỉ gửi lại đúng trang · lá số nhớ không đè ngữ cảnh trang · thầy chọn theo câu hỏi thắng thầy công cụ · lưới 12 cung co vừa · FAB trượt khi cuộn · mỗi lúc một lớp nổi · thanh ngôn ngữ đúng trang · trang người cùng ngày sinh dẫn vào hồ sơ trong site |
 | 1 | 2026-12 | `2026-12.md` | 👤 Menu tài khoản: khách ẩn danh thấy "Đăng nhập", bỏ "Đăng xuất"; "Lưu tài khoản" → "Đăng ký"; kiểm paywall Luận Giải: `/la-so/<slug>` SSR toàn văn 24 phần (chưa sửa, cần quyết định) |
 | 1 | 2026-12 | `2026-12.md` | 🧮 Một sản phẩm một con số: Luận Giải Tử Vi = 23 chương / Lá Số = 13 phần, quà đăng ký ở tường hết Lượng, số liệu kho, năm xem (chưa đổi, chờ Henry) |
 | 1 | 2026-12 | `2026-12.md` | 💬 Hỏi Thầy: chặn trước khi gửi khi hết lượt thử, modal đăng ký hết hứa suông, bỏ lời chào "bản xem trước đã xong", rail chạy được trên Luận Giải Tử Vi |
