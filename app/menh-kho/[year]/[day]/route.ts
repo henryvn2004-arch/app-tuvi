@@ -11,10 +11,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { NOINDEX_FOLLOW } from '@/lib/seo/index-policy';
 import { ORG_ID } from '@/lib/seo/entity';
 import { fetchThayCard, seoAsk } from '@/lib/seo/ask-box';
-import { currentNamXem } from '@/lib/engine/namxem';
 
 const BASE      = 'https://www.tuviminhbao.com';
-const NAM_XEM   = currentNamXem(); // nguồn duy nhất: lib/engine/namxem.ts (theo giờ VN) — KHÔNG gõ cứng
+const NAM_XEM   = 2027; // cập nhật hằng năm
 const CAN_NAMES = ['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
 const CHI_NAMES = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
 const GIO_CHI   = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];

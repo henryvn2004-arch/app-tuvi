@@ -29,7 +29,7 @@ Luật rút ra từ các mục này đã được cô đọng lên `CLAUDE.md`. 
 
 | # | tháng | file | mục |
 |---:|---|---|---|
-| 1 | 2026-12 | `2026-12.md` | 🧮 Một sản phẩm một con số: Luận Giải Tử Vi = 23 chương / Lá Số = 13 phần, quà đăng ký ở tường hết Lượng, số liệu kho, năm xem về `currentNamXem()` |
+| 1 | 2026-12 | `2026-12.md` | 🧮 Một sản phẩm một con số: Luận Giải Tử Vi = 23 chương / Lá Số = 13 phần, quà đăng ký ở tường hết Lượng, số liệu kho, năm xem (chưa đổi, chờ Henry) |
 | 1 | 2026-12 | `2026-12.md` | 💬 Hỏi Thầy: chặn trước khi gửi khi hết lượt thử, modal đăng ký hết hứa suông, bỏ lời chào "bản xem trước đã xong", rail chạy được trên Luận Giải Tử Vi |
 | 1 | 2026-12 | `2026-12.md` | 🆓 Luận Giải Tử Vi: lá số 12 cung miễn phí ngay khi lập (engine client, 0 gọi server), người đã mua mở thẳng, chỉ 23 chương qua `requireCredits` |
 | 1 | 2026-12 | `2026-12.md` | 🩺 Vá theo QC 16/12: /mcp timeout = luồng `subscriptions/listen` treo (abort 50s) · Mệnh Khố 2011–2026 hết 404 · "còn thiếu" khớp số nạp lẻ · ẩn dòng QR khi rail VNĐ tắt · Zalo làm nóng ảnh + thử lại · 404 tiếng Việt |

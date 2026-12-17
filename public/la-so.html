@@ -155,7 +155,7 @@ html:not([lang="vi"]) .tuan-tag,html:not([lang="vi"]) .triet-tag{white-space:now
     <div class="form-row">
       <div class="form-group fg-name"><label data-i18n="laso.ho-va-ten">Họ và Tên</label><input data-i18n-attr="placeholder:laso.nguyen-van-a" type="text" id="inp-name" placeholder="Nguyễn Văn A"></div>
       <div class="form-group fg-gender"><label data-i18n="laso.gioi-tinh">Giới Tính</label><select id="inp-gender"><option value="nam">Nam</option><option data-i18n="laso.nu" value="nu">Nữ</option></select></div>
-      <div class="form-group fg-namxem"><label data-i18n="laso.nam-xem">Năm Xem</label><input type="number" id="inp-namxem" value="" min="1900" max="2100"><script>/* năm hiện tại giờ VN — cùng công thức lib/engine/namxem.ts */document.getElementById("inp-namxem").value=new Intl.DateTimeFormat("en",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric"}).format(new Date());</script></div>
+      <div class="form-group fg-namxem"><label data-i18n="laso.nam-xem">Năm Xem</label><input type="number" id="inp-namxem" value="2026" min="1900" max="2100"></div>
     </div>
     <div class="form-row">
       <div class="form-group fg-dd"><label data-i18n="laso.ngay-dl">Ngày (DL)</label><select id="inp-dd"></select></div>

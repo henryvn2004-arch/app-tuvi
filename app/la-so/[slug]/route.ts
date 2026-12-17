@@ -10,7 +10,6 @@ export const maxDuration = 30;     // allow 30s for engine on cold start
 
 import { NextRequest, NextResponse } from 'next/server';
 import { readFileSync } from 'fs';
-import { currentNamXem } from '@/lib/engine/namxem';
 import { join } from 'path';
 import { NOINDEX_FOLLOW, NOINDEX_NOFOLLOW } from '@/lib/seo/index-policy';
 import { PUBLISHED_ONLY } from '@/lib/content/publish-filter';
@@ -73,10 +72,11 @@ async function sbFetch<T = Rec>(url: string, timeoutMs = SB_TIMEOUT_MS): Promise
   }
 }
 
-// Năm xem canonical = `currentNamXem()` (lib/engine/namxem.ts) — CÙNG nguồn với sitemap-pregen + hub menh-kho.
+// Năm xem canonical — KHỚP với sitemap-pregen + hub menh-kho (NAM_XEM=2027).
 // Mọi ISR slug có namXem khác sẽ 301 về năm này để gom crawl/cache về 1 URL,
 // tránh recompute engine cho 21 biến thể năm (2020–2040) = chảy máu Fluid CPU.
-// Cả ba nơi cùng gọi `currentNamXem()` nên tự sang năm mới, không còn bump tay.
+// ⚠️ Khi bump sang 2028: đổi đồng thời ở sitemap-pregen, hub menh-kho và đây.
+const CANONICAL_NAM_XEM = 2027;
 
 // ────────────────────────────────────────────────────────────────────────────
 // Shared helpers
@@ -1874,13 +1874,13 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
   // 3. Try ISR compute (new 438K slug format)
   const isrParams = parseIsrSlug(slug);
   if (isrParams) {
-    // FIX cost: gom mọi năm xem về canonical (`currentNamXem()`) bằng 301.
+    // FIX cost: gom mọi năm xem về canonical (2027) bằng 301.
     // parseIsrSlug cho phép namXem 2020–2040 = 21 biến thể × 587K lá số = 12.3M URL,
-    // mỗi cái 1 full compute, 0% cache reuse giữa các năm. Sitemap chỉ expose năm xem hiện tại.
+    // mỗi cái 1 full compute, 0% cache reuse giữa các năm. Sitemap chỉ expose -2027.
     // → biến thể năm khác chỉ redirect (rẻ, không chạy engine), gom link-juice về 1 URL.
     // laso_public/pregen đã check ở bước 1–2 nên trang user trả tiền không bị đụng.
-    if (isrParams.namXem !== currentNamXem()) {
-      const canonical = slug.slice(0, slug.lastIndexOf('-')) + '-' + currentNamXem();
+    if (isrParams.namXem !== CANONICAL_NAM_XEM) {
+      const canonical = slug.slice(0, slug.lastIndexOf('-')) + '-' + CANONICAL_NAM_XEM;
       return new NextResponse(null, {
         status: 301,
         headers: {
