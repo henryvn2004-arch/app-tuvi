@@ -4,9 +4,10 @@
 export const revalidate = false;
 
 import { NextRequest, NextResponse } from 'next/server';
+import { currentNamXem } from '@/lib/engine/namxem';
 
 const BASE      = 'https://www.tuviminhbao.com';
-const NAM_XEM   = 2027;
+const NAM_XEM   = currentNamXem(); // nguồn duy nhất: lib/engine/namxem.ts
 const YEARS     = Array.from({ length: 67 }, (_, i) => 1960 + i);
 const CAN_SLUGS = ['giap','at','binh','dinh','mau','ky','canh','tan','nham','quy'];
 const CHI_SLUGS = ['ty','suu','dan','mao','thin','ti','ngo','mui','than','dau','tuat','hoi'];

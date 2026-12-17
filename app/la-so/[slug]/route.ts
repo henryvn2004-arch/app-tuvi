@@ -10,6 +10,7 @@ export const maxDuration = 30;     // allow 30s for engine on cold start
 
 import { NextRequest, NextResponse } from 'next/server';
 import { readFileSync } from 'fs';
+import { currentNamXem } from '@/lib/engine/namxem';
 import { join } from 'path';
 import { NOINDEX_FOLLOW, NOINDEX_NOFOLLOW } from '@/lib/seo/index-policy';
 import { PUBLISHED_ONLY } from '@/lib/content/publish-filter';
@@ -72,11 +73,10 @@ async function sbFetch<T = Rec>(url: string, timeoutMs = SB_TIMEOUT_MS): Promise
   }
 }
 
-// Năm xem canonical — KHỚP với sitemap-pregen + hub menh-kho (NAM_XEM=2027).
+// Năm xem canonical = `currentNamXem()` (lib/engine/namxem.ts) — CÙNG nguồn với sitemap-pregen + hub menh-kho.
 // Mọi ISR slug có namXem khác sẽ 301 về năm này để gom crawl/cache về 1 URL,
 // tránh recompute engine cho 21 biến thể năm (2020–2040) = chảy máu Fluid CPU.
-// ⚠️ Khi bump sang 2028: đổi đồng thời ở sitemap-pregen, hub menh-kho và đây.
-const CANONICAL_NAM_XEM = 2027;
+// Cả ba nơi cùng gọi `currentNamXem()` nên tự sang năm mới, không còn bump tay.
 
 // ────────────────────────────────────────────────────────────────────────────
 // Shared helpers
@@ -270,13 +270,13 @@ ${ASK_CSS}
   ${scoresHTML ? `<div class="section"><div class="section-title"><span class="ic-inline" data-icon-emoji="📊" style="display:inline-flex;width:1em;height:1em;vertical-align:-2px;color:#7C6942">📊</span> Điểm 6 Chiều Từng Cung</div><div class="scores-grid">${scoresHTML}</div></div>` : ''}
   ${contentHTML ? `<div class="section"><div class="body-content">${contentHTML}</div></div>` : ''}
   <div class="cta-box">
-    <h3>Luận Giải Chuyên Sâu Đầy Đủ — 24 Phần</h3>
+    <h3>Luận Giải Chuyên Sâu Đầy Đủ — 23 Chương</h3>
     <p>Luận giải chuyên sâu về tính cách, sự nghiệp, tình duyên, vận hạn theo cổ pháp Tử Vi Đẩu Số — ngày giờ sinh đã điền sẵn, không phải nhập lại.</p>
     <a class="cta-btn" href="${appLuanGiaiHref(parseIsrSlug(slug))}">Xem Luận Giải →</a>
   </div>
 </div>
 ${ask.bar}
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=51" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=52" defer></script>
 ${ASK_SCRIPT}
 </body></html>`;
 }
@@ -399,7 +399,7 @@ ${commonHead}
 <div id="nav-ph" style="height:60px;background:#FBFAF6"></div>
 ${bcHTML}
 ${chuaDich}${L === 'vi' ? row.rendered_html : `<div lang="vi">${row.rendered_html}</div>`}
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=51" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=52" defer></script>
 </body></html>`;
   }
   const luanGiai: Record<string,string> = ((dich ? ctx.luan : row.luan_giai) as Record<string,string>) || {};
@@ -415,7 +415,7 @@ ${commonHead}
 ${bcHTML}
 <h1>${title}</h1>
 ${chuaDich}<div${L !== 'vi' && !dich ? ' lang="vi"' : ''}>${bodyHTML}</div>
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=51" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=52" defer></script>
 </body></html>`;
 }
 
@@ -1583,7 +1583,7 @@ function buildIsrHTML(ls: Rec, params: IsrParams, slug: string, relatedArticles:
     ...(curDV ? [{ q: `Đại vận hiện tại của lá số này là gì?`,
       a: `Đại vận hiện tại là Cung ${String(curDV.diaChi||'')} (tuổi ${String(curDV.tuoiStart||'')}–${String(curDV.tuoiEnd||'')}).` }] : []),
     { q: `Điểm cung mệnh của lá số ${canChiNam} ${gtLabel.toLowerCase()} giờ ${gioLabel} là bao nhiêu?`,
-      a: diemMenh > 0 ? `Điểm cung mệnh là ${diemMenh.toFixed(1)}/10. Để xem phân tích chi tiết 24 phần, dùng công cụ luận giải tại tuviminhbao.com.` : `Xem điểm chi tiết bằng công cụ luận giải tại tuviminhbao.com.` },
+      a: diemMenh > 0 ? `Điểm cung mệnh là ${diemMenh.toFixed(1)}/10. Để xem phân tích chi tiết 23 chương, dùng công cụ luận giải tại tuviminhbao.com.` : `Xem điểm chi tiết bằng công cụ luận giải tại tuviminhbao.com.` },
   ];
 
   const schema = JSON.stringify([
@@ -1745,7 +1745,7 @@ ${ASK_CSS}
 
     <div>
       <div class="cta-box">
-        <h3>Luận Giải Chuyên Sâu — 24 Phần</h3>
+        <h3>Luận Giải Chuyên Sâu — 23 Chương</h3>
         <p>Phân tích chuyên sâu tính cách, sự nghiệp, tình duyên, vận hạn năm ${namXem} — ngày giờ sinh đã điền sẵn, không phải nhập lại.</p>
         <a class="cta-btn" href="${appLuanGiaiHref(params)}">Xem Luận Giải Chuyên Sâu →</a>
       </div>
@@ -1781,7 +1781,7 @@ ${relatedArticles.length ? `<div style="background:#F9F4EB;border-top:2px solid 
 </div>` : ''}
 ${relatedHTML}
 ${ask.bar}
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=51" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=52" defer></script>
 ${ASK_SCRIPT}
 <script src="/share.js" defer></script>
 <script src="/pwa-push.js?v=3" defer></script>
@@ -1874,13 +1874,13 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
   // 3. Try ISR compute (new 438K slug format)
   const isrParams = parseIsrSlug(slug);
   if (isrParams) {
-    // FIX cost: gom mọi năm xem về canonical (2027) bằng 301.
+    // FIX cost: gom mọi năm xem về canonical (`currentNamXem()`) bằng 301.
     // parseIsrSlug cho phép namXem 2020–2040 = 21 biến thể × 587K lá số = 12.3M URL,
-    // mỗi cái 1 full compute, 0% cache reuse giữa các năm. Sitemap chỉ expose -2027.
+    // mỗi cái 1 full compute, 0% cache reuse giữa các năm. Sitemap chỉ expose năm xem hiện tại.
     // → biến thể năm khác chỉ redirect (rẻ, không chạy engine), gom link-juice về 1 URL.
     // laso_public/pregen đã check ở bước 1–2 nên trang user trả tiền không bị đụng.
-    if (isrParams.namXem !== CANONICAL_NAM_XEM) {
-      const canonical = slug.slice(0, slug.lastIndexOf('-')) + '-' + CANONICAL_NAM_XEM;
+    if (isrParams.namXem !== currentNamXem()) {
+      const canonical = slug.slice(0, slug.lastIndexOf('-')) + '-' + currentNamXem();
       return new NextResponse(null, {
         status: 301,
         headers: {

@@ -305,7 +305,7 @@ export async function GET(): Promise<Response> {
   </main>
 </div>
 <script src="/track.js?v=8" defer></script>
-<script src="/nav.js?v=51" data-icons-only></script>
+<script src="/nav.js?v=52" data-icons-only></script>
 <script src="/auth.js?v=13"></script>
 <script>window.SHELL_ACTIVE='thu-vien';</script>
 <script src="/shell.js?v=166"></script>

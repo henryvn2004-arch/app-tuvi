@@ -1404,12 +1404,12 @@
   "h": "8fbbb057"
  },
  "combolt.mua-tron-luan-giai-tu-vi": {
-  "t": "자미두수 13부 풀이와 자평 사주를 한 번에 구매하세요. 따로 사는 것보다 저렴합니다.",
-  "h": "05aa9b4c"
+  "t": "명반 풀이(전 13부)와 사주를 함께 구매하면 따로 사는 것보다 저렴합니다.",
+  "h": "8b5c6b6f"
  },
  "combolt.xem-luan-giai-tu-vi-xem": {
-  "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">자미두수 풀이 보기 →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">자평 사주 보기 →</a>",
-  "h": "4bf08a19"
+  "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">명반 풀이 보기 →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">사주 보기 →</a>",
+  "h": "62d73165"
  },
  "combotb.chu-trinh-cuoc-doi-9-chang": {
   "t": "✦ <b>인생 사이클</b> — 대운 9단계, 인생의 정점과 바닥",
@@ -1436,8 +1436,8 @@
   "h": "d6a0be25"
  },
  "combotb.luan-giai-tu-vi-tron-13": {
-  "t": "✦ <b>자미두수 풀이</b> — 13부 전체, 십이궁 + 총론",
-  "h": "adbc495f"
+  "t": "✦ <b>명반 풀이</b> — 전 13부, 12궁 + 총론",
+  "h": "87a8500f"
  },
  "combotb.luong": {
   "t": "<span data-tvp-price=\"combo-tron-bo\">…</span>냥",
@@ -1448,8 +1448,8 @@
   "h": "7eaa5de2"
  },
  "combotb.mua-tron-luan-giai-tu-vi": {
-  "t": "자미두수 풀이, 자평 사주, 인생 사이클, 연간 운세를 한 번에 구매하세요. 따로 사는 것보다 저렴합니다.",
-  "h": "8103dab5"
+  "t": "명반 풀이, 사주, 인생 주기, 올해 운세를 함께 구매하면 따로 사는 것보다 저렴합니다.",
+  "h": "b6c33760"
  },
  "combotb.tu-binh-bat-tu-nhat-can": {
   "t": "✦ <b>자평 사주팔자</b> — 일간, 용신, 격국, 대운",
@@ -1460,8 +1460,8 @@
   "h": "4dba2179"
  },
  "combotb.xem-luan-giai-tu-vi-xem": {
-  "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">자미두수 풀이 보기 →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">자평 사주 보기 →</a> <a href=\"/app/chu-trinh-cuoc-doi\" id=\"cbLinkCtcd\">인생 사이클 보기 →</a> <a href=\"/app/van-han-nam\" id=\"cbLinkVhn\">연간 운세 보기 →</a>",
-  "h": "8849b82c"
+  "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">명반 풀이 보기 →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">사주 보기 →</a> <a href=\"/app/chu-trinh-cuoc-doi\" id=\"cbLinkCtcd\">인생 주기 보기 →</a> <a href=\"/app/van-han-nam\" id=\"cbLinkVhn\">올해 운세 보기 →</a>",
+  "h": "0160fc0b"
  },
  "congcu.3-ngay-toi": {
   "t": "앞으로 3일",
@@ -1548,12 +1548,12 @@
   "h": "24faf89e"
  },
  "congcutr.50-cong-cu-menh-ly-dung": {
-  "t": "명리 도구 50종 — 하나씩 따로 쓰기",
-  "h": "8731ad3c"
+  "t": "40여 가지 명리 도구 — 개별로 이용하세요",
+  "h": "12d610ac"
  },
  "congcutr.50-cong-cu-menh-ly-tu": {
-  "t": "명리 도구 50종 — 명보 자미두수",
-  "h": "b35a67a8"
+  "t": "40여 가지 명리 도구 — 자미명보",
+  "h": "db66db5a"
  },
  "congcutr.chon-ngay": {
   "t": "택일",
@@ -3244,8 +3244,8 @@
   "h": "68863047"
  },
  "hdtt.luan-giai-la-so-24-phan": {
-  "t": "<span class=\"ic\" data-icon=\"sparkles\"></span> 명반 풀이(24부)",
-  "h": "5f257ac9"
+  "t": "<span class=\"ic\" data-icon=\"sparkles\"></span> 명반 풀이(13부)",
+  "h": "6ddea8aa"
  },
  "hdtt.luong-co-het-han-khong-khong": {
   "t": "<strong>냥에 유효기간이 있나요?</strong><br> 아니요. 냥은 절대 만료되지 않습니다.",
@@ -3488,8 +3488,8 @@
   "h": "cc63016c"
  },
  "home.50-cong-cu-tu-vi-tu": {
-  "t": "자미두수·사주·관상·풍수까지, 고법에 따른 50가지 도구.",
-  "h": "a05551fa"
+  "t": "자미두수·사주·관상·풍수 등 고법에 따른 40여 가지 도구.",
+  "h": "5f5b2fe8"
  },
  "home.bac-minh": {
   "t": "북명",
@@ -3576,8 +3576,8 @@
   "h": "fac531f0"
  },
  "home.cong-tu-vi-tu-binh-tuong": {
-  "t": "자미두수·사주·관상·풍수를 고법으로 풀어내는 포털. 50가지 도구로 명반 풀이, 관상, 풍수, 작명, 길일 택일, 카드 점까지. 명을 알고 때에 순응하며 나아가세요.",
-  "h": "82308774"
+  "t": "자미두수·사주·관상·풍수를 고법으로 풀어내는 포털. 명반 풀이, 관상, 풍수, 작명, 길일 선택, 타로 등 40여 가지 도구. 운명을 알고 흐름에 따르세요.",
+  "h": "9f512d36"
  },
  "home.dai-van-chu-trinh-cuoc-doi": {
   "t": "대운과 인생 사이클",
@@ -3768,8 +3768,8 @@
   "h": "a7be39ef"
  },
  "home.luan-giai-la-so-13-phan": {
-  "t": "명반 풀이 · 13부",
-  "h": "d1448ff3"
+  "t": "자미 풀이 · 전 23장",
+  "h": "9980d1d6"
  },
  "home.luan-giai-la-so-cua-toi": {
   "t": "내 명반 풀이하기 →",
@@ -3988,8 +3988,8 @@
   "h": "7abfb95d"
  },
  "home.thu-vien-100-000-la-so": {
-  "t": "명반 라이브러리 100,000건 이상",
-  "h": "65b5c446"
+  "t": "575,000개 이상의 명반 라이브러리",
+  "h": "b16e8289"
  },
  "home.tinh-duyen-hon-nhan": {
   "t": "연애 · 결혼",
@@ -4040,8 +4040,8 @@
   "h": "92142d94"
  },
  "home.tu-vi-minh-bao-cong-menh": {
-  "t": "명보 자미두수 — 명리 포털 · 고법 도구 50종",
-  "h": "4e8e12be"
+  "t": "자미명보 — 명리 포털 · 40여 가지 고법 도구",
+  "h": "7665c015"
  },
  "home.tu-vi-minh-bao-cong-menh-b1dq": {
   "t": "명보 자미두수 — 명리 포털",
@@ -9208,8 +9208,8 @@
   "h": "e79679d7"
  },
  "js.home.lap-la-so-mot-lan-24": {
-  "t": "명반을 한 번만 세우세요 — 24개 풀이 항목이 나오고, 다른 거의 모든 도구가 여기서 읽어 가요.",
-  "h": "ea1ef982"
+  "t": "명반을 한 번 만들면 전 23장 풀이를 읽을 수 있고, 거의 모든 도구가 여기서 데이터를 가져옵니다.",
+  "h": "39140141"
  },
  "js.home.lau-roi-con-chua-ghe": {
   "t": "오랜만이에요{comma_name}. 요즘 잘 지내세요? 선생님께 들려주고 싶은 이야기가 있나요?",
@@ -11728,8 +11728,8 @@
   "h": "2de2772c"
  },
  "js.nav.menh-kho-438k-la-so": {
-  "t": "명고 — 명반 43만 8천 건",
-  "h": "dbdd9b4f"
+  "t": "명반 보관소(Mệnh Khố) — 575K 명반",
+  "h": "67782885"
  },
  "js.nav.ngay-tot": {
   "t": "길일",
@@ -14290,6 +14290,14 @@
  "js.paywall.dang-ky-de-giu-luong": {
   "t": "가입하고 냥 보관하기",
   "h": "4eac8986"
+ },
+ "js.paywall.dang-ky-tang": {
+  "t": "회원가입 시 ",
+  "h": "9da44bc7"
+ },
+ "js.paywall.dang-ky-tang-luong": {
+  "t": " 크레딧을 드립니다.",
+  "h": "b4430529"
  },
  "js.paywall.dang-mo-momo": {
   "t": "MoMo 여는 중…",
@@ -27484,12 +27492,12 @@
   "h": "e7968823"
  },
  "ld.home.2": {
-  "t": "50가지 도구를 모은 명리 포털 — 자미두수·자평·관상·풍수를 고법으로",
-  "h": "8e99ad51"
+  "t": "자미두수·사주·관상·풍수를 고법으로 읽는 40여 가지 도구 포털",
+  "h": "cda240a7"
  },
  "ld.home.3": {
-  "t": "고법에 따른 자미두수 명반을 온라인으로 — 정확한 별 배치, 12궁 분석, 9개 대운, 해마다의 소운, 특별한 격국. 24부로 된 깊이 있는 풀이.",
-  "h": "0f5739e9"
+  "t": "자미두수 명반을 고법에 따라 온라인으로 확인 — 정확한 안성, 12궁, 9대운, 연도별 소운, 특수 격국. 전 23장 상세 풀이(베트남어).",
+  "h": "5a7f0dfd"
  },
  "ld.home.4": {
   "t": "고법에 따른 자미두수 별 배치",
@@ -27508,8 +27516,8 @@
   "h": "20455fed"
  },
  "ld.home.8": {
-  "t": "24부로 된 깊이 있는 풀이",
-  "h": "e4bc967d"
+  "t": "전 23장 상세 풀이",
+  "h": "f4039d41"
  },
  "ld.home.9": {
   "t": "해마다의 운세 보기",
@@ -28428,8 +28436,8 @@
   "h": "fb3939f2"
  },
  "menhkho.nhap-ngay-gio-sinh-de-nhan": {
-  "t": "생년월일시를 입력하면 24개 항목의 전체 분석을 받아볼 수 있어요 — 성격, 커리어, 연애, 2027년 운세.",
-  "h": "8d39d980"
+  "t": "생년월일과 시간을 입력하면 성격, 직업, 연애, 연도별 운세까지 전 23장 분석을 받아볼 수 있습니다.",
+  "h": "fd76a609"
  },
  "menhkho.nhung-cau-hoi-pho-bien-ve": {
   "t": "자미두수와 명고에 대해 자주 묻는 질문이에요.",
@@ -30316,8 +30324,8 @@
   "h": "fe6dd621"
  },
  "sanpham.luan-giai-la-so-day-du": {
-  "t": "명반 풀이 전체판(24부)",
-  "h": "bd642f37"
+  "t": "명반 풀이 전체(13부)",
+  "h": "234549ea"
  },
  "sanpham.luong": {
   "t": "<span class=\"credits-val\"><span data-tvp-price=\"laso\">…</span>냥</span>",
@@ -30376,8 +30384,8 @@
   "h": "4c4e3cc3"
  },
  "sanpham.tu-vi-dau-so-an-sao": {
-  "t": "<strong>자미두수</strong> — 명반 작성, 명반 풀이 전체판(24부), 연·월·일별 운세, 성격 초상",
-  "h": "f2ef7494"
+  "t": "<strong>자미두수</strong> — 명반 작성, 명반 풀이 전체판(13부), 연·월·일별 운세, 성격 초상",
+  "h": "532104ba"
  },
  "sanpham.tu-vi-minh-bao-cung-cap": {
   "t": "명보 자미두수가 제공하는 서비스와 요금 방식 — 냥(크레딧)을 한 번 충전하면 모든 도구에 쓸 수 있고 만료되지 않습니다.",
@@ -32328,8 +32336,8 @@
   "h": "d2b73ab2"
  },
  "topup.dong-gop-duy-tri": {
-  "t": "운영 후원",
-  "h": "c80888bc"
+  "t": "크레딧 충전",
+  "h": "b70a5d1d"
  },
  "topup.dung-duoc-cho-cac-cong-cu": {
   "t": "심층 풀이 도구와 선생님께 묻기에 쓸 수 있어요. 각 도구의 요금은 해당 도구 페이지에 바로 표시돼요.",
@@ -32364,8 +32372,8 @@
   "h": "6614284e"
  },
  "topup.luong-gan-voi-mot-tai-khoan": {
-  "t": "냥은 하나의 계정에 연결돼요. 온 가족이 쓰고 싶다면 더 큰 후원 단계(프리미엄 / VIP)를 선택해 하나의 계정을 함께 쓰면 돼요.",
-  "h": "056bcb24"
+  "t": "크레딧은 하나의 계정에 귀속됩니다. 가족이 함께 쓰려면 더 큰 팩(프리미엄 / VIP)을 선택해 하나의 계정을 공유할 수 있습니다.",
+  "h": "4702c767"
  },
  "topup.luong-la-don-vi-dung-cho": {
   "t": "냥은 심층 풀이 도구에 쓰이는 단위예요. 패키지로 구매하고, <strong>만료되지 않아요</strong>,",
@@ -32396,8 +32404,8 @@
   "h": "03a3bf30"
  },
  "topup.muc-dong-gop": {
-  "t": "후원 단계",
-  "h": "995e94f7"
+  "t": "크레딧 팩",
+  "h": "88cc59dc"
  },
  "topup.nap-luong-de-su-dung-cac": {
   "t": "냥을 충전해 명보 자미두수의 도구를 이용하세요. 가입하면 냥을 무료로 드려요. 만료 없음.",
