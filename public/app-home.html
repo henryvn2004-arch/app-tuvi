@@ -25,7 +25,7 @@
 <link rel="preload" href="/fonts/noto-serif-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-serif.css?v=1" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="/fonts/noto-serif.css?v=1"></noscript>
-<link rel="stylesheet" href="/shell.css?v=79">
+<link rel="stylesheet" href="/shell.css?v=80">
 <style>
 /* Thẻ Vận Hôm Nay phải co theo bề rộng CỘT chứ không theo viewport: trên
    desktop `.ws` chỉ còn ~360px sau khi trừ sidebar 246px + rail 336px, nên
@@ -552,9 +552,9 @@
 <script src="/tools-shared/cach-cuc.js?v=1"></script>
 <script src="/tools-shared/to-hop.js?v=1"></script>
 <script src="/auth.js?v=14"></script>
-  <script src="/nav.js?v=53" data-icons-only></script>
+  <script src="/nav.js?v=54" data-icons-only></script>
 <script src="/tools-shared/tool-icons.js?v=2"></script>
-<script src="/shell.js?v=167"></script>
+<script src="/shell.js?v=168"></script>
 <script src="/tools-shared/shell-soft-nav.js?v=50"></script>
 <script>
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -1286,7 +1286,7 @@ if (window.ToolPrices) ToolPrices.load().then(function (d) { if (d) renderBanner
       }
       if(window.askPushPermission) return go();
       var s=document.createElement('script');
-      s.src='/pwa-push.js?v=3'; s.onload=go; s.onerror=function(){};
+      s.src='/pwa-push.js?v=4'; s.onload=go; s.onerror=function(){};
       document.head.appendChild(s);
     },6000);
   }
@@ -1906,7 +1906,7 @@ if (window.ToolPrices) ToolPrices.load().then(function (d) { if (d) renderBanner
       var this_i=+this.getAttribute('data-i');
       if(window.enablePushNow) return ask();
       var s=document.createElement('script');
-      s.src='/pwa-push.js?v=3'; s.onload=ask;
+      s.src='/pwa-push.js?v=4'; s.onload=ask;
       s.onerror=function(){ chNote(this_i,'err','Không tải được phần thông báo. Thử lại sau giúp tôi.'); };
       document.head.appendChild(s);
     }

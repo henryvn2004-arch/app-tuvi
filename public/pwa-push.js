@@ -162,11 +162,18 @@
     }
   };
 
+  // Một lớp nổi mỗi lúc (QC 16/12): cùng hàm với public/i18n.js (file tách riêng nên chép ngắn).
+  function floatBusy() {
+    var m = document.getElementById('auth-modal');
+    return !!document.querySelector('[data-float-layer],.sh-topup-modal') || !!(m && m.style.display !== 'none' && m.offsetParent !== null);
+  }
+
   function showOptIn(canChi, onAccept, onDismiss) {
-    if (document.getElementById('push-optin')) return false;
+    if (document.getElementById('push-optin') || floatBusy()) return false; // bận ⇒ chưa ghi ASKED_KEY, lần sau hỏi lại
     var label = canChi ? 'Nhắc vận mỗi sáng cho tuổi ' + canChi : 'Nhắc vận hôm nay mỗi sáng';
     var el = document.createElement('div');
     el.id = 'push-optin';
+    el.setAttribute('data-float-layer', 'push');
     el.innerHTML =
       '<div role="dialog" aria-label="Bật nhắc vận hằng ngày" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:min(360px,calc(100vw - 32px));background:#fff;color:#061A2E;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.24);padding:20px;z-index:9998;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif">' +
       '<div style="font-size:15px;font-weight:700;margin-bottom:6px">' + label + '</div>' +
