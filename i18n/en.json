@@ -1404,12 +1404,12 @@
   "h": "8fbbb057"
  },
  "combolt.mua-tron-luan-giai-tu-vi": {
-  "t": "Get the full 13-part Zi Wei reading and Zi Ping BaZi together, cheaper than buying separately.",
-  "h": "05aa9b4c"
+  "t": "Get the full 13-part Chart Reading and Zi Ping BaZi together, cheaper than buying separately.",
+  "h": "8b5c6b6f"
  },
  "combolt.xem-luan-giai-tu-vi-xem": {
-  "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">See the Zi Wei reading →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">See Zi Ping BaZi →</a>",
-  "h": "4bf08a19"
+  "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">See the Chart Reading →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">See Zi Ping BaZi →</a>",
+  "h": "62d73165"
  },
  "combotb.chu-trinh-cuoc-doi-9-chang": {
   "t": "✦ <b>Life Cycles</b> — 9 major-cycle stages, life's peaks and troughs",
@@ -1436,8 +1436,8 @@
   "h": "d6a0be25"
  },
  "combotb.luan-giai-tu-vi-tron-13": {
-  "t": "✦ <b>Zi Wei Reading</b> — all 13 parts, 12 palaces + overview",
-  "h": "adbc495f"
+  "t": "✦ <b>Chart Reading</b> — all 13 parts, 12 palaces + overview",
+  "h": "87a8500f"
  },
  "combotb.luong": {
   "t": "<span data-tvp-price=\"combo-tron-bo\">…</span> credits",
@@ -1448,8 +1448,8 @@
   "h": "7eaa5de2"
  },
  "combotb.mua-tron-luan-giai-tu-vi": {
-  "t": "Get the Zi Wei reading, Zi Ping BaZi, Life Cycles and the Year Ahead together, cheaper than buying separately.",
-  "h": "8103dab5"
+  "t": "Get the Chart Reading, Zi Ping BaZi, Life Cycles and the Year Ahead together, cheaper than buying separately.",
+  "h": "b6c33760"
  },
  "combotb.tu-binh-bat-tu-nhat-can": {
   "t": "✦ <b>Zi Ping BaZi</b> — Day Master, Useful God, structure, major cycles",
@@ -1460,8 +1460,8 @@
   "h": "4dba2179"
  },
  "combotb.xem-luan-giai-tu-vi-xem": {
-  "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">See the Zi Wei reading →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">See Zi Ping BaZi →</a> <a href=\"/app/chu-trinh-cuoc-doi\" id=\"cbLinkCtcd\">See Life Cycles →</a> <a href=\"/app/van-han-nam\" id=\"cbLinkVhn\">See the Year Ahead →</a>",
-  "h": "8849b82c"
+  "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">See the Chart Reading →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">See Zi Ping BaZi →</a> <a href=\"/app/chu-trinh-cuoc-doi\" id=\"cbLinkCtcd\">See Life Cycles →</a> <a href=\"/app/van-han-nam\" id=\"cbLinkVhn\">See the Year Ahead →</a>",
+  "h": "0160fc0b"
  },
  "congcu.3-ngay-toi": {
   "t": "Next 3 days",
@@ -1548,12 +1548,12 @@
   "h": "24faf89e"
  },
  "congcutr.50-cong-cu-menh-ly-dung": {
-  "t": "50 Destiny-Reading Tools — Use Them Individually",
-  "h": "8731ad3c"
+  "t": "40+ Destiny-Reading Tools — Use Them Individually",
+  "h": "12d610ac"
  },
  "congcutr.50-cong-cu-menh-ly-tu": {
-  "t": "50 Destiny-Reading Tools — Minh Bao Zi Wei Dou Shu",
-  "h": "b35a67a8"
+  "t": "40+ Destiny-Reading Tools — Minh Bao Zi Wei Dou Shu",
+  "h": "db66db5a"
  },
  "congcutr.chon-ngay": {
   "t": "Date Selection",
@@ -3244,8 +3244,8 @@
   "h": "68863047"
  },
  "hdtt.luan-giai-la-so-24-phan": {
-  "t": "<span class=\"ic\" data-icon=\"sparkles\"></span> Chart Reading (24 parts)",
-  "h": "5f257ac9"
+  "t": "<span class=\"ic\" data-icon=\"sparkles\"></span> Chart Reading (13 parts)",
+  "h": "6ddea8aa"
  },
  "hdtt.luong-co-het-han-khong-khong": {
   "t": "<strong>Do credits expire?</strong><br> No. Credits never expire.",
@@ -3488,8 +3488,8 @@
   "h": "cc63016c"
  },
  "home.50-cong-cu-tu-vi-tu": {
-  "t": "50 tools for Zi Wei Dou Shu, BaZi, physiognomy and feng shui, all by classical method.",
-  "h": "a05551fa"
+  "t": "40+ tools for Zi Wei Dou Shu, BaZi, physiognomy and feng shui, all by classical method.",
+  "h": "5f5b2fe8"
  },
  "home.bac-minh": {
   "t": "Bac Minh",
@@ -3576,8 +3576,8 @@
   "h": "fac531f0"
  },
  "home.cong-tu-vi-tu-binh-tuong": {
-  "t": "Your gateway to Zi Wei Dou Shu, BaZi, physiognomy and feng shui, all by classical method. 50 tools — chart readings, face reading, feng shui, naming, auspicious dates, tarot. Know your destiny, follow the flow.",
-  "h": "82308774"
+  "t": "Your gateway to Zi Wei Dou Shu, BaZi, physiognomy and feng shui, all by classical method. 40+ tools — chart readings, face reading, feng shui, naming, auspicious dates, tarot. Know your destiny, follow the flow.",
+  "h": "9f512d36"
  },
  "home.dai-van-chu-trinh-cuoc-doi": {
   "t": "Major cycles &amp; life cycles",
@@ -3768,8 +3768,8 @@
   "h": "a7be39ef"
  },
  "home.luan-giai-la-so-13-phan": {
-  "t": "Chart Reading · 13 parts",
-  "h": "d1448ff3"
+  "t": "Zi Wei Reading · 23 chapters",
+  "h": "9980d1d6"
  },
  "home.luan-giai-la-so-cua-toi": {
   "t": "Read my chart →",
@@ -3988,8 +3988,8 @@
   "h": "7abfb95d"
  },
  "home.thu-vien-100-000-la-so": {
-  "t": "Library of 100,000+ charts",
-  "h": "65b5c446"
+  "t": "Library of 575,000+ charts",
+  "h": "b16e8289"
  },
  "home.tinh-duyen-hon-nhan": {
   "t": "Love &amp; Marriage",
@@ -4040,8 +4040,8 @@
   "h": "92142d94"
  },
  "home.tu-vi-minh-bao-cong-menh": {
-  "t": "Minh Bao Zi Wei Dou Shu — Destiny Portal · 50 Classical Tools",
-  "h": "4e8e12be"
+  "t": "Minh Bao Zi Wei Dou Shu — Destiny Portal · 40+ Classical Tools",
+  "h": "7665c015"
  },
  "home.tu-vi-minh-bao-cong-menh-b1dq": {
   "t": "Minh Bao Zi Wei Dou Shu — Destiny Portal",
@@ -9208,8 +9208,8 @@
   "h": "e79679d7"
  },
  "js.home.lap-la-so-mot-lan-24": {
-  "t": "Cast your chart once — 24 reading sections, and nearly every other tool reads from it.",
-  "h": "ea1ef982"
+  "t": "Build your chart once — a 23-chapter reading, and almost every other tool reads from it.",
+  "h": "39140141"
  },
  "js.home.lau-roi-con-chua-ghe": {
   "t": "It's been a while{comma_name}. Are you doing well? Is there anything you'd like to tell the Master?",
@@ -11728,8 +11728,8 @@
   "h": "2de2772c"
  },
  "js.nav.menh-kho-438k-la-so": {
-  "t": "Chart Vault (Mệnh Khố) — 438K charts",
-  "h": "dbdd9b4f"
+  "t": "Chart Vault (Mệnh Khố) — 575K charts",
+  "h": "67782885"
  },
  "js.nav.ngay-tot": {
   "t": "Auspicious Days",
@@ -14290,6 +14290,14 @@
  "js.paywall.dang-ky-de-giu-luong": {
   "t": "Sign up to keep your credits",
   "h": "4eac8986"
+ },
+ "js.paywall.dang-ky-tang": {
+  "t": "Sign up for an account to receive ",
+  "h": "9da44bc7"
+ },
+ "js.paywall.dang-ky-tang-luong": {
+  "t": " Credits.",
+  "h": "b4430529"
  },
  "js.paywall.dang-mo-momo": {
   "t": "Opening MoMo…",
@@ -27484,12 +27492,12 @@
   "h": "e7968823"
  },
  "ld.home.2": {
-  "t": "A destiny portal with 50 tools — Zi Wei Dou Shu, Zi Ping, physiognomy and feng shui by classical method",
-  "h": "8e99ad51"
+  "t": "A portal of 40+ destiny-reading tools — Zi Wei Dou Shu, BaZi, physiognomy, feng shui, all by classical method",
+  "h": "cda240a7"
  },
  "ld.home.3": {
-  "t": "Read your Zi Wei Dou Shu chart online by classical method — accurate star placement, analysis of the 12 palaces, 9 major cycles, yearly minor cycles and special chart patterns. An in-depth reading in 24 parts.",
-  "h": "0f5739e9"
+  "t": "View your Zi Wei Dou Shu chart online by classical method — accurate star placement, 12 palaces, 9 major cycles, yearly minor cycles, special patterns. In-depth 23-chapter reading in Vietnamese.",
+  "h": "5a7f0dfd"
  },
  "ld.home.4": {
   "t": "Classical Zi Wei Dou Shu star placement",
@@ -27508,8 +27516,8 @@
   "h": "20455fed"
  },
  "ld.home.8": {
-  "t": "In-depth reading in 24 parts",
-  "h": "e4bc967d"
+  "t": "In-depth 23-chapter reading",
+  "h": "f4039d41"
  },
  "ld.home.9": {
   "t": "Yearly fortune outlook",
@@ -28428,8 +28436,8 @@
   "h": "fb3939f2"
  },
  "menhkho.nhap-ngay-gio-sinh-de-nhan": {
-  "t": "Enter your birth date and time to get the full 24-part analysis — character, career, love, and the 2027 yearly luck.",
-  "h": "8d39d980"
+  "t": "Enter your birth date and time to get the full 23-chapter analysis — personality, career, love, and your yearly fortune.",
+  "h": "fd76a609"
  },
  "menhkho.nhung-cau-hoi-pho-bien-ve": {
   "t": "Common questions about Zi Wei Dou Shu and Mệnh Khố.",
@@ -30316,8 +30324,8 @@
   "h": "fe6dd621"
  },
  "sanpham.luan-giai-la-so-day-du": {
-  "t": "Full Chart Reading (24 parts)",
-  "h": "bd642f37"
+  "t": "Full Chart Reading (13 parts)",
+  "h": "234549ea"
  },
  "sanpham.luong": {
   "t": "<span class=\"credits-val\"><span data-tvp-price=\"laso\">…</span> credits</span>",
@@ -30376,8 +30384,8 @@
   "h": "4c4e3cc3"
  },
  "sanpham.tu-vi-dau-so-an-sao": {
-  "t": "<strong>Zi Wei Dou Shu</strong> — chart construction, the full Chart Reading (24 parts), yearly/monthly/daily luck, personality portrait",
-  "h": "f2ef7494"
+  "t": "<strong>Zi Wei Dou Shu</strong> — chart construction, the full Chart Reading (13 parts), yearly/monthly/daily luck, personality portrait",
+  "h": "532104ba"
  },
  "sanpham.tu-vi-minh-bao-cung-cap": {
   "t": "What Minh Bao Zi Wei Dou Shu offers and how pricing works — credits: top up once, use on every tool, no expiry.",
@@ -32328,8 +32336,8 @@
   "h": "d2b73ab2"
  },
  "topup.dong-gop-duy-tri": {
-  "t": "Support the Project",
-  "h": "c80888bc"
+  "t": "Top Up Credits",
+  "h": "b70a5d1d"
  },
  "topup.dung-duoc-cho-cac-cong-cu": {
   "t": "Usable for the in-depth reading tools and Ask the Master. Each tool's price is shown right on that tool's page.",
@@ -32364,8 +32372,8 @@
   "h": "6614284e"
  },
  "topup.luong-gan-voi-mot-tai-khoan": {
-  "t": "Credits belong to one account. If you want to use them for the whole family, you can choose a larger tier (Premium / VIP) and share a single account.",
-  "h": "056bcb24"
+  "t": "Credits belong to one account. If you want to use them for the whole family, you can choose a larger pack (Premium / VIP) and share a single account.",
+  "h": "4702c767"
  },
  "topup.luong-la-don-vi-dung-cho": {
   "t": "Credits are the unit used for the in-depth reading tools. Bought in packages, they <strong>never expire</strong>,",
@@ -32396,8 +32404,8 @@
   "h": "03a3bf30"
  },
  "topup.muc-dong-gop": {
-  "t": "Contribution Tiers",
-  "h": "995e94f7"
+  "t": "Credit Packs",
+  "h": "88cc59dc"
  },
  "topup.nap-luong-de-su-dung-cac": {
   "t": "Top up credits to use Minh Bao's tools. Sign up for free credits. They never expire.",

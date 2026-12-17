@@ -587,7 +587,7 @@
     + ddItem('/app/dien-tuong','smile', T('js.nav.xem-tuong-qua-anh', 'Xem tướng qua ảnh'))
     + ddItem('/app/phong-thuy',  'compass', T('js.nav.phong-thuy-qua-anh', 'Phong thủy qua ảnh'))
     + ddSection( T('js.nav.tra-cuu', 'Tra cứu'))
-    + ddItem('/menh-kho.html', 'gem', T('js.nav.menh-kho-438k-la-so', 'Mệnh Khố — 438K lá số'))
+    + ddItem('/menh-kho.html', 'gem', T('js.nav.menh-kho-438k-la-so', 'Mệnh Khố — 575K lá số'))
     + ddItem('/ngay-tot',      'calendar-days', T('js.nav.ngay-tot-lich-van-nien', 'Ngày Tốt — Lịch vạn niên'))
     // C3 — đường vào thư viện. Trước đó `/thu-vien` chỉ tới được từ CHÂN TRANG
     // `/ket-qua`, tức chỉ ai đã mở một link chia sẻ mới thấy — gần như không ai

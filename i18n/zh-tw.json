@@ -1404,12 +1404,12 @@
   "h": "8fbbb057"
  },
  "combolt.mua-tron-luan-giai-tu-vi": {
-  "t": "一次購入紫微斗數 13 部分解讀與子平八字，比分開買更划算。",
-  "h": "05aa9b4c"
+  "t": "一次購買命盤解讀（共13部分）與四柱八字，比單買更划算。",
+  "h": "8b5c6b6f"
  },
  "combolt.xem-luan-giai-tu-vi-xem": {
-  "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">查看紫微斗數解讀 →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">查看子平八字 →</a>",
-  "h": "4bf08a19"
+  "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">查看命盤解讀 →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">查看四柱八字 →</a>",
+  "h": "62d73165"
  },
  "combotb.chu-trinh-cuoc-doi-9-chang": {
   "t": "✦ <b>人生週期</b>——9 段大運，人生的高峰與低谷",
@@ -1436,8 +1436,8 @@
   "h": "d6a0be25"
  },
  "combotb.luan-giai-tu-vi-tron-13": {
-  "t": "✦ <b>紫微斗數解讀</b>——完整 13 部分，十二宮＋總論",
-  "h": "adbc495f"
+  "t": "✦ <b>命盤解讀</b> — 共13部分，12宮＋總論",
+  "h": "87a8500f"
  },
  "combotb.luong": {
   "t": "<span data-tvp-price=\"combo-tron-bo\">…</span> 兩",
@@ -1448,8 +1448,8 @@
   "h": "7eaa5de2"
  },
  "combotb.mua-tron-luan-giai-tu-vi": {
-  "t": "一次購入紫微斗數解讀、子平八字、人生週期與流年運勢，比分開買更划算。",
-  "h": "8103dab5"
+  "t": "一次購買命盤解讀、四柱八字、人生週期與年度運勢，比單買更划算。",
+  "h": "b6c33760"
  },
  "combotb.tu-binh-bat-tu-nhat-can": {
   "t": "✦ <b>子平八字</b>——日干、用神、格局、大運",
@@ -1460,8 +1460,8 @@
   "h": "4dba2179"
  },
  "combotb.xem-luan-giai-tu-vi-xem": {
-  "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">查看紫微斗數解讀 →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">查看子平八字 →</a> <a href=\"/app/chu-trinh-cuoc-doi\" id=\"cbLinkCtcd\">查看人生週期 →</a> <a href=\"/app/van-han-nam\" id=\"cbLinkVhn\">查看流年運勢 →</a>",
-  "h": "8849b82c"
+  "t": "<a href=\"/app/luan-giai\" id=\"cbLinkLaso\">查看命盤解讀 →</a> <a href=\"/app/bat-tu\" id=\"cbLinkTuBinh\">查看四柱八字 →</a> <a href=\"/app/chu-trinh-cuoc-doi\" id=\"cbLinkCtcd\">查看人生週期 →</a> <a href=\"/app/van-han-nam\" id=\"cbLinkVhn\">查看年度運勢 →</a>",
+  "h": "0160fc0b"
  },
  "congcu.3-ngay-toi": {
   "t": "未來 3 天",
@@ -1548,12 +1548,12 @@
   "h": "24faf89e"
  },
  "congcutr.50-cong-cu-menh-ly-dung": {
-  "t": "50 項命理工具——單獨使用",
-  "h": "8731ad3c"
+  "t": "40多種命理工具 — 可單獨使用",
+  "h": "12d610ac"
  },
  "congcutr.50-cong-cu-menh-ly-tu": {
-  "t": "50 項命理工具 — 明寶紫微斗數",
-  "h": "b35a67a8"
+  "t": "40多種命理工具 — 紫微明寶",
+  "h": "db66db5a"
  },
  "congcutr.chon-ngay": {
   "t": "擇日",
@@ -3244,8 +3244,8 @@
   "h": "68863047"
  },
  "hdtt.luan-giai-la-so-24-phan": {
-  "t": "<span class=\"ic\" data-icon=\"sparkles\"></span> 命盤解讀（24 部分）",
-  "h": "5f257ac9"
+  "t": "<span class=\"ic\" data-icon=\"sparkles\"></span> 命盤解讀（13部分）",
+  "h": "6ddea8aa"
  },
  "hdtt.luong-co-het-han-khong-khong": {
   "t": "<strong>兩會過期嗎？</strong><br> 不會。兩永遠不會過期。",
@@ -3488,8 +3488,8 @@
   "h": "cc63016c"
  },
  "home.50-cong-cu-tu-vi-tu": {
-  "t": "50 種工具：紫微斗數、八字、相術、風水，皆依古法而成。",
-  "h": "a05551fa"
+  "t": "紫微斗數、四柱八字、相術、風水等，依古法運算的40多種工具。",
+  "h": "5f5b2fe8"
  },
  "home.bac-minh": {
   "t": "北冥",
@@ -3576,8 +3576,8 @@
   "h": "fac531f0"
  },
  "home.cong-tu-vi-tu-binh-tuong": {
-  "t": "紫微斗數、八字、相術、風水的入口，皆依古法。50 種工具：命盤解讀、面相、風水、取名、擇日、塔羅。知命理，順勢而行。",
-  "h": "82308774"
+  "t": "依古法解讀紫微斗數、四柱八字、相術與風水的入口。命盤解讀、面相、風水、取名、擇日、塔羅等40多種工具。知命理，順時勢。",
+  "h": "9f512d36"
  },
  "home.dai-van-chu-trinh-cuoc-doi": {
   "t": "大運與人生週期",
@@ -3768,8 +3768,8 @@
   "h": "a7be39ef"
  },
  "home.luan-giai-la-so-13-phan": {
-  "t": "命盤論斷 · 13章",
-  "h": "d1448ff3"
+  "t": "紫微解讀 · 23章",
+  "h": "9980d1d6"
  },
  "home.luan-giai-la-so-cua-toi": {
   "t": "論斷我的命盤 →",
@@ -3988,8 +3988,8 @@
   "h": "7abfb95d"
  },
  "home.thu-vien-100-000-la-so": {
-  "t": "100,000+ 張命盤資料庫",
-  "h": "65b5c446"
+  "t": "575,000+ 命盤資料庫",
+  "h": "b16e8289"
  },
  "home.tinh-duyen-hon-nhan": {
   "t": "感情與婚姻",
@@ -4040,8 +4040,8 @@
   "h": "92142d94"
  },
  "home.tu-vi-minh-bao-cong-menh": {
-  "t": "明寶紫微斗數——命理入口 · 50 種古法工具",
-  "h": "4e8e12be"
+  "t": "紫微明寶 — 命理入口 · 40多種古法工具",
+  "h": "7665c015"
  },
  "home.tu-vi-minh-bao-cong-menh-b1dq": {
   "t": "明寶紫微斗數——命理入口",
@@ -9208,8 +9208,8 @@
   "h": "e79679d7"
  },
  "js.home.lap-la-so-mot-lan-24": {
-  "t": "排一次命盤——24 個部分的解讀，其他幾乎所有工具都從這裡讀取。",
-  "h": "ea1ef982"
+  "t": "排一次命盤，即可閱讀23章解讀，幾乎所有其他工具也都從這裡讀取資料。",
+  "h": "39140141"
  },
  "js.home.lau-roi-con-chua-ghe": {
   "t": "好一陣子沒見到你了{comma_name}。最近都好嗎？有什麼想跟老師說的嗎？",
@@ -11728,8 +11728,8 @@
   "h": "2de2772c"
  },
  "js.nav.menh-kho-438k-la-so": {
-  "t": "命庫——43.8 萬張命盤",
-  "h": "dbdd9b4f"
+  "t": "命盤庫（Mệnh Khố）— 575K 命盤",
+  "h": "67782885"
  },
  "js.nav.ngay-tot": {
   "t": "擇日",
@@ -14290,6 +14290,14 @@
  "js.paywall.dang-ky-de-giu-luong": {
   "t": "註冊以保留兩",
   "h": "4eac8986"
+ },
+ "js.paywall.dang-ky-tang": {
+  "t": "註冊帳號即贈 ",
+  "h": "9da44bc7"
+ },
+ "js.paywall.dang-ky-tang-luong": {
+  "t": " 點數。",
+  "h": "b4430529"
  },
  "js.paywall.dang-mo-momo": {
   "t": "正在開啟 MoMo…",
@@ -27484,12 +27492,12 @@
   "h": "e7968823"
  },
  "ld.home.2": {
-  "t": "匯集 50 項工具的命理入口——紫微斗數、子平、相術、風水，皆依古法",
-  "h": "8e99ad51"
+  "t": "整合40多種命理工具的入口——紫微斗數、四柱八字、相術、風水，皆依古法",
+  "h": "cda240a7"
  },
  "ld.home.3": {
-  "t": "線上依古法排紫微斗數命盤——精準安星、解析 12 宮、9 個大運、逐年小運與特殊格局。24 部分的深入解讀。",
-  "h": "0f5739e9"
+  "t": "依古法線上查看紫微斗數命盤——精準安星、12宮、9大運、逐年小運、特殊格局。23章深度解讀（越南語）。",
+  "h": "5a7f0dfd"
  },
  "ld.home.4": {
   "t": "依古法為紫微斗數安星",
@@ -27508,8 +27516,8 @@
   "h": "20455fed"
  },
  "ld.home.8": {
-  "t": "24 部分的深入解讀",
-  "h": "e4bc967d"
+  "t": "23章深度解讀",
+  "h": "f4039d41"
  },
  "ld.home.9": {
   "t": "逐年查看運勢",
@@ -28428,8 +28436,8 @@
   "h": "fb3939f2"
  },
  "menhkho.nhap-ngay-gio-sinh-de-nhan": {
-  "t": "輸入出生日期與時辰，取得完整 24 項分析——性格、事業、感情、2027 年運勢。",
-  "h": "8d39d980"
+  "t": "輸入出生日期與時間，即可取得完整23章分析——性格、事業、感情與年度運勢。",
+  "h": "fd76a609"
  },
  "menhkho.nhung-cau-hoi-pho-bien-ve": {
   "t": "關於紫微斗數與命庫的常見問題。",
@@ -30316,8 +30324,8 @@
   "h": "fe6dd621"
  },
  "sanpham.luan-giai-la-so-day-du": {
-  "t": "命盤解讀完整版（24 部分）",
-  "h": "bd642f37"
+  "t": "完整命盤解讀（13部分）",
+  "h": "234549ea"
  },
  "sanpham.luong": {
   "t": "<span class=\"credits-val\"><span data-tvp-price=\"laso\">…</span>兩</span>",
@@ -30376,8 +30384,8 @@
   "h": "4c4e3cc3"
  },
  "sanpham.tu-vi-dau-so-an-sao": {
-  "t": "<strong>紫微斗數</strong>——安星排盤、命盤解讀完整版（24 部分）、流年／流月／流日運勢、性格畫像",
-  "h": "f2ef7494"
+  "t": "<strong>紫微斗數</strong>——安星排盤、命盤解讀完整版（13 部分）、流年／流月／流日運勢、性格畫像",
+  "h": "532104ba"
  },
  "sanpham.tu-vi-minh-bao-cung-cap": {
   "t": "明寶紫微斗數提供哪些服務、如何計費——兩（點數）儲值一次即可用於所有工具，永不過期。",
@@ -32328,8 +32336,8 @@
   "h": "d2b73ab2"
  },
  "topup.dong-gop-duy-tri": {
-  "t": "支持營運",
-  "h": "c80888bc"
+  "t": "儲值點數",
+  "h": "b70a5d1d"
  },
  "topup.dung-duoc-cho-cac-cong-cu": {
   "t": "可用於深入解讀工具與「問老師」。每項工具的費用會直接顯示在該工具的頁面上。",
@@ -32364,8 +32372,8 @@
   "h": "6614284e"
  },
  "topup.luong-gan-voi-mot-tai-khoan": {
-  "t": "兩綁定單一帳號。若想全家一起使用，可選擇較高的贊助級距（高級／VIP），並共用同一個帳號。",
-  "h": "056bcb24"
+  "t": "點數綁定單一帳號。若想全家共用，可選擇較大的方案（進階 / VIP），共用同一個帳號。",
+  "h": "4702c767"
  },
  "topup.luong-la-don-vi-dung-cho": {
   "t": "兩是用於深入解讀工具的點數單位。以方案購買，<strong>永不過期</strong>，",
@@ -32396,8 +32404,8 @@
   "h": "03a3bf30"
  },
  "topup.muc-dong-gop": {
-  "t": "贊助級距",
-  "h": "995e94f7"
+  "t": "點數方案",
+  "h": "88cc59dc"
  },
  "topup.nap-luong-de-su-dung-cac": {
   "t": "儲值兩以使用明寶紫微斗數的各項工具。註冊即可獲得免費的兩，永不過期。",

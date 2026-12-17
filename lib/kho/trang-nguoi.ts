@@ -282,7 +282,7 @@ ${anh ? `<meta property="og:image" content="${esc(anh)}">\n` : ''}<meta name="tw
 ${CSS_TRANG}
 ${CSS_BIEU_DO}
 </style>
-<script src="/auth.js?v=13"></script>
+<script src="/auth.js?v=14"></script>
 </head><body>
 <div id="nav-ph" style="height:60px;background:#FBFAF6"></div>
 <script src="/track.js?v=8" defer></script><script src="/nav.js?v=53" defer></script>
