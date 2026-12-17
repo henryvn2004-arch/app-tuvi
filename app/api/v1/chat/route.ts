@@ -27,6 +27,7 @@ import { buildToolDefs } from '@/lib/tools/registry';
 import { runAgent } from '@/lib/agent/run';
 import { requestLocale } from '@/lib/llm/locale';
 import { getChatConfig, getConfigValue } from '@/lib/config/appConfig';
+import { chatEnabled } from '@/lib/config/storefront';
 import { getRailPrice } from '@/lib/billing/pricing';
 import { chatLogOutcome, chatLoadSession, chatSaveSession } from '@/lib/channels/store';
 import {
@@ -88,6 +89,9 @@ export async function POST(request: NextRequest) {
   const parsed = validateChatRequest(body);
   if (!parsed.ok) return jsonError('bad_request', parsed.error, 400);
   if (!ANTHROPIC_API_KEY) return jsonError('internal', 'Thiếu cấu hình ANTHROPIC_API_KEY', 500);
+  // Cần gạt bán hàng (app_config 'storefront.chat_enabled' / 'storefront.reading_mode'): chat tự do KHÔNG đang bán.
+  // Chặn TRƯỚC mọi thứ tốn tiền (anon trial, Lượng, LLM). Thiếu khoá ⇒ chat vẫn mở như cũ.
+  if (!(await chatEnabled())) return jsonError('chat_disabled', 'Tính năng hỏi đáp hiện không mở.', 403);
 
   // Ngôn ngữ do SERVER quyết (header proxy → Referer của trang), đè mọi giá trị client gửi — i18n W8.
   const rawReq: ChatRequestV1 = { ...parsed.value, locale: requestLocale(request) };

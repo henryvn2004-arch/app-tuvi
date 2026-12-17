@@ -247,6 +247,8 @@ window.ToolPrices = (function () {
         : T('js.prices.luong-moi-luot-sale', '{sale} Lượng mỗi lượt (giảm từ {credits})', { sale: sale, credits: v });
     }
     var money = usdLabel(v);
+    // Chế độ bán bản luận giải (public/storefront.js): khách chỉ thấy tiền, không thấy Lượng.
+    if (money && window.__SF && window.__SF.reading) return money;
     return money
       ? T('js.prices.money-moi-luot', '{money} mỗi lượt ({credits} Lượng)', { money: money, credits: v })
       : T('js.prices.luong-moi-luot', '{credits} Lượng mỗi lượt', { credits: v });
@@ -566,7 +568,11 @@ window.ToolPrices = (function () {
     return load().then(function () {
       els.forEach(function (el) {
         var v = get(el.getAttribute('data-tvp-price'));
-        if (v != null) el.textContent = v;
+        if (v != null) {
+          // Chế độ bán bản luận giải: ô này hiện TIỀN (USD), không hiện số Lượng. Chưa có nhãn USD ⇒ giữ "…".
+          if (window.__SF && window.__SF.reading) { var m = usdLabel(v); if (m) el.textContent = m; }
+          else el.textContent = v;
+        }
       });
       labelEls.forEach(function (el) {
         var lbl = priceLabel(el.getAttribute('data-tvp-price-label'));

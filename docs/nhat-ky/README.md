@@ -1,6 +1,6 @@
 # Nhật ký phát triển — mục lục
 
-658 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
+659 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
 
 **Bảy file dưới đây KHÔNG được nạp tự động.** Cần thì tra:
 
@@ -12,7 +12,7 @@ sed -n '120,190p' docs/nhat-ky/2026-08.md    # đọc đúng đoạn, đừng ca
 
 | file | số mục | dung lượng |
 |---|---:|---:|
-| `2026-12.md` | 29 | 87858 B |
+| `2026-12.md` | 30 | 87858 B |
 | `2026-11.md` | 88 | 303,311 B |
 | `2026-10.md` | 16 | 39,635 B |
 | `2026-09.md` | 360 | 1,241,867 B |
@@ -29,6 +29,7 @@ Luật rút ra từ các mục này đã được cô đọng lên `CLAUDE.md`. 
 
 | # | tháng | file | mục |
 |---:|---|---|---|
+| 1 | 2026-12 | `2026-12.md` | 🛍️ Chế độ bán bản luận giải (Gumroad-ready): cần gạt `storefront.reading_mode`/`chat_enabled`, ẩn Hỏi Thầy + Lượng khỏi khách, chặn chat server, paywall nói "trả $X một lần" |
 | 1 | 2026-12 | `2026-12.md` | 💬 Hỏi Thầy: chặn trước khi gửi khi hết lượt thử, modal đăng ký hết hứa suông, bỏ lời chào "bản xem trước đã xong", rail chạy được trên Luận Giải Tử Vi |
 | 1 | 2026-12 | `2026-12.md` | 🆓 Luận Giải Tử Vi: lá số 12 cung miễn phí ngay khi lập (engine client, 0 gọi server), người đã mua mở thẳng, chỉ 23 chương qua `requireCredits` |
 | 1 | 2026-12 | `2026-12.md` | 🩺 Vá theo QC 16/12: /mcp timeout = luồng `subscriptions/listen` treo (abort 50s) · Mệnh Khố 2011–2026 hết 404 · "còn thiếu" khớp số nạp lẻ · ẩn dòng QR khi rail VNĐ tắt · Zalo làm nóng ảnh + thử lại · 404 tiếng Việt |

@@ -41,6 +41,7 @@ import { cungChuDe } from '@/lib/agent/luan-chu-de';
 import { BD_GIAN, BIEU_DO, THIEU_TEN, bieuDoTuGui, chuDeCua, veDuoc } from './bieu-do';
 import { THAY_LIST, anhThay, chonThay, gioiThieuThay, thayCuaChat, timThay, type Thay } from './author';
 import { getRailPrice } from '@/lib/billing/pricing';
+import { chatEnabled } from '@/lib/config/storefront';
 import { paywallDisabled, getBalance, deductCredits, logTransaction } from '@/lib/billing/credits';
 import { railFreeRemaining, railFreeConsume } from '@/lib/billing/viral-budget';
 import { usdLabel, usdPerCredit } from '@/lib/billing/packages';
@@ -391,6 +392,12 @@ export async function handleChannelEvent(kit: ChannelKit, ev: ChannelEvent, cfg:
     }
   } else {
     addressMaster = detectMention(text) ?? undefined;
+  }
+
+  // Cần gạt bán hàng (xem lib/config/storefront.ts): chat tự do không đang bán ⇒ dừng TRƯỚC cổng tính phí và LLM.
+  if (!(await chatEnabled())) {
+    await io.sendText(ev.chatId, `Hiện chưa mở hỏi đáp trực tiếp. Bạn xem bản luận giải tại ${SITE} nhé.`);
+    return;
   }
 
   // ── Cổng tính phí (trước khi tốn token LLM) ───────────────────────────

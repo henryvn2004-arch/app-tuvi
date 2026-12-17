@@ -53,11 +53,17 @@ footer a{color:rgba(255,255,255,.5);text-decoration:none}
 <div class="wrap">
   <div data-i18n="hdtt.ho-tro" class="eyebrow">Hỗ Trợ</div>
   <h1 data-i18n="hdtt.huong-dan-thanh-toan">Hướng Dẫn Thanh Toán</h1>
-  <div data-i18n="hdtt.he-thong-luong-nap-1-lan" class="updated">Hệ thống Lượng · Nạp 1 lần, dùng mọi công cụ · Không hết hạn · Cập nhật lần cuối: Tháng 9, 2026</div>
+  <div data-i18n="hdtt.he-thong-luong-nap-1-lan" class="updated" data-sf="credits">Hệ thống Lượng · Nạp 1 lần, dùng mọi công cụ · Không hết hạn · Cập nhật lần cuối: Tháng 9, 2026</div>
 
-  <h2 data-i18n="hdtt.cach-hoat-dong">Cách hoạt động</h2>
+  <!-- Chế độ bán bản luận giải (storefront.reading_mode): chỉ hiện khi cờ BẬT; chữ viết tay vi/en, ngoài vi hiện en. -->
+  <div data-sf-only style="display:none">
+    <h2><span data-sf-lang="vi">Thanh toán hoạt động thế nào</span><span data-sf-lang="en">How payment works</span></h2>
+    <p><span data-sf-lang="vi">Chọn bản luận giải, nhập thông tin ngày giờ sinh rồi thanh toán một lần bằng PayPal hoặc thẻ Visa / Mastercard (thẻ không cần tài khoản PayPal). Bản luận giải mở ra ngay sau khi thanh toán xong; bạn đọc trên trang và tải về dạng PDF ở những bản luận có nút "Tải PDF". Mở lại đúng lá số đã mua không bị tính thêm. Giá niêm yết bằng USD, biên nhận gửi qua email.</span><span data-sf-lang="en">Choose a reading, enter your birth details and pay once by PayPal or by Visa / Mastercard card (no PayPal account needed). Your reading opens right after payment: read it on the page and download it as a PDF where the reading offers a "Download PDF" button. Reopening the same chart you paid for costs nothing extra. Prices are in USD and a receipt is emailed to you.</span></p>
+  </div>
 
-  <div class="step">
+  <h2 data-i18n="hdtt.cach-hoat-dong" data-sf="credits">Cách hoạt động</h2>
+
+  <div class="step" data-sf="credits">
     <div class="step-num">1</div>
     <div class="step-content">
       <h3 data-i18n="hdtt.dang-ky-tai-khoan-mien-phi">Đăng ký tài khoản miễn phí</h3>
@@ -65,7 +71,7 @@ footer a{color:rgba(255,255,255,.5);text-decoration:none}
     </div>
   </div>
 
-  <div class="step">
+  <div class="step" data-sf="credits">
     <div class="step-num">2</div>
     <div class="step-content">
       <h3 data-i18n="hdtt.chon-goi-nap-luong">Chọn gói nạp Lượng</h3>
@@ -80,7 +86,7 @@ footer a{color:rgba(255,255,255,.5);text-decoration:none}
     </div>
   </div>
 
-  <div class="step">
+  <div class="step" data-sf="credits">
     <div class="step-num">3</div>
     <div class="step-content">
       <h3 data-i18n="hdtt.su-dung-cong-cu">Sử dụng công cụ</h3>
@@ -112,17 +118,17 @@ footer a{color:rgba(255,255,255,.5);text-decoration:none}
     </div>
   </div>
 
-  <div data-i18n="hdtt.moi-ket-qua-chi-tru-luong" class="notice">✓ Mỗi kết quả chỉ trừ Lượng <strong>một lần</strong>. Bạn có thể xem lại miễn phí bất kỳ lúc nào từ trang Hồ Sơ.</div>
+  <div data-i18n="hdtt.moi-ket-qua-chi-tru-luong" class="notice" data-sf="credits">✓ Mỗi kết quả chỉ trừ Lượng <strong>một lần</strong>. Bạn có thể xem lại miễn phí bất kỳ lúc nào từ trang Hồ Sơ.</div>
 
   <h2 data-i18n="hdtt.cau-hoi-thuong-gap">Câu hỏi thường gặp</h2>
 
-  <p data-i18n="hdtt.toi-co-the-thanh-toan-bang"><strong>Tôi có thể thanh toán bằng thẻ không cần tài khoản PayPal không?</strong><br>
+  <p data-i18n="hdtt.toi-co-the-thanh-toan-bang" data-sf="credits"><strong>Tôi có thể thanh toán bằng thẻ không cần tài khoản PayPal không?</strong><br>
   Có. Ở trang Nạp Lượng chọn <strong>Thẻ Visa / Mastercard</strong> — PayPal mở thẳng form nhập thẻ, không cần đăng nhập PayPal.</p>
 
-  <p data-i18n="hdtt.luong-co-het-han-khong-khong"><strong>Lượng có hết hạn không?</strong><br>
+  <p data-i18n="hdtt.luong-co-het-han-khong-khong" data-sf="credits"><strong>Lượng có hết hạn không?</strong><br>
   Không. Lượng không bao giờ hết hạn.</p>
 
-  <p data-i18n="hdtt.toi-co-the-dung-luong-cho"><strong>Tôi có thể dùng Lượng cho nhiều công cụ không?</strong><br>
+  <p data-i18n="hdtt.toi-co-the-dung-luong-cho" data-sf="credits"><strong>Tôi có thể dùng Lượng cho nhiều công cụ không?</strong><br>
   Có. Một lần nạp dùng được cho tất cả công cụ: lá số, xem tuổi vợ chồng, xem tuổi làm ăn và mọi công cụ sẽ ra mắt sau này.</p>
 
   <p data-i18n="hdtt.nap-xong-luong-nhung-chua-thay"><strong>Nạp xong Lượng nhưng chưa thấy trong tài khoản?</strong><br>
@@ -134,7 +140,7 @@ footer a{color:rgba(255,255,255,.5);text-decoration:none}
   <div data-i18n="hdtt.neu-gap-bat-ky-van-de" class="warn">Nếu gặp bất kỳ vấn đề nào với thanh toán, vui lòng liên hệ trước khi thực hiện giao dịch lại để tránh bị tính phí hai lần.</div>
 </div>
 
-<script src="/tool-prices.js?v=12"></script>
+<script src="/tool-prices.js?v=13"></script>
 <script>
 // Gói nạp KHÔNG chép số — cùng luật với `tool-prices.js` (đọc `credit_packages`
 // qua ToolPrices, admin đổi gói trong Admin là trang này tự đổi theo, không
@@ -195,6 +201,6 @@ footer a{color:rgba(255,255,255,.5);text-decoration:none}
   if (window.ToolPrices) window.ToolPrices.load().then(fillVndSlots);
 })();
 </script>
-<script src="/nav.js?v=51"></script>
+<script src="/nav.js?v=52"></script>
 </body>
 </html>

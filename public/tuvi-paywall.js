@@ -381,7 +381,7 @@ hr.tpw-div{border:none;border-top:1.5px solid #f0f0f0;margin:3px 0}
       if (!el) {
         el = document.createElement('script');
         el.id = '_tvmb_prices_js';
-        el.src = '/tool-prices.js?v=12';
+        el.src = '/tool-prices.js?v=13';
         document.head.appendChild(el);
       }
       el.addEventListener('load', () => resolve());
@@ -762,6 +762,12 @@ hr.tpw-div{border:none;border-top:1.5px solid #f0f0f0;margin:3px 0}
       money = T('js.paywall.ban-con', 'Bạn còn <b>') + balance + T('js.paywall.luong-mo-day-du-ton', ' Lượng</b> · mở đầy đủ tốn ') + _vndFirst(cost, vndLbl);
     }
 
+    // Chế độ bán bản luận giải: một câu giá duy nhất, không số dư/Lượng/QR.
+    if (_sfReading() && vndLbl) {
+      money = _sfT('Mở bản đầy đủ: ', 'Full reading: ') + '<b>' + vndLbl + '</b>' +
+        _sfT(' · thanh toán một lần, đọc ngay và tải PDF.', ' · one-time payment, read it right away and download the PDF.');
+    }
+
     const items = (o.items || []).map((t) => '<li>' + _esc(t) + '</li>').join('');
 
     _lockEl = document.createElement('div');
@@ -1120,7 +1126,7 @@ hr.tpw-div{border:none;border-top:1.5px solid #f0f0f0;margin:3px 0}
         setTimeout(() => {
           _closeQr();
           window.refreshNavCredits && window.refreshNavCredits();
-          _banner(T('js.paywall.nap-thanh-cong', '✓ Nạp thành công ') + d.credits + T('js.shellui.luong-mo12', ' Lượng'));
+          _banner(_sfReading() ? _sfT('✓ Đã thanh toán', '✓ Payment received') : (T('js.paywall.nap-thanh-cong', '✓ Nạp thành công ') + d.credits + T('js.shellui.luong-mo12', ' Lượng')));
           requireCredits(slug, callback);
           // Khách vô danh vừa trả tiền thật — đúng lúc động lực giữ Lượng cao
           // nhất, và cũng là lúc hoá đơn (lib/email/invoice.ts) ÂM THẦM không
@@ -1452,6 +1458,21 @@ hr.tpw-div{border:none;border-top:1.5px solid #f0f0f0;margin:3px 0}
     // nhầm `needVndLbl` sang chỗ hiện `cost` (hai số khác nhau khi đã có sẵn
     // ít Lượng trong ví).
     const costVndLbl = _money(cost);
+    if (_sfReading() && needVndLbl) {
+      const payHtml =
+        '<div class="tpw-lock-t">' + _sfT('Thanh toán để mở bản luận giải', 'Pay to unlock your reading') + ' · <b>' + needVndLbl + '</b></div>' +
+        '<div class="tpw-lock-s">' + _sfT('Thanh toán một lần, bản luận giải mở ra ngay.', 'One-time payment — your reading opens right away.') + '</div>' +
+        '<a class="tpw-btn topup" href="' + H('/topup.html') + '" onclick="' + _topupClick('paywall', need) + '">' + _sfT('Thanh toán →', 'Pay now →') + '</a>' +
+        '<button class="tpw-lock-x" onclick="TuviPaywall._closeLock()">' + _sfT('Để sau', 'Not now') + '</button>';
+      if (_softLock(payHtml)) { return; }
+      _open(
+        '<div class="tpw-hd"><div class="tpw-hd-t">' + _sfT('Thanh toán để mở bản luận giải', 'Pay to unlock your reading') + '</div><div class="tpw-hd-s"><b>' + needVndLbl + '</b></div></div>' +
+        '<div class="tpw-center"><div class="tpw-msg">' + _sfT('Thanh toán một lần, bản luận giải mở ra ngay.', 'One-time payment — your reading opens right away.') + '</div>' +
+        '<a class="tpw-btn topup" href="' + H('/topup.html') + '" onclick="' + _topupClick('paywall', need) + '">' + _sfT('Thanh toán →', 'Pay now →') + '</a></div>' +
+        '<div class="tpw-ft"><button class="tpw-btn cancel" onclick="TuviPaywall._close()">' + _sfT('Đóng', 'Close') + '</button></div>'
+      );
+      return;
+    }
     const shown =
       _softLock(
         ('<div class="tpw-lock-t">' + T('js.paywall.con-thieu', '⊙ Còn thiếu') + ' ') + _vndFirst(need, needVndLbl) + '</div>' +
@@ -1814,6 +1835,7 @@ hr.tpw-div{border:none;border-top:1.5px solid #f0f0f0;margin:3px 0}
   // (`_money`) — tên hàm giữ nguyên cho đỡ đụng chỗ gọi. `vndLbl` rỗng (chưa
   // đọc được `credit_packages`) → rơi về "N Lượng" một mình, KHÔNG bịa số.
   function _vndFirst(credits, vndLbl) {
+    if (_sfReading() && vndLbl) return '<b>' + vndLbl + '</b>';
     return vndLbl
       ? '<b>' + vndLbl + '</b> <span class="tpw-sub">(' + credits + T('js.paywall.luong-ln0i', ' Lượng)</span>')
       : '<b>' + credits + T('js.paywall.luong-uzlk', ' Lượng</b>');
@@ -1825,6 +1847,10 @@ hr.tpw-div{border:none;border-top:1.5px solid #f0f0f0;margin:3px 0}
   function _money(credits) {
     return window.ToolPrices && window.ToolPrices.usdLabel ? window.ToolPrices.usdLabel(credits) : '';
   }
+  // Chế độ bán bản luận giải (public/storefront.js, app_config 'storefront.reading_mode'): khách chỉ thấy "trả $X một lần
+  // cho bản luận giải này" — KHÔNG số dư, KHÔNG Lượng. Cờ tắt ⇒ mọi nhánh `_sfReading()` bên dưới không chạy, giao diện cũ.
+  function _sfReading() { return !!(window.__SF && window.__SF.reading); }
+  function _sfT(vi, en) { return window.__SF ? window.__SF.t(vi, en) : vi; }
 
   // ── Silent flow (cho chat: trừ ngầm, KHÔNG confirm modal) ─────
   async function _balanceFor(userId) {
