@@ -158,6 +158,11 @@ const TuviPaywall = (() => {
     let url;
     try { url = new URL(location.href); } catch (e) { url = null; }
     const resume = !!(url && url.searchParams.get('tpwResume') === '1');
+    const dodoReturn = !!(url && url.searchParams.get('dodo') === 'return');
+    if (dodoReturn && url) {
+      url.searchParams.delete('dodo'); url.searchParams.delete('payment_id'); url.searchParams.delete('status');
+      try { history.replaceState({}, '', url.pathname + url.search + url.hash); } catch (e) { /* ignore */ }
+    }
     let pending = null;
     try { pending = JSON.parse(sessionStorage.getItem(PENDING_KEY) || 'null'); } catch (e) { /* ignore */ }
     // Dọn NGAY — ý định chỉ dùng được một lần, kể cả khi hoá ra không khớp,
@@ -171,8 +176,70 @@ const TuviPaywall = (() => {
     const product = (_cfg && _cfg.product) || '';
     if (pending.product !== product) return false;
     if (Date.now() - (Number(pending.ts) || 0) > PENDING_TTL_MS) return false;
+    if (dodoReturn) { _dodoWait(slug).then(() => requireCredits(slug, callback)); return true; }
     requireCredits(slug, callback);
     return true;
+  }
+
+  // ── Dodo Payments (chế độ bán bản luận giải) ─────────────────────────────
+  // Khách trả ĐÚNG MỘT bản luận bằng USD qua Dodo (bên thu tiền, lo thuế). Nút do SERVER báo giá (`/api/dodo`), client
+  // không chép số. Việc mở khoá do WEBHOOK ghi sổ; trình duyệt quay về (`?dodo=return`) chỉ CHỜ tới khi sổ có slug.
+  // Cờ `billing.dodo_enabled` tắt (hoặc thiếu khoá) ⇒ `/api/dodo` trả enabled:false ⇒ không có gì đổi.
+  async function _dodoWait(slug) {
+    _busy(true);
+    try {
+      const uid = window.Auth?.getUser()?.id || '';
+      for (let i = 0; i < 20; i++) {
+        try {
+          const r = await fetch('/api/payment?action=check&slug=' + encodeURIComponent(slug) + '&userId=' + encodeURIComponent(uid), { cache: 'no-store' });
+          if ((await r.json()).hasAccess) return;
+        } catch (e) { /* thử lại */ }
+        await new Promise((res) => setTimeout(res, 2000));
+      }
+    } finally { _busy(false); }
+  }
+
+  async function _dodoPay(btn, slug, callback) {
+    _setBtnLoading(btn, true);
+    try {
+      const res = await fetch('/api/dodo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (await _freshToken()) },
+        body: JSON.stringify({ product: _cfg?.product || '', slug: slug || '', returnPath: location.pathname + location.search }),
+      });
+      const j = await res.json().catch(() => ({}));
+      if (res.status === 409) { _close(); _closeLock(); requireCredits(slug, callback); return; }
+      if (j.checkoutUrl) { location.href = j.checkoutUrl; return; }
+      _setBtnLoading(btn, false);
+      alert(j.error && res.status !== 404 ? j.error : _sfT('Chưa mở được trang thanh toán. Bạn thử lại sau giây lát nhé.', 'We could not open the payment page. Please try again in a moment.'));
+    } catch (e) {
+      _setBtnLoading(btn, false);
+      alert(_sfT('Lỗi kết nối. Bạn thử lại sau giây lát nhé.', 'Connection error. Please try again in a moment.'));
+    }
+  }
+
+  // Modal `_open` dựng đồng bộ ngay sau lệnh gọi — hẹn một nhịp để nút đã có trong DOM.
+  function _dodoOfferSoon(slug, callback) { setTimeout(() => _dodoOffer(slug, callback), 0); }
+
+  async function _dodoOffer(slug, callback) {
+    if (!_sfReading() || !slug || !_cfg?.product || _cfg?.cost) return;
+    try {
+      const r = await fetch('/api/dodo?product=' + encodeURIComponent(_cfg.product), { cache: 'no-store' });
+      const j = await r.json();
+      if (!j.enabled || !j.label) return;
+      const root = document.querySelector('.tpw-lock') || document.querySelector('.tpw-box');
+      const a = root && root.querySelector('a.tpw-btn.topup');
+      if (!a) return;
+      const b = document.createElement('button');
+      b.className = 'tpw-btn topup';
+      b.textContent = _sfT('Thanh toán bản luận giải này – ', 'Pay for this reading – ') + j.label;
+      b.addEventListener('click', () => _dodoPay(b, slug, callback));
+      a.replaceWith(b);
+      const note = document.createElement('div');
+      note.className = 'tpw-hint';
+      note.textContent = _sfT('Bản luận giải mang tính tham khảo, chiêm nghiệm và giải trí. Thanh toán một lần qua Dodo Payments.', 'For reference, reflection and entertainment only. One-time payment via Dodo Payments.');
+      b.insertAdjacentElement('afterend', note);
+    } catch (e) { /* giữ nút thanh toán cũ */ }
   }
 
   // ── CSS injection ─────────────────────────────────────────────
@@ -1486,7 +1553,8 @@ hr.tpw-div{border:none;border-top:1.5px solid #f0f0f0;margin:3px 0}
         '<div class="tpw-lock-s">' + _sfT('Thanh toán một lần, bản luận giải mở ra ngay.', 'One-time payment — your reading opens right away.') + '</div>' +
         '<a class="tpw-btn topup" href="' + H('/topup.html') + '" onclick="' + _topupClick('paywall', need) + '">' + _sfT('Thanh toán →', 'Pay now →') + '</a>' +
         '<button class="tpw-lock-x" onclick="TuviPaywall._closeLock()">' + _sfT('Để sau', 'Not now') + '</button>';
-      if (_softLock(payHtml)) { return; }
+      if (_softLock(payHtml)) { _dodoOffer(slug, callback); return; }
+      _dodoOfferSoon(slug, callback);
       _open(
         '<div class="tpw-hd"><div class="tpw-hd-t">' + _sfT('Thanh toán để mở bản luận giải', 'Pay to unlock your reading') + '</div><div class="tpw-hd-s"><b>' + needVndLbl + '</b></div></div>' +
         '<div class="tpw-center"><div class="tpw-msg">' + _sfT('Thanh toán một lần, bản luận giải mở ra ngay.', 'One-time payment — your reading opens right away.') + '</div>' +

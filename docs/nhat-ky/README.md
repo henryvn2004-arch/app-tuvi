@@ -12,7 +12,7 @@ sed -n '120,190p' docs/nhat-ky/2026-08.md    # đọc đúng đoạn, đừng ca
 
 | file | số mục | dung lượng |
 |---|---:|---:|
-| `2026-12.md` | 33 | 100086 B |
+| `2026-12.md` | 34 | 100086 B |
 | `2026-11.md` | 88 | 303,311 B |
 | `2026-10.md` | 16 | 39,635 B |
 | `2026-09.md` | 360 | 1,241,867 B |
@@ -29,6 +29,7 @@ Luật rút ra từ các mục này đã được cô đọng lên `CLAUDE.md`. 
 
 | # | tháng | file | mục |
 |---:|---|---|---|
+| 1 | 2026-12 | `2026-12.md` | 💳 Dodo Payments (merchant of record): bán từng bản luận giải bằng USD, webhook ghi hai dòng sổ tổng 0, công tắc `billing.dodo_enabled` |
 | 1 | 2026-12 | `2026-12.md` | 🛍️ Chế độ bán bản luận giải (Gumroad-ready): cần gạt `storefront.reading_mode`/`chat_enabled`, ẩn Hỏi Thầy + Lượng khỏi khách, chặn chat server, paywall nói "trả $X một lần" |
 | 1 | 2026-12 | `2026-12.md` | 🧭 QC 17/12: câu hỏi cũ chỉ gửi lại đúng trang · lá số nhớ không đè ngữ cảnh trang · thầy chọn theo câu hỏi thắng thầy công cụ · lưới 12 cung co vừa · FAB trượt khi cuộn · mỗi lúc một lớp nổi · thanh ngôn ngữ đúng trang · trang người cùng ngày sinh dẫn vào hồ sơ trong site |
 | 1 | 2026-12 | `2026-12.md` | 👤 Menu tài khoản: khách ẩn danh thấy "Đăng nhập", bỏ "Đăng xuất"; "Lưu tài khoản" → "Đăng ký"; kiểm paywall Luận Giải: `/la-so/<slug>` SSR toàn văn 24 phần (chưa sửa, cần quyết định) |
