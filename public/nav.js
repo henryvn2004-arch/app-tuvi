@@ -18,7 +18,7 @@
   // Nạp ở ĐÂY vì nav.js có mặt trên mọi trang (kể cả `data-icons-only`). Nguồn: lib/config/storefront.ts.
   if (!window.__SF && !document.querySelector('script[src^="/storefront.js"]')) {
     var sfS = document.createElement('script');
-    sfS.src = '/storefront.js?v=1';
+    sfS.src = '/storefront.js?v=2';
     document.head.appendChild(sfS);
   }
 
@@ -465,7 +465,7 @@
   // Thay vì đẻ bảng icon thứ hai trong shell.js (28 icon, tên khác hẳn, thiếu
   // 11/15 icon cần dùng — đúng cái "hai bảng trôi khỏi nhau" đã cảnh báo),
   // mấy trang đó nạp CHÍNH file này kèm `data-icons-only`:
-  //     <script src="/nav.js?v=54" data-icons-only></script>
+  //     <script src="/nav.js?v=56" data-icons-only></script>
   // Lúc đó nav.js CHỈ cấp ICONS/iconHtml/mountIcons/EMOJI_TO_ICON + CSS icon,
   // rồi dừng — KHÔNG dựng thanh nav, KHÔNG chèn GA4, KHÔNG chèn conversion.js,
   // KHÔNG chèn auth.js. Một nguồn icon duy nhất cho cả site.
@@ -696,11 +696,10 @@
     ensureFooterCss();
     var f = '<footer class="site-footer"><div class="ft-body"><div class="ft-top">'
       + '<div class="ft-brand"><div class="ft-brand-row"><img src="/seal.webp" alt=""><div><div class="ft-brand-name">' + T('js.nav.brand', 'Tử Vi Minh Bảo') + '</div><div class="ft-brand-zh">' + T('js.nav.slogan', 'Tri mệnh lý – Thuận thế hành') + '</div></div></div><div class="ft-tagline">' + T('js.nav.footer-tagline', 'Tử vi đẩu số theo cổ pháp, luận giải chuyên sâu.') + '</div>'
-      // Mã số doanh nghiệp CHƯA có trong hồ sơ được cung cấp — KHÔNG bịa số.
-      // Bổ sung dòng "MST: ..." ngay khi có, theo Nghị định 52/2013.
+      // MST 0319685414 (Công ty TNHH Kira Tech) hiện ở trang Điều khoản §7; chưa đưa vào chân trang.
       + '<div class="ft-legal">'
       + ftLegalRow('building-2', T('js.nav.cong-ty-tnhh-kira-tech-kira', '<strong>Công ty TNHH Kira Tech</strong><br><span class="dim">(Kira Tech Company Limited)</span>'))
-      + ftLegalRow('pin', T('js.nav.toa-nha-master-building-41-43', 'Toà nhà Master Building, 41-43 Trần Cao Vân,<br>Phường Xuân Hòa (Quận 3), TP.HCM'))
+      + ftLegalRow('pin', T('js.nav.toa-nha-master-building-41-43', '901 Lê Đức Thọ,<br>Phường An Hội Đông, TP. Hồ Chí Minh'))
       + ftLegalRow('mail', T('js.nav.contact-tuviminhbao-com-0343-848-795', 'contact@tuviminhbao.com &nbsp;·&nbsp; 0343.848.795'))
       + '</div>'
       + '<div class="ft-social">'

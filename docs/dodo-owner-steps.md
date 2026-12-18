@@ -45,6 +45,8 @@ Cần CẢ HAI công tắc, trong Supabase → Table Editor → `app_config`:
 
 Thiếu khoá hoặc để `false` là TẮT. Tắt khẩn: đổi `billing.dodo_enabled` về `false`.
 
+Khi BẬT, `/topup.html` và `/app/nap-luong` tự chuyển về `/app/luan-giai-tuvi` (CDN giữ cờ tới 60 giây); chữ "Nạp Lượng/gói" khách thấy đổi thành "Mua bản luận giải". Khi TẮT mọi thứ trở lại như cũ — `topup.html` là đường thanh toán lùi.
+
 ## 7. Thử ở Test mode
 1. Mở `/app/luan-giai-tuvi` ở cửa sổ ẩn danh, nhập lá số, bấm mở khoá: phải thấy nút **"Thanh toán bản luận giải này – $X"**.
 2. Bấm → trang Dodo (Test) → thẻ thử `4242 4242 4242 4242`, hạn bất kỳ trong tương lai, CVC bất kỳ.

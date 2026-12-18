@@ -46,7 +46,7 @@ a{color:#1455A4}
 footer{background:#1A1210;color:rgba(255,255,255,.5);padding:24px 40px;font-size:11px;display:flex;justify-content:space-between;align-items:center}
 footer a{color:rgba(255,255,255,.5);text-decoration:none}
 </style>
-<script src="/auth.js?v=14"></script>
+<script src="/auth.js?v=15"></script>
 </head>
 <body>
 <div id="nav-ph" style="height:60px;background:#FBFAF6"></div>
@@ -58,7 +58,7 @@ footer a{color:rgba(255,255,255,.5);text-decoration:none}
   <!-- Chế độ bán bản luận giải (storefront.reading_mode): chỉ hiện khi cờ BẬT; chữ viết tay vi/en, ngoài vi hiện en. -->
   <div data-sf-only style="display:none">
     <h2><span data-sf-lang="vi">Thanh toán hoạt động thế nào</span><span data-sf-lang="en">How payment works</span></h2>
-    <p><span data-sf-lang="vi">Chọn bản luận giải, nhập thông tin ngày giờ sinh rồi thanh toán một lần bằng PayPal hoặc thẻ Visa / Mastercard (thẻ không cần tài khoản PayPal). Bản luận giải mở ra ngay sau khi thanh toán xong; bạn đọc trên trang và tải về dạng PDF ở những bản luận có nút "Tải PDF". Mở lại đúng lá số đã mua không bị tính thêm. Giá niêm yết bằng USD, biên nhận gửi qua email.</span><span data-sf-lang="en">Choose a reading, enter your birth details and pay once by PayPal or by Visa / Mastercard card (no PayPal account needed). Your reading opens right after payment: read it on the page and download it as a PDF where the reading offers a "Download PDF" button. Reopening the same chart you paid for costs nothing extra. Prices are in USD and a receipt is emailed to you.</span></p>
+    <p><span data-sf-lang="vi">Chọn bản luận giải, nhập thông tin ngày giờ sinh rồi thanh toán một lần qua Dodo Payments bằng thẻ hoặc phương thức Dodo hỗ trợ (thuế bán hàng/VAT, nếu có, được cộng thêm và hiện ở trang thanh toán). Bản luận giải mở ra ngay sau khi thanh toán xong; bạn đọc trên trang và tải về dạng PDF ở những bản luận có nút "Tải PDF". Mở lại đúng lá số đã mua không bị tính thêm. Giá niêm yết bằng USD, biên nhận gửi qua email.</span><span data-sf-lang="en">Choose a reading, enter your birth details and pay once through Dodo Payments by card or another method Dodo offers (sales tax/VAT, if any, is added on top and shown at checkout). Your reading opens right after payment: read it on the page and download it as a PDF where the reading offers a "Download PDF" button. Reopening the same chart you paid for costs nothing extra. Prices are in USD and a receipt is emailed to you.</span></p>
   </div>
 
   <h2 data-i18n="hdtt.cach-hoat-dong" data-sf="credits">Cách hoạt động</h2>
@@ -201,6 +201,6 @@ footer a{color:rgba(255,255,255,.5);text-decoration:none}
   if (window.ToolPrices) window.ToolPrices.load().then(fillVndSlots);
 })();
 </script>
-<script src="/nav.js?v=54"></script>
+<script src="/nav.js?v=56"></script>
 </body>
 </html>

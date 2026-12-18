@@ -276,7 +276,7 @@ ${ASK_CSS}
   </div>
 </div>
 ${ask.bar}
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=54" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=56" defer></script>
 ${ASK_SCRIPT}
 </body></html>`;
 }
@@ -399,7 +399,7 @@ ${commonHead}
 <div id="nav-ph" style="height:60px;background:#FBFAF6"></div>
 ${bcHTML}
 ${chuaDich}${L === 'vi' ? row.rendered_html : `<div lang="vi">${row.rendered_html}</div>`}
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=54" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=56" defer></script>
 </body></html>`;
   }
   const luanGiai: Record<string,string> = ((dich ? ctx.luan : row.luan_giai) as Record<string,string>) || {};
@@ -415,7 +415,7 @@ ${commonHead}
 ${bcHTML}
 <h1>${title}</h1>
 ${chuaDich}<div${L !== 'vi' && !dich ? ' lang="vi"' : ''}>${bodyHTML}</div>
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=54" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=56" defer></script>
 </body></html>`;
 }
 
@@ -1781,7 +1781,7 @@ ${relatedArticles.length ? `<div style="background:#F9F4EB;border-top:2px solid 
 </div>` : ''}
 ${relatedHTML}
 ${ask.bar}
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=54" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=56" defer></script>
 ${ASK_SCRIPT}
 <script src="/share.js" defer></script>
 <script src="/pwa-push.js?v=4" defer></script>

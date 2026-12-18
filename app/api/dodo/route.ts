@@ -73,7 +73,9 @@ export async function POST(request: NextRequest) {
     });
     await setSessionId(orderId, s.sessionId);
     return ok({ checkoutUrl: s.checkoutUrl, usdCents: q.cents, label: usdLabelFromCents(q.cents) });
-  } catch {
+  } catch (e) {
+    // createDodoCheckout đã log lỗi HTTP; dòng này bắt phần còn lại (JSON hỏng, mạng) — đường tiền không được nuốt im.
+    console.error('[dodo] tạo phiên thất bại, order=' + orderId, (e as Error).message);
     return err('Chưa mở được trang thanh toán. Bạn thử lại sau giây lát nhé.', 502);
   }
 }

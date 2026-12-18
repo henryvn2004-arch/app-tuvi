@@ -3,7 +3,8 @@
 -- Dodo Payments (merchant of record) — bán TỪNG bản luận giải, KHÔNG bán gói Lượng.
 -- Dodo cấm "stored value" nên khách trả đúng giá USD của MỘT bản luận giải; Lượng chỉ còn là sổ nội bộ.
 --
--- CHƯA ÁP vào DB nào — chủ site chạy tay trong Supabase SQL editor (docs/dodo-owner-steps.md).
+-- ĐÃ ÁP lên prod (project Tử Vi Minh Bảo) 2026-12-18 theo lời Henry, bản có p_tax_cents; đọc ngược lại đúng (RLS bật,
+-- anon/authenticated không có quyền, service_role có). Đừng chạy lại bản cũ 5 tham số.
 -- An toàn chạy TRƯỚC deploy: chỉ thêm bảng + hàm mới, không đụng bảng/hàm đang chạy.
 --
 -- Thiết kế (xem PR): dodo_orders.dodo_payment_id UNIQUE = mutex chống trùng; `dodo_settle_reading` chạy trong MỘT
@@ -42,9 +43,10 @@ revoke all on public.dodo_orders from public, anon, authenticated;
 create or replace function public.dodo_settle_reading(
   p_order_id    uuid,
   p_payment_id  text,
-  p_paid_cents  integer,
+  p_paid_cents  integer,   -- data.total_amount của Dodo: ĐÃ GỒM thuế (Dodo cộng thuế LÊN TRÊN giá niêm yết)
   p_currency    text,
-  p_email       text
+  p_email       text,
+  p_tax_cents   integer default 0   -- data.tax của Dodo (thiếu = 0)
 )
 returns table (settled boolean, reason text)
 language plpgsql
@@ -53,13 +55,19 @@ set search_path = public, pg_temp
 as $$
 declare
   o dodo_orders%rowtype;
+  net integer;
 begin
   select * into o from dodo_orders where dodo_orders.id = p_order_id for update;
   if not found then
     return query select false, 'no_order'::text; return;
   end if;
   if o.status in ('paid', 'paid_duplicate') then
-    return query select false, 'already_settled'::text; return;
+    -- Cùng payment_id (Dodo gửi lại webhook) ⇒ bình thường. KHÁC payment_id ⇒ khách bị thu LẦN HAI cho một đơn:
+    -- trả lý do riêng để webhook `console.error` (trước đây chìm trong 'already_settled', không ai biết mà hoàn).
+    if o.dodo_payment_id is not distinct from p_payment_id then
+      return query select false, 'already_settled'::text; return;
+    end if;
+    return query select false, 'order_paid_other_payment'::text; return;
   end if;
   if o.status <> 'pending' then
     return query select false, 'bad_status'::text; return;
@@ -67,7 +75,10 @@ begin
   if upper(coalesce(p_currency, '')) <> 'USD' then
     return query select false, 'currency'::text; return;
   end if;
-  if coalesce(p_paid_cents, 0) < o.usd_cents then
+  -- So tiền BÁN (đã trừ thuế) với giá server đã chốt: nếu so cả thuế thì khách trả thấp hơn giá mà thuế bù vào
+  -- vẫn lọt (Pay-What-You-Want cho khách đổi số tiền). Trường hợp sản phẩm đặt giá ĐÃ GỒM thuế thì total = giá: cũng nhận.
+  net := coalesce(p_paid_cents, 0) - greatest(coalesce(p_tax_cents, 0), 0);
+  if net < o.usd_cents and coalesce(p_paid_cents, 0) <> o.usd_cents then
     return query select false, 'underpaid'::text; return;
   end if;
 
@@ -100,6 +111,6 @@ begin
 end;
 $$;
 
-revoke all on function public.dodo_settle_reading(uuid, text, integer, text, text)
+revoke all on function public.dodo_settle_reading(uuid, text, integer, text, text, integer)
   from public, anon, authenticated;
-grant execute on function public.dodo_settle_reading(uuid, text, integer, text, text) to service_role;
+grant execute on function public.dodo_settle_reading(uuid, text, integer, text, text, integer) to service_role;
