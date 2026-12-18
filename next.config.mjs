@@ -131,6 +131,27 @@ const nextConfig = {
     '/api/channels/messenger': PDF_FONT_FILES,
     '/api/channels/whatsapp': PDF_FONT_FILES,
   },
+  // Header bảo mật cho MỌI đường dẫn trừ /embed/* (widget CỐ Ý cho site khác nhúng,
+  // tự đặt `frame-ancestors *` ở app/embed/[tool]/route.ts — XFO ở đây sẽ giết nó).
+  // CỐ Ý KHÔNG có CSP đầy đủ: trang tĩnh trong public/ dùng script nội dòng + nhiều
+  // bên thứ ba (GA, PayPal, Dodo, Supabase…) — CSP chặt là vỡ im lặng từng trang.
+  // KHÔNG có Permissions-Policy chặn camera/micro: xem tướng/ghi âm dùng tới.
+  // HSTS không kèm includeSubDomains: subdomain gửi thư (mail./tin.) không do Vercel phục vụ.
+  // COOP same-origin-allow-popups: popup thanh toán/đăng nhập vẫn giữ được window.opener.
+  async headers() {
+    return [
+      {
+        source: '/((?!embed/).*)',
+        headers: [
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     return [
       { source: '/',                    destination: '/index-sample-v3.html' },
