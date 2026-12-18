@@ -151,7 +151,7 @@ button { font: inherit; cursor: pointer; }
 .hl-eyebrow .ic { width: 16px; height: 16px; display: inline-flex; }
 .hero-luan h1 { font-size: 36px; line-height: 1.2; font-weight: 800; margin: 0 0 10px; color: var(--ink); text-wrap: balance; }
 .hero-sub { font-size: 15px; line-height: 1.6; color: var(--ink-soft); margin: 0 auto 22px; max-width: 58ch; }
-.hl-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; max-width: 880px; margin: 0 auto; text-align: left; }
+.hl-grid { display: grid; grid-template-columns: 1fr; gap: 16px; max-width: 520px; margin: 0 auto; text-align: left; }
 .hl-card { display: flex; flex-direction: column; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px 22px 20px; min-height: 290px; transition: border-color .15s, box-shadow .15s, transform .15s; }
 .hl-card:hover { border-color: var(--gold); box-shadow: 0 6px 18px rgba(15,42,61,.08); transform: translateY(-2px); }
 .hl-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -340,7 +340,8 @@ button { font: inherit; cursor: pointer; }
 <div id="nav-ph" style="height:60px;background:#FBFAF6"></div>
 
 <!-- ═══════════════ TỬ VI LUẬN GIẢI — màn hình đầu (2026-12-07, Pha C) ═══════════════
-     Chỉ bán MỘT thứ ở vùng nổi bật: Luận Giải Lá Số (13 phần) + Chu Trình Cuộc Đời.
+     Chỉ bán MỘT sản phẩm: bản Luận Giải Tử Vi 23 phần (composer: tổng quan · 12 cung ·
+     tổng quan đại vận · 9 đại vận). Henry chốt 18/12: gộp, bỏ thẻ Chu Trình Cuộc Đời.
      Mọi công cụ khác gom về MỘT mục "Công cụ" (/app/cong-cu) ở dưới — URL cũ giữ nguyên.
      Giá KHÔNG chép số: `data-tvp-price*` do tool-prices.js điền (USD chính, Lượng trong ngoặc).
      Không còn xem trước miễn phí (preview.enabled=false): không hứa "xem thử/miễn phí". -->
@@ -353,16 +354,9 @@ button { font: inherit; cursor: pointer; }
       <a class="hl-card hl-main" href="/app/luan-giai-tuvi">
         <div class="hl-ic"><img width="64" height="64" src="/mascot/tool-icons/luan-giai.webp" alt="" decoding="async"></div>
         <h2 data-i18n="home.luan-giai-la-so-13-phan" class="serif">Luận Giải Tử Vi · 23 chương</h2>
-        <p data-i18n="home.moi-cung-mot-phan-luan-rieng" class="hl-desc">Tổng quan, 12 cung, chín đại vận và vận hạn đang đi: viết thành văn theo cổ pháp.</p>
+        <p data-i18n="home.moi-cung-mot-phan-luan-rieng" class="hl-desc">Tổng quan, 12 cung và chín đại vận: viết thành văn theo cổ pháp, kèm bản PDF.</p>
         <div class="hl-price"><span class="vnd" data-tvp-price-vnd="luan-giai-tuvi"></span> <span class="hl-lg">(<span data-tvp-price="luan-giai-tuvi">…</span> <span data-i18n="home.luong">Lượng</span>)</span></div>
         <span data-i18n="home.luan-giai-la-so-cua-toi" class="hl-cta">Luận giải lá số của tôi →</span>
-      </a>
-      <a class="hl-card" href="/app/chu-trinh-cuoc-doi">
-        <div class="hl-ic"><img width="64" height="64" src="/mascot/tool-icons/chu-trinh-cuoc-doi.webp" alt="" decoding="async"></div>
-        <h2 data-i18n="home.chu-trinh-cuoc-doi-2" class="serif">Chu Trình Cuộc Đời</h2>
-        <p data-i18n="home.cac-chang-dai-van-tu-nho" class="hl-desc">Các chặng đại vận từ nhỏ đến già: lúc nào thuận, lúc nào cần giữ mình.</p>
-        <div class="hl-price"><span class="vnd" data-tvp-price-vnd="chu-trinh-cuoc-doi"></span> <span class="hl-lg">(<span data-tvp-price="chu-trinh-cuoc-doi">…</span> <span data-i18n="home.luong-2">Lượng</span>)</span></div>
-        <span data-i18n="home.xem-chu-trinh-cua-toi" class="hl-cta alt">Xem chu trình của tôi →</span>
       </a>
     </div>
     <p data-i18n="home.gia-hien-tren-moi-nut" class="hl-note">Mỗi lá số chỉ tính một lần; xem lại về sau không tốn thêm.</p>
