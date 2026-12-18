@@ -3,7 +3,8 @@
 -- Dodo Payments (merchant of record) — bán TỪNG bản luận giải, KHÔNG bán gói Lượng.
 -- Dodo cấm "stored value" nên khách trả đúng giá USD của MỘT bản luận giải; Lượng chỉ còn là sổ nội bộ.
 --
--- CHƯA ÁP vào DB nào — chủ site chạy tay trong Supabase SQL editor (docs/dodo-owner-steps.md).
+-- ĐÃ ÁP lên prod (project Tử Vi Minh Bảo) 2026-12-18 theo lời Henry, bản có p_tax_cents; đọc ngược lại đúng (RLS bật,
+-- anon/authenticated không có quyền, service_role có). Đừng chạy lại bản cũ 5 tham số.
 -- An toàn chạy TRƯỚC deploy: chỉ thêm bảng + hàm mới, không đụng bảng/hàm đang chạy.
 --
 -- Thiết kế (xem PR): dodo_orders.dodo_payment_id UNIQUE = mutex chống trùng; `dodo_settle_reading` chạy trong MỘT
