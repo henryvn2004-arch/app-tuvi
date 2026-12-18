@@ -2728,12 +2728,12 @@
   "h": "b23b0625"
  },
  "faqs.giai-dap-ve-he-thong-luan-4j0m": {
-  "t": "Answers about the Minh Bao Zi Wei Dou Shu reading system — how it works, how accurate it is, and questions about credits, payment and refunds.",
-  "h": "c5884acb"
+  "t": "Answers about the Minh Bao Zi Wei Dou Shu reading system — how it works, how accurate it is, and questions about payment and refunds.",
+  "h": "43fa1091"
  },
  "faqs.giai-dap-ve-he-thong-luan-cptq": {
-  "t": "Answers about the Minh Bao Zi Wei Dou Shu reading system — how it works, how accurate it is, the research team behind it, and questions about credits, payment and refunds.",
-  "h": "29c93c9e"
+  "t": "Answers about the Minh Bao Zi Wei Dou Shu reading system — how it works, how accurate it is, the research team behind it, and questions about payment and refunds.",
+  "h": "698fc92b"
  },
  "faqs.giao-dich-luong-thanh-toan": {
   "t": "Transactions, Credits &amp; Payment",
@@ -27412,12 +27412,12 @@
   "h": "8c235e3f"
  },
  "ld.faqs.31": {
-  "t": "What payment methods are available?",
-  "h": "1a669669"
+  "t": "How do I pay?",
+  "h": "b81727a3"
  },
  "ld.faqs.32": {
-  "t": "VND bank transfer via payOS (Vietnam only, by scanning a QR code in a Vietnamese banking app), or PayPal / international cards: Visa, Mastercard, JCB.",
-  "h": "2f728294"
+  "t": "Each reading is a one-time payment in USD through Dodo Payments (the merchant of record for your purchase), by card or another method Dodo offers. There are no top-up packs or balances. Sales tax or VAT (if any) is added on top and shown on the checkout page before you pay.",
+  "h": "5e9258f3"
  },
  "ld.faqs.33": {
   "t": "Am I charged credits again each time I reopen an old result?",
@@ -27432,16 +27432,16 @@
   "h": "d394ecec"
  },
  "ld.faqs.36": {
-  "t": "The full in-depth reading from that tool, written for your chart and personal context, plus unlimited re-viewing and downloads where the tool supports them.",
-  "h": "9665e777"
+  "t": "The reading you chose, written for your own chart, opens right after payment. Reopening the same chart is never charged again; where a reading has a Download PDF button you can save it.",
+  "h": "d7548f4b"
  },
  "ld.faqs.37": {
-  "t": "Paid but the credits have not arrived in my wallet?",
-  "h": "f2404c88"
+  "t": "I paid but my reading has not opened?",
+  "h": "f1a5a1fb"
  },
  "ld.faqs.38": {
-  "t": "Try refreshing the page, or go to Profile, the \"Credit wallet\" tab, to check your balance. If they still have not arrived after 1–2 minutes, contact us via the Contact page with your transaction ID.",
-  "h": "5065a5a5"
+  "t": "Wait a few seconds on the page you returned to, then refresh. If it has not opened after 1-2 minutes, contact us through the Contact page with the email you used and your order number (shown on your receipt).",
+  "h": "8fbeeb00"
  },
  "ld.faqs.39": {
   "t": "Are refunds available?",
@@ -27452,8 +27452,8 @@
   "h": "715ad41b"
  },
  "ld.faqs.40": {
-  "t": "Because the results are digital, no refunds are given once a result has been displayed. If a transaction goes wrong — you were charged but did not receive the result — contact us right away and we will check and resolve it.",
-  "h": "61a53ff2"
+  "t": "Because this is digital content, we do not refund once your reading has been shown. If a technical fault means you do not receive it, or you are charged twice for one order, we refund your original payment method through Dodo Payments.",
+  "h": "7c3e2d30"
  },
  "ld.faqs.41": {
   "t": "Where can I see my transaction history?",
