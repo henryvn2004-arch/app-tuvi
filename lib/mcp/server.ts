@@ -71,23 +71,102 @@ export type InfoResolver = () => Promise<{ info?: McpKeyInfo; error?: string }>;
  * đóng luồng không làm mất thông báo nào.
  */
 const LISTEN_STREAM_MS = 50_000;
+/**
+ * Trần CỨNG cho MỌI request — kể cả khi luồng không phải `subscriptions/listen`
+ * hoặc SDK không chịu đóng luồng khi signal abort. Bản vá 16/12 chỉ abort signal
+ * của listen; prod 17/12 vẫn 331 lần "timed out after 60 seconds" ⇒ không được
+ * trông vào SDK nữa: tự cắt thân phản hồi ở 55s (đóng gọn, client nối lại), và
+ * nếu handler chưa trả Response thì trả lỗi JSON-RPC. Log `method` để lần sau
+ * biết chính xác loại request nào treo.
+ */
+const HARD_DEADLINE_MS = 55_000;
+
+function rpcMethod(body: string): string {
+  try {
+    const msg = JSON.parse(body);
+    const one = Array.isArray(msg) ? msg[0] : msg;
+    return one && typeof one === 'object' && typeof one.method === 'string' ? one.method : '?';
+  } catch {
+    return '?';
+  }
+}
 
 export function buildMcpHandler(resolveInfo: InfoResolver, usageKey: string, opts: { hoiThay?: boolean } = {}) {
   const handler = buildRawHandler(resolveInfo, usageKey, opts);
   return async (req: Request): Promise<Response> => {
-    if (req.method !== 'POST' || !(req.headers.get('content-type') || '').includes('application/json')) {
-      return handler(req);
+    const t0 = Date.now();
+    let method = req.method;
+    let body: string | undefined;
+    if (req.method === 'POST') {
+      body = await req.text();
+      method = rpcMethod(body);
     }
-    const body = await req.text();
-    let isListen = false;
-    try {
-      const msg = JSON.parse(body);
-      isListen = !!msg && typeof msg === 'object' && msg.method === 'subscriptions/listen';
-    } catch {
-      // body hỏng — để SDK tự trả lỗi JSON-RPC như cũ
+    const ac = new AbortController();
+    const limit = method === 'subscriptions/listen' ? LISTEN_STREAM_MS : HARD_DEADLINE_MS;
+    const timer = setTimeout(() => {
+      console.warn('[mcp] cắt request ở trần', { method, ms: Date.now() - t0 });
+      ac.abort();
+    }, limit);
+    const signal = AbortSignal.any([req.signal, ac.signal]);
+    const inner = new Request(req.url, { method: req.method, headers: req.headers, body, signal });
+
+    const timedOut = new Promise<Response>((resolve) => {
+      ac.signal.addEventListener('abort', () =>
+        resolve(
+          new Response(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32001, message: 'Request timed out' } }), {
+            status: 504,
+            headers: { 'content-type': 'application/json' },
+          }),
+        ),
+      );
+    });
+    const res = await Promise.race([handler(inner), timedOut]);
+    if (!res.body || ac.signal.aborted) {
+      clearTimeout(timer);
+      return res;
     }
-    const signal = isListen ? AbortSignal.any([req.signal, AbortSignal.timeout(LISTEN_STREAM_MS)]) : req.signal;
-    return handler(new Request(req.url, { method: req.method, headers: req.headers, body, signal }));
+
+    const reader = res.body.getReader();
+    const cut = new ReadableStream<Uint8Array>({
+      start(controller) {
+        const stop = () => {
+          clearTimeout(timer);
+          reader.cancel().catch(() => {});
+          try {
+            controller.close();
+          } catch {
+            // đã đóng
+          }
+        };
+        ac.signal.addEventListener('abort', stop);
+        (async () => {
+          try {
+            for (;;) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              controller.enqueue(value);
+            }
+            clearTimeout(timer);
+            controller.close();
+          } catch (e) {
+            if (!ac.signal.aborted) {
+              clearTimeout(timer);
+              console.error('[mcp] luồng phản hồi lỗi', { method, e });
+              try {
+                controller.error(e);
+              } catch {
+                // đã đóng
+              }
+            }
+          }
+        })();
+      },
+      cancel() {
+        clearTimeout(timer);
+        reader.cancel().catch(() => {});
+      },
+    });
+    return new Response(cut, { status: res.status, statusText: res.statusText, headers: res.headers });
   };
 }
 
