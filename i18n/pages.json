@@ -259,6 +259,44 @@
    "shell"
   ]
  },
+ "/app-chu-trinh-cuoc-doi.html": {
+  "file": "app-chu-trinh-cuoc-doi.html",
+  "keys": [
+   "battu.1-nhap-thong-tin",
+   "battu.2-xem-truoc-la-so",
+   "battu.3-thanh-toan",
+   "battu.4-nhan-ket-qua",
+   "battu.chi-phi-su-dung",
+   "battu.gioi-thieu",
+   "battu.hoi",
+   "battu.nam-luan",
+   "battu.sua-thong-tin",
+   "chutrinh.9-dai-van-tron-doi",
+   "chutrinh.9-dai-van-tron-doi-khong",
+   "chutrinh.ban-chu-trinh-cuoc-doi-mau",
+   "chutrinh.chang-thuan-chang-can-trong",
+   "chutrinh.chu-trinh-cuoc-doi",
+   "chutrinh.chu-trinh-cuoc-doi-9-dai",
+   "chutrinh.chu-trinh-cuoc-doi-tu-vi",
+   "chutrinh.la-so",
+   "chutrinh.lap-la-so-truoc-tinh-luong",
+   "chutrinh.luan-giai-btn",
+   "chutrinh.nhap-ngay-sinh-va-nam-muon",
+   "chutrinh.nhap-thong-tin-de-lap-la",
+   "chutrinh.soi-9-dai-van-tron-doi",
+   "chutrinh.tieu-van-nam-xem",
+   "luangiai.an-la-so",
+   "luangiai.bao-cao-cua-ban",
+   "luangiai.dang-dong-ban-bao-cao",
+   "luangiai.dang-dung",
+   "luangiai.gui-vao-email",
+   "luangiai.tu-vi-dau-so-la-mot",
+   "vanhan.tai-anh-chia-se-9-16"
+  ],
+  "js": [
+   "shell"
+  ]
+ },
  "/app-thay-chi-tiet.html": {
   "file": "app-thay-chi-tiet.html",
   "keys": [
@@ -726,44 +764,6 @@
    "luangiai.mua-goi-de-nhan-nhieu-uu",
    "napam.nam-sinh",
    "topup.luong-don-vi"
-  ],
-  "js": [
-   "shell"
-  ]
- },
- "/app/chu-trinh-cuoc-doi": {
-  "file": "app-chu-trinh-cuoc-doi.html",
-  "keys": [
-   "battu.1-nhap-thong-tin",
-   "battu.2-xem-truoc-la-so",
-   "battu.3-thanh-toan",
-   "battu.4-nhan-ket-qua",
-   "battu.chi-phi-su-dung",
-   "battu.gioi-thieu",
-   "battu.hoi",
-   "battu.nam-luan",
-   "battu.sua-thong-tin",
-   "chutrinh.9-dai-van-tron-doi",
-   "chutrinh.9-dai-van-tron-doi-khong",
-   "chutrinh.ban-chu-trinh-cuoc-doi-mau",
-   "chutrinh.chang-thuan-chang-can-trong",
-   "chutrinh.chu-trinh-cuoc-doi",
-   "chutrinh.chu-trinh-cuoc-doi-9-dai",
-   "chutrinh.chu-trinh-cuoc-doi-tu-vi",
-   "chutrinh.la-so",
-   "chutrinh.lap-la-so-truoc-tinh-luong",
-   "chutrinh.luan-giai-btn",
-   "chutrinh.nhap-ngay-sinh-va-nam-muon",
-   "chutrinh.nhap-thong-tin-de-lap-la",
-   "chutrinh.soi-9-dai-van-tron-doi",
-   "chutrinh.tieu-van-nam-xem",
-   "luangiai.an-la-so",
-   "luangiai.bao-cao-cua-ban",
-   "luangiai.dang-dong-ban-bao-cao",
-   "luangiai.dang-dung",
-   "luangiai.gui-vao-email",
-   "luangiai.tu-vi-dau-so-la-mot",
-   "vanhan.tai-anh-chia-se-9-16"
   ],
   "js": [
    "shell"
