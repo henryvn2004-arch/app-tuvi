@@ -76,14 +76,14 @@ export interface SettleResult { settled: boolean; reason: string }
 
 /** Chốt đơn qua RPC nguyên tử. Ném lỗi khi RPC hụt (để webhook trả 5xx ⇒ Dodo thử lại). */
 export async function settleReading(p: {
-  orderId: string; paymentId: string; paidCents: number; currency: string; email: string | null;
+  orderId: string; paymentId: string; paidCents: number; taxCents: number; currency: string; email: string | null;
 }): Promise<SettleResult> {
   if (!SUPABASE_URL || !SUPABASE_KEY) throw new Error('supabase_not_configured');
   const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/dodo_settle_reading`, {
     method: 'POST',
     headers: H(),
     body: JSON.stringify({
-      p_order_id: p.orderId, p_payment_id: p.paymentId, p_paid_cents: p.paidCents,
+      p_order_id: p.orderId, p_payment_id: p.paymentId, p_paid_cents: p.paidCents, p_tax_cents: p.taxCents,
       p_currency: p.currency, p_email: p.email,
     }),
     cache: 'no-store',

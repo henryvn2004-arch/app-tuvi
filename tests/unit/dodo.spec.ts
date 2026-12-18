@@ -127,7 +127,7 @@ test.describe('chống trùng (hợp đồng SQL + webhook)', () => {
   test('RPC khoá dòng, kiểm tiền/tiền tệ, hai dòng sổ tổng 0, không đụng số dư', () => {
     expect(sql).toMatch(/for update/i);
     expect(sql).toMatch(/upper\(coalesce\(p_currency[^)]*\)\)\s*<>\s*'USD'/i);
-    expect(sql).toMatch(/p_paid_cents[^;]*<\s*o\.usd_cents/i);
+    expect(sql).toMatch(/net < o\.usd_cents/i);
     expect(sql).toMatch(/o\.credits, 'dodo_grant'/);
     expect(sql).toMatch(/-o\.credits, o\.tool_type/);
     expect(sql).not.toMatch(/update\s+user_credits/i);
@@ -139,5 +139,23 @@ test.describe('chống trùng (hợp đồng SQL + webhook)', () => {
     expect(src.indexOf('verifyDodoWebhook')).toBeLessThan(src.indexOf('JSON.parse'));
     expect(src).toContain("meta.site !== DODO_SITE_TAG");
     expect(src).toMatch(/status: 500/);
+  });
+});
+
+test.describe('thuế cộng thêm & thu hai lần (RPC + webhook)', () => {
+  const sql = readFileSync('_patches/migration-dodo-reading-orders.sql', 'utf8');
+  const hook = readFileSync('app/api/dodo-webhook/route.ts', 'utf8');
+  test('RPC so tiền BÁN (total − tax) với giá đã chốt, vẫn nhận total = giá (giá đã gồm thuế)', () => {
+    expect(sql).toContain('p_tax_cents');
+    expect(sql).toMatch(/net\s*:=\s*coalesce\(p_paid_cents, 0\)\s*-\s*greatest\(coalesce\(p_tax_cents, 0\), 0\)/);
+    expect(sql).toMatch(/net < o\.usd_cents and coalesce\(p_paid_cents, 0\) <> o\.usd_cents/);
+  });
+  test('đơn đã trả mà đến một payment_id KHÁC ⇒ lý do riêng (để webhook log), không chìm trong already_settled', () => {
+    expect(sql).toContain("'order_paid_other_payment'");
+    expect(sql).toMatch(/o\.dodo_payment_id is not distinct from p_payment_id/);
+  });
+  test('webhook chuyển data.tax sang RPC; chữ ký hàm khớp ở revoke/grant', () => {
+    expect(hook).toMatch(/taxCents:\s*Number\(d\.tax\)/);
+    expect(sql.match(/uuid, text, integer, text, text, integer/g)?.length).toBe(2);
   });
 });

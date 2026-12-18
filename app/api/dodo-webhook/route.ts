@@ -46,11 +46,13 @@ export async function POST(request: NextRequest) {
       const r = await settleReading({
         orderId, paymentId,
         paidCents: Number(d.total_amount) || 0,
+        // Dodo cộng thuế LÊN TRÊN giá: total = giá + thuế. RPC trừ thuế rồi mới so với giá đã chốt.
+        taxCents: Number(d.tax) || 0,
         currency: String(d.currency || ''),
         email: typeof d.customer?.email === 'string' ? d.customer.email : null,
       });
       if (!r.settled && r.reason !== 'already_settled') {
-        // Cần người xem: thu thiếu/sai tiền tệ/trùng lá số → hoàn tiền tay ở bảng điều khiển Dodo.
+        // Cần người xem: thu thiếu/sai tiền tệ/trùng lá số/thu hai lần một đơn → hoàn tiền tay ở bảng điều khiển Dodo.
         console.error('[dodo-webhook] KHÔNG chốt được', r.reason, 'order=' + orderId, 'payment=' + paymentId);
       }
       return Response.json({ ok: true, settled: r.settled, reason: r.reason });
