@@ -3,13 +3,16 @@
 // Nguồn thật: lib/config/storefront.ts (app_config 'storefront.reading_mode' · 'storefront.chat_enabled').
 import { NextResponse } from 'next/server';
 import { getStorefront } from '@/lib/config/storefront';
+import { dodoEnabled } from '@/lib/billing/dodo-orders';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const s = await getStorefront();
-  return NextResponse.json(s, {
+  // `dodo`: Dodo đang mở cho khách (công tắc + reading_mode + đủ khoá) ⇒ client bỏ chữ nạp Lượng, trỏ về trang mua bản luận.
+  // Đọc hụt ⇒ false (giữ chữ và đường cũ).
+  const [s, dodo] = await Promise.all([getStorefront(), dodoEnabled().catch(() => false)]);
+  return NextResponse.json({ ...s, dodo }, {
     headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300' },
   });
 }
