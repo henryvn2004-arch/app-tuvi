@@ -165,7 +165,6 @@ const nextConfig = {
       { source: '/app/luan-giai-tuvi',  destination: '/app-luan-giai-tuvi.html' },
       // Trang đích quảng cáo (Google Search) — nhận ngày sinh rồi chuyển sang /app/luan-giai.
       { source: '/xem/luan-giai',       destination: '/xem-luan-giai.html'   },
-      { source: '/app/chu-trinh-cuoc-doi', destination: '/app-chu-trinh-cuoc-doi.html' },
       { source: '/app/van-han-nam',     destination: '/app-van-han-nam.html' },
       { source: '/app/bat-tu',          destination: '/app-bat-tu.html'      },
       { source: '/app/xem-tuoi',        destination: '/app-xem-tuoi.html'    },
@@ -297,6 +296,12 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/app/xem-tuong', destination: '/app/dien-tuong', permanent: false },
+      // Chu Trình Cuộc Đời đã gộp vào bản luận 23 chương (Henry, 2026-12-18) —
+      // tool tắt ở `tool_pricing`, link cũ (sidebar cũ, bài viết, /la-so) về bản
+      // luận. `permanent:false`: bật lại sản phẩm thì chỉ cần gỡ hai dòng này.
+      // Cần dòng có tiền tố ngôn ngữ riêng: redirects chạy TRƯỚC proxy.ts.
+      { source: '/app/chu-trinh-cuoc-doi', destination: '/app/luan-giai-tuvi', permanent: false },
+      { source: '/:locale(en|ja|ko|zh-tw|zh-cn)/app/chu-trinh-cuoc-doi', destination: '/:locale/app/luan-giai-tuvi', permanent: false },
       // Gộp cụm kim lâu về MỘT URL. Trang trụ /kim-lau chứa đủ công cụ + công
       // thức + bảng tra + hoá giải; để /tools/kim-lau.html sống song song là tự
       // dựng lại đúng cặp URL triệt nhau vừa phải gỡ ở #358.

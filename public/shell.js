@@ -518,7 +518,6 @@
   // `href` phải khớp đường dẫn mà `shell-soft-nav.js` dùng để tô mục đang mở.
   var SB_NAV = [
     { id: 'luan-giai-tuvi', label: T('js.shell.luan-giai-sb', 'Luận Giải'), href: '/app/luan-giai-tuvi', icon: 'scroll-text' },
-    { id: 'chu-trinh-cuoc-doi', label: T('js.shell.chu-trinh-sb', 'Chu Trình Cuộc Đời'), href: '/app/chu-trinh-cuoc-doi', icon: 'hourglass' },
     { id: 'thay', label: T('js.shell.cac-thay', 'Các Thầy'), href: '/app/thay', icon: 'users' },
     { id: 'cong-cu', label: T('js.shell.cong-cu', 'Công cụ'), href: '/app/cong-cu', icon: 'layout-grid' },
     { id: 'so-la-so', label: T('js.shell.la-so', 'Lá số'), href: '/app/so-la-so', icon: 'folder' },

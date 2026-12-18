@@ -1,6 +1,6 @@
 # Nhật ký phát triển — mục lục
 
-666 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
+667 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
 
 **Bảy file dưới đây KHÔNG được nạp tự động.** Cần thì tra:
 
@@ -12,7 +12,7 @@ sed -n '120,190p' docs/nhat-ky/2026-08.md    # đọc đúng đoạn, đừng ca
 
 | file | số mục | dung lượng |
 |---|---:|---:|
-| `2026-12.md` | 36 | 100086 B |
+| `2026-12.md` | 37 | 100086 B |
 | `2026-11.md` | 88 | 303,311 B |
 | `2026-10.md` | 16 | 39,635 B |
 | `2026-09.md` | 360 | 1,241,867 B |
@@ -29,6 +29,7 @@ Luật rút ra từ các mục này đã được cô đọng lên `CLAUDE.md`. 
 
 | # | tháng | file | mục |
 |---:|---|---|---|
+| 1 | 2026-12 | `2026-12.md` | ⏏️ Tắt Chu Trình Cuộc Đời: `/app/chu-trinh-cuoc-doi` chuyển về bản luận 23 chương, bỏ mục sidebar, `tool_pricing.enabled=false` sau deploy |
 | 1 | 2026-12 | `2026-12.md` | 🧾 Dodo: kiểm toán đường tiền (so tiền đã trừ thuế, bắt thu hai lần), chữ pháp lý + địa chỉ Kira Tech |
 | 1 | 2026-12 | `2026-12.md` | 🏠 Trang chủ còn một sản phẩm (bỏ thẻ Chu Trình, mô tả đúng 23 phần composer) · header bảo mật HSTS/nosniff/XFO/Referrer/COOP trừ `/embed/*` |
 | 1 | 2026-12 | `2026-12.md` | 🔌 /mcp vẫn timeout sau vá 16/12 (331 lần/23h, một key) → cắt cứng mọi request ở 55s (listen 50s), log method khi cắt |
