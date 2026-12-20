@@ -8,6 +8,7 @@
 export const dynamic = 'force-dynamic';
 export const maxDuration = 30;     // allow 30s for engine on cold start
 
+import { HONEYPOT_LINK } from '@/lib/seo/honeypot';
 import { NextRequest, NextResponse } from 'next/server';
 import { readFileSync } from 'fs';
 import { join } from 'path';
@@ -278,7 +279,7 @@ ${ASK_CSS}
 ${ask.bar}
 <script src="/track.js?v=8" defer></script><script src="/nav.js?v=54" defer></script>
 ${ASK_SCRIPT}
-</body></html>`;
+${HONEYPOT_LINK}</body></html>`;
 }
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -400,7 +401,7 @@ ${commonHead}
 ${bcHTML}
 ${chuaDich}${L === 'vi' ? row.rendered_html : `<div lang="vi">${row.rendered_html}</div>`}
 <script src="/track.js?v=8" defer></script><script src="/nav.js?v=54" defer></script>
-</body></html>`;
+${HONEYPOT_LINK}</body></html>`;
   }
   const luanGiai: Record<string,string> = ((dich ? ctx.luan : row.luan_giai) as Record<string,string>) || {};
   const sections = Object.entries(luanGiai).sort(([a],[b]) => Number(a)-Number(b));
@@ -416,7 +417,7 @@ ${bcHTML}
 <h1>${title}</h1>
 ${chuaDich}<div${L !== 'vi' && !dich ? ' lang="vi"' : ''}>${bodyHTML}</div>
 <script src="/track.js?v=8" defer></script><script src="/nav.js?v=54" defer></script>
-</body></html>`;
+${HONEYPOT_LINK}</body></html>`;
 }
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -1799,7 +1800,7 @@ window.addEventListener('load', function () {
   }, 4000);
 });
 </script>
-</body></html>`;
+${HONEYPOT_LINK}</body></html>`;
 }
 
 // ────────────────────────────────────────────────────────────────────────────

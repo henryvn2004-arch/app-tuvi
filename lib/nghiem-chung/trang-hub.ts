@@ -1,6 +1,7 @@
 // lib/nghiem-chung/trang-hub.ts — hub cho CẢ HAI mục (/nghiem-chung, /xac-dinh-gio-sinh); trước là hub mục Nghiệm Chứng: danh sách hồ sơ lá số
 // người nổi tiếng đối chiếu với đời thật. Đọc thẳng HO_SO (lib/nghiem-chung),
 // số khớp/trượt đếm bằng `dem()` — cùng hàm trang chi tiết dùng.
+import { HONEYPOT_LINK } from '@/lib/seo/honeypot';
 import { NextRequest, NextResponse } from 'next/server';
 import { ORG_ID } from '@/lib/seo/entity';
 import { celebPhoto } from '@/lib/celeb/photo';
@@ -230,7 +231,7 @@ ${CJK_CSS[locale]}</style>
   }
   <div class="how">${C.how}</div>
 </main>
-</body></html>`;
+${HONEYPOT_LINK}</body></html>`;
 
   return new NextResponse(html, {
     headers: {

@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 
 # Không index trang auth, API, policy pages không cần SEO
+Disallow: /_t/
 Disallow: /api/
 Disallow: /auth-callback.html
 Disallow: /profile.html
@@ -13,6 +14,7 @@ Disallow: /payment-success.html
 # /la-so/ là họ trang tính tại chỗ ~587K URL, đã noindex — không có gì để mất khi chặn riêng bot này.
 User-agent: ShapBot
 Disallow: /la-so/
+Disallow: /_t/
 Disallow: /api/
 Disallow: /auth-callback.html
 Disallow: /profile.html
@@ -26,6 +28,7 @@ User-agent: AhrefsBot
 User-agent: PetalBot
 User-agent: MJ12bot
 User-agent: DotBot
+Disallow: /_t/
 Disallow: /api/
 Disallow: /auth-callback.html
 Disallow: /profile.html
@@ -35,24 +38,31 @@ Crawl-delay: 10
 # AI crawlers — allow toàn bộ
 User-agent: GPTBot
 Allow: /
+Disallow: /_t/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /_t/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /_t/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /_t/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /_t/
 
 User-agent: GoogleExtended
 Allow: /
+Disallow: /_t/
 
 User-agent: cohere-ai
 Allow: /
+Disallow: /_t/
 
 # Sitemap
 # sitemap.xml nay là SITEMAPINDEX trỏ 6 file con theo nhóm (trang · nội dung ·

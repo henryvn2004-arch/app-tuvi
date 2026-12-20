@@ -1,6 +1,7 @@
 // app/tu-dien/[slug]/route.ts
 // ⚠️ KHÔNG dùng revalidate/ISR: URL đuôi dài ⇒ mỗi slug mới = 1 ISR Write (hoá đơn 11/2026: 36,75 USD). Cache do Cache-Control s-maxage của response lo.
 export const dynamic = 'force-dynamic';
+import { HONEYPOT_LINK } from '@/lib/seo/honeypot';
 import { NextRequest, NextResponse } from 'next/server';
 import { ORG_ID } from '@/lib/seo/entity';
 import { THAY_THEO_CHUYEN_MUC, fetchThayCard, seoAsk } from '@/lib/seo/ask-box';
@@ -228,7 +229,7 @@ ${ask.css}
 </article>
 ${ask.tail}
 <script src="/track.js?v=8" defer></script><script src="/nav.js?v=54" defer></script>
-</body></html>`;
+${HONEYPOT_LINK}</body></html>`;
 
   return new NextResponse(html, {
     headers: {
