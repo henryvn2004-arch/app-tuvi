@@ -1,6 +1,7 @@
 // app/api/tu-vi-hub/route.ts
 // Category hub pages: /phong-thuy, /xem-tuong, /chon-ngay, /lam-dep, /dat-ten, /kien-thuc-tuvi
 export const maxDuration = 15;
+import { HONEYPOT_LINK } from '@/lib/seo/honeypot';
 import { NextRequest, NextResponse } from 'next/server';
 import { ORG_ID } from '@/lib/seo/entity';
 
@@ -195,7 +196,7 @@ body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--te
   <a class="hub-hero-cta" href="/">Xem Tử Vi Của Bạn →</a>
 </div>
 <div class="hub-wrap">${gridHtml}${pagerHtml}</div>
-</body></html>`;
+${HONEYPOT_LINK}</body></html>`;
 }
 
 // Số liên kết hiển thị cho MỖI chuyên mục trên MỖI trang hub. Giữ đúng 60 như

@@ -2,6 +2,7 @@
 // Thuần: nhận MÔ HÌNH (mo-hinh.ts), trả chuỗi HTML — không đọc DB, không import Next (route bọc NextResponse).
 // Bố cục theo hororacle /library/<slug>: đầu trang → lá số → 23 chương, mỗi chương cung / đại vận kèm khối "Đời thật" → nguồn → CTA.
 // Henry chốt: KHÔNG banner, KHÔNG rào đón, KHÔNG nhãn khớp/trượt; mọi người đều có 23 chương + đối chiếu.
+import { HONEYPOT_LINK } from '@/lib/seo/honeypot';
 import { lasoChartHtml } from '../engine/laso';
 import { bieuDoDaiVanHtml, CSS_BIEU_DO } from './dai-van-chart';
 import { celebPhoto } from '../celeb/photo';
@@ -330,6 +331,6 @@ ${bangGioHtml(m)}
   </section>
 </article>
 <script>document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('[data-kho-cta]');if(!a)return;try{window.Track&&window.Track.event('cta_click',{tool_id:a.getAttribute('data-kho-cta')==='hoi-thay'?'app-home':'luan-giai-tuvi',meta:{from:'kho-nguoi',box:'cuoi-trang',fam:${JSON.stringify(m.muc)},to:a.getAttribute('href')}})}catch(x){}})</script>
-</body></html>`;
+${HONEYPOT_LINK}</body></html>`;
   return { html, title, description };
 }
