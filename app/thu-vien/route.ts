@@ -22,6 +22,7 @@
 // thái rỗng, không phải 404.
 export const revalidate = 3600;
 
+import { HONEYPOT_LINK } from '@/lib/seo/honeypot';
 import { NextResponse } from 'next/server';
 import { ORG_ID } from '@/lib/seo/entity';
 import { PUBLISH_GATED_TABLES, withPublished } from '@/lib/content/publish-filter';
@@ -309,7 +310,7 @@ export async function GET(): Promise<Response> {
 <script src="/auth.js?v=15"></script>
 <script>window.SHELL_ACTIVE='thu-vien';</script>
 <script src="/shell.js?v=170"></script>
-</body></html>`;
+${HONEYPOT_LINK}</body></html>`;
 
   return new NextResponse(html, {
     status: 200,

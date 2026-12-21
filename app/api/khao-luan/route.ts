@@ -1,6 +1,7 @@
 // app/api/khao-luan/route.ts
 // SSR: /khao-luan/:slug → HTML đầy đủ cho SEO
 export const maxDuration = 15;
+import { HONEYPOT_LINK } from '@/lib/seo/honeypot';
 import { NextRequest, NextResponse } from 'next/server';
 import { PUBLISHED_ONLY } from '@/lib/content/publish-filter';
 import { ORG_ID } from '@/lib/seo/entity';
@@ -208,7 +209,7 @@ window._articleData = { category: ${JSON.stringify(article.category||'')}, tags:
 <script src="/testimonials.js"></script>
 ${ask.tail}
 <script src="/track.js?v=8" defer></script><script src="/nav.js?v=56" defer></script>
-</body></html>`;
+${HONEYPOT_LINK}</body></html>`;
 }
 
 function buildNotFound() {

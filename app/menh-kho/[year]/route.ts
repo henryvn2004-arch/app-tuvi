@@ -4,6 +4,7 @@
 // ⚠️ KHÔNG dùng revalidate/ISR: URL đuôi dài ⇒ mỗi slug mới = 1 ISR Write (hoá đơn 11/2026: 36,75 USD). Cache do Cache-Control s-maxage của response lo.
 export const dynamic = 'force-dynamic';
 
+import { HONEYPOT_LINK } from '@/lib/seo/honeypot';
 import { NextRequest, NextResponse } from 'next/server';
 import { ORG_ID } from '@/lib/seo/entity';
 
@@ -138,7 +139,7 @@ h1 em{font-style:italic;color:var(--gold)}
   </div>
 </div>
 <script src="/track.js?v=8" defer></script><script src="/nav.js?v=56" defer></script>
-</body></html>`;
+${HONEYPOT_LINK}</body></html>`;
 
   return new NextResponse(html, {
     headers: {

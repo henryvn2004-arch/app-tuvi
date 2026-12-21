@@ -4,6 +4,7 @@
 // ⚠️ KHÔNG dùng revalidate/ISR: URL đuôi dài ⇒ mỗi slug mới = 1 ISR Write (hoá đơn 11/2026: 36,75 USD). Cache do Cache-Control s-maxage của response lo.
 export const dynamic = 'force-dynamic';
 
+import { HONEYPOT_LINK } from '@/lib/seo/honeypot';
 import { NextRequest, NextResponse } from 'next/server';
 import { readFileSync } from 'fs';
 import { join } from 'path';
@@ -260,7 +261,7 @@ function pageShell(opts: {
 </div>
 ${ask.tail}
 <script src="/track.js?v=8" defer></script><script src="/nav.js?v=56" defer></script>
-</body></html>`;
+${HONEYPOT_LINK}</body></html>`;
 }
 
 // Ô "Hỏi Thầy" (lib/seo/ask-box.ts) — thay khối CTA cũ trỏ /app/luan-giai.

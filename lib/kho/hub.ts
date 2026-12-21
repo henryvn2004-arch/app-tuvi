@@ -2,6 +2,7 @@
 // (sinh bằng scripts/kho/dung-hub.mjs: 290.682 người, mục theo `nguon` của file giờ an sao). Đọc MỘT lần mỗi instance vào mảng gõ kiểu;
 // tìm/lọc nghề+nước/đếm/phân trang là một lượt qua mảng, chỉ dựng đối tượng cho 30 dòng hiện. Chỉ phía server, không DB.
 // Cột 8-9 của tệp (mã nhóm nghề, mã nước) + `data/kho/loc.json` (tên nhóm, số người) sinh bằng scripts/kho/dung-loc.mjs; thiếu cột ⇒ `khac`.
+import { HONEYPOT_LINK } from '@/lib/seo/honeypot';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
@@ -286,7 +287,7 @@ ${CSS_HUB}
   }
   ${phanTrang}
 </main>
-</body></html>`;
+${HONEYPOT_LINK}</body></html>`;
   return { html, title };
 }
 

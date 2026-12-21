@@ -15,6 +15,7 @@ import { isLocale, LOCALE_HEADER } from '@/lib/i18n/locales';
 import { linkHeaderForVi, normPath } from '@/lib/i18n/links.mjs';
 import { isSelfManaged, localizedSsrTarget, LOCALIZED_SSR } from '@/lib/i18n/self-managed.mjs';
 import { singleLocaleOf } from '@/lib/i18n/single-locale.mjs';
+import { HONEYPOT_PREFIX } from '@/lib/seo/honeypot';
 import availability from '@/i18n/availability.json';
 import { maybeTopupRedirect } from '@/lib/billing/dodo-redirect';
 import { dodoEnabled } from '@/lib/billing/dodo-orders';
@@ -24,6 +25,17 @@ const AVAIL = availability as Record<string, string[]>;
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const seg = pathname.split('/')[1] || '';
+
+  // Link bẫy scraper (lib/seo/honeypot.ts): 404 tối giản, không đụng DB/API; Firewall chặn IP dính bẫy.
+  if (pathname.startsWith(HONEYPOT_PREFIX))
+    return new NextResponse('Not found', {
+      status: 404,
+      headers: {
+        'X-Robots-Tag': 'noindex, nofollow',
+        'Cache-Control': 'public, max-age=0, s-maxage=60',
+        'Content-Type': 'text/plain; charset=utf-8',
+      },
+    });
 
   // Cổng nội bộ không được gọi thẳng từ ngoài.
   if (seg === 'i18n-render' || Object.values(LOCALIZED_SSR).includes('/' + seg))

@@ -1,6 +1,7 @@
 // app/api/tu-vi/route.ts
 // SSR: /tu-vi/:slug → HTML đầy đủ cho SEO
 export const maxDuration = 15;
+import { HONEYPOT_LINK } from '@/lib/seo/honeypot';
 import { NextRequest, NextResponse } from 'next/server';
 import { ORG_ID } from '@/lib/seo/entity';
 import {
@@ -204,7 +205,7 @@ ${ASK_CSS}
 ${askBarHTML(thay, thay.name ? `Hỏi thầy ${thay.name} về bài này` : 'Hỏi thầy về bài này', fam)}
 <script src="/track.js?v=8" defer></script><script src="/nav.js?v=56" defer></script>
 ${ASK_SCRIPT}
-</body></html>`;
+${HONEYPOT_LINK}</body></html>`;
 }
 
 function buildNotFound() {

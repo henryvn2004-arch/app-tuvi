@@ -16,6 +16,7 @@
 // qua scripts/nghiem-chung/validate.ts) mới có trang; còn lại 404. Hồ sơ sinh
 // hàng loạt chưa mở index mang `noindex` (mở theo đợt, data/nghiem-chung/indexed.txt).
 // ============================================================
+import { HONEYPOT_LINK } from '@/lib/seo/honeypot';
 import { NextResponse } from 'next/server';
 import { ORG_ID } from '@/lib/seo/entity';
 import { fetchThayCard, seoAsk } from '@/lib/seo/ask-box';
@@ -727,7 +728,7 @@ ${CJK_CSS[locale]}${ask.css}
   <p class="disc">${fmt(L.capNhat, { ngay: ngayHienThi(h.ngayCapNhat, L) })}${h.wiki ? fmt(L.wikiDich, { url: esc(h.wiki.url), lang: esc(h.wiki.lang) }) : ''}${L.discCuoi}</p>
 </article>
 ${ask.tail}
-</body></html>`;
+${HONEYPOT_LINK}</body></html>`;
 
   return new NextResponse(html, {
     headers: {

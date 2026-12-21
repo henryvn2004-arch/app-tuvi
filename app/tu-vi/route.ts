@@ -1,6 +1,7 @@
 // app/tu-vi/route.ts — Index page cho hệ thống SEO pages /tu-vi/:slug
 // Format: resources.html (hero + search + tabs + list)
 export const revalidate = 86400;
+import { HONEYPOT_LINK } from '@/lib/seo/honeypot';
 import { NextResponse } from 'next/server';
 import { ORG_ID } from '@/lib/seo/entity';
 
@@ -265,7 +266,7 @@ body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);min-hei
 })();
 </script>
 
-</body></html>`;
+${HONEYPOT_LINK}</body></html>`;
 
   return new NextResponse(html, {
     headers: {

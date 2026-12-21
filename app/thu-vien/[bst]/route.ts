@@ -4,6 +4,7 @@
 // hiện ở đây, tránh lộ nội dung rỗng/chưa soát ra trang công khai.
 export const revalidate = 3600;
 
+import { HONEYPOT_LINK } from '@/lib/seo/honeypot';
 import { NextRequest, NextResponse } from 'next/server';
 import { ORG_ID } from '@/lib/seo/entity';
 import { PUBLISHED_ONLY } from '@/lib/content/publish-filter';
@@ -176,7 +177,7 @@ body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);min-hei
 
 <div class="bst-body">${bodyHTML}</div>
 
-</body></html>`;
+${HONEYPOT_LINK}</body></html>`;
 
   return new NextResponse(html, {
     headers: {

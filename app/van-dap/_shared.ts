@@ -7,6 +7,7 @@
 // ĐÚNG 1 lần (nằm trong template literal JS) — GPTBot/PerplexityBot/
 // ClaudeBot không chạy JS nên 360 bài không có lấy một liên kết nào cho
 // chúng thấy, dù mỗi bài tự nó đã SSR đầy đủ (app/api/khao-luan/route.ts).
+import { HONEYPOT_LINK } from '@/lib/seo/honeypot';
 import { PUBLISHED_ONLY } from '@/lib/content/publish-filter';
 import { ORG_ID } from '@/lib/seo/entity';
 import { KHAO_LUAN_CATEGORIES, khaoLuanCategory, khaoLuanCategoryLabel } from '@/lib/content/khao-luan-categories';
@@ -318,5 +319,5 @@ ${renderHead({ title: `${meta.title} — Tử Vi Minh Bảo`, desc: meta.desc, u
 ${ask.tail}
 ${footerScripts()}
 ${searchScript()}
-</body></html>`;
+${HONEYPOT_LINK}</body></html>`;
 }
