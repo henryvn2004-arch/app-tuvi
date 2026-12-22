@@ -4015,7 +4015,7 @@ async function loadStatsAndRecent() {
     // (amount_vnd); giao dịch cũ chưa lưu tiền thì suy theo đơn giá gói phổ biến
     // (MKT_VND, do `credit_vnd()` trả về) — KHÔNG còn chốt cứng 2.500đ của bảng
     // giá cũ, vốn thổi doanh thu lên ~3 lần.
-    const topups = txns.filter(t => t.type === 'topup');
+    const topups = txns.filter(t => t.type === 'topup' || t.type === 'reading_sale');
     const totalCr = topups.reduce((s, t) => s + t.amount, 0);
     const vndOf = t => t.amount_vnd != null ? t.amount_vnd : t.amount * MKT_VND;
     const revenueVnd = topups.reduce((s, t) => s + vndOf(t), 0);

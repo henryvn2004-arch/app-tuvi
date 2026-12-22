@@ -3,7 +3,8 @@
 -- Mua THẲNG từng bản luận giải bằng PayPal (Henry chốt 22/12). Khách không thấy Lượng; sổ Lượng chỉ là sổ ngầm:
 -- hai dòng +N / −N trong MỘT giao dịch ⇒ số dư KHÔNG đổi, dòng âm có slug là thứ `hasSlugAccess` đọc để mở khoá.
 --
--- CHƯA ÁP vào DB nào. Chỉ thêm bảng + hàm mới, không đụng bảng/hàm đang chạy ⇒ áp được trước hay sau deploy.
+-- CHƯA ÁP vào DB nào. Phần đầu chỉ THÊM bảng + hàm mới; KHỐI CUỐI thì SỬA 7 hàm báo cáo/gác ĐANG CHẠY (để đếm
+-- type 'reading_sale'). Không đụng bảng cũ, trigger hay hàm chốt nạp. Áp được trước hay sau deploy.
 -- Phải áp TRƯỚC khi bật `billing.reading_checkout_enabled`.
 --
 -- Dòng +N dùng type RIÊNG 'reading_sale' (gateway='paypal', amount_vnd): trigger thưởng giới thiệu chỉ bắt 'topup' nên
@@ -82,6 +83,11 @@ begin
   exception when unique_violation then
     return query select false, 'capture_reused'::text; return;
   end;
+
+  -- Khoá dòng đơn ở trên KHÔNG đủ: hai đơn khác nhau cùng (user, slug) chốt đồng thời sẽ cùng thấy "chưa mở" ⇒ thu hai
+  -- lần mà không ai biết (credit_transactions không có UNIQUE theo user+slug). Khoá theo (user, slug) tới hết giao dịch;
+  -- giao dịch sau chờ, rồi thấy dòng âm của giao dịch trước ⇒ 'paid_duplicate' + log.
+  perform pg_advisory_xact_lock(hashtextextended(o.user_id::text || '|' || o.slug, 0));
 
   if exists (
     select 1 from credit_transactions ct

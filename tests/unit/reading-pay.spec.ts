@@ -106,6 +106,9 @@ test.describe('hợp đồng SQL + nối dây', () => {
   test('mutex UNIQUE, khoá dòng, so đúng tiền, sổ tổng 0, không đụng số dư, chỉ service_role', () => {
     expect(sql).toMatch(/unique index[^;]*paypal_capture_id/i);
     expect(sql).toMatch(/for update/i);
+    // khoá theo (user, slug) TRƯỚC khi kiểm "đã mở" — hai đơn cùng lá số không cùng qua được
+    expect(sql.indexOf('pg_advisory_xact_lock')).toBeGreaterThan(0);
+    expect(sql.indexOf('pg_advisory_xact_lock')).toBeLessThan(sql.indexOf('select 1 from credit_transactions ct'));
     expect(sql).toMatch(/coalesce\(p_paid_cents, 0\) <> o\.usd_cents/);
     expect(sql).toMatch(/o\.credits, 'reading_sale'/);
     expect(sql).toContain("type in (''topup'',''reading_sale'')");
