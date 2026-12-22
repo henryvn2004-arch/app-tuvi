@@ -181,6 +181,76 @@ const TuviPaywall = (() => {
     return true;
   }
 
+  // ── Mua thẳng bản luận bằng PayPal (công tắc billing.reading_checkout_enabled) ─────────
+  // Giá do SERVER báo (`/api/reading-pay`), client không chép số. Bật ⇒ thiếu quyền thì hiện MỘT nút trả đúng giá bản
+  // luận, không ví, không nạp, không chữ Lượng. Tắt / đọc hụt ⇒ trả false, đi đường cũ.
+  async function _readingCheckout(slug, callback) {
+    if (!_sfReading() || !slug || !_cfg?.product || _cfg?.cost) return false;
+    let q;
+    try {
+      const r = await fetch('/api/reading-pay?product=' + encodeURIComponent(_cfg.product), { cache: 'no-store' });
+      q = await r.json();
+    } catch (e) { return false; }
+    if (!q || !q.enabled || !q.label) return false;
+    _busy(false);
+    _open(
+      '<div class="tpw-hd"><div class="tpw-hd-t">' + _sfT('Thanh toán để mở bản luận giải', 'Pay to unlock your reading') + '</div><div class="tpw-hd-s"><b>' + _esc(q.label) + '</b></div></div>' +
+      '<div class="tpw-center"><div class="tpw-msg">' + _sfT('Thanh toán một lần qua PayPal (tài khoản PayPal hoặc thẻ), bản luận giải mở ra ngay và tải được PDF.', 'One-time payment through PayPal (PayPal account or card). Your reading opens right away and you can download the PDF.') + '</div>' +
+      '<button class="tpw-btn topup" type="button" id="tpw-read-pay">' + _sfT('Trả ', 'Pay ') + _esc(q.label) + '</button>' +
+      '<div class="tpw-msg">' + _sfT('Bản luận giải mang tính tham khảo, chiêm nghiệm và giải trí.', 'For reference, reflection and entertainment only.') + '</div></div>' +
+      '<div class="tpw-ft"><button class="tpw-btn cancel" onclick="TuviPaywall._close()">' + _sfT('Đóng', 'Close') + '</button></div>'
+    );
+    const b = document.getElementById('tpw-read-pay');
+    if (b) b.addEventListener('click', () => _readingPay(b, slug, callback));
+    return true;
+  }
+
+  async function _readingPay(btn, slug, callback) {
+    _setBtnLoading(btn, true);
+    const fail = (m) => {
+      _setBtnLoading(btn, false);
+      alert(m || _sfT('Chưa mở được trang thanh toán. Bạn thử lại sau giây lát nhé.', 'We could not open the payment page. Please try again in a moment.'));
+    };
+    try {
+      const res = await fetch('/api/reading-pay', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (await _freshToken()) },
+        body: JSON.stringify({ product: _cfg?.product || '', slug: slug || '', returnPath: location.pathname + location.search }),
+      });
+      const j = await res.json().catch(() => ({}));
+      if (res.status === 409) { _close(); requireCredits(slug, callback); return; }
+      if (j.approvalUrl) { location.href = j.approvalUrl; return; }
+      fail(j.error && res.status !== 404 ? j.error : '');
+    } catch (e) { fail(_sfT('Lỗi kết nối. Bạn thử lại sau giây lát nhé.', 'Connection error. Please try again in a moment.')); }
+  }
+
+  // Quay về từ PayPal (`?read=return&token=<order id>`): chốt đơn NGAY khi file này nạp, ở mọi trang tool.
+  // `readingReturn` = Promise<boolean đã chốt> hoặc null nếu không phải lượt quay về; trang tự chạy lại lá số sau đó.
+  const readingReturn = (function () {
+    let url;
+    try { url = new URL(location.href); } catch (e) { return null; }
+    const mode = url.searchParams.get('read');
+    if (mode !== 'return' && mode !== 'cancel') return null;
+    const orderId = url.searchParams.get('token') || '';
+    ['read', 'token', 'PayerID'].forEach((k) => url.searchParams.delete(k));
+    try { history.replaceState({}, '', url.pathname + url.search + url.hash); } catch (e) { /* ignore */ }
+    if (mode !== 'return' || !orderId) return null;
+    return (async function () {
+      try {
+        const res = await fetch('/api/reading-pay', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'capture', orderId }),
+        });
+        const j = await res.json().catch(() => ({}));
+        if (j.settled) return true;
+      } catch (e) { /* webhook chốt sau — báo khách bên dưới */ }
+      alert((window.__SF ? window.__SF.t : (vi) => vi)(
+        'Chưa xác nhận được thanh toán. Nếu PayPal đã trừ tiền, bản luận sẽ mở sau ít phút — bạn tải lại trang rồi mở lại đúng lá số, hoặc liên hệ chúng tôi.',
+        'We could not confirm the payment yet. If PayPal charged you, your reading will open in a few minutes — reload and open the same chart, or contact us.'));
+      return false;
+    })();
+  })();
+
   // ── Dodo Payments (chế độ bán bản luận giải) ─────────────────────────────
   // Khách trả ĐÚNG MỘT bản luận bằng USD qua Dodo (bên thu tiền, lo thuế). Nút do SERVER báo giá (`/api/dodo`), client
   // không chép số. Việc mở khoá do WEBHOOK ghi sổ; trình duyệt quay về (`?dodo=return`) chỉ CHỜ tới khi sổ có slug.
@@ -1750,7 +1820,7 @@ hr.tpw-div{border:none;border-top:1.5px solid #f0f0f0;margin:3px 0}
         balance = d.balance ?? 0;
       } catch(e) {}
 
-      if (balance < cost) { _insufficient(cost, balance, slug, callback); return; }
+      if (balance < cost) { if (await _readingCheckout(slug, callback)) return; _insufficient(cost, balance, slug, callback); return; }
 
       // 5. Trừ → callback. KHÔNG hỏi xác nhận: giá đã ghi sẵn trên chính nút bấm
       // và trong danh sách công cụ (và cả hai nay đọc từ `tool_pricing`, xem
@@ -1775,12 +1845,13 @@ hr.tpw-div{border:none;border-top:1.5px solid #f0f0f0;margin:3px 0}
         if (data.success || data.alreadyPaid) {
           _clearPending();
           window.refreshNavCredits && window.refreshNavCredits();
-          _banner(T('js.paywall.da-tru', '✓ Đã trừ ') + cost + T('js.paywall.luong-con-lai', ' lượng · Còn lại ') + (data.balance ?? (balance - cost)) + T('js.paywall.luong-m6fn', ' lượng'));
+          _banner(window.__SF && window.__SF.checkout ? _sfT('✓ Đã mở bản luận giải', '✓ Reading unlocked')
+            : T('js.paywall.da-tru', '✓ Đã trừ ') + cost + T('js.paywall.luong-con-lai', ' lượng · Còn lại ') + (data.balance ?? (balance - cost)) + T('js.paywall.luong-m6fn', ' lượng'));
           _busy(false);
           await callback();
           return;
         }
-        if (data.insufficientBalance) { _insufficient(cost, balance, slug, callback); return; }
+        if (data.insufficientBalance) { if (await _readingCheckout(slug, callback)) return; _insufficient(cost, balance, slug, callback); return; }
         // Chạm trần lượt dùng thử miễn phí trong ngày (cầu dao ngân sách ảnh
         // free). KHÔNG phải lỗi và KHÔNG mất Lượng — server chặn trước khi trừ
         // — nên nói tử tế, đừng ném alert 'Lỗi:' làm người ta tưởng hỏng.
@@ -2170,7 +2241,7 @@ hr.tpw-div{border:none;border-top:1.5px solid #f0f0f0;margin:3px 0}
     mountCostHints, refreshCostHints, lockPreview, isFreeRerun, lockBadge, placeholderHtml,
     loadSampleJson, hasLocaleSample, sampleBlurHtml,
     previewAnonId, dummyPortraitUrl,
-    sectionLockHtml, wireSectionLocks, resumeIfPending,
+    sectionLockHtml, wireSectionLocks, resumeIfPending, readingReturn,
     _banner, _close, _closeLock, _login, showRefundNotice,
     previewCapReached, _previewCapCta,
   };

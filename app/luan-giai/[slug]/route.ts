@@ -424,7 +424,7 @@ h2.sec-title{font-family:'Noto Serif',serif;font-size:16px;text-transform:none;l
   ${relatedHTML}
 </div>
 
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=55" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=56" defer></script>
 </body>
 </html>`;
 }

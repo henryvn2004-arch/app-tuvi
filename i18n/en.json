@@ -27452,8 +27452,8 @@
   "h": "715ad41b"
  },
  "ld.faqs.40": {
-  "t": "Because this is digital content, we do not refund once your reading has been shown. If a technical fault means you do not receive it, or you are charged twice for one order, we handle it under the Payment and refunds section of the Terms of Service (refunds go through PayPal).",
-  "h": "347da907"
+  "t": "Because this is digital content, we do not refund once your reading has been shown. If a technical fault means you do not receive it, or you are charged twice for one order, we refund your original payment method through PayPal.",
+  "h": "d3c2086e"
  },
  "ld.faqs.41": {
   "t": "Where can I see my transaction history?",
@@ -31768,8 +31768,8 @@
   "h": "06df4e64"
  },
  "terms.neu-co-loi-ky-thuat-khien-a1eh": {
-  "t": "If a technical error means you don't receive your result, or you are charged twice for one order, we will make it right by adding the credits back or refunding the original payment method through PayPal",
-  "h": "4b48a4be"
+  "t": "If a technical fault means you do not receive your result, or you are charged twice for one order, we will refund your original payment method through PayPal",
+  "h": "a90868fa"
  },
  "terms.ngan-hang-hoac-paypal-co-the": {
   "t": "Your bank or PayPal may convert USD into your local currency at their own exchange rate and fees; we do not collect that difference",

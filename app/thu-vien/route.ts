@@ -306,10 +306,10 @@ export async function GET(): Promise<Response> {
   </main>
 </div>
 <script src="/track.js?v=8" defer></script>
-<script src="/nav.js?v=55" data-icons-only></script>
-<script src="/auth.js?v=14"></script>
+<script src="/nav.js?v=56" data-icons-only></script>
+<script src="/auth.js?v=15"></script>
 <script>window.SHELL_ACTIVE='thu-vien';</script>
-<script src="/shell.js?v=169"></script>
+<script src="/shell.js?v=170"></script>
 ${HONEYPOT_LINK}</body></html>`;
 
   return new NextResponse(html, {

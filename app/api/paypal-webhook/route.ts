@@ -13,6 +13,7 @@
 // được gọi trùng (xem `_patches/migration-paypal-webhook.sql`), nên hai đường
 // chạm cùng một đơn cùng lúc vẫn chỉ cộng Lượng MỘT lần.
 // ============================================================
+import { CUSTOM_PREFIX, markReadingRefunded, settleReadingOrder } from '@/lib/billing/reading';
 import { NextRequest } from 'next/server';
 import { settlePayPalTopup, verifyPayPalWebhook } from '@/lib/billing/paypal';
 
@@ -25,6 +26,8 @@ const HANDLED = new Set([
   // Tiền đã thu xong — chốt chặn cuối, phòng khi lượt capture của trình duyệt
   // thu được tiền rồi mới chết ở bước ghi sổ.
   'PAYMENT.CAPTURE.COMPLETED',
+  // Hoàn tiền một bản luận mua thẳng: đánh dấu đơn + log (cần bật sự kiện này trong webhook PayPal).
+  'PAYMENT.CAPTURE.REFUNDED',
 ]);
 
 /** Moi order id ra khỏi resource — mỗi loại sự kiện để nó một chỗ khác nhau. */
@@ -96,11 +99,40 @@ export async function POST(request: NextRequest) {
     return Response.json({ message: 'ignored', eventType });
   }
 
-  const orderId = orderIdOf(eventType, event.resource || {});
+  const resource = (event.resource || {}) as Record<string, any>;
+  if (eventType === 'PAYMENT.CAPTURE.REFUNDED') {
+    // resource là lệnh hoàn; id capture gốc nằm ở link rel="up".
+    const up = String(resource.links?.find((l: { rel: string }) => l.rel === 'up')?.href || '');
+    const captureId = up.split('/captures/')[1] || '';
+    try {
+      const done = captureId ? await markReadingRefunded(captureId) : false;
+      console.error('[paypal-webhook] hoàn tiền capture', captureId || '(không rõ)', done ? '→ đã đánh dấu đơn bản luận' : '(không phải đơn bản luận)');
+      return Response.json({ success: true });
+    } catch (e) {
+      console.error('[paypal-webhook] lỗi ghi hoàn tiền', captureId, (e as Error).message);
+      return Response.json({ error: 'temporary' }, { status: 500 });
+    }
+  }
+
+  const orderId = orderIdOf(eventType, resource);
   if (!orderId) {
     console.error('[paypal-webhook] không tìm được orderId trong', eventType);
     // 200: không có orderId thì PayPal gửi lại bao nhiêu lần cũng vậy.
     return Response.json({ message: 'no order id', eventType });
+  }
+
+  // Đơn mua thẳng bản luận (custom_id `read|…`) đi cửa riêng, không đụng đường nạp.
+  const customId = String(resource.custom_id || resource.purchase_units?.[0]?.custom_id || '');
+  if (customId.startsWith(CUSTOM_PREFIX)) {
+    try {
+      const r = await settleReadingOrder(orderId);
+      const retriable = !r.ok && r.status >= 500;
+      if (!r.ok) console.error('[paypal-webhook]', eventType, orderId, '→', r.reason, retriable ? '(sẽ thử lại)' : '(bỏ qua)');
+      return Response.json({ message: r.reason }, { status: retriable ? 500 : 200 });
+    } catch (e) {
+      console.error('[paypal-webhook] lỗi khi chốt bản luận', orderId, e);
+      return Response.json({ error: 'settle failed' }, { status: 500 });
+    }
   }
 
   try {

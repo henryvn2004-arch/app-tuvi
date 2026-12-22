@@ -580,7 +580,7 @@ function updateNavUI() {
             <div style="font-size:12px;font-weight:700;color:#333">${name || _tvmbT('js.auth.tai-khoan', 'Tài khoản')}</div>
             <div style="font-size:11px;color:#999;margin-top:2px">${isAnon ? _tvmbT('js.auth.chua-luu-tai-khoan', 'Chưa lưu tài khoản') : email}</div>
           </div>
-          <div style="padding:10px 16px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:space-between">
+          <div class="sf-credit-row" style="padding:10px 16px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:space-between">
             <div>
               <div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px">${_tvmbT('js.auth.luong-xu', 'Lượng · Xu')}</div>
               <div id="nav-credit-menu-val" style="font-size:16px;font-weight:700;color:#061A2E;font-family:'Noto Serif',Georgia,serif">${_tvmbT('js.auth.luong', '… lượng')}</div>
