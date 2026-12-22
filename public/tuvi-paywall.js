@@ -196,6 +196,7 @@ const TuviPaywall = (() => {
     _open(
       '<div class="tpw-hd"><div class="tpw-hd-t">' + _sfT('Thanh toán để mở bản luận giải', 'Pay to unlock your reading') + '</div><div class="tpw-hd-s"><b>' + _esc(q.label) + '</b></div></div>' +
       '<div class="tpw-center"><div class="tpw-msg">' + _sfT('Thanh toán một lần qua PayPal (tài khoản PayPal hoặc thẻ), bản luận giải mở ra ngay và tải được PDF.', 'One-time payment through PayPal (PayPal account or card). Your reading opens right away and you can download the PDF.') + '</div>' +
+      '<div class="tpw-msg">' + _sfT('Chúng tôi gửi link mở lại vào email PayPal của bạn.', 'We email a link to reopen it to your PayPal email.') + '</div>' +
       '<button class="tpw-btn topup" type="button" id="tpw-read-pay">' + _sfT('Trả ', 'Pay ') + _esc(q.label) + '</button>' +
       '<div class="tpw-msg">' + _sfT('Bản luận giải mang tính tham khảo, chiêm nghiệm và giải trí.', 'For reference, reflection and entertainment only.') + '</div></div>' +
       '<div class="tpw-ft"><button class="tpw-btn cancel" onclick="TuviPaywall._close()">' + _sfT('Đóng', 'Close') + '</button></div>'
@@ -215,7 +216,7 @@ const TuviPaywall = (() => {
       const res = await fetch('/api/reading-pay', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (await _freshToken()) },
-        body: JSON.stringify({ product: _cfg?.product || '', slug: slug || '', returnPath: location.pathname + location.search }),
+        body: JSON.stringify({ product: _cfg?.product || '', slug: slug || '', returnPath: location.pathname + location.search, input: _cfg?.orderInput ? _cfg.orderInput() : null }),
       });
       const j = await res.json().catch(() => ({}));
       if (res.status === 409) { _close(); requireCredits(slug, callback); return; }

@@ -178,7 +178,7 @@ NamLuanSelect.mount('inpNamxem');
   }catch(e){ if(window.console) console.error('[luan-giai-tuvi] app_pending_birth',e); }
   if(!done){ try{ if(window.Shell&&Shell.prefillForm) Shell.prefillForm(); }catch(e){ if(window.console) console.error('[luan-giai-tuvi] prefillForm',e); } }
 })();
-TuviPaywall.init({product:'luan-giai-tuvi', title:'Luận Giải Tử Vi'});
+TuviPaywall.init({product:'luan-giai-tuvi', title:'Luận Giải Tử Vi', orderInput:function(){ return _st?lgtPayload():null; }});
 // Quay về từ PayPal (mua thẳng): form đã được điền lại từ lá số nhớ ở trên; chốt xong thì lập lại lá số ⇒ tự mở bản luận.
 if(TuviPaywall.readingReturn) TuviPaywall.readingReturn.then(async function(okPay){
   if(!okPay) return;

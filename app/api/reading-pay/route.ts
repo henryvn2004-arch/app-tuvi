@@ -8,6 +8,7 @@ import { ok, err, options, parseBody } from '@/lib/cors';
 import { extractToken, getUserFromToken, hasSlugAccess } from '@/lib/billing/credits';
 import { getToolPrice } from '@/lib/billing/pricing';
 import { usdPerCredit } from '@/lib/billing/packages';
+import { luanGiaiTuviSlug } from '@/lib/composer/luan-giai-tuvi-slug';
 import { ledgerTypeFor, safeReturnPath, usdCentsFor, usdLabelFromCents, validSlugFor } from '@/lib/billing/dodo';
 import {
   createPayPalReadingOrder, insertReadingOrder, readingCheckoutEnabled, setPayPalOrderId, settleReadingOrder,
@@ -21,6 +22,16 @@ const SITE_URL = 'https://www.tuviminhbao.com';
 const TOOL_RE = /^[a-z0-9][a-z0-9-]{1,60}$/;
 
 export async function OPTIONS() { return options(); }
+
+/** Đầu vào để link email dựng lại bản luận: chỉ nhận đúng khuôn của trang, và phải khớp slug đang mua. */
+function orderInput(toolId: string, slug: string, v: unknown): Record<string, unknown> | null {
+  if (toolId !== 'luan-giai-tuvi' || !v || typeof v !== 'object') return null;
+  const b = v as Record<string, unknown>;
+  const { laSoText, gioiTinh, namXem, birth, hoTen, ngaySinh } = b;
+  if (typeof laSoText !== 'string' || (gioiTinh !== 'nam' && gioiTinh !== 'nu') || !birth) return null;
+  if (JSON.stringify(b).length > 40_000 || luanGiaiTuviSlug(laSoText, gioiTinh, Number(namXem)) !== slug) return null;
+  return { slug, laSoText, gioiTinh, namXem: Number(namXem), birth, hoTen: String(hoTen || '').slice(0, 100), ngaySinh: String(ngaySinh || '').slice(0, 100) };
+}
 
 async function quote(toolId: string): Promise<{ credits: number; cents: number } | null> {
   if (!TOOL_RE.test(toolId)) return null;
@@ -63,6 +74,7 @@ export async function POST(request: NextRequest) {
 
   const rowId = await insertReadingOrder({
     userId: user.id, toolId, toolType: ledgerTypeFor(toolId), slug, usdCents: q.cents, credits: q.credits,
+    input: orderInput(toolId, slug, body.input),
   });
   const retry = 'Chưa mở được trang thanh toán. Bạn thử lại sau giây lát nhé.';
   if (!rowId) return err(retry, 503);

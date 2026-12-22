@@ -5,6 +5,8 @@ import { readFileSync } from 'fs';
 import { NextRequest } from 'next/server';
 import { settleReadingOrder } from '@/lib/billing/reading';
 import { maybeTopupRedirect, topupRedirectTarget, READING_LANDING } from '@/lib/billing/reading-redirect';
+import { signReadingToken, readReadingToken, LINK_TTL_MS } from '@/lib/billing/reading-link';
+import { renderReadingLinkMail } from '@/lib/email/reading-link-mail';
 
 const real = globalThis.fetch;
 type Call = { url: string; method: string; body: any };
@@ -105,7 +107,9 @@ test.describe('hợp đồng SQL + nối dây', () => {
     expect(sql).toMatch(/unique index[^;]*paypal_capture_id/i);
     expect(sql).toMatch(/for update/i);
     expect(sql).toMatch(/coalesce\(p_paid_cents, 0\) <> o\.usd_cents/);
-    expect(sql).toMatch(/o\.credits, 'topup'/);
+    expect(sql).toMatch(/o\.credits, 'reading_sale'/);
+    expect(sql).toContain("type in (''topup'',''reading_sale'')");
+    expect(sql).not.toMatch(/trigger_referral/);
     expect(sql).toMatch(/-o\.credits, o\.tool_type/);
     expect(sql).not.toMatch(/update\s+user_credits/i);
     expect(sql).toMatch(/revoke all on function public\.reading_settle/);
@@ -119,5 +123,25 @@ test.describe('hợp đồng SQL + nối dây', () => {
     const hook = readFileSync('app/api/paypal-webhook/route.ts', 'utf8');
     expect(hook.indexOf('verifyPayPalWebhook(')).toBeLessThan(hook.indexOf('settleReadingOrder(orderId)'));
     expect(hook).toContain('customId.startsWith(CUSTOM_PREFIX)');
+  });
+});
+
+test.describe('link email mở lại bản luận', () => {
+  const id = '11111111-1111-1111-1111-111111111111';
+  test('token đúng mở đúng đơn; sửa/hết hạn/lạ ⇒ null', () => {
+    const t = signReadingToken(id, 1000);
+    expect(readReadingToken(t, 2000)).toBe(id);
+    expect(readReadingToken(t, 1000 + LINK_TTL_MS + 1)).toBeNull();
+    expect(readReadingToken(t.replace(id, '22222222-2222-2222-2222-222222222222'), 2000)).toBeNull();
+    expect(readReadingToken(t.slice(0, -2) + 'zz', 2000)).toBeNull();
+    expect(readReadingToken('x.y.z')).toBeNull();
+  });
+  test('email không nhắc Lượng; gửi lại trả cùng một câu (chống dò email)', () => {
+    const m = renderReadingLinkMail(['https://x/a']);
+    expect(m.html + m.subject).not.toMatch(/Lượng|credit/i);
+    const src = readFileSync('app/api/reading-pay/link/route.ts', 'utf8');
+    const post = src.slice(src.indexOf('export async function POST'));
+    expect(post.match(/return ok\(/g)?.length).toBe(1);
+    expect(post).toContain('waitUntil(');
   });
 });

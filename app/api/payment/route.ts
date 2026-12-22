@@ -1925,7 +1925,7 @@ async function handleAdminUserDetail(request: NextRequest, sp: URLSearchParams):
     // Tổng hợp tiền/Lượng.
     let spent = 0, toppedUp = 0;
     for (const t of transactions as { amount: number }[]) {
-      if (t.amount < 0) spent += -t.amount; else if ((t as any).type === 'topup') toppedUp += t.amount;
+      if (t.amount < 0) spent += -t.amount; else if (['topup', 'reading_sale'].includes((t as any).type)) toppedUp += t.amount;
     }
 
     // Tổng hợp hoạt động từ events.

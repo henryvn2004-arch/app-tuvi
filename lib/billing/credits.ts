@@ -73,7 +73,7 @@ export async function getBalance(userId: string): Promise<number> {
 }
 
 /**
- * Đã TỪNG nạp tiền THẬT (type='topup', KHÔNG tính 'topup_sandbox' — giao dịch
+ * Đã TỪNG nạp tiền THẬT (type='topup' hoặc 'reading_sale' = mua thẳng bản luận; KHÔNG tính 'topup_sandbox' — giao dịch
  * test giữ lại để đối chiếu, không phải khách thật) hay chưa.
  *
  * 🔴 2026-09-22: đây là cửa DUY NHẤT trả lời câu "account này đã là khách trả
@@ -89,7 +89,7 @@ export async function hasToppedUp(userId: string): Promise<boolean> {
   if (!SUPABASE_URL || !SUPABASE_KEY || !userId) return false;
   try {
     const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/credit_transactions?user_id=eq.${encodeURIComponent(userId)}&type=eq.topup&limit=1&select=id`,
+      `${SUPABASE_URL}/rest/v1/credit_transactions?user_id=eq.${encodeURIComponent(userId)}&type=in.(topup,reading_sale)&limit=1&select=id`,
       { headers: SB_HEADERS, cache: 'no-store' },
     );
     if (!res.ok) return false;

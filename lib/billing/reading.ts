@@ -7,6 +7,7 @@
 import { waitUntil } from '@vercel/functions';
 import { getConfigValue } from '@/lib/config/appConfig';
 import { getStorefront } from '@/lib/config/storefront';
+import { readingLinkUrl } from './reading-link';
 import { getPayPalToken, PAYPAL_BASE, PAYPAL_CURRENCY, VND_PER_USD } from './paypal-base';
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
@@ -29,6 +30,8 @@ export async function readingCheckoutEnabled(): Promise<boolean> {
 
 export interface NewReadingOrder {
   userId: string; toolId: string; toolType: string; slug: string; usdCents: number; credits: number;
+  /** Đầu vào để dựng lại bản luận khi mở bằng link email (bản `lgtPayload()` của trang). */
+  input?: Record<string, unknown> | null;
 }
 
 export async function insertReadingOrder(o: NewReadingOrder): Promise<string | null> {
@@ -38,6 +41,7 @@ export async function insertReadingOrder(o: NewReadingOrder): Promise<string | n
       headers: { ...H(), Prefer: 'return=representation' },
       body: JSON.stringify({
         user_id: o.userId, tool_id: o.toolId, tool_type: o.toolType, slug: o.slug, usd_cents: o.usdCents, credits: o.credits,
+        input: o.input || null,
       }),
       cache: 'no-store',
     });
@@ -111,11 +115,11 @@ export async function settleReadingOrder(paypalOrderId: string): Promise<Reading
   const rowId = customId.slice(CUSTOM_PREFIX.length);
 
   const rowRes = await fetch(
-    `${SUPABASE_URL}/rest/v1/reading_orders?id=eq.${encodeURIComponent(rowId)}&select=usd_cents,credits,user_id&limit=1`,
+    `${SUPABASE_URL}/rest/v1/reading_orders?id=eq.${encodeURIComponent(rowId)}&select=usd_cents,credits,user_id,input&limit=1`,
     { headers: H(), cache: 'no-store' },
   );
   if (!rowRes.ok) return fail(502, 'db_read_failed');
-  const row = ((await rowRes.json()) as { usd_cents: number; credits: number; user_id: string }[])[0];
+  const row = ((await rowRes.json()) as { usd_cents: number; credits: number; user_id: string; input?: unknown }[])[0];
   if (!row) return fail(400, 'no_order');
 
   // Kiểm số tiền/tiền tệ TRƯỚC khi capture — sai thì không thu tiền của khách.
@@ -153,7 +157,7 @@ export async function settleReadingOrder(paypalOrderId: string): Promise<Reading
     method: 'POST', headers: H(), cache: 'no-store',
     body: JSON.stringify({
       p_order_id: rowId, p_capture_id: capture.id, p_paid_cents: paidCents,
-      p_currency: String(capture.amount?.currency_code || ''), p_email: order.payer?.email_address || null,
+      p_currency: String(capture.amount?.currency_code || ''), p_email: order.payer?.email_address?.trim().toLowerCase() || null,
       p_amount_vnd: amountVnd,
     }),
   });
@@ -164,11 +168,43 @@ export async function settleReadingOrder(paypalOrderId: string): Promise<Reading
   const reason = String(out?.reason || 'unknown');
   if (settled) {
     waitUntil(notifyPaid(row.user_id, paypalOrderId, amountVnd, row.credits));
+    const buyer = String(order.payer?.email_address || '').trim().toLowerCase();
+    if (buyer && row.input) waitUntil(sendReadingLinks(buyer, [rowId], 'reading-link-' + rowId));
   } else if (reason !== 'already_settled') {
     // Đã thu tiền mà không mở được (trùng lá số, thu hai lần, lệch giá) ⇒ người xem hoàn tay ở PayPal.
     console.error('[reading] ĐÃ THU nhưng không chốt:', reason, 'order=' + paypalOrderId, 'capture=' + capture.id);
   }
   return { ok: true, status: 200, settled: settled || reason === 'already_settled', reason };
+}
+
+export async function getReadingOrder(id: string): Promise<{ user_id: string; status: string; input: Record<string, unknown> | null } | null> {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/reading_orders?id=eq.${encodeURIComponent(id)}&select=user_id,status,input&limit=1`, {
+    headers: H(), cache: 'no-store',
+  });
+  if (!res.ok) throw new Error('order_read_failed ' + res.status);
+  return ((await res.json()) as { user_id: string; status: string; input: Record<string, unknown> | null }[])[0] || null;
+}
+
+export async function paidOrderIdsByEmail(email: string): Promise<string[]> {
+  const res = await fetch(
+    `${SUPABASE_URL}/rest/v1/reading_orders?buyer_email=eq.${encodeURIComponent(email)}&status=eq.paid&input=not.is.null&select=id&order=paid_at.desc&limit=5`,
+    { headers: H(), cache: 'no-store' },
+  );
+  if (!res.ok) throw new Error('order_search_failed ' + res.status);
+  return ((await res.json()) as { id: string }[]).map((r) => r.id);
+}
+
+/** Gửi link mở lại (nạp động tầng email). Best-effort: hỏng chỉ log, đơn đã chốt không bị đụng. */
+export async function sendReadingLinks(to: string, orderIds: string[], dedupeKey: string): Promise<void> {
+  try {
+    const [{ sendTransactionalEmail }, { renderReadingLinkMail }] = await Promise.all([
+      import('@/lib/email/send'), import('@/lib/email/reading-link-mail'),
+    ]);
+    const mail = renderReadingLinkMail(orderIds.map(readingLinkUrl));
+    await sendTransactionalEmail({ dedupeKey, template: 'reading-link', to, subject: mail.subject, html: mail.html });
+  } catch (e) {
+    console.error('[reading] gửi email link lỗi', (e as Error).message);
+  }
 }
 
 /** Đo lường + báo chủ site sau khi chốt. Best-effort, nạp động (kéo cả tầng kênh chat) — hỏng không đụng đơn đã chốt. */
