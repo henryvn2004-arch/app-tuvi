@@ -188,7 +188,7 @@ export function renderMethodBanner(): string {
 }
 
 export function footerScripts(): string {
-  return `<script src="/track.js?v=8" defer></script><script src="/nav.js?v=54" defer></script>`;
+  return `<script src="/track.js?v=8" defer></script><script src="/nav.js?v=55" defer></script>`;
 }
 
 /**

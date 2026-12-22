@@ -99,7 +99,7 @@ h1 em{font-style:italic;color:var(--gold)}
   </div>
   ${yearBlocks}
 </div>
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=54" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=55" defer></script>
 </body>
 </html>`;
 
