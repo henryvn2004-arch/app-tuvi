@@ -17,10 +17,12 @@ import { isSelfManaged, localizedSsrTarget, LOCALIZED_SSR } from '@/lib/i18n/sel
 import { singleLocaleOf } from '@/lib/i18n/single-locale.mjs';
 import { HONEYPOT_PREFIX } from '@/lib/seo/honeypot';
 import availability from '@/i18n/availability.json';
+import { maybeTopupRedirect } from '@/lib/billing/reading-redirect';
+import { readingCheckoutEnabled } from '@/lib/billing/reading';
 
 const AVAIL = availability as Record<string, string[]>;
 
-export function proxy(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const seg = pathname.split('/')[1] || '';
 
@@ -38,6 +40,10 @@ export function proxy(req: NextRequest) {
   // Cổng nội bộ không được gọi thẳng từ ngoài.
   if (seg === 'i18n-render' || Object.values(LOCALIZED_SSR).includes('/' + seg))
     return new NextResponse('Not found', { status: 404 });
+
+  // Mua thẳng bản luận BẬT ⇒ đường nạp cũ chuyển về trang mua; TẮT ⇒ đi tiếp như cũ (lib/billing/reading-redirect.ts).
+  const topup = await maybeTopupRedirect(req, readingCheckoutEnabled);
+  if (topup) return topup;
 
   if (isLocale(seg)) {
     const rest = pathname.slice(seg.length + 1) || '/';

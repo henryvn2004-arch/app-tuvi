@@ -17,12 +17,14 @@
   if (window.__SF) return;
 
   var KEY = 'tvmb_sf_reading';
+  var KEY_CO = 'tvmb_sf_checkout';
   var lang = String(document.documentElement.getAttribute('lang') || 'vi').toLowerCase();
   var path = location.pathname.replace(/^\/(en|ja|ko|zh-cn|zh-tw|zh)(?=\/|$)/, '') || '/';
 
   var SF = (window.__SF = {
     reading: false,
-    t: function (vi, en) { return lang.indexOf('vi') === 0 ? vi : en; },
+    checkout: false,
+    t: function (vi, en, more) { return lang.indexOf('vi') === 0 ? vi : (more && more[lang]) || en; },
     href: function (p) { var I = window.I18n; return I && I.href ? I.href(p) : p; },
   });
 
@@ -49,6 +51,8 @@
     'html.sf-reading body.sf-topup #statusSlot, html.sf-reading body.sf-topup #packages, html.sf-reading body.sf-topup .page-header p',
     'html.sf-reading body.sf-topup section.panel, html.sf-reading body.sf-topup #pendingBanner, html.sf-reading body.sf-topup #pmNeed',
   ].join(',\n') + '{display:none !important}\n' +
+    // Mua thẳng BẬT (không còn nạp): ô "Lượng · Xu / số dư / Nạp" trong menu tài khoản + hộp "Mời bạn — nhận thêm Lượng".
+    'html.sf-checkout .sf-credit-row, html.sf-checkout .ivc{display:none !important}\n' +
     // Khối chữ viết tay chỉ hiện ở chế độ bán bản luận giải (`data-sf-only`), vi/en theo <html lang>.
     'html.sf-reading [data-sf-only]{display:revert !important}\n' +
     'html[lang^="vi"] [data-sf-lang="en"],html:not([lang^="vi"]) [data-sf-lang="vi"]{display:none !important}\n' +
@@ -78,6 +82,31 @@
       return true;
     }
     return false;
+  }
+
+  // ── Mua thẳng BẬT: không còn nạp Lượng ────────────────────────────────────────────────────────────────────────────
+  // Server đã chuyển /topup.html · /topup · /app/nap-luong về LANDING (lib/billing/reading-redirect.ts); đây là phần chữ/link
+  // đã nằm sẵn trong trang hoặc do JS dựng muộn: link trỏ tới các đường nạp ⇒ trỏ LANDING, chữ nói chuyện nạp/gói/Lượng ⇒ "Mua bản luận giải".
+  var TOPUP_PATH = /^\/(?:(?:en|ja|ko|zh-cn|zh-tw)\/)?(?:topup(?:\.html)?|app\/nap-luong)\/?$/;
+  var NAP_TXT = /(nạp|mua gói|xem các gói|các gói|credit|lượng|top.?up|チャージ|クレジット|충전|크레딧|儲值|充值|點數|点数)/i;
+  var BUY = { ja: '鑑定書を購入 →', ko: '풀이서 구매 →', 'zh-tw': '購買解讀 →', 'zh-cn': '购买解读 →' };
+  var PAID = { ja: 'お支払いが完了しました！', ko: '결제가 완료되었습니다!', 'zh-tw': '付款成功！', 'zh-cn': '付款成功！' };
+  function sweepCheckout() {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href') || '';
+      var p;
+      try { p = new URL(h, location.href).pathname; } catch (e) { return; }
+      if (!TOPUP_PATH.test(p)) return;
+      a.setAttribute('href', SF.href(LANDING));
+      // Chỉ đổi chữ khi link là chữ thuần (link có icon/thẻ con giữ nguyên cấu trúc, chỉ đổi đích).
+      if (a.children.length === 0 && NAP_TXT.test(a.textContent || '')) {
+        a.textContent = SF.t('Mua bản luận giải →', 'Buy a reading →', BUY);
+      }
+    });
+    // Trang payment-success (đường PayPal cũ): "Nạp credits thành công!" / "Quay lại nạp credits" không còn đúng.
+    document.querySelectorAll('.title').forEach(function (el) {
+      if (el.children.length === 0 && /nạp credits|credits (?:top|added)/i.test(el.textContent || '')) el.textContent = SF.t('Thanh toán thành công!', 'Payment received!', PAID);
+    });
   }
 
   // Nút/link còn lại phải nói bằng ngôn ngữ "bản luận giải", không "Hỏi Thầy"/"Nạp Lượng".
@@ -143,6 +172,8 @@
       }
     }
 
+    if (SF.checkout) sweepCheckout();
+
     // Hồ sơ: mở thẳng tab "Cài đặt" (tab Ví Lượng/Kết nối đã ẩn).
     var acc = document.querySelector('.tab-btn[data-tab="account"]');
     var active = document.querySelector('.tab-btn.active');
@@ -174,10 +205,17 @@
     try { window.dispatchEvent(new Event('sf:reading')); } catch (e) { /* IE cũ — bỏ */ }
   }
 
+  // Cờ mua thẳng chỉ có nghĩa khi đang ở chế độ bán bản luận (server đã AND hai cờ); tắt ⇒ gỡ lớp, chữ/đường cũ trở lại sau lần tải kế.
+  function applyCheckout(on) {
+    SF.checkout = !!on && SF.reading;
+    document.documentElement.classList.toggle('sf-checkout', SF.checkout);
+    if (SF.checkout) schedule();
+  }
+
   // 1) Áp ngay từ cờ đã nhớ (đồng bộ, trước khi trang vẽ).
-  var cached = false;
-  try { cached = localStorage.getItem(KEY) === '1'; } catch (e) { /* bị chặn ⇒ coi như tắt */ }
-  if (cached) apply(true);
+  var cached = false, cachedCo = false;
+  try { cached = localStorage.getItem(KEY) === '1'; cachedCo = localStorage.getItem(KEY_CO) === '1'; } catch (e) { /* bị chặn ⇒ coi như tắt */ }
+  if (cached) { apply(true); applyCheckout(cachedCo); }
 
   // 2) Hỏi server — nguồn thật. Lỗi mạng ⇒ giữ nguyên trạng thái đã áp.
   try {
@@ -185,11 +223,15 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         if (!j || typeof j.readingMode !== 'boolean') return;
-        try { localStorage.setItem(KEY, j.readingMode ? '1' : '0'); } catch (e) { /* bỏ */ }
+        try {
+          localStorage.setItem(KEY, j.readingMode ? '1' : '0');
+          localStorage.setItem(KEY_CO, j.readingMode && j.checkout === true ? '1' : '0');
+        } catch (e) { /* bỏ */ }
         if (j.readingMode !== SF.reading) {
           if (j.readingMode) apply(true);
           else { document.documentElement.classList.remove('sf-reading'); SF.reading = false; }
         }
+        applyCheckout(j.readingMode && j.checkout === true);
       })
       .catch(function () { /* giữ nguyên */ });
   } catch (e) { /* trình duyệt quá cũ — bỏ */ }

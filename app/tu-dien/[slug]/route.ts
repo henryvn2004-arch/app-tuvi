@@ -228,7 +228,7 @@ ${ask.css}
   ${relatedHTML}
 </article>
 ${ask.tail}
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=54" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=56" defer></script>
 ${HONEYPOT_LINK}</body></html>`;
 
   return new NextResponse(html, {

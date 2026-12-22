@@ -200,10 +200,10 @@ h1{font-family:var(--serif);font-size:32px;color:var(--navy);font-weight:600;lin
 .how a{color:var(--navy);font-weight:600}
 @media(max-width:700px){.bc,.wrap{padding-left:16px;padding-right:16px}h1{font-size:25px}.grid{grid-template-columns:1fr}}
 ${CJK_CSS[locale]}</style>
-<script src="/auth.js?v=14"></script>
+<script src="/auth.js?v=15"></script>
 </head><body>
 <div id="nav-ph" style="height:60px;background:#FBFAF6"></div>
-<script src="/track.js?v=8" defer></script><script src="/nav.js?v=54" defer></script>
+<script src="/track.js?v=8" defer></script><script src="/nav.js?v=56" defer></script>
 <nav class="bc" aria-label="Breadcrumb"><a href="${pre}/">${L.home}</a><span>›</span><span>${C.ten}</span></nav>
 <main class="wrap">
   <div class="eyebrow">${C.ten}</div>

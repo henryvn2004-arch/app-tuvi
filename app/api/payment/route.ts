@@ -20,6 +20,7 @@ import { getPackages, quoteCustomUsd, quoteCustomVnd, usdPerCredit, vndPerCredit
 import { CUSTOM_USD_MIN, CUSTOM_USD_MAX, PAYPAL_BASE, PAYPAL_CURRENCY, VND_PER_USD, getPayPalToken, humanIssueMessage, settlePayPalTopup } from '@/lib/billing/paypal';
 import { getToolPrice, getToolParts } from '@/lib/billing/pricing';
 import { hasSlugAccess } from '@/lib/billing/credits';
+import { hiddenWalletBlocked } from '@/lib/billing/reading';
 import { recordUserReport } from '@/lib/reports/userReports';
 import { freeGenGate, FREE_GEN_CAP_MESSAGE, railFreeRemaining, railFreeGrant, railBonusTurnsPerPurchase, railSignupFreeTurns } from '@/lib/billing/viral-budget';
 import { anonTrialStatus } from '@/lib/billing/anon-trial';
@@ -526,6 +527,12 @@ async function handleDeduct(request: NextRequest, body: Record<string, unknown>)
         comboMembers!.map((m) => hasSlugAccess(user.id, comboSlugs![m])),
       );
       if (owned.every(Boolean)) return ok({ success: true, alreadyPaid: true });
+    }
+
+    // Mua thẳng bản luận BẬT: ví chưa từng nạp tiền thật KHÔNG được lấy Lượng ẩn (quà/thưởng) mở bản luận — trả
+    // `insufficientBalance` để paywall đưa sang PayPal. Tắt công tắc ⇒ không đổi gì. Đã sở hữu thì đã trả ở trên.
+    if (await hiddenWalletBlocked(user.id)) {
+      return ok({ success: false, insufficientBalance: true, balance: 0 });
     }
 
     // ── CẦU DAO NGÂN SÁCH ẢNH FREE (V2.2) ──
@@ -1925,7 +1932,7 @@ async function handleAdminUserDetail(request: NextRequest, sp: URLSearchParams):
     // Tổng hợp tiền/Lượng.
     let spent = 0, toppedUp = 0;
     for (const t of transactions as { amount: number }[]) {
-      if (t.amount < 0) spent += -t.amount; else if ((t as any).type === 'topup') toppedUp += t.amount;
+      if (t.amount < 0) spent += -t.amount; else if (['topup', 'reading_sale'].includes((t as any).type)) toppedUp += t.amount;
     }
 
     // Tổng hợp hoạt động từ events.

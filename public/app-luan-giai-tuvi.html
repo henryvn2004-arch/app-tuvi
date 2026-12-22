@@ -157,10 +157,10 @@ window.SHELL_INTRO={key:'luan-giai-tuvi'};</script>
 <script src="/tools-shared/noi-sinh.js?v=3"></script>
 <script src="/tuvi-form.js?v=16"></script>
 <script src="/tools-shared/nam-luan-select.js?v=1"></script>
-<script src="/auth.js?v=14"></script>
-<script src="/tuvi-paywall.js?v=54"></script>
-<script src="/nav.js?v=54" data-icons-only></script>
-<script src="/shell.js?v=169"></script>
+<script src="/auth.js?v=15"></script>
+<script src="/tuvi-paywall.js?v=55"></script>
+<script src="/nav.js?v=56" data-icons-only></script>
+<script src="/shell.js?v=170"></script>
 <script src="/tools-shared/shell-soft-nav.js?v=50"></script>
 <script src="/tools-shared/luan-giai-birth.js?v=1"></script>
 <script src="/tools-shared/i18n.js?v=10"></script>
@@ -178,7 +178,13 @@ NamLuanSelect.mount('inpNamxem');
   }catch(e){ if(window.console) console.error('[luan-giai-tuvi] app_pending_birth',e); }
   if(!done){ try{ if(window.Shell&&Shell.prefillForm) Shell.prefillForm(); }catch(e){ if(window.console) console.error('[luan-giai-tuvi] prefillForm',e); } }
 })();
-TuviPaywall.init({product:'luan-giai-tuvi', title:'Luận Giải Tử Vi'});
+TuviPaywall.init({product:'luan-giai-tuvi', title:'Luận Giải Tử Vi', orderInput:function(){ return _st?lgtPayload():null; }});
+// Quay về từ PayPal (mua thẳng): form đã được điền lại từ lá số nhớ ở trên; chốt xong thì lập lại lá số ⇒ tự mở bản luận.
+if(TuviPaywall.readingReturn) TuviPaywall.readingReturn.then(async function(okPay){
+  if(!okPay) return;
+  for(var i=0;i<25 && !(window.Auth&&Auth.isLoggedIn&&Auth.isLoggedIn());i++) await new Promise(function(r){setTimeout(r,200);});
+  if(document.getElementById('inpNamxem') && window.TuviForm && TuviForm.getData().nam) doLuan();
+});
 
 // Giá: client KHÔNG chép số — mọi ô giá đọc từ tool_pricing qua ToolPrices (đọc hụt thì để «…» và paywall từ chối chạy).
 function _fillVndSlots(host,product){
