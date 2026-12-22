@@ -3,7 +3,7 @@ import './_reading-env';
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'fs';
 import { NextRequest } from 'next/server';
-import { settleReadingOrder } from '@/lib/billing/reading';
+import { settleReadingOrder, hiddenWalletBlocked } from '@/lib/billing/reading';
 import { maybeTopupRedirect, topupRedirectTarget, READING_LANDING } from '@/lib/billing/reading-redirect';
 import { signReadingToken, readReadingToken, LINK_TTL_MS } from '@/lib/billing/reading-link';
 import { renderReadingLinkMail } from '@/lib/email/reading-link-mail';
@@ -126,6 +126,37 @@ test.describe('hợp đồng SQL + nối dây', () => {
     const hook = readFileSync('app/api/paypal-webhook/route.ts', 'utf8');
     expect(hook.indexOf('verifyPayPalWebhook(')).toBeLessThan(hook.indexOf('settleReadingOrder(orderId)'));
     expect(hook).toContain('customId.startsWith(CUSTOM_PREFIX)');
+  });
+});
+
+test.describe('ví Lượng ẩn khi mua thẳng bật', () => {
+  function world(flag: boolean, everPaid: boolean) {
+    calls = [];
+    globalThis.fetch = (async (input: any) => {
+      const url = String(input);
+      calls.push({ url, method: 'GET', body: null });
+      const json = (x: unknown) => new Response(JSON.stringify(x), { status: 200 });
+      if (url.includes('app_config?key=eq.billing.reading_checkout_enabled')) return json([{ value: flag }]);
+      if (url.includes('app_config?key=eq.storefront.reading_mode')) return json([{ value: true }]);
+      if (url.includes('credit_transactions')) return json(everPaid ? [{ id: '1' }] : []);
+      return json([]);
+    }) as typeof fetch;
+  }
+  test('bật + chưa từng nạp thật ⇒ chặn; bật + đã nạp ⇒ trừ được; tắt ⇒ như cũ', async () => {
+    world(true, false);
+    expect(await hiddenWalletBlocked('u')).toBe(true);
+    // chỉ tính nạp thật: topup / reading_sale, không tính sandbox hay quà
+    expect(calls.find((c) => c.url.includes('credit_transactions'))!.url).toContain('type=in.(topup,reading_sale)');
+    world(true, true);
+    expect(await hiddenWalletBlocked('u')).toBe(false);
+    world(false, false);
+    expect(await hiddenWalletBlocked('u')).toBe(false);
+  });
+  test('server chặn ở đường deduct, TRƯỚC khi trừ, SAU kiểm đã sở hữu', () => {
+    const src = readFileSync('app/api/payment/route.ts', 'utf8');
+    const d = src.slice(src.indexOf('async function handleDeduct'));
+    expect(d.indexOf('hiddenWalletBlocked(user.id)')).toBeGreaterThan(d.indexOf('alreadyPaid: true'));
+    expect(d.indexOf('hiddenWalletBlocked(user.id)')).toBeLessThan(d.indexOf("rpc('deduct_credits'"));
   });
 });
 

@@ -8,7 +8,8 @@ import { waitUntil } from '@vercel/functions';
 import { getConfigValue } from '@/lib/config/appConfig';
 import { getStorefront } from '@/lib/config/storefront';
 import { readingLinkUrl } from './reading-link';
-import { getPayPalToken, PAYPAL_BASE, PAYPAL_CURRENCY, VND_PER_USD } from './paypal-base';
+import { hasToppedUp } from './credits';
+import { getPayPalToken, PAYPAL_MODE, PAYPAL_BASE, PAYPAL_CURRENCY, VND_PER_USD } from './paypal-base';
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY;
@@ -21,11 +22,37 @@ const H = () => ({
 export const READING_FLAG = 'billing.reading_checkout_enabled';
 export const CUSTOM_PREFIX = 'read|';
 
-/** Mở cho khách? Cần: công tắc bật (thiếu khoá = tắt), `storefront.reading_mode` bật, đủ khoá PayPal + Supabase. */
+/**
+ * Mở cho khách? Cần: công tắc bật (thiếu khoá = tắt), `storefront.reading_mode` bật, đủ khoá PayPal + Supabase.
+ * Thử sandbox: `READING_CHECKOUT_PREVIEW=1` thay công tắc CHỈ trên deploy Preview của Vercel và CHỈ khi PayPal không ở
+ * `live` — công tắc `app_config` nằm trong DB dùng chung, bật nó để thử là bật luôn cho khách thật.
+ */
 export async function readingCheckoutEnabled(): Promise<boolean> {
   if (!process.env.PAYPAL_CLIENT_ID || !process.env.PAYPAL_CLIENT_SECRET || !SUPABASE_URL || !SUPABASE_KEY) return false;
   const [flag, sf] = await Promise.all([getConfigValue<boolean>(READING_FLAG, false), getStorefront()]);
-  return flag === true && sf.readingMode;
+  const previewTest = process.env.VERCEL_ENV === 'preview' && process.env.READING_CHECKOUT_PREVIEW === '1' && PAYPAL_MODE !== 'live';
+  return (flag === true || previewTest) && sf.readingMode;
+}
+
+/**
+ * Mua thẳng BẬT: số dư Lượng ẩn chỉ được tự trừ nếu ví TỪNG nạp tiền thật (`hasToppedUp`: quà, thưởng, admin cấp,
+ * `topup_sandbox` không tính). Ví chưa từng nạp ⇒ đi mua PayPal như khách mới. Không sửa/xoá số dư của ai.
+ */
+export async function hiddenWalletBlocked(userId: string): Promise<boolean> {
+  return (await readingCheckoutEnabled()) && !(await hasToppedUp(userId));
+}
+
+/** PayPal không ở `live` ⇒ tiền giả: đổi dòng +N thành `topup_sandbox` để không vào doanh thu / "đã từng nạp thật". */
+async function markSandboxSale(paypalOrderId: string): Promise<void> {
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/credit_transactions?paypal_order_id=eq.${encodeURIComponent(paypalOrderId)}&type=eq.reading_sale`,
+      { method: 'PATCH', headers: H(), body: JSON.stringify({ type: 'topup_sandbox', amount_vnd: 0 }), cache: 'no-store' },
+    );
+    if (!res.ok) console.error('[reading] đánh dấu sandbox lỗi', res.status, paypalOrderId);
+  } catch (e) {
+    console.error('[reading] đánh dấu sandbox lỗi', (e as Error).message, paypalOrderId);
+  }
 }
 
 export interface NewReadingOrder {
@@ -166,8 +193,9 @@ export async function settleReadingOrder(paypalOrderId: string): Promise<Reading
   const out = (JSON.parse(text) as { settled: boolean; reason: string }[])[0];
   const settled = !!out?.settled;
   const reason = String(out?.reason || 'unknown');
+  if (settled && PAYPAL_MODE !== 'live') await markSandboxSale(paypalOrderId);
   if (settled) {
-    waitUntil(notifyPaid(row.user_id, paypalOrderId, amountVnd, row.credits));
+    if (PAYPAL_MODE === 'live') waitUntil(notifyPaid(row.user_id, paypalOrderId, amountVnd, row.credits));
     const buyer = String(order.payer?.email_address || '').trim().toLowerCase();
     if (buyer && row.input) waitUntil(sendReadingLinks(buyer, [rowId], 'reading-link-' + rowId));
   } else if (reason !== 'already_settled') {

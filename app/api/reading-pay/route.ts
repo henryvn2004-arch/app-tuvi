@@ -80,7 +80,9 @@ export async function POST(request: NextRequest) {
   if (!rowId) return err(retry, 503);
   try {
     const path = safeReturnPath(body.returnPath);
-    const back = SITE_URL + path + (path.includes('?') ? '&' : '?');
+    // Preview (thử sandbox) quay về đúng deploy đang thử, không nhảy sang prod.
+    const origin = process.env.VERCEL_ENV === 'preview' ? request.nextUrl.origin : SITE_URL;
+    const back = origin + path + (path.includes('?') ? '&' : '?');
     const o = await createPayPalReadingOrder({
       rowId, slug, usdCents: q.cents, returnUrl: back + 'read=return', cancelUrl: back + 'read=cancel',
     });

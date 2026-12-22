@@ -3,7 +3,7 @@
 -- Mua THẲNG từng bản luận giải bằng PayPal (Henry chốt 22/12). Khách không thấy Lượng; sổ Lượng chỉ là sổ ngầm:
 -- hai dòng +N / −N trong MỘT giao dịch ⇒ số dư KHÔNG đổi, dòng âm có slug là thứ `hasSlugAccess` đọc để mở khoá.
 --
--- CHƯA ÁP vào DB nào. Phần đầu chỉ THÊM bảng + hàm mới; KHỐI CUỐI thì SỬA 7 hàm báo cáo/gác ĐANG CHẠY (để đếm
+-- ĐÃ ÁP lên prod (project Tử Vi Minh Bảo) 22/12 theo lời Henry. Đừng chạy lại trừ khi sửa file. Phần đầu chỉ THÊM bảng + hàm mới; KHỐI CUỐI thì SỬA 7 hàm báo cáo/gác ĐANG CHẠY (để đếm
 -- type 'reading_sale'). Không đụng bảng cũ, trigger hay hàm chốt nạp. Áp được trước hay sau deploy.
 -- Phải áp TRƯỚC khi bật `billing.reading_checkout_enabled`.
 --
