@@ -161,6 +161,11 @@ test.describe('ví Lượng ẩn khi mua thẳng bật', () => {
 });
 
 test.describe('link email mở lại bản luận', () => {
+  test('gửi hỏng (thiếu RESEND_API_KEY, Resend từ chối) phải được log: hàm gửi trả ok:false chứ không ném lỗi', () => {
+    const src = readFileSync('lib/billing/reading.ts', 'utf8');
+    expect(src).toContain("if (!sent.ok && sent.reason !== 'duplicate') console.error(");
+    expect(readFileSync('lib/email/send.ts', 'utf8')).toContain("return { ok: false, reason: 'not_configured' }");
+  });
   const id = '11111111-1111-1111-1111-111111111111';
   test('token đúng mở đúng đơn; sửa/hết hạn/lạ ⇒ null', () => {
     const t = signReadingToken(id, 1000);

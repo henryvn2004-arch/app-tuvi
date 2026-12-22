@@ -229,7 +229,10 @@ export async function sendReadingLinks(to: string, orderIds: string[], dedupeKey
       import('@/lib/email/send'), import('@/lib/email/reading-link-mail'),
     ]);
     const mail = renderReadingLinkMail(orderIds.map(readingLinkUrl));
-    await sendTransactionalEmail({ dedupeKey, template: 'reading-link', to, subject: mail.subject, html: mail.html });
+    const sent = await sendTransactionalEmail({ dedupeKey, template: 'reading-link', to, subject: mail.subject, html: mail.html });
+    // Hàm gửi KHÔNG ném lỗi: thiếu RESEND_API_KEY (vd Preview) hay Resend từ chối chỉ trả `ok:false` — phải tự log,
+    // nếu không khách trả tiền mà không nhận link và không ai biết. 'duplicate' = đã gửi rồi, không phải lỗi.
+    if (!sent.ok && sent.reason !== 'duplicate') console.error('[reading] KHÔNG gửi được email link:', sent.reason, 'đơn=' + orderIds.join(','));
   } catch (e) {
     console.error('[reading] gửi email link lỗi', (e as Error).message);
   }

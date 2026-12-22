@@ -23,7 +23,7 @@ Vercel → project app-tuvi → Settings → Environment Variables.
 ## 3. Thử sandbox trên Preview (trước khi bật)
 1. developer.paypal.com → Apps & Credentials → **Sandbox**: dùng app sandbox. Henry tự dán Client ID/Secret sandbox vào Vercel, phạm vi **chỉ Preview**, và đặt `PAYPAL_MODE` (Preview) = `sandbox`.
 2. Vercel, chỉ Preview: thêm `READING_CHECKOUT_PREVIEW` = `1`. KHÔNG thêm ở Production.
-3. Cần một bản Preview ĐÃ BUILD: Vercel đang bỏ qua (Ignored) bản Preview của nhánh `claude/*`, kể cả nhánh này. Vào Settings → mục **Ignored Build Step**, chỉ ĐỌC và chép lại lệnh (không phải bí mật) gửi cho Claude Code để đẩy một nhánh được build. KHÔNG sửa setting. Khi có bản Preview trạng thái Ready (tạo SAU khi thêm biến ở trên) thì mở URL đó, không phải tuviminhbao.com. Preview có thể đòi đăng nhập Vercel: dùng tài khoản đang mở.
+3. Cần một bản Preview ĐÃ BUILD. Vercel chỉ build nhánh `main` hoặc commit có chữ `[preview]` (Ignored Build Step, đọc 22/12; KHÔNG sửa setting). Vào Deployments, lọc nhánh `claude/preview-sandbox-checkout`, chờ Ready. Bản phải tạo SAU khi thêm biến ở trên; nếu cũ hơn thì bấm ⋯ → Redeploy. Mở URL đó, không phải tuviminhbao.com. Preview có thể đòi đăng nhập Vercel: dùng tài khoản đang mở.
 4. Ở cửa sổ ẩn danh: `/app/luan-giai-tuvi` → nhập lá số → "Mở bản luận" → phải thấy một nút "Trả $…", không chữ Lượng.
 5. Bấm, trả bằng tài khoản người mua sandbox (PayPal → Testing Tools → Sandbox Accounts). Quay về đúng domain Preview, bản luận tự mở, tải PDF được.
 6. Kiểm email sandbox nhận link (nếu hộp thư thật thì link mở được PDF trong 24 giờ).
