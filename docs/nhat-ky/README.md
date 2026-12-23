@@ -1,6 +1,6 @@
 # Nhật ký phát triển — mục lục
 
-667 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
+668 mục ghi chép từng PR, tách khỏi `CLAUDE.md` để nó thôi ngốn ~350k token mỗi lượt.
 
 **Bảy file dưới đây KHÔNG được nạp tự động.** Cần thì tra:
 
@@ -29,6 +29,7 @@ Luật rút ra từ các mục này đã được cô đọng lên `CLAUDE.md`. 
 
 | # | tháng | file | mục |
 |---:|---|---|---|
+| 1 | 2026-12 | `2026-12.md` | 📖 Luận Giải Tử Vi: khung đọc PDF giống hororacle, 23 chương thật dưới lớp mờ |
 | 1 | 2026-12 | `2026-12.md` | 🏢 Pháp nhân Kira Tech (địa chỉ, MST, luật VN) + chữ thanh toán PayPal; Dodo từ chối, #1361 không merge |
 | 1 | 2026-12 | `2026-12.md` | ⏏️ Tắt Chu Trình Cuộc Đời: `/app/chu-trinh-cuoc-doi` chuyển về bản luận 23 chương, bỏ mục sidebar, `tool_pricing.enabled=false` sau deploy |
 | 1 | 2026-12 | `2026-12.md` | 🏠 Trang chủ còn một sản phẩm (bỏ thẻ Chu Trình, mô tả đúng 23 phần composer) · header bảo mật HSTS/nosniff/XFO/Referrer/COOP trừ `/embed/*` |

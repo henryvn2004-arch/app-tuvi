@@ -7,7 +7,7 @@ import { createRequire } from 'module';
 import { join } from 'path';
 import { NextRequest } from 'next/server';
 import { POST } from '@/app/api/luan-giai-tuvi/route';
-import { handleLuanGiaiTuvi, defaultDeps, type LuanGiaiTuviDeps } from '@/lib/composer/luan-giai-tuvi-handler';
+import { handleLuanGiaiTuvi, handleLuanGiaiTuviPreview, defaultDeps, type LuanGiaiTuviDeps } from '@/lib/composer/luan-giai-tuvi-handler';
 import { luanGiaiTuviSlug } from '@/lib/composer/luan-giai-tuvi-slug';
 import { computeLaso, formatLaSoV2 } from '@/lib/engine/laso';
 
@@ -225,4 +225,41 @@ test('đọc công tắc ném lỗi ⇒ cứ chạy bình thường (người đ
   expect(res.status).toBe(200);
   expect((await res.json()).chapters).toHaveLength(23);
   expect(net.addCredits).toHaveLength(0);
+});
+
+// ── Xem trước (/api/luan-giai-tuvi/preview): chữ thật dưới lớp mờ, không đụng tiền ──
+function preview(deps: Partial<LuanGiaiTuviDeps> = {}, body: Record<string, unknown> = good()) {
+  return handleLuanGiaiTuviPreview(
+    new NextRequest('http://localhost/api/luan-giai-tuvi/preview', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+    { ...defaultDeps, ...deps },
+  );
+}
+
+test('xem trước: khách vô danh nhận đủ 23 chương thật, không đọc/ghi sổ tiền', async () => {
+  const res = await preview({ composerOn: async () => true });
+  expect(res.status).toBe(200);
+  expect((await res.json()).chapters).toHaveLength(23);
+  expect(net.calls.some((u) => /credit|auth/.test(u))).toBe(false);
+});
+
+test('xem trước: công tắc tắt / thiếu khối / ném lỗi ⇒ 503, không chương nào, không hoàn tiền', async () => {
+  const cases: Partial<LuanGiaiTuviDeps>[] = [
+    { composerOn: async () => false },
+    { composerOn: async () => true, compose: stub({ ok: false, reason: 'thieu-khoi:3' }) },
+    { composerOn: async () => true, compose: () => { throw new Error('boom'); } },
+  ];
+  for (const c of cases) {
+    const res = await preview(c);
+    expect(res.status).toBe(503);
+    expect((await res.json()).chapters).toBeUndefined();
+  }
+  expect(net.addCredits).toHaveLength(0);
+});
+
+test('xem trước: thiếu dữ liệu ⇒ 400', async () => {
+  expect((await preview({}, good({ birth: null }))).status).toBe(400);
 });
