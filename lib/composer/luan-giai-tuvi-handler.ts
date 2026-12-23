@@ -81,3 +81,28 @@ export async function handleLuanGiaiTuvi(request: NextRequest, deps: LuanGiaiTuv
   }
   return ok({ success: true, engine: 'composer', namXem, chapters: r.chapters, ms: r.ms });
 }
+
+/**
+ * Xem trước (`/api/luan-giai-tuvi/preview`): cùng bộ ghép, cùng công tắc, KHÔNG kiểm quyền và KHÔNG động tới tiền.
+ * Không dựng được bản đủ ⇒ 503 để trang KHÔNG mời mua thứ sẽ không giao được.
+ */
+export async function handleLuanGiaiTuviPreview(request: NextRequest, deps: LuanGiaiTuviDeps = defaultDeps) {
+  const body = await parseBody(request);
+  const laSoText = typeof body.laSoText === 'string' ? body.laSoText : '';
+  const gioiTinh = body.gioiTinh === 'nam' || body.gioiTinh === 'nu' ? body.gioiTinh : '';
+  const namXem = Number(body.namXem);
+  if (!laSoText || laSoText.length > 40_000 || !gioiTinh || !Number.isInteger(namXem) || !body.birth) return err('Thiếu dữ liệu lá số.', 400);
+
+  let reason = 'cong-tac-tat';
+  try {
+    if (await deps.composerOn()) {
+      const r = deps.compose({ laSoText, gioiTinh, namXem, birth: body.birth });
+      if (r.ok) return ok({ success: true, engine: 'composer', namXem, chapters: r.chapters, ms: r.ms });
+      reason = r.reason;
+    }
+  } catch (e) {
+    reason = (e as Error).message;
+  }
+  console.error(`[luan-giai-tuvi/preview] không dựng được bản đầy đủ (${reason})`);
+  return err('Chưa dựng được bản luận đầy đủ cho lá số này. Bạn vui lòng thử lại sau ít phút.', 503);
+}
