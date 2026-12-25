@@ -10,7 +10,11 @@ CREATE TABLE IF NOT EXISTS user_credits (
 );
 
 ALTER TABLE user_credits ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "own_credits" ON user_credits FOR ALL USING (auth.uid() = user_id);
+-- Client CHỈ đọc. Đừng đổi lại FOR ALL: user tự sửa được số dư
+-- (_patches/migration-khoa-ghi-user-credits-push-rls.sql).
+DROP POLICY IF EXISTS "own_credits" ON user_credits;
+CREATE POLICY "own_credits" ON user_credits FOR SELECT USING (auth.uid() = user_id);
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON user_credits FROM PUBLIC, anon, authenticated;
 
 -- 2. Bảng lịch sử giao dịch credits
 CREATE TABLE IF NOT EXISTS credit_transactions (

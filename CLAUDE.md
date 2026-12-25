@@ -200,6 +200,8 @@ Mỗi luật dưới đây sinh ra từ một lần cắn thật. Cột cuối l
 - **SECURITY DEFINER mới LUÔN sinh ra hở**: `REVOKE ALL FROM public, anon,
   authenticated` + `SET search_path = public, pg_temp`. ⚠️ Vá bằng `ALTER FUNCTION`
   mà không sửa lại file migration nguồn là vá NỬA VỜI — deploy lại là hồi quy.
+- **Bảng tiền: client chỉ `SELECT`** — policy `FOR ALL USING (auth.uid()=user_id)` + quyền ghi mặc định của Supabase
+  = user tự sửa số dư mình. Ghi qua service key/RPC. `_patches/migration-khoa-ghi-user-credits-push-rls.sql`.
 - **`} catch {}` rỗng trên đường tiền là cấm** — best-effort vẫn phải `console.error`.
 
 ### ✍️ Prompt LLM — `docs/luat/llm-prompt.md`
